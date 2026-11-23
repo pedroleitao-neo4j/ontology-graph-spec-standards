@@ -1,0 +1,14 @@
+{
+  "source": "the full MITRE ATT&CK 20.1 ontology, simplified",
+  "link": "the ATT&CK object type it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Behaviour — tactics, techniques and assets", "values": ["Behaviour"]},
+      {"name": "Adversary — groups, campaigns and software", "values": ["Adversary"]},
+      {"name": "Defence — mitigations and detections", "values": ["Defence"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

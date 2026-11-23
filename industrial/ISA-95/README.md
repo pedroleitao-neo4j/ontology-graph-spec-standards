@@ -17,6 +17,7 @@ did (operations performance and events), and the work activities of manufacturin
 | [`../../visualise.py`](../../visualise.py) | Generates the diagram (shared by every standard) from `model.json`, checking that `model.yaml` matches it |
 | [`sample.json`](sample.json) | Sample data: a day of production at a battery cell plant, scheduled and reported |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 
 ## Source
 

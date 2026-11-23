@@ -68,11 +68,41 @@ Each standard's folder has the same files:
 | `sample.json` | Sample data for a scenario in the standard's domain |
 | `model.cypher` | A Cypher script creating the ontology's constraints and loading the sample data |
 | `README.md` | The source, how the standard maps to the format, and where the ontology differs from the standard |
+| `simplified/` | A simplified ontology of the standard, with its own diagram, sample data, Cypher script and README; see [Simplified ontologies](#simplified-ontologies) |
 
 D3FEND and ATT&CK are modelled as knowledge graphs rather than class hierarchies. D3FEND's 4,400-odd classes become
 nodes, labelled by the category they belong to, e.g. `DefensiveTechnique` or `DigitalArtifact`; ATT&CK's 5,600-odd
 active objects become nodes, labelled `Technique`, `Group` or `DetectionStrategy` and so on. Every other standard maps
 its classes or object types to labels. Each folder's README explains its mapping.
+
+## Simplified ontologies
+
+Each ontology follows its standard closely: every class, every subclass as an implied label, every property. That is
+what data exchanged in the standard needs, but it can make the standard hard to see. So each standard's folder also
+holds a `simplified/` folder, with a simplified ontology that shows the standard as a plain property graph. It keeps
+the handful of entities and relationships a user meets first, e.g. for ODRL a policy, its rules, and the assets,
+parties and constraints they involve. It turns subclass hierarchies into a property naming the kind, keeps values on
+the nodes rather than in nodes of their own, and names relationships for what they mean.
+
+A `simplified/` folder has the same files as its standard's folder, but for `generate.py`: `model.json`,
+`model.yaml`, `model.svg`, `diagram.json`, `sample.json`, `model.cypher` and a README. Its README lists what each node
+and relationship stands for in the full ontology, and what is left out. Its sample data is the full sample's scenario,
+in the simplified model. Its diagram lists each node's properties.
+
+A `SIMPLIFIED` spec in each `generate.py` defines the simplified ontology. After building the full ontology, the
+generator builds the simplified one with [`simplify.py`](simplify.py). Each node, property and relationship of the
+simplified ontology names the parts of the full ontology it stands for, which `simplify.py` checks exist and records in
+`extensions.custom.source`. Its format is described at the top of the script. To rebuild the simplified ontologies from
+the full ones already there, without downloading any sources:
+
+```bash
+python3 simplify.py                    # rebuilds every simplified ontology
+python3 simplify.py legal/ODRL         # one
+python3 cypher.py legal/ODRL/simplified && python3 visualise.py legal/ODRL/simplified
+```
+
+`cypher.py` and `visualise.py` find the `simplified/` folders like any other, so running either without arguments
+covers them too.
 
 ## Crosswalks
 
@@ -167,7 +197,9 @@ Each folder follows the same pattern, and a new one should too:
   before it is loaded;
 - a model that validates against the [JSON Schema](https://github.com/neo4j/ontology-graph-spec/blob/main/ontology-graph-spec.schema.json)
   of the graph spec and, ideally, reports no issues for the spec libraries' `All` validator set, and a diagram drawn
-  by `visualise.py`.
+  by `visualise.py`;
+- a simplified ontology in `simplified/`, defined by a `SIMPLIFIED` spec in `generate.py` and built with
+  `simplify.py`, with its own sample data, diagram and README.
 
 ## Diagrams
 
@@ -182,8 +214,8 @@ python3 visualise.py path/to/any/model.json   # any model, writing path/to/any/m
 ```
 
 A `diagram.json` beside the model sets what the diagram says it was generated from, which `extensions.custom` field
-colours the cards and into which areas, what each card prints under its name, and whether arrows are drawn by their
-counts or by a flag. Every key is optional; the format is described at the top of `visualise.py`. Without the file,
+colours the cards and into which areas, what each card prints under its name, whether cards list their properties,
+and whether arrows are drawn by their counts or by a flag. Every key is optional; the format is described at the top of `visualise.py`. Without the file,
 cards share one colour and arrows are drawn by the counts at their `from` end.
 
 ## Cypher scripts

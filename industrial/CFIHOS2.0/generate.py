@@ -287,6 +287,416 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: tags in a plant, the equipment that
+# fulfils them and its model, the reference data classes and properties, the purchase order and the documents of the
+# handover. Foreign key columns become relationships, the association entities of the data dictionary become
+# relationships with properties, and the subtypes of model parts and plant breakdowns become a kind.
+SIMPLIFIED = {
+    "name": "CFIHOS 2.0, simplified",
+    "description": (
+        "A simplified view of CFIHOS 2.0, the Capital Facilities Information Handover Specification, as a property "
+        "graph. A Plant is broken down into units; its Tags, the functional positions of a design such as a pump "
+        "P-2001A, sit in those units, are classed by the CFIHOS reference data and are fulfilled by physical "
+        "Equipment of a manufacturer's ModelPart. Purchase orders buy the model parts, and revisions of documents "
+        "refer to the tags, model parts and orders they describe. The data dictionary's association entities, e.g. "
+        "TAG PROPERTY or PURCHASE ORDER ITEM, are relationships with properties, and its foreign key columns are "
+        "relationships. Derived from the full CFIHOS 2.0 ontology in the folder above, which every node, property "
+        "and relationship cites."
+    ),
+    "nodes": {
+        "Plant": {
+            "source": ["Plant", "Site"],
+            "area": "Plant and tags",
+            "properties": {
+                "plantCode": {"source": "Plant.plantCode", "key": True},
+                "name": {"source": "Plant.plantName", "required": True},
+                "site": {"source": ["Site.siteName", "Plant.siteCode"], "description": "The name of the site the plant is on."},
+            },
+        },
+        "PlantUnit": {
+            "source": ["ProcessUnit", "Area", "CommissioningUnit", "MaintenanceUnit", "ConstructionAssembly"],
+            "description": (
+                "A part of a plant's breakdown: a process unit dividing it by function, an area dividing it by "
+                "geography, or a unit for its commissioning, maintenance or construction."
+            ),
+            "area": "Plant and tags",
+            "properties": {
+                "plantCode": {"source": "ProcessUnit.plantCode", "key": True},
+                "kind": {
+                    "source": ["ProcessUnit", "Area", "CommissioningUnit", "MaintenanceUnit", "ConstructionAssembly"],
+                    "key": True,
+                    "one_of": ["ProcessUnit", "Area", "CommissioningUnit", "MaintenanceUnit", "ConstructionAssembly"],
+                    "description": "Which breakdown of the plant the unit belongs to.",
+                },
+                "code": {
+                    "source": ["ProcessUnit.processUnitCode", "Area.areaCode"],
+                    "key": True,
+                    "description": "The code of the unit within its plant, e.g. 20 or A20.",
+                },
+                "name": {"source": ["ProcessUnit.processUnitName", "Area.areaName"], "description": "The name of the unit."},
+            },
+        },
+        "Tag": {
+            "source": ["Tag"],
+            "area": "Plant and tags",
+            "properties": {
+                "plantCode": {"source": "Tag.plantCode", "key": True},
+                "tagName": {"source": "Tag.tagName", "key": True},
+                "description": {"source": "Tag.tagDescription", "required": True},
+                "status": {"source": "Tag.tagStatus", "description": "The engineering status of the tag, e.g. AFC or ASB, as built."},
+                "productionCritical": {"source": "Tag.productionCriticalItemIndicator"},
+                "safetyCritical": {"source": "Tag.safetyCriticalItemIndicator"},
+            },
+        },
+        "Equipment": {
+            "source": ["Equipment"],
+            "area": "Equipment and purchasing",
+            "properties": {
+                "equipmentCode": {"source": "Equipment.equipmentCode", "key": True},
+                "serialNumber": {"source": "Equipment.equipmentManufacturerSerialNumber"},
+                "installationDate": {"source": "Equipment.equipmentActualInstallationDate"},
+                "warrantyEndDate": {"source": "Equipment.equipmentWarrantyEndDate"},
+                "price": {"source": "Equipment.equipmentPrice"},
+                "currency": {
+                    "source": ["Equipment.isoCurrencyCode", "IsoCurrency"],
+                    "description": "The ISO 4217 code of the currency of the price, e.g. EUR.",
+                },
+            },
+        },
+        "ModelPart": {
+            "source": ["ModelPart", "EquipmentModelPart", "SparePart", "Kit", "SpecialTool", "Consumable"],
+            "area": "Equipment and purchasing",
+            "properties": {
+                "manufacturerName": {"source": "ModelPart.manufacturerCompanyName", "key": True},
+                "name": {"source": "ModelPart.modelPartName", "key": True},
+                "description": {"source": "ModelPart.modelPartDescription"},
+                "kind": {
+                    "source": ["ModelPart.modelPartType", "ModelPartType"],
+                    "one_of": ["EQUIPMENT", "SPARE PART", "KIT", "SPECIAL TOOL", "CONSUMABLE"],
+                    "required": True,
+                    "description": "The type of model part: a complete equipment item, a spare part, a kit, a special tool or a consumable.",
+                },
+            },
+        },
+        "Company": {
+            "source": ["Company", "IsoCountry"],
+            "area": "Equipment and purchasing",
+            "properties": {
+                "name": {"source": "Company.companyName", "key": True},
+                "country": {"source": "Company.isoCountryCode", "description": "The ISO 3166 code of the company's country, e.g. NO."},
+                "isManufacturer": {"source": "Company.manufacturerIndicator"},
+                "isSupplier": {"source": "Company.supplierIndicator"},
+                "email": {"source": "Company.companyEmailAddress"},
+            },
+        },
+        "PurchaseOrder": {
+            "source": ["PurchaseOrder", "Project"],
+            "area": "Equipment and purchasing",
+            "properties": {
+                "issuerName": {"source": "PurchaseOrder.purchaseOrderIssuerCompanyName", "key": True},
+                "number": {"source": "PurchaseOrder.purchaseOrderNumber", "key": True},
+                "date": {"source": "PurchaseOrder.purchaseOrderDate"},
+                "description": {"source": "PurchaseOrder.purchaseOrderDescription"},
+                "project": {"source": ["PurchaseOrder.projectCode", "Project"], "description": "The code of the project the order is placed for."},
+            },
+        },
+        "Class": {
+            "source": ["TagOrEquipmentClass", "TagClass", "EquipmentClass"],
+            "description": (
+                "A class of the CFIHOS reference data library, e.g. centrifugal pump: a tag class for the function a "
+                "tag delivers, an equipment class for the physical make-up of equipment and model parts, or both."
+            ),
+            "area": "Reference data",
+            "properties": {
+                "name": {"source": "TagOrEquipmentClass.tagOrEquipmentClassName", "key": True},
+                "definition": {"source": "TagOrEquipmentClass.tagOrEquipmentClassDefinition"},
+                "isTagClass": {"source": ["TagOrEquipmentClass.tagClassIndicator", "TagClass"]},
+                "isEquipmentClass": {"source": ["TagOrEquipmentClass.equipmentClassIndicator", "EquipmentClass"]},
+                "cfihosCode": {"source": "TagOrEquipmentClass.cfihosUniqueCode"},
+            },
+        },
+        "Property": {
+            "source": ["Property", "QuantitativeProperty", "QualitativeProperty", "UnitOfMeasureDimension"],
+            "area": "Reference data",
+            "properties": {
+                "name": {"source": "Property.propertyName", "key": True},
+                "definition": {"source": "Property.propertyDefinition"},
+                "dataType": {"source": "Property.propertyDataType"},
+                "dimension": {
+                    "source": ["Property.unitOfMeasureDimensionCode", "UnitOfMeasureDimension"],
+                    "description": "The dimension the property is measured in, for a quantitative property, e.g. L3T-1.",
+                },
+                "cfihosCode": {"source": "Property.cfihosUniqueCode"},
+            },
+        },
+        "Document": {
+            "source": ["DocumentMaster", "VendorDocument", "DisciplineDocumentType", "DocumentType", "Discipline"],
+            "description": "A document handed over with the facility, e.g. a vendor data sheet, across its revisions.",
+            "area": "Documents",
+            "properties": {
+                "documentNumber": {"source": "DocumentMaster.documentNumber", "key": True},
+                "title": {"source": "DocumentMaster.documentTitle"},
+                "documentType": {
+                    "source": ["DocumentType.documentTypeName", "DocumentMaster.disciplineDocumentTypeShortCode"],
+                    "description": "The type of document, e.g. Data sheet.",
+                },
+                "discipline": {"source": "Discipline.disciplineName", "description": "The engineering discipline of the document, e.g. Mechanical."},
+            },
+        },
+        "DocumentRevision": {
+            "source": ["DocumentRevision", "DocumentStatus", "Transmittal", "AdditionalFile"],
+            "area": "Documents",
+            "properties": {
+                "documentNumber": {"source": "DocumentRevision.documentNumber", "key": True},
+                "revisionCode": {"source": "DocumentRevision.documentRevisionCode", "key": True},
+                "date": {"source": "DocumentRevision.documentRevisionDate", "required": True},
+                "status": {"source": "DocumentRevision.documentStatusCode", "description": "The status of the revision, e.g. ASB, as built."},
+                "author": {"source": "DocumentRevision.documentRevisionAuthor"},
+                "approver": {"source": "DocumentRevision.documentRevisionApprover"},
+                "fileName": {"source": "DocumentRevision.documentRevisionFileName"},
+                "transmittalNumber": {
+                    "source": ["DocumentRevision.transmittalNumber", "Transmittal"],
+                    "description": "The number of the transmittal that delivered the revision.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "PART_OF",
+            "from": {"node": "PlantUnit", "count": 1},
+            "to": "Plant",
+            "source": [
+                "Plant_IS_FUNCTIONALLY_DIVIDED_IN_ProcessUnit", "Plant_IS_GEOGRAPHICALLY_DIVIDED_IN_Area",
+                "Plant_IS_COMMISSIONED_BY_CommissioningUnit", "Plant_IS_MAINTAINED_BY_MaintenanceUnit",
+                "Plant_IS_CONSTRUCTED_BY_ConstructionAssembly",
+            ],
+            "description": "The plant the unit divides.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Tag",
+            "to": "PlantUnit",
+            "source": [
+                "ProcessUnit_IS_FUNCTIONALLY_DIVIDED_IN_Tag", "Area_LOCATES_Tag", "ConstructionAssembly_GROUPS_Tag",
+                "LeafNodeCommissioningUnit_GROUPS_Tag", "MaintenanceSystem_GROUPS_Tag",
+            ],
+            "description": "A unit of the plant the tag belongs to: its process unit, its area, and the units that commission, maintain and construct it.",
+        },
+        {
+            "type": "PART_OF",
+            "from": {"node": "Tag", "max_count": 1},
+            "to": "Tag",
+            "source": "Tag_IS_FUNCTIONALLY_DIVIDED_IN_Tag",
+            "description": "The parent tag, e.g. the pump of a pump's motor.",
+        },
+        {
+            "type": "CONNECTED_TO",
+            "from": "Tag",
+            "to": "Tag",
+            "source": ["TagPhysicalConnection", "Tag_IS_THE_ORIGIN_OF_TagPhysicalConnection", "Tag_IS_THE_END_OF_TagPhysicalConnection"],
+            "description": "A physical connection from one tag to another, e.g. a motor driving a pump.",
+        },
+        {
+            "type": "CLASSIFIED_AS",
+            "from": {"node": "Tag", "count": 1},
+            "to": "Class",
+            "source": "TagClass_DEFINES_THE_FUNCTION_DELIVERED_BY_Tag",
+            "description": "The tag class that defines the function the tag delivers.",
+        },
+        {
+            "type": "DESIGNED_BY",
+            "from": "Tag",
+            "to": "Company",
+            "source": "Company_DESIGNS_Tag",
+            "description": "The company that designed the tag.",
+        },
+        {
+            "type": "FULFILLED_BY",
+            "from": "Tag",
+            "to": {"node": "Equipment", "max_count": 1},
+            "source": "Tag_IS_FULFILLED_BY_Equipment",
+            "description": "The equipment installed to fulfil the tag's function.",
+        },
+        {
+            "type": "CLASSIFIED_AS",
+            "from": {"node": "Equipment", "count": 1},
+            "to": "Class",
+            "source": "EquipmentClass_DEFINES_THE_PHYSICAL_COMPOSITION_OF_Equipment",
+            "description": "The equipment class of the equipment.",
+        },
+        {
+            "type": "OF_MODEL",
+            "from": {"node": "Equipment", "max_count": 1},
+            "to": "ModelPart",
+            "source": "ModelPart_IS_THE_MODEL_OF_Equipment",
+            "description": "The manufacturer's model the equipment is an item of.",
+        },
+        {
+            "type": "SOLD_BY",
+            "from": {"node": "Equipment", "max_count": 1},
+            "to": "Company",
+            "source": "Company_SELLS_Equipment",
+            "description": "The vendor that sold the equipment.",
+        },
+        {
+            "type": "DELIVERED_UNDER",
+            "from": {"node": "Equipment", "max_count": 1},
+            "to": "PurchaseOrder",
+            "source": ["PurchaseOrderItem_RESULTS_IN_THE_RECEIPT_OF_Equipment", "Equipment.purchaseOrderItemNumber"],
+            "description": "The purchase order, and its item, under which the equipment was received.",
+            "properties": {
+                "itemNumber": {"source": "PurchaseOrderItem.purchaseOrderItemNumber", "description": "The number of the order item."},
+            },
+        },
+        {
+            "type": "CLASSIFIED_AS",
+            "from": {"node": "ModelPart", "count": 1},
+            "to": "Class",
+            "source": "EquipmentClass_DEFINES_THE_PHYSICAL_COMPOSITION_OF_ModelPart",
+            "description": "The equipment class of the model part.",
+        },
+        {
+            "type": "MADE_BY",
+            "from": {"node": "ModelPart", "count": 1},
+            "to": "Company",
+            "source": "Company_MAKES_ModelPart",
+            "description": "The manufacturer of the model part.",
+        },
+        {
+            "type": "SPECIALISES",
+            "from": {"node": "Class", "max_count": 1},
+            "to": "Class",
+            "source": "TagOrEquipmentClass_IS_SPECIALISED_IN_TagOrEquipmentClass",
+            "description": "The parent class in the reference data hierarchy.",
+        },
+        {
+            "type": "HAS_PROPERTY",
+            "from": "Class",
+            "to": "Property",
+            "source": ["TagOrEquipmentClassProperty", "Property_IS_PRESENT_IN_TagOrEquipmentClassProperty"],
+            "description": "A property that tags, equipment or model parts of the class are described by.",
+            "properties": {
+                "siUnit": {
+                    "source": "TagOrEquipmentClassProperty.siUnitOfMeasureName",
+                    "description": "The SI unit the property is given in, e.g. cubic metre per hour.",
+                },
+            },
+        },
+        {
+            "type": "HAS_VALUE",
+            "from": "Tag",
+            "to": "Property",
+            "source": ["TagProperty", "Tag_HAS_TagProperty", "Property_IS_PRESENT_IN_TagProperty"],
+            "description": "The value of a property for the tag, as designed.",
+            "properties": {
+                "value": {"source": "TagProperty.tagPropertyValue", "required": True},
+                "unit": {"source": "TagProperty.unitOfMeasureName"},
+            },
+        },
+        {
+            "type": "HAS_VALUE",
+            "from": "Equipment",
+            "to": "Property",
+            "source": ["EquipmentProperty", "Equipment_HAS_EquipmentProperty", "Property_IS_PRESENT_IN_EquipmentProperty"],
+            "description": "The value of a property for the equipment item, as built.",
+            "properties": {
+                "value": {"source": "EquipmentProperty.equipmentPropertyValue", "required": True},
+                "unit": {"source": "EquipmentProperty.unitOfMeasureName"},
+            },
+        },
+        {
+            "type": "HAS_VALUE",
+            "from": "ModelPart",
+            "to": "Property",
+            "source": ["ModelPartProperty", "ModelPart_HAS_ModelPartProperty", "Property_IS_PRESENT_IN_ModelPartProperty"],
+            "description": "The value of a property for the model, as the manufacturer gives it.",
+            "properties": {
+                "value": {"source": "ModelPartProperty.modelPartPropertyValue", "required": True},
+                "unit": {"source": "ModelPartProperty.unitOfMeasureName"},
+            },
+        },
+        {
+            "type": "ISSUED_BY",
+            "from": {"node": "PurchaseOrder", "count": 1},
+            "to": "Company",
+            "source": "Company_ISSUES_PurchaseOrder",
+            "description": "The company that issued the order.",
+        },
+        {
+            "type": "ISSUED_TO",
+            "from": {"node": "PurchaseOrder", "count": 1},
+            "to": "Company",
+            "source": "Company_RECEIVES_PurchaseOrder",
+            "description": "The company the order was placed with.",
+        },
+        {
+            "type": "ORDERS",
+            "from": "PurchaseOrder",
+            "to": "ModelPart",
+            "source": ["PurchaseOrderItem", "PurchaseOrder_INCLUDES_PurchaseOrderItem", "ModelPart_IS_SPECIFIED_IN_PurchaseOrderItem"],
+            "description": "An item of the order, for a model part.",
+            "properties": {
+                "itemNumber": {"source": "PurchaseOrderItem.purchaseOrderItemNumber", "required": True},
+                "description": {"source": "PurchaseOrderItem.purchaseOrderItemDescription"},
+                "quantity": {"source": "PurchaseOrderItem.purchaseOrderItemQuantity"},
+                "unit": {"source": "PurchaseOrderItem.unitOfMeasureName"},
+                "deliveryDate": {"source": "PurchaseOrderItem.purchaseOrderItemLatestRevisedDeliveryDate"},
+            },
+        },
+        {
+            "type": "HAS_REVISION",
+            "from": "Document",
+            "to": {"node": "DocumentRevision", "count": 1},
+            "source": "DocumentMaster_IS_SUBJECT_TO_DocumentRevision",
+            "description": "A revision of the document.",
+        },
+        {
+            "type": "ORIGINATED_BY",
+            "from": {"node": "DocumentRevision", "count": 1},
+            "to": "Company",
+            "source": "Company_GENERATES_DocumentRevision",
+            "description": "The company that produced the revision.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": {"node": "DocumentRevision", "count": 1},
+            "to": "Plant",
+            "source": "Plant_HAS_DocumentRevision",
+            "description": "The plant the revision belongs to.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "DocumentRevision",
+            "to": "Tag",
+            "source": ["DocumentRevisionTagReference", "Tag_IS_REFERENCED_BY_DocumentRevisionTagReference"],
+            "description": "A tag the revision describes.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "DocumentRevision",
+            "to": "Equipment",
+            "source": ["DocumentRevisionEquipmentReference", "Equipment_IS_REFERENCED_BY_DocumentRevisionEquipmentReference"],
+            "description": "An equipment item the revision describes.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "DocumentRevision",
+            "to": "ModelPart",
+            "source": ["DocumentRevisionModelPartReference", "ModelPart_IS_REFERENCED_BY_DocumentRevisionModelPartReference"],
+            "description": "A model part the revision describes.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "DocumentRevision",
+            "to": "PurchaseOrder",
+            "source": ["DocumentRevisionPurchaseOrderReference", "PurchaseOrder_IS_REFERENCED_BY_DocumentRevisionPurchaseOrderReference"],
+            "description": "A purchase order the revision relates to.",
+        },
+    ],
+}
+
+
 def main():
     if len(sys.argv) > 1:
         source = sys.argv[1]
@@ -301,6 +711,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

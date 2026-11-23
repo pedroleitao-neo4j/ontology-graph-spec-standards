@@ -1,0 +1,1322 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "2.0"
+"id": "cfihos-2.0-simplified"
+"name": "CFIHOS 2.0, simplified"
+"description": "A simplified view of CFIHOS 2.0, the Capital Facilities Information Handover Specification, as a property graph. A Plant is broken down into units; its Tags, the functional positions of a design such as a pump P-2001A, sit in those units, are classed by the CFIHOS reference data and are fulfilled by physical Equipment of a manufacturer's ModelPart. Purchase orders buy the model parts, and revisions of documents refer to the tags, model parts and orders they describe. The data dictionary's association entities, e.g. TAG PROPERTY or PURCHASE ORDER ITEM, are relationships with properties, and its foreign key columns are relationships. Derived from the full CFIHOS 2.0 ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Plant":
+    "labels":
+      "identifier": "Plant"
+    "description": "An assembly of equipment that perform a physical or chemical process, including production, transportation and storage. A Plant represents the 'high level' function to be performed, and during the design, a Plant is decomposed in Process Units and Tags."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000031"
+    "properties":
+      "plantCode":
+        "type": "STRING"
+        "name": "plantCode"
+        "description": "A code that uniquely identifies the plant. At most 40 characters. e.g. `6000`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000005"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Plant.plantCode"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The full name of the plant. At most 100 characters. e.g. `Onshore Processing Facility (OPF)`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000006"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Plant.plantName"
+      "site":
+        "type": "STRING"
+        "name": "site"
+        "description": "The name of the site the plant is on."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000004"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Site.siteName"
+              - "Plant.siteCode"
+    "constraints":
+      "key_Plant":
+        "type": "KEY"
+        "properties":
+          - "plantCode"
+        "name": "plantCode_Plant_key"
+      "exists_Plant_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Plant_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Plant"
+          - "Site"
+        "area": "Plant and tags"
+  "PlantUnit":
+    "labels":
+      "identifier": "PlantUnit"
+    "description": "A part of a plant's breakdown: a process unit dividing it by function, an area dividing it by geography, or a unit for its commissioning, maintenance or construction."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000002"
+    "properties":
+      "plantCode":
+        "type": "STRING"
+        "name": "plantCode"
+        "description": "The plant the process unit is part of. Must be present in PLANT. At most 40 characters. e.g. `6000`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000005"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessUnit.plantCode"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Which breakdown of the plant the unit belongs to."
+        "one_of":
+          - "ProcessUnit"
+          - "Area"
+          - "CommissioningUnit"
+          - "MaintenanceUnit"
+          - "ConstructionAssembly"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessUnit"
+              - "Area"
+              - "CommissioningUnit"
+              - "MaintenanceUnit"
+              - "ConstructionAssembly"
+      "code":
+        "type": "STRING"
+        "name": "code"
+        "description": "The code of the unit within its plant, e.g. 20 or A20."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000157"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessUnit.processUnitCode"
+              - "Area.areaCode"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the unit."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000008"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessUnit.processUnitName"
+              - "Area.areaName"
+    "constraints":
+      "key_PlantUnit":
+        "type": "KEY"
+        "properties":
+          - "plantCode"
+          - "kind"
+          - "code"
+        "name": "plantCode_kind_code_PlantUnit_key"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessUnit"
+          - "Area"
+          - "CommissioningUnit"
+          - "MaintenanceUnit"
+          - "ConstructionAssembly"
+        "area": "Plant and tags"
+  "Tag":
+    "labels":
+      "identifier": "Tag"
+    "description": "An object designed for performing functional requirements and serving as a specification for equipment."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000028"
+    "properties":
+      "plantCode":
+        "type": "STRING"
+        "name": "plantCode"
+        "description": "The plant where the tag is or will be located. Must be present in PROCESS UNIT. At most 40 characters. e.g. `6000`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000005"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Tag.plantCode"
+      "tagName":
+        "type": "STRING"
+        "name": "tagName"
+        "description": "The full name of a tag. At most 33 characters. e.g. `036FV001`. Different companies have different tag naming conventions. A tag name shall be unique within a plant."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000166"
+        "pattern": "^[\\s\\S]{0,33}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Tag.tagName"
+      "description":
+        "type": "STRING"
+        "name": "description"
+        "description": "A functional description of the tag. At most 255 characters. e.g. `'Hot Oil Circulation Pump' that clearly describes the function of the pump (the equipment assigned can be centrifugal or reciprocating pump). 'V 431 Separator Relief Valve' that clearly describes the function of the valve, with additional parent related information.`. The description can also include the parent tag, where required. It should not include tag class, manufacturer and model information."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000177"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Tag.tagDescription"
+      "status":
+        "type": "STRING"
+        "name": "status"
+        "description": "The engineering status of the tag, e.g. AFC or ASB, as built."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000025"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Tag.tagStatus"
+      "productionCritical":
+        "type": "BOOLEAN"
+        "name": "productionCritical"
+        "description": "An indication whether the loss of the functionality provided by the tag would have an immediate cost impact, like a loss of production. e.g. `Yes`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000027"
+        "extensions":
+          "custom":
+            "source":
+              - "Tag.productionCriticalItemIndicator"
+      "safetyCritical":
+        "type": "BOOLEAN"
+        "name": "safetyCritical"
+        "description": "An indication whether the tag should be considered as a safety critical element, as per International Standards. e.g. `Yes`. Safety Critical Elements (SCEs) are those elements of risk barriers, including equipment, hardware, and related control systems, for which : - the failure of which could lead to a major accident or event, or - that mitigate the consequences of a major accident or event. The basis for the selection of SCEs is the assessment of Major Accidents identified in each Asset HSE Case or those documents that support the Case."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000028"
+        "extensions":
+          "custom":
+            "source":
+              - "Tag.safetyCriticalItemIndicator"
+    "constraints":
+      "key_Tag":
+        "type": "KEY"
+        "properties":
+          - "plantCode"
+          - "tagName"
+        "name": "plantCode_tagName_Tag_key"
+      "exists_Tag_description":
+        "type": "EXISTS"
+        "properties":
+          - "description"
+        "name": "description_Tag_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Tag"
+        "area": "Plant and tags"
+  "Equipment":
+    "labels":
+      "identifier": "Equipment"
+    "description": "A physical device designed to perform a function."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000012"
+    "properties":
+      "equipmentCode":
+        "type": "STRING"
+        "name": "equipmentCode"
+        "description": "A code used to identify uniquely the equipment. At most 40 characters. e.g. `31000465212`. The number is sometimes generated by the company maintenance management system. Different companies use different naming conventions for their equipment code, like e.g. Equip_<plant_code>_<tag_name>, where plant_code/tag_name represent where the equipment is installed."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000031"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.equipmentCode"
+      "serialNumber":
+        "type": "STRING"
+        "name": "serialNumber"
+        "description": "A unique identification number for the equipment as prescribed by the manufacturer. At most 50 characters. e.g. `AFKD34562837`. If the equipment is a custom item designed specifically for this project, the contractor shall likewise assign a unique serial number. During the project this field may not be provided as the equipment is not received."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000163"
+        "pattern": "^[\\s\\S]{0,50}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.equipmentManufacturerSerialNumber"
+      "installationDate":
+        "type": "DATE"
+        "name": "installationDate"
+        "description": "The date at which the equipment was actually installed. e.g. `2022-11-15`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000169"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.equipmentActualInstallationDate"
+      "warrantyEndDate":
+        "type": "DATE"
+        "name": "warrantyEndDate"
+        "description": "The date at which the warrant on the equipment will end. e.g. `2022-11-15`. This date is usually supplied by the manufacturer."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000035"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.equipmentWarrantyEndDate"
+      "price":
+        "type": "FLOAT"
+        "name": "price"
+        "description": "The price of the equipment for accounting, excluding freight, shipping and insurance costs. e.g. `1500`. When provided the price must be qualified by a currency."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000170"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.equipmentPrice"
+      "currency":
+        "type": "STRING"
+        "name": "currency"
+        "description": "The ISO 4217 code of the currency of the price, e.g. EUR."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000193"
+        "pattern": "^[\\s\\S]{0,3}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.isoCurrencyCode"
+              - "IsoCurrency"
+    "constraints":
+      "key_Equipment":
+        "type": "KEY"
+        "properties":
+          - "equipmentCode"
+        "name": "equipmentCode_Equipment_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Equipment"
+        "area": "Equipment and purchasing"
+  "ModelPart":
+    "labels":
+      "identifier": "ModelPart"
+    "description": "A type of equipment that is manufactured by a manufacturer. A Manufacturer/Supplier's catalogue contains the list of 'Model Part' that a manufacturer can build."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000008"
+    "properties":
+      "manufacturerName":
+        "type": "STRING"
+        "name": "manufacturerName"
+        "description": "A name used to uniquely identify the company who manufactures the model / part. Must be present in COMPANY. At most 30 characters. e.g. `Flowserve`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000158"
+        "pattern": "^[\\s\\S]{0,30}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ModelPart.manufacturerCompanyName"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "A unique name to identify the model part of the manufacturer. At most 100 characters. e.g. `A4 V726 PN 40`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000159"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ModelPart.modelPartName"
+      "description":
+        "type": "STRING"
+        "name": "description"
+        "description": "A description of the main function of the model part. At most 255 characters. e.g. `Control valve (Fieldbus)`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000192"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ModelPart.modelPartDescription"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The type of model part: a complete equipment item, a spare part, a kit, a special tool or a consumable."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000396"
+        "one_of":
+          - "EQUIPMENT"
+          - "SPARE PART"
+          - "KIT"
+          - "SPECIAL TOOL"
+          - "CONSUMABLE"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ModelPart.modelPartType"
+              - "ModelPartType"
+    "constraints":
+      "key_ModelPart":
+        "type": "KEY"
+        "properties":
+          - "manufacturerName"
+          - "name"
+        "name": "manufacturerName_name_ModelPart_key"
+      "exists_ModelPart_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_ModelPart_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ModelPart"
+          - "EquipmentModelPart"
+          - "SparePart"
+          - "Kit"
+          - "SpecialTool"
+          - "Consumable"
+        "area": "Equipment and purchasing"
+  "Company":
+    "labels":
+      "identifier": "Company"
+    "description": "A legal entity engaged in business as a proprietorship, partnership, corporation, or other form."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000009"
+    "properties":
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "A name used to uniquely identify the company. At most 30 characters. e.g. `Flowserve`. It is sometimes extracted from maintenance management system. The owner / operator and the EPC company need to align on the name of companies."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000150"
+        "pattern": "^[\\s\\S]{0,30}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Company.companyName"
+      "country":
+        "type": "STRING"
+        "name": "country"
+        "description": "The ISO 3166 code of the company's country, e.g. NO."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000151"
+        "pattern": "^[\\s\\S]{0,2}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Company.isoCountryCode"
+      "isManufacturer":
+        "type": "BOOLEAN"
+        "name": "isManufacturer"
+        "description": "An indicator whether the company is a manufacturer or not. e.g. `Yes`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000036"
+        "extensions":
+          "custom":
+            "source":
+              - "Company.manufacturerIndicator"
+      "isSupplier":
+        "type": "BOOLEAN"
+        "name": "isSupplier"
+        "description": "An indicator whether the company is a supplier or not. e.g. `Yes`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000037"
+        "extensions":
+          "custom":
+            "source":
+              - "Company.supplierIndicator"
+      "email":
+        "type": "STRING"
+        "name": "email"
+        "description": "The official email address of the company. At most 255 characters. e.g. `projectjapanmachinery.com`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000155"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Company.companyEmailAddress"
+    "constraints":
+      "key_Company":
+        "type": "KEY"
+        "properties":
+          - "name"
+        "name": "name_Company_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Company"
+          - "IsoCountry"
+        "area": "Equipment and purchasing"
+  "PurchaseOrder":
+    "labels":
+      "identifier": "PurchaseOrder"
+    "description": "A commercial document used to request a third party to supply goods or services in return for payment."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000036"
+    "properties":
+      "issuerName":
+        "type": "STRING"
+        "name": "issuerName"
+        "description": "The name of the company issuing the purchase order. Must be present in COMPANY. At most 30 characters. e.g. `Engineering and co Ltd`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000180"
+        "pattern": "^[\\s\\S]{0,30}$"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder.purchaseOrderIssuerCompanyName"
+      "number":
+        "type": "STRING"
+        "name": "number"
+        "description": "A unique code used to identify the purchase order within the company issuing the purchase order. At most 50 characters. e.g. `00058`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000128"
+        "pattern": "^[\\s\\S]{0,50}$"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder.purchaseOrderNumber"
+      "date":
+        "type": "DATE"
+        "name": "date"
+        "description": "The date the purchase order is issued. e.g. `1/1/2010`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000136"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder.purchaseOrderDate"
+      "description":
+        "type": "STRING"
+        "name": "description"
+        "description": "A description of what is being purchased. At most 50 characters. e.g. `Spare parts and materials for Fire Water Pump overhaul.`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000187"
+        "pattern": "^[\\s\\S]{0,50}$"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder.purchaseOrderDescription"
+      "project":
+        "type": "STRING"
+        "name": "project"
+        "description": "The code of the project the order is placed for."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000161"
+        "pattern": "^[\\s\\S]{0,10}$"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder.projectCode"
+              - "Project"
+    "constraints":
+      "key_PurchaseOrder":
+        "type": "KEY"
+        "properties":
+          - "issuerName"
+          - "number"
+        "name": "issuerName_number_PurchaseOrder_key"
+    "extensions":
+      "custom":
+        "source":
+          - "PurchaseOrder"
+          - "Project"
+        "area": "Equipment and purchasing"
+  "Class":
+    "labels":
+      "identifier": "Class"
+    "description": "A class of the CFIHOS reference data library, e.g. centrifugal pump: a tag class for the function a tag delivers, an equipment class for the physical make-up of equipment and model parts, or both."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000090"
+    "properties":
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The full name of the tag or equipment class. At most 100 characters. e.g. `control panel`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000256"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "TagOrEquipmentClass.tagOrEquipmentClassName"
+      "definition":
+        "type": "STRING"
+        "name": "definition"
+        "description": "A definition of what the tag or equipment class is. At most 1026 characters. e.g. `A panel containing full set of indicating devices and remote control units required for operation of a system or part of it`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000258"
+        "pattern": "^[\\s\\S]{0,1026}$"
+        "extensions":
+          "custom":
+            "source":
+              - "TagOrEquipmentClass.tagOrEquipmentClassDefinition"
+      "isTagClass":
+        "type": "BOOLEAN"
+        "name": "isTagClass"
+        "description": "An indication that the tag or equipment class is considered as a tag class. e.g. `Yes`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000259"
+        "extensions":
+          "custom":
+            "source":
+              - "TagOrEquipmentClass.tagClassIndicator"
+              - "TagClass"
+      "isEquipmentClass":
+        "type": "BOOLEAN"
+        "name": "isEquipmentClass"
+        "description": "An indication that the tag or equipment class is considered as an equipment class. e.g. `Yes`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000260"
+        "extensions":
+          "custom":
+            "source":
+              - "TagOrEquipmentClass.equipmentClassIndicator"
+              - "EquipmentClass"
+      "cfihosCode":
+        "type": "STRING"
+        "name": "cfihosCode"
+        "description": "A unique identifier, assigned in the CFIHOS Reference Data Library (RDL) to the tag or equipment class. At most 40 characters. e.g. `CFIHOS-30000562`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000146"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "TagOrEquipmentClass.cfihosUniqueCode"
+    "constraints":
+      "key_Class":
+        "type": "KEY"
+        "properties":
+          - "name"
+        "name": "name_Class_key"
+    "extensions":
+      "custom":
+        "source":
+          - "TagOrEquipmentClass"
+          - "TagClass"
+          - "EquipmentClass"
+        "area": "Reference data"
+  "Property":
+    "labels":
+      "identifier": "Property"
+    "description": "A type of feature that is used to distinguish and describe tags, equipment, models) or their class. Alias attribute, characteristic."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000029"
+    "properties":
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "A name that uniquely identifies the property. At most 100 characters. e.g. `normal operating pressure`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000056"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Property.propertyName"
+      "definition":
+        "type": "STRING"
+        "name": "definition"
+        "description": "A definition of what the property represents. At most 255 characters. e.g. `The pressure at which a functional or physical object is expected to operate normally.`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000135"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Property.propertyDefinition"
+      "dataType":
+        "type": "STRING"
+        "name": "dataType"
+        "description": "An indication what are the type of values of the property can take. Must be present in DATA TYPE. At most 40 characters. e.g. `Text`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000171"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Property.propertyDataType"
+      "dimension":
+        "type": "STRING"
+        "name": "dimension"
+        "description": "The dimension the property is measured in, for a quantitative property, e.g. L3T-1."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000234"
+        "pattern": "^[\\s\\S]{0,6}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Property.unitOfMeasureDimensionCode"
+              - "UnitOfMeasureDimension"
+      "cfihosCode":
+        "type": "STRING"
+        "name": "cfihosCode"
+        "description": "A code that uniquely identifies the property in CFIHOS. At most 40 characters. e.g. `CFIHOS-10000146`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000146"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Property.cfihosUniqueCode"
+    "constraints":
+      "key_Property":
+        "type": "KEY"
+        "properties":
+          - "name"
+        "name": "name_Property_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Property"
+          - "QuantitativeProperty"
+          - "QualitativeProperty"
+          - "UnitOfMeasureDimension"
+        "area": "Reference data"
+  "Document":
+    "labels":
+      "identifier": "Document"
+    "description": "A document handed over with the facility, e.g. a vendor data sheet, across its revisions."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000022"
+    "properties":
+      "documentNumber":
+        "type": "STRING"
+        "name": "documentNumber"
+        "description": "The unique identifier for the Document according to the Owner/Operator Document numbering scheme. At most 40 characters. e.g. `KC01-71-990-KW-T-YP-0002-000`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000154"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentMaster.documentNumber"
+      "title":
+        "type": "STRING"
+        "name": "title"
+        "description": "A description, in a short and concise manner, of the content of the document. At most 255 characters. e.g. `Laydown Area & Pipe Rack North / South`. The title of the document usually appears on the front page of the document or in title block."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000168"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentMaster.documentTitle"
+      "documentType":
+        "type": "STRING"
+        "name": "documentType"
+        "description": "The type of document, e.g. Data sheet."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000148"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentType.documentTypeName"
+              - "DocumentMaster.disciplineDocumentTypeShortCode"
+      "discipline":
+        "type": "STRING"
+        "name": "discipline"
+        "description": "The engineering discipline of the document, e.g. Mechanical."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000075"
+        "pattern": "^[\\s\\S]{0,50}$"
+        "extensions":
+          "custom":
+            "source":
+              - "Discipline.disciplineName"
+    "constraints":
+      "key_Document":
+        "type": "KEY"
+        "properties":
+          - "documentNumber"
+        "name": "documentNumber_Document_key"
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentMaster"
+          - "VendorDocument"
+          - "DisciplineDocumentType"
+          - "DocumentType"
+          - "Discipline"
+        "area": "Documents"
+  "DocumentRevision":
+    "labels":
+      "identifier": "DocumentRevision"
+    "description": "A user-readable set of data structured in order to be printed and stored as a whole (includes drawings). Disciplines specify the content of the documents delivered. The file provided (See FILE_NAME property) shall be: - The most used rendition (when than one rendition is given for the same document). - The entry point for the document (e.g., the table of content, when the document has been split into multiple files). Remark: - All files generated in PDF format shall be text-searchable with commenting enabled. - All files shall be fully virus checked by the Contractor before submission."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000035"
+    "properties":
+      "documentNumber":
+        "type": "STRING"
+        "name": "documentNumber"
+        "description": "The document master to which this revision is related. Must be present in DOCUMENT MASTER. At most 40 characters. e.g. `KC01-71-990-KW-T-YP-0002-000`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000154"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentNumber"
+      "revisionCode":
+        "type": "STRING"
+        "name": "revisionCode"
+        "description": "A code used to identify the content of a document at a certain point in time. At most 5 characters. e.g. `001`. It is used to track the evolution of a document during its lifecycle and is applied at time of release from Originator to reflect the document is frozen."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000162"
+        "pattern": "^[\\s\\S]{0,5}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentRevisionCode"
+      "date":
+        "type": "DATE"
+        "name": "date"
+        "description": "The date the document was revised. e.g. `2022-11-15`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000076"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentRevisionDate"
+      "status":
+        "type": "STRING"
+        "name": "status"
+        "description": "The status of the revision, e.g. ASB, as built."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000083"
+        "pattern": "^[\\s\\S]{0,40}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentStatusCode"
+      "author":
+        "type": "STRING"
+        "name": "author"
+        "description": "The name of the person who created the document revision. At most 70 characters. e.g. `John Stephen`. This should be an individual name, not a role, i.e. Initials and last name, not just initials."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000078"
+        "pattern": "^[\\s\\S]{0,70}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentRevisionAuthor"
+      "approver":
+        "type": "STRING"
+        "name": "approver"
+        "description": "The name (or the User ID) of the person who has approved the document revision. At most 50 characters. e.g. `Marc Brown`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000079"
+        "pattern": "^[\\s\\S]{0,50}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentRevisionApprover"
+      "fileName":
+        "type": "STRING"
+        "name": "fileName"
+        "description": "The name of the electronic file (including the file extension) with the full path. At most 255 characters. e.g. `P-36-03-D-8120-01-D-01.pdf`. The file name shall consist of the document number, Document revision and a sequence number followed by the file extension. When this attribute is populated the attribute physical storage location shall be left empty."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000080"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.documentRevisionFileName"
+      "transmittalNumber":
+        "type": "STRING"
+        "name": "transmittalNumber"
+        "description": "The number of the transmittal that delivered the revision."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000087"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "DocumentRevision.transmittalNumber"
+              - "Transmittal"
+    "constraints":
+      "key_DocumentRevision":
+        "type": "KEY"
+        "properties":
+          - "documentNumber"
+          - "revisionCode"
+        "name": "documentNumber_revisionCode_DocumentRevision_key"
+      "exists_DocumentRevision_date":
+        "type": "EXISTS"
+        "properties":
+          - "date"
+        "name": "date_DocumentRevision_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentRevision"
+          - "DocumentStatus"
+          - "Transmittal"
+          - "AdditionalFile"
+        "area": "Documents"
+"relationships":
+  "PlantUnit_PART_OF_Plant":
+    "type": "PART_OF"
+    "from":
+      "node": "PlantUnit"
+      "count": 1
+    "to":
+      "node": "Plant"
+    "description": "The plant the unit divides."
+    "extensions":
+      "custom":
+        "source":
+          - "Plant_IS_FUNCTIONALLY_DIVIDED_IN_ProcessUnit"
+          - "Plant_IS_GEOGRAPHICALLY_DIVIDED_IN_Area"
+          - "Plant_IS_COMMISSIONED_BY_CommissioningUnit"
+          - "Plant_IS_MAINTAINED_BY_MaintenanceUnit"
+          - "Plant_IS_CONSTRUCTED_BY_ConstructionAssembly"
+  "Tag_LOCATED_IN_PlantUnit":
+    "type": "LOCATED_IN"
+    "from":
+      "node": "Tag"
+    "to":
+      "node": "PlantUnit"
+    "description": "A unit of the plant the tag belongs to: its process unit, its area, and the units that commission, maintain and construct it."
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessUnit_IS_FUNCTIONALLY_DIVIDED_IN_Tag"
+          - "Area_LOCATES_Tag"
+          - "ConstructionAssembly_GROUPS_Tag"
+          - "LeafNodeCommissioningUnit_GROUPS_Tag"
+          - "MaintenanceSystem_GROUPS_Tag"
+  "Tag_PART_OF_Tag":
+    "type": "PART_OF"
+    "from":
+      "node": "Tag"
+      "max_count": 1
+    "to":
+      "node": "Tag"
+    "description": "The parent tag, e.g. the pump of a pump's motor."
+    "extensions":
+      "custom":
+        "source":
+          - "Tag_IS_FUNCTIONALLY_DIVIDED_IN_Tag"
+  "Tag_CONNECTED_TO_Tag":
+    "type": "CONNECTED_TO"
+    "from":
+      "node": "Tag"
+    "to":
+      "node": "Tag"
+    "description": "A physical connection from one tag to another, e.g. a motor driving a pump."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000038"
+    "extensions":
+      "custom":
+        "source":
+          - "TagPhysicalConnection"
+          - "Tag_IS_THE_ORIGIN_OF_TagPhysicalConnection"
+          - "Tag_IS_THE_END_OF_TagPhysicalConnection"
+  "Tag_CLASSIFIED_AS_Class":
+    "type": "CLASSIFIED_AS"
+    "from":
+      "node": "Tag"
+      "count": 1
+    "to":
+      "node": "Class"
+    "description": "The tag class that defines the function the tag delivers."
+    "extensions":
+      "custom":
+        "source":
+          - "TagClass_DEFINES_THE_FUNCTION_DELIVERED_BY_Tag"
+  "Tag_DESIGNED_BY_Company":
+    "type": "DESIGNED_BY"
+    "from":
+      "node": "Tag"
+    "to":
+      "node": "Company"
+    "description": "The company that designed the tag."
+    "extensions":
+      "custom":
+        "source":
+          - "Company_DESIGNS_Tag"
+  "Tag_FULFILLED_BY_Equipment":
+    "type": "FULFILLED_BY"
+    "from":
+      "node": "Tag"
+    "to":
+      "node": "Equipment"
+      "max_count": 1
+    "description": "The equipment installed to fulfil the tag's function."
+    "extensions":
+      "custom":
+        "source":
+          - "Tag_IS_FULFILLED_BY_Equipment"
+  "Equipment_CLASSIFIED_AS_Class":
+    "type": "CLASSIFIED_AS"
+    "from":
+      "node": "Equipment"
+      "count": 1
+    "to":
+      "node": "Class"
+    "description": "The equipment class of the equipment."
+    "extensions":
+      "custom":
+        "source":
+          - "EquipmentClass_DEFINES_THE_PHYSICAL_COMPOSITION_OF_Equipment"
+  "Equipment_OF_MODEL_ModelPart":
+    "type": "OF_MODEL"
+    "from":
+      "node": "Equipment"
+      "max_count": 1
+    "to":
+      "node": "ModelPart"
+    "description": "The manufacturer's model the equipment is an item of."
+    "extensions":
+      "custom":
+        "source":
+          - "ModelPart_IS_THE_MODEL_OF_Equipment"
+  "Equipment_SOLD_BY_Company":
+    "type": "SOLD_BY"
+    "from":
+      "node": "Equipment"
+      "max_count": 1
+    "to":
+      "node": "Company"
+    "description": "The vendor that sold the equipment."
+    "extensions":
+      "custom":
+        "source":
+          - "Company_SELLS_Equipment"
+  "Equipment_DELIVERED_UNDER_PurchaseOrder":
+    "type": "DELIVERED_UNDER"
+    "from":
+      "node": "Equipment"
+      "max_count": 1
+    "to":
+      "node": "PurchaseOrder"
+    "description": "The purchase order, and its item, under which the equipment was received."
+    "properties":
+      "itemNumber":
+        "type": "INTEGER"
+        "name": "itemNumber"
+        "description": "The number of the order item."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000299"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrderItem.purchaseOrderItemNumber"
+    "extensions":
+      "custom":
+        "source":
+          - "PurchaseOrderItem_RESULTS_IN_THE_RECEIPT_OF_Equipment"
+          - "Equipment.purchaseOrderItemNumber"
+  "ModelPart_CLASSIFIED_AS_Class":
+    "type": "CLASSIFIED_AS"
+    "from":
+      "node": "ModelPart"
+      "count": 1
+    "to":
+      "node": "Class"
+    "description": "The equipment class of the model part."
+    "extensions":
+      "custom":
+        "source":
+          - "EquipmentClass_DEFINES_THE_PHYSICAL_COMPOSITION_OF_ModelPart"
+  "ModelPart_MADE_BY_Company":
+    "type": "MADE_BY"
+    "from":
+      "node": "ModelPart"
+      "count": 1
+    "to":
+      "node": "Company"
+    "description": "The manufacturer of the model part."
+    "extensions":
+      "custom":
+        "source":
+          - "Company_MAKES_ModelPart"
+  "Class_SPECIALISES_Class":
+    "type": "SPECIALISES"
+    "from":
+      "node": "Class"
+      "max_count": 1
+    "to":
+      "node": "Class"
+    "description": "The parent class in the reference data hierarchy."
+    "extensions":
+      "custom":
+        "source":
+          - "TagOrEquipmentClass_IS_SPECIALISED_IN_TagOrEquipmentClass"
+  "Class_HAS_PROPERTY_Property":
+    "type": "HAS_PROPERTY"
+    "from":
+      "node": "Class"
+    "to":
+      "node": "Property"
+    "description": "A property that tags, equipment or model parts of the class are described by."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000094"
+    "properties":
+      "siUnit":
+        "type": "STRING"
+        "name": "siUnit"
+        "description": "The SI unit the property is given in, e.g. cubic metre per hour."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000173"
+        "pattern": "^[\\s\\S]{0,90}$"
+        "extensions":
+          "custom":
+            "source":
+              - "TagOrEquipmentClassProperty.siUnitOfMeasureName"
+    "extensions":
+      "custom":
+        "source":
+          - "TagOrEquipmentClassProperty"
+          - "Property_IS_PRESENT_IN_TagOrEquipmentClassProperty"
+  "Tag_HAS_VALUE_Property":
+    "type": "HAS_VALUE"
+    "from":
+      "node": "Tag"
+    "to":
+      "node": "Property"
+    "description": "The value of a property for the tag, as designed."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000015"
+    "properties":
+      "value":
+        "type": "STRING"
+        "name": "value"
+        "description": "The value of the property for that tag. At most 100 characters. e.g. `220`. The data type of that value must be aligned with the data type of the property. Moreover, if the property is numeric, it should be qualified by a unit of measure. If the property is not numeric, and has a pick list associated with the tag property value must be one of the entries in the set of pick list values."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000248"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "TagProperty.tagPropertyValue"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unique name which designates the unit. Must be present in UNIT OF MEASURE. At most 90 characters. e.g. `second`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000238"
+        "pattern": "^[\\s\\S]{0,90}$"
+        "extensions":
+          "custom":
+            "source":
+              - "TagProperty.unitOfMeasureName"
+    "constraints":
+      "exists_Tag_HAS_VALUE_Property_value":
+        "type": "EXISTS"
+        "properties":
+          - "value"
+        "name": "value_Tag_HAS_VALUE_Property_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "TagProperty"
+          - "Tag_HAS_TagProperty"
+          - "Property_IS_PRESENT_IN_TagProperty"
+  "Equipment_HAS_VALUE_Property":
+    "type": "HAS_VALUE"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "Property"
+    "description": "The value of a property for the equipment item, as built."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000013"
+    "properties":
+      "value":
+        "type": "STRING"
+        "name": "value"
+        "description": "The value of that property for this equipment. At most 100 characters. e.g. `220`. Id the value is numeric it should be qualified by a unit of measure. If it is not numeric, and the property is associated with a pick list, then it should be a valid entry from that pick list set of values."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000250"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.equipmentPropertyValue"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unique name which designates the unit. Must be present in UNIT OF MEASURE. At most 90 characters. e.g. `second`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000238"
+        "pattern": "^[\\s\\S]{0,90}$"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.unitOfMeasureName"
+    "constraints":
+      "exists_Equipment_HAS_VALUE_Property_value":
+        "type": "EXISTS"
+        "properties":
+          - "value"
+        "name": "value_Equipment_HAS_VALUE_Property_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "EquipmentProperty"
+          - "Equipment_HAS_EquipmentProperty"
+          - "Property_IS_PRESENT_IN_EquipmentProperty"
+  "ModelPart_HAS_VALUE_Property":
+    "type": "HAS_VALUE"
+    "from":
+      "node": "ModelPart"
+    "to":
+      "node": "Property"
+    "description": "The value of a property for the model, as the manufacturer gives it."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000014"
+    "properties":
+      "value":
+        "type": "STRING"
+        "name": "value"
+        "description": "The value of the property for that model part. At most 100 characters. e.g. `220`. The value of the property should be qualified by a unit of measure if it is numeric. If it is not numeric, and that the property is associated with a pick list, then the value of the property should be one of the valid pick list values."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000249"
+        "pattern": "^[\\s\\S]{0,100}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ModelPartProperty.modelPartPropertyValue"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unique name which designates the unit. Must be present in UNIT OF MEASURE. At most 90 characters. e.g. `second`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000238"
+        "pattern": "^[\\s\\S]{0,90}$"
+        "extensions":
+          "custom":
+            "source":
+              - "ModelPartProperty.unitOfMeasureName"
+    "constraints":
+      "exists_ModelPart_HAS_VALUE_Property_value":
+        "type": "EXISTS"
+        "properties":
+          - "value"
+        "name": "value_ModelPart_HAS_VALUE_Property_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ModelPartProperty"
+          - "ModelPart_HAS_ModelPartProperty"
+          - "Property_IS_PRESENT_IN_ModelPartProperty"
+  "PurchaseOrder_ISSUED_BY_Company":
+    "type": "ISSUED_BY"
+    "from":
+      "node": "PurchaseOrder"
+      "count": 1
+    "to":
+      "node": "Company"
+    "description": "The company that issued the order."
+    "extensions":
+      "custom":
+        "source":
+          - "Company_ISSUES_PurchaseOrder"
+  "PurchaseOrder_ISSUED_TO_Company":
+    "type": "ISSUED_TO"
+    "from":
+      "node": "PurchaseOrder"
+      "count": 1
+    "to":
+      "node": "Company"
+    "description": "The company the order was placed with."
+    "extensions":
+      "custom":
+        "source":
+          - "Company_RECEIVES_PurchaseOrder"
+  "PurchaseOrder_ORDERS_ModelPart":
+    "type": "ORDERS"
+    "from":
+      "node": "PurchaseOrder"
+    "to":
+      "node": "ModelPart"
+    "description": "An item of the order, for a model part."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000105"
+    "properties":
+      "itemNumber":
+        "type": "INTEGER"
+        "name": "itemNumber"
+        "description": "A code that uniquely identifies an item in a purchase order. e.g. `0012`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000299"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrderItem.purchaseOrderItemNumber"
+      "description":
+        "type": "STRING"
+        "name": "description"
+        "description": "A description of what is being purchased through this item. At most 255 characters. e.g. `pipeline elbows`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000300"
+        "pattern": "^[\\s\\S]{0,255}$"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrderItem.purchaseOrderItemDescription"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "The quantity of what is purchased in this order item. e.g. `100`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000303"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrderItem.purchaseOrderItemQuantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of measure in which is expressed the quantity purchased in the purchase order item. Must be present in UNIT OF MEASURE. At most 90 characters. e.g. `metre`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000238"
+        "pattern": "^[\\s\\S]{0,90}$"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrderItem.unitOfMeasureName"
+      "deliveryDate":
+        "type": "DATE"
+        "name": "deliveryDate"
+        "description": "The latest revised date for the delivery of the purchase order item. e.g. `August 6, 2020`."
+        "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-10000302"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrderItem.purchaseOrderItemLatestRevisedDeliveryDate"
+    "constraints":
+      "exists_PurchaseOrder_ORDERS_ModelPart_itemNumber":
+        "type": "EXISTS"
+        "properties":
+          - "itemNumber"
+        "name": "itemNumber_PurchaseOrder_ORDERS_ModelPart_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PurchaseOrderItem"
+          - "PurchaseOrder_INCLUDES_PurchaseOrderItem"
+          - "ModelPart_IS_SPECIFIED_IN_PurchaseOrderItem"
+  "Document_HAS_REVISION_DocumentRevision":
+    "type": "HAS_REVISION"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "DocumentRevision"
+      "count": 1
+    "description": "A revision of the document."
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentMaster_IS_SUBJECT_TO_DocumentRevision"
+  "DocumentRevision_ORIGINATED_BY_Company":
+    "type": "ORIGINATED_BY"
+    "from":
+      "node": "DocumentRevision"
+      "count": 1
+    "to":
+      "node": "Company"
+    "description": "The company that produced the revision."
+    "extensions":
+      "custom":
+        "source":
+          - "Company_GENERATES_DocumentRevision"
+  "DocumentRevision_REFERS_TO_Plant":
+    "type": "REFERS_TO"
+    "from":
+      "node": "DocumentRevision"
+      "count": 1
+    "to":
+      "node": "Plant"
+    "description": "The plant the revision belongs to."
+    "extensions":
+      "custom":
+        "source":
+          - "Plant_HAS_DocumentRevision"
+  "DocumentRevision_REFERS_TO_Tag":
+    "type": "REFERS_TO"
+    "from":
+      "node": "DocumentRevision"
+    "to":
+      "node": "Tag"
+    "description": "A tag the revision describes."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000082"
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentRevisionTagReference"
+          - "Tag_IS_REFERENCED_BY_DocumentRevisionTagReference"
+  "DocumentRevision_REFERS_TO_Equipment":
+    "type": "REFERS_TO"
+    "from":
+      "node": "DocumentRevision"
+    "to":
+      "node": "Equipment"
+    "description": "An equipment item the revision describes."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000083"
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentRevisionEquipmentReference"
+          - "Equipment_IS_REFERENCED_BY_DocumentRevisionEquipmentReference"
+  "DocumentRevision_REFERS_TO_ModelPart":
+    "type": "REFERS_TO"
+    "from":
+      "node": "DocumentRevision"
+    "to":
+      "node": "ModelPart"
+    "description": "A model part the revision describes."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000084"
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentRevisionModelPartReference"
+          - "ModelPart_IS_REFERENCED_BY_DocumentRevisionModelPartReference"
+  "DocumentRevision_REFERS_TO_PurchaseOrder":
+    "type": "REFERS_TO"
+    "from":
+      "node": "DocumentRevision"
+    "to":
+      "node": "PurchaseOrder"
+    "description": "A purchase order the revision relates to."
+    "reference": "https://www.posccaesar.org/cfihos/v2.0/CFIHOS-00000085"
+    "extensions":
+      "custom":
+        "source":
+          - "DocumentRevisionPurchaseOrderReference"
+          - "PurchaseOrder_IS_REFERENCED_BY_DocumentRevisionPurchaseOrderReference"

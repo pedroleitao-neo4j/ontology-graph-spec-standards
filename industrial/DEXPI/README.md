@@ -14,6 +14,7 @@ diagram (P&ID) data between engineering tools: the plant and its process, and th
 | [`../../cypher.py`](../../cypher.py) | Checks the sample data against `model.json` (shared by every standard) and writes `model.cypher` |
 | [`sample.json`](sample.json) | Sample data: a P&ID extract of a fictional gas plant, from the plant breakdown and tagged equipment to line segments, control loops and signals |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 
 ## Source
 

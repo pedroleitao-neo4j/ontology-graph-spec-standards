@@ -619,6 +619,308 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: the plant view of IDO. Functional objects
+# (tags) are implemented by physical objects that sit in locations, have parts and quantities, and take part in
+# activities. Qualities, their data and units fold into one Quantity node; events, instants and temporal data into
+# the start and end of an activity; functions and roles into properties of the functional object.
+SIMPLIFIED = {
+    "name": "ISO 23726-3 (IDO), simplified",
+    "description": (
+        "A simplified view of the Industrial Data Ontology (IDO, ISO 23726-3), the OWL rendering of ISO 15926-2, as a "
+        "property graph of an industrial plant. Systems are made of functional objects, the tags of a design, e.g. "
+        "pump P-2001A; physical objects, e.g. a pump with a serial number, implement them, reside in locations, have "
+        "parts and are connected to each other. A quantity holds a value and unit of a physical object, as recorded "
+        "on a document, and activities, performed by organisations and people, involve physical objects at a "
+        "location, from a start to an end. The IDO class hierarchy is folded into a kind property, the function and "
+        "role of a functional object are properties, and IDO's chain of quality, quality datum and unit of measure "
+        "is one Quantity node. Derived from the full IDO ontology in the folder above, which every node, property "
+        "and relationship cites."
+    ),
+    "nodes": {
+        "Location": {
+            "source": ["Location", "Site", "SpatialLocation"],
+            "description": "A place in a plant, e.g. a site, an area or a process module, which can hold others.",
+            "area": "Plant",
+            "properties": {
+                "uri": {"source": "Location.uri", "key": True, "description": "The IRI of the location."},
+                "name": {"required": True, "description": "What the location is called, e.g. Process module 20."},
+            },
+        },
+        "System": {
+            "source": ["System", "Function"],
+            "description": "A functional system of the plant, e.g. a condensate export system, made of functional objects.",
+            "area": "Design",
+            "properties": {
+                "uri": {"source": "System.uri", "key": True, "description": "The IRI of the system."},
+                "name": {"required": True, "description": "What the system is called."},
+                "function": {
+                    "source": ["Object_HAS_FUNCTION_Function", "Function"],
+                    "description": "What the system is for, e.g. condensate export.",
+                },
+            },
+        },
+        "FunctionalObject": {
+            "source": ["FunctionalObject", "Specified", "Function", "Role"],
+            "description": (
+                "A functional object: a tag of the design, e.g. pump P-2001A, specified by what it must do rather "
+                "than by what it is. A physical object implements it, and can be replaced without changing it."
+            ),
+            "area": "Design",
+            "properties": {
+                "uri": {"source": "FunctionalObject.uri", "key": True, "description": "The IRI of the functional object."},
+                "tag": {"required": True, "description": "The tag number of the functional object, e.g. P-2001A."},
+                "function": {
+                    "source": ["FunctionalObject_HAS_FUNCTION_Function", "Function"],
+                    "description": "What the functional object must do, e.g. pump condensate.",
+                },
+                "role": {
+                    "source": ["Object_HAS_ROLE_Role", "Role"],
+                    "description": "The role it plays, e.g. duty or standby.",
+                },
+                "classifiedAs": {
+                    "description": "The reference data library class it is, e.g. centrifugal pump in PCA RDS.",
+                },
+            },
+        },
+        "PhysicalObject": {
+            "source": [
+                "PhysicalObject", "Actual", "PhysicalArtefact", "Feature", "Stream", "Phase",
+                "MateriallyClassifiedObject", "MaterialCompositionQuality", "PhaseQuality",
+            ],
+            "description": (
+                "A physical thing in the plant: an artefact such as a pump, its parts and the lines between them, a "
+                "feature of an artefact such as a nozzle, or a stream of fluid."
+            ),
+            "area": "Plant",
+            "properties": {
+                "uri": {"source": "PhysicalObject.uri", "key": True, "description": "The IRI of the physical object."},
+                "name": {"required": True, "description": "What the physical object is called, e.g. Impeller."},
+                "kind": {
+                    "source": ["PhysicalArtefact", "Feature", "Stream", "Phase"],
+                    "one_of": ["PhysicalArtefact", "Feature", "Stream", "Phase"],
+                    "required": True,
+                    "description": (
+                        "The kind of physical object, the IDO class it is: an artefact, made by people; a feature, a "
+                        "part of an artefact such as a nozzle; a stream of fluid; or a phase of a stream."
+                    ),
+                },
+                "classifiedAs": {
+                    "description": "The reference data library class it is, e.g. centrifugal pump in PCA RDS.",
+                },
+                "serialNumber": {"description": "The manufacturer's serial number of an artefact."},
+                "material": {
+                    "source": ["PhysicalObject_HAS_MATERIAL_PART_MateriallyClassifiedObject", "MaterialCompositionQuality"],
+                    "description": "What the object is made of, e.g. duplex stainless steel.",
+                },
+                "phase": {
+                    "source": ["Phase_HAS_QUALITY_PhaseQuality", "PhaseQuality"],
+                    "description": "The phase of a stream, e.g. liquid.",
+                },
+            },
+        },
+        "Quantity": {
+            "source": ["PhysicalQuantity", "ScalarQuantityDatum", "QualityDatum", "UnitOfMeasure"],
+            "description": (
+                "A physical quantity of a physical object, e.g. its rated flow, with the value and unit it is "
+                "quantified as."
+            ),
+            "area": "Data",
+            "properties": {
+                "uri": {"source": "PhysicalQuantity.uri", "key": True, "description": "The IRI of the quantity."},
+                "name": {"required": True, "description": "What the quantity is, e.g. rated flow or measured flow."},
+                "value": {
+                    "source": "QualityDatum.datumValue",
+                    "type": "FLOAT",
+                    "required": True,
+                    "description": "The value the quantity is quantified as, in its unit, e.g. 120.",
+                },
+                "unit": {
+                    "source": ["ScalarQuantityDatum_DATUM_UOM_UnitOfMeasure", "UnitOfMeasure"],
+                    "required": True,
+                    "description": "The unit of measure of the value, e.g. m3/h.",
+                },
+            },
+        },
+        "Document": {
+            "source": ["InformationObject"],
+            "description": "A document, e.g. a datasheet, whose content records quantities.",
+            "area": "Data",
+            "properties": {
+                "uri": {"source": "InformationObject.uri", "key": True, "description": "The IRI of the document."},
+                "name": {"required": True, "description": "What the document is called, e.g. Datasheet P-2001A."},
+            },
+        },
+        "Activity": {
+            "source": ["Activity", "Event", "Instant", "Interval", "TemporalDatum", "ActivityProfile"],
+            "description": (
+                "Something that happens to physical objects over a period of time, e.g. installing a pump or testing "
+                "it, performed by organisations and people."
+            ),
+            "area": "Activities",
+            "properties": {
+                "uri": {"source": "Activity.uri", "key": True, "description": "The IRI of the activity."},
+                "name": {"required": True, "description": "What the activity is, e.g. Installation of pump 48213."},
+                "classifiedAs": {
+                    "description": "The reference data library class it is, e.g. installing in PCA RDS.",
+                },
+                "start": {
+                    "source": ["Activity_HAS_BEGINNING_Event", "Event", "TemporalDatum.temporalValue"],
+                    "type": "ZONED DATETIME",
+                    "description": "When the activity begins: the time of its beginning event.",
+                },
+                "end": {
+                    "source": ["Activity_HAS_ENDING_Event", "Event", "TemporalDatum.temporalValue"],
+                    "type": "ZONED DATETIME",
+                    "description": "When the activity ends: the time of its ending event.",
+                },
+            },
+        },
+        "Party": {
+            "source": ["Organization", "Person"],
+            "description": "An organisation or person that takes an active part in activities.",
+            "area": "Activities",
+            "properties": {
+                "uri": {"source": "Organization.uri", "key": True, "description": "The IRI of the party."},
+                "name": {"required": True, "description": "What the party is called."},
+                "kind": {
+                    "source": ["Organization", "Person"],
+                    "one_of": ["Organization", "Person"],
+                    "required": True,
+                    "description": "Whether the party is an organisation or a person.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "HAS_SUB_LOCATION",
+            "from": "Location",
+            "to": "Location",
+            "source": "Location_HAS_SUB_LOCATION_Location",
+            "description": "A location within the location, e.g. a process module of a site.",
+        },
+        {
+            "type": "HAS_FUNCTIONAL_PART",
+            "from": "System",
+            "to": "FunctionalObject",
+            "source": "System_HAS_FUNCTIONAL_PART_FunctionalObject",
+            "description": "A functional object the system is made of.",
+        },
+        {
+            "type": "IMPLEMENTS",
+            "from": "PhysicalObject",
+            "to": "FunctionalObject",
+            "source": "Actual_IMPLEMENTS_Specified",
+            "description": "The functional object, the tag, the physical object is installed to fulfil.",
+        },
+        {
+            "type": "RESIDES_IN",
+            "from": "PhysicalObject",
+            "to": "Location",
+            "source": "PhysicalObject_RESIDES_IN_Site",
+            "description": "The location the physical object is in.",
+        },
+        {
+            "type": "HAS_PART",
+            "from": "PhysicalObject",
+            "to": "PhysicalObject",
+            "source": [
+                "PhysicalObject_HAS_ASSEMBLED_PART_PhysicalObject", "PhysicalObject_HAS_ARRANGED_PART_PhysicalObject",
+                "PhysicalObject_HAS_FEATURE_Feature",
+            ],
+            "description": "A part of the physical object: an assembled part such as an impeller, or a feature such as a nozzle.",
+        },
+        {
+            "type": "CONNECTED_TO",
+            "from": "PhysicalObject",
+            "to": "PhysicalObject",
+            "source": ["PhysicalObject_CONNECTED_TO_PhysicalObject", "PhysicalObject_DIRECTLY_CONNECTED_TO_PhysicalObject"],
+            "description": "A physical object this one is connected to, e.g. the line a pump discharges into.",
+        },
+        {
+            "type": "CONTAINS",
+            "from": "PhysicalObject",
+            "to": "PhysicalObject",
+            "source": "PhysicalObject_CONTAINS_PhysicalObject",
+            "description": "A physical object inside this one, e.g. the stream in a line.",
+        },
+        {
+            "type": "HAS_QUANTITY",
+            "from": "PhysicalObject",
+            "to": "Quantity",
+            "source": ["PhysicalObject_HAS_PHYSICAL_QUANTITY_PhysicalQuantity", "Quality_QUALITY_QUANTIFIED_AS_QualityDatum"],
+            "description": "A physical quantity of the physical object, e.g. its rated flow.",
+        },
+        {
+            "type": "RECORDS",
+            "from": "Document",
+            "to": "Quantity",
+            "source": "InformationObject_HAS_CONTENT_PART_InformationObject",
+            "description": "A quantity the document records, e.g. a rated value on a datasheet.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Activity",
+            "to": "PhysicalObject",
+            "source": ["Activity_HAS_PARTICIPANT_Object", "Activity_HAS_PASSIVE_PARTICIPANT_Object"],
+            "description": "A physical object that takes part in the activity, e.g. the pump being installed.",
+        },
+        {
+            "type": "CONSUMES",
+            "from": "Activity",
+            "to": "PhysicalObject",
+            "source": "Activity_CONSUMES_Object",
+            "description": "A physical object the activity uses up or removes, e.g. a worn seal.",
+        },
+        {
+            "type": "PERFORMED_BY",
+            "from": "Activity",
+            "to": "Party",
+            "source": "Activity_HAS_ACTIVE_PARTICIPANT_Object",
+            "description": "An organisation or person that performs the activity.",
+        },
+        {
+            "type": "TAKES_PLACE_AT",
+            "from": "Activity",
+            "to": "Location",
+            "source": "Site_SITE_OF_Activity",
+            "description": "The location where the activity happens.",
+        },
+        {
+            "type": "HAS_PART",
+            "from": "Activity",
+            "to": "Activity",
+            "source": "Activity_HAS_ACTIVITY_PART_Activity",
+            "description": "An activity that is part of this one, e.g. the test at the end of a repair.",
+        },
+        {
+            "type": "BEFORE",
+            "from": "Activity",
+            "to": "Activity",
+            "source": "Temporal_BEFORE_Temporal",
+            "description": "An activity that happens after this one.",
+        },
+        {
+            "type": "REALIZES",
+            "from": "Activity",
+            "to": "FunctionalObject",
+            "source": "Potential_REALIZED_IN_Activity",
+            "description": "The functional object whose function the activity realises, e.g. a test run of a pump.",
+        },
+        {
+            "type": "MEASURES",
+            "from": "Activity",
+            "to": "Quantity",
+            "source": [
+                "Activity_HAS_PARTICIPANT_QUALITY_QUANTIFIED_AS_QualityDatum",
+                "ActivityProfile_PROFILE_QUANTITY_DATUM_QualityDatum",
+            ],
+            "description": "A quantity measured during the activity, e.g. the flow in a performance test.",
+        },
+    ],
+}
+
+
 def main():
     if len(sys.argv) > 1:
         source = Path(sys.argv[1])
@@ -634,6 +936,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     if skipped:
         print(f"left unconstrained by IDO, and so without a relationship: {', '.join(skipped)}")
 

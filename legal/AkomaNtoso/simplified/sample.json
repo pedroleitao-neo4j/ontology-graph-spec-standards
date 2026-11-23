@@ -1,0 +1,71 @@
+{
+  "scenario": "The same amending act as the full model's sample, in the simplified model. The Consumer Protection (Amendment) Act, 2024 of a fictional jurisdiction (country code zz, which ISO 3166 leaves to users) substitutes article 3 of the principal act, the Consumer Protection Act, 2012. Each act is a work with one expression: the amending act as enacted, the principal act as consolidated on 1 April 2024. The amending act has two recitals and two chapters, whose articles mention the Speaker, the concepts of consumer protection and unfair contract terms, and the principal act; its lifecycle has two events; and its article 5 makes the substitution, which the principal act records as a passive modification. The texts of the provisions are abridged.",
+  "nodes": {
+    "work": {"node": "Work", "properties": {"uri": "https://example.org/akn/zz/act/2024/7", "kind": "Act", "name": "Consumer Protection (Amendment) Act", "country": "zz", "number": "7", "date": "2024-03-12", "dateName": "Enactment date"}},
+    "expression": {"node": "Expression", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@", "name": "Consumer Protection (Amendment) Act, 2024", "language": "eng", "versionNumber": "1", "date": "2024-03-12", "dateName": "Enactment date", "contains": "singleVersion", "format": "application/akn+xml", "publishedIn": "Official Gazette", "publicationNumber": "1234", "publicationDate": "2024-03-15", "keywords": ["consumer"]}},
+    "amendedWork": {"node": "Work", "properties": {"uri": "https://example.org/akn/zz/act/2012/12", "kind": "Act", "name": "Consumer Protection Act", "country": "zz", "number": "12", "date": "2012-12-14", "dateName": "Enactment date"}},
+    "amendedExpression": {"node": "Expression", "properties": {"uri": "https://example.org/akn/zz/act/2012/12/eng@", "name": "Consumer Protection Act, 2012", "language": "eng", "versionNumber": "3", "date": "2024-04-01", "dateName": "Consolidation date", "contains": "multipleVersions", "format": "application/akn+xml"}},
+
+    "publisher": {"node": "Entity", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@#TLC1", "kind": "Organization", "eId": "TLC1", "name": "National Council for Law Reporting", "href": "https://example.org/ontology/agent/ZZ_NationalCouncilForLawReporting"}},
+    "parliament": {"node": "Entity", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@#TLC2", "kind": "Organization", "eId": "TLC2", "name": "The National Assembly", "href": "https://example.org/ontology/agent/ZZ_NationalAssembly"}},
+    "speaker": {"node": "Entity", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@#TLC3", "kind": "Person", "eId": "TLC3", "name": "The Speaker of the National Assembly", "href": "https://example.org/ontology/person/ZZ_Speaker2024"}},
+    "conceptConsumer": {"node": "Entity", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@#TLC4", "kind": "Concept", "eId": "TLC4", "name": "consumer protection", "href": "https://example.org/ontology/concept/consumerProtection"}},
+    "conceptContract": {"node": "Entity", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@#TLC5", "kind": "Concept", "eId": "TLC5", "name": "unfair contract term", "href": "https://example.org/ontology/concept/unfairContractTerm"}},
+    "eventEnactment": {"node": "Entity", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@#TLC6", "kind": "Event", "eId": "TLC6", "name": "Assent of the President, 12 March 2024", "href": "https://example.org/ontology/event/e_2589"}},
+
+    "eventRef1": {"node": "Event", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!ev1", "eId": "ev1", "date": "2024-03-05", "type": "generation", "originatingExpression": true}},
+    "eventRef2": {"node": "Event", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!ev2", "eId": "ev2", "date": "2024-03-12", "type": "generation"}},
+
+    "recital1": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!preamble!recitals_1!rec_1", "kind": "Recital", "eId": "rec_1", "num": "(1)", "text": "Whereas consumers are entitled to protection from unfair terms in standard form contracts;"}},
+    "recital2": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!preamble!recitals_1!rec_2", "kind": "Recital", "eId": "rec_2", "num": "(2)", "text": "And whereas it is expedient to clarify which contract terms are unfair;"}},
+    "chapter1": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_1", "kind": "Chapter", "eId": "chp_1", "num": "CHAPTER 1", "heading": "PRELIMINARY"}},
+    "article1": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_1!art_1", "kind": "Article", "eId": "art_1", "num": "1.", "heading": "Short title and commencement"}},
+    "article1Paragraph1": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_1!art_1!para_1", "kind": "Paragraph", "eId": "para_1", "num": "1.", "text": "This Act may be cited as the Consumer Protection (Amendment) Act, 2024, and comes into operation on 1 April 2024, as notified by the Speaker."}},
+    "article2": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_1!art_2", "kind": "Article", "eId": "art_2", "num": "2.", "heading": "Interpretation", "text": "In this Act, \"principal Act\" means the Consumer Protection Act, 2012, and \"consumer protection\" has the meaning given in that Act."}},
+    "chapter2": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_2", "kind": "Chapter", "eId": "chp_2", "num": "CHAPTER 2", "heading": "AMENDMENTS TO THE CONSUMER PROTECTION ACT"}},
+    "article5": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_2!art_5", "kind": "Article", "eId": "art_5", "num": "5.", "heading": "Substitution of section 3 of the principal Act", "text": "The principal Act is amended by substituting for section 3 the following: «3. An unfair contract term is not binding on the consumer.»"}},
+
+    "amendedChapter1": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2012/12/eng@!body!chp_1", "kind": "Chapter", "eId": "chp_1", "num": "CHAPTER 1", "heading": "CONSUMER RIGHTS"}},
+    "amendedArticle3": {"node": "Provision", "properties": {"uri": "https://example.org/akn/zz/act/2012/12/eng@!body!chp_1!art_3", "kind": "Article", "eId": "art_3", "num": "3.", "heading": "Unfair contract terms", "text": "An unfair contract term is not binding on the consumer.", "status": "edited"}},
+
+    "mod1": {"node": "Modification", "properties": {"uri": "https://example.org/akn/zz/act/2024/7/eng@!body!chp_2!art_5!content_1!mod_1", "eId": "mod_1", "kind": "TextualMod", "type": "substitution", "direction": "active", "effectiveFrom": "2024-04-01", "effectiveTo": "2025-03-31"}},
+    "passiveMod1": {"node": "Modification", "properties": {"uri": "https://example.org/akn/zz/act/2012/12/eng@!pm_1", "eId": "pm_1", "kind": "TextualMod", "type": "substitution", "direction": "passive", "effectiveFrom": "2024-04-01", "effectiveTo": "2025-03-31"}}
+  },
+  "relationships": [
+    ["expression", "REALIZES", "work"],
+    ["amendedExpression", "REALIZES", "amendedWork"],
+    ["work", "AUTHORED_BY", "publisher", {"as": "drafting legislature"}],
+    ["expression", "AUTHORED_BY", "publisher", {"as": "publisher"}],
+    ["amendedWork", "AUTHORED_BY", "publisher", {"as": "publisher"}],
+    ["amendedExpression", "AUTHORED_BY", "publisher", {"as": "publisher"}],
+
+    ["expression", "HAS_PART", "recital1"],
+    ["expression", "HAS_PART", "recital2"],
+    ["expression", "HAS_PART", "chapter1"],
+    ["expression", "HAS_PART", "chapter2"],
+    ["chapter1", "HAS_PART", "article1"],
+    ["article1", "HAS_PART", "article1Paragraph1"],
+    ["chapter1", "HAS_PART", "article2"],
+    ["chapter2", "HAS_PART", "article5"],
+    ["amendedExpression", "HAS_PART", "amendedChapter1"],
+    ["amendedChapter1", "HAS_PART", "amendedArticle3"],
+
+    ["article1Paragraph1", "MENTIONS", "speaker", {"element": "person"}],
+    ["article2", "MENTIONS", "conceptConsumer", {"element": "term"}],
+    ["article5", "MENTIONS", "conceptContract", {"element": "term"}],
+    ["article2", "CITES", "amendedExpression"],
+    ["amendedExpression", "CITES", "expression"],
+
+    ["expression", "HAS_EVENT", "eventRef1"],
+    ["expression", "HAS_EVENT", "eventRef2"],
+    ["eventRef1", "REFERS_TO", "eventEnactment"],
+
+    ["expression", "HAS_MODIFICATION", "mod1"],
+    ["mod1", "SOURCE", "article5", {"pos": "before"}],
+    ["mod1", "DESTINATION", "amendedArticle3", {"pos": "inside"}],
+    ["mod1", "REFERS_TO", "conceptContract"],
+    ["amendedExpression", "HAS_MODIFICATION", "passiveMod1"],
+    ["passiveMod1", "SOURCE", "article5", {"pos": "before"}],
+    ["passiveMod1", "DESTINATION", "amendedArticle3", {"pos": "inside"}]
+  ]
+}

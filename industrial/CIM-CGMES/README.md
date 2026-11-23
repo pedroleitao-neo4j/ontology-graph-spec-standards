@@ -15,6 +15,7 @@ limits, short circuit and dynamic models, and how the network is drawn and locat
 | [`sample.json`](sample.json) | Sample data: a piece of a grid model, from a 650 MVA generator to the load it supplies |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
 | [`../../visualise.py`](../../visualise.py) | Generates the diagram (shared by every standard) from `model.json`, checking that `model.yaml` matches it |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 ## Source
 
 The CIM itself is maintained by IEC TC 57 as a UML model, which isn't freely available. Its official open,

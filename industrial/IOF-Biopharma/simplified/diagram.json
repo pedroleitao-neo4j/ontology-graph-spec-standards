@@ -1,0 +1,15 @@
+{
+  "source": "the full IOF Biopharma ontology, simplified",
+  "link": "the IOF term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Organization and plant", "values": ["Organization and plant"]},
+      {"name": "Recipes and plans", "values": ["Recipes and plans"]},
+      {"name": "Batches and process steps", "values": ["Batches and process steps"]},
+      {"name": "Materials and quality", "values": ["Materials and quality"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

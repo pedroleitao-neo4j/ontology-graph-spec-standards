@@ -1,0 +1,15 @@
+{
+  "source": "the full ISO 23726-3 (IDO) ontology, simplified",
+  "link": "the IDO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Design", "values": ["Design"]},
+      {"name": "Plant", "values": ["Plant"]},
+      {"name": "Data", "values": ["Data"]},
+      {"name": "Activities", "values": ["Activities"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

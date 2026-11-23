@@ -1,0 +1,791 @@
+{
+  "scenario": "The same grid model as the full model's sample, in the simplified model: a small part of the grid of Northgrid, a fictional transmission system operator. An 85 km 400 kV line runs from Brookfield power station, where a 650 MVA generator feeds the grid through a 21/400 kV step-up transformer, to Ashby substation, where a 400/220 kV autotransformer with an on-load tap changer supplies a 220 kV load. The data has the substations, voltage levels, buses, busbars, breakers and terminals, current limits on the line, and the power flow solution: bus voltages and the flows at each terminal.",
+  "nodes": {
+    "rgn": {
+      "node": "Region",
+      "properties": {
+        "mRID": "f5d9fa41-4e66-5539-9112-30e7a8bcb59c",
+        "name": "Northland",
+        "kind": "GeographicalRegion"
+      }
+    },
+    "subrgn": {
+      "node": "Region",
+      "properties": {
+        "mRID": "47d6bb11-72fb-5f13-b8fc-0bb423784cdf",
+        "name": "North-East",
+        "kind": "SubGeographicalRegion"
+      }
+    },
+    "ashby": {
+      "node": "Substation",
+      "properties": {
+        "mRID": "117a0177-9f30-5a24-a987-153fc430ab97",
+        "name": "Ashby",
+        "shortName": "ASH",
+        "address": "Ashby Lane, Northland",
+        "latitude": 54.9061,
+        "longitude": -1.4723
+      }
+    },
+    "brook": {
+      "node": "Substation",
+      "properties": {
+        "mRID": "ffff0358-5a3d-5319-92ef-8a199dcaa93f",
+        "name": "Brookfield",
+        "shortName": "BRF",
+        "description": "Substation of the Brookfield power station"
+      }
+    },
+    "vl_a400": {
+      "node": "VoltageLevel",
+      "properties": {
+        "mRID": "2c0281fe-d0aa-59ae-ba55-ee449f42afe2",
+        "name": "Ashby 400 kV",
+        "nominalVoltage": 400.0,
+        "lowVoltageLimit": 380.0,
+        "highVoltageLimit": 420.0
+      }
+    },
+    "vl_a220": {
+      "node": "VoltageLevel",
+      "properties": {
+        "mRID": "3815c060-019f-5239-8cd3-2b90b38a4d4a",
+        "name": "Ashby 220 kV",
+        "nominalVoltage": 220.0,
+        "lowVoltageLimit": 198.0,
+        "highVoltageLimit": 245.0
+      }
+    },
+    "vl_b400": {
+      "node": "VoltageLevel",
+      "properties": {
+        "mRID": "312eb74a-640e-5766-a339-0dfc5fcd0de1",
+        "name": "Brookfield 400 kV",
+        "nominalVoltage": 400.0,
+        "lowVoltageLimit": 380.0,
+        "highVoltageLimit": 420.0
+      }
+    },
+    "vl_b21": {
+      "node": "VoltageLevel",
+      "properties": {
+        "mRID": "5702b42d-4467-5b24-87c8-2acbca4bb5ee",
+        "name": "Brookfield 21 kV",
+        "nominalVoltage": 21.0,
+        "lowVoltageLimit": 19.95,
+        "highVoltageLimit": 22.05
+      }
+    },
+    "line1": {
+      "node": "Line",
+      "properties": {
+        "mRID": "89bcd7fa-b2ec-5a82-af14-28e3a7f727b6",
+        "name": "Ashby - Brookfield 1",
+        "eic": "10T-NG-ASH-BRF1"
+      }
+    },
+    "tn_a400": {
+      "node": "Bus",
+      "properties": {
+        "mRID": "c6d561b8-3e35-5ae4-9e5c-dce813df9fd3",
+        "name": "ASHBY4",
+        "nominalVoltage": 400.0,
+        "v": 402.8,
+        "angle": -9.4,
+        "island": "Northland main island"
+      }
+    },
+    "tn_a220": {
+      "node": "Bus",
+      "properties": {
+        "mRID": "88d3f210-9c3f-5620-a0fd-30fbd5dd441a",
+        "name": "ASHBY2",
+        "nominalVoltage": 220.0,
+        "v": 224.1,
+        "angle": -12.7,
+        "island": "Northland main island"
+      }
+    },
+    "tn_b400": {
+      "node": "Bus",
+      "properties": {
+        "mRID": "20fb3680-eee7-5a1c-a9af-f1db032d4ea5",
+        "name": "BROOKF4",
+        "nominalVoltage": 400.0,
+        "v": 409.6,
+        "angle": -3.1,
+        "island": "Northland main island"
+      }
+    },
+    "tn_b21": {
+      "node": "Bus",
+      "properties": {
+        "mRID": "466896eb-3257-5ebc-a92d-9a8907dc2be2",
+        "name": "BROOKFG1",
+        "nominalVoltage": 21.0,
+        "v": 21.3,
+        "angle": 0.0,
+        "island": "Northland main island"
+      }
+    },
+    "bb_a400": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "53d753e0-22df-5d6d-ba03-ebceaab52800",
+        "name": "Ashby 400 kV busbar 1",
+        "kind": "BusbarSection",
+        "nominalVoltage": 400.0,
+        "inService": true
+      }
+    },
+    "bb_a220": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "114f81a2-2332-5ec1-b1ce-e470eecee7b9",
+        "name": "Ashby 220 kV busbar 1",
+        "kind": "BusbarSection",
+        "nominalVoltage": 220.0,
+        "inService": true
+      }
+    },
+    "bb_b400": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "257bea12-87c0-5a40-ae16-275c8b4e4ad6",
+        "name": "Brookfield 400 kV busbar 1",
+        "kind": "BusbarSection",
+        "nominalVoltage": 400.0,
+        "inService": true
+      }
+    },
+    "brk_a_l1": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "84d9c73f-d696-5987-8c28-2326e0f8df2c",
+        "name": "ASH 400 L1 breaker",
+        "kind": "Breaker",
+        "nominalVoltage": 400.0,
+        "inService": true,
+        "open": false,
+        "normalOpen": false,
+        "ratedCurrent": 4000.0
+      }
+    },
+    "brk_b_l1": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "919c41c7-d438-575f-a321-cfd4ec9532af",
+        "name": "BRF 400 L1 breaker",
+        "kind": "Breaker",
+        "nominalVoltage": 400.0,
+        "inService": true,
+        "open": false,
+        "normalOpen": false,
+        "ratedCurrent": 4000.0
+      }
+    },
+    "dis_a_ld": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "4731e3e8-10bc-547d-90de-5e1c594dac90",
+        "name": "ASH 220 load disconnector",
+        "kind": "Disconnector",
+        "nominalVoltage": 220.0,
+        "inService": true,
+        "open": false,
+        "normalOpen": false,
+        "ratedCurrent": 2500.0
+      }
+    },
+    "acls1": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "73574807-be00-5037-b47d-646242419240",
+        "name": "Ashby - Brookfield 1",
+        "kind": "ACLineSegment",
+        "nominalVoltage": 400.0,
+        "inService": true,
+        "length": 85.0,
+        "r": 2.55,
+        "x": 27.2
+      }
+    },
+    "t1": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "2354254b-5781-5860-8384-c7446a25e389",
+        "name": "ASH T1",
+        "kind": "PowerTransformer",
+        "inService": true,
+        "ratedS": 500.0,
+        "tapStep": 17.0,
+        "targetVoltage": 225.0
+      }
+    },
+    "t2": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "a11ef738-b975-5cb3-8ad2-23b1e39acd92",
+        "name": "BRF GSU 1",
+        "kind": "PowerTransformer",
+        "inService": true,
+        "ratedS": 650.0
+      }
+    },
+    "sm1": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "0788cf3b-b673-54a8-b864-0b31140d3c5a",
+        "name": "Brookfield G1",
+        "kind": "SynchronousMachine",
+        "nominalVoltage": 21.0,
+        "inService": true,
+        "ratedS": 650.0,
+        "ratedU": 21.0,
+        "p": -500.0,
+        "q": -120.0,
+        "generationType": "thermal",
+        "maxP": 600.0,
+        "minP": 250.0
+      }
+    },
+    "ld1": {
+      "node": "Equipment",
+      "properties": {
+        "mRID": "f1566fb0-08a4-5fde-9459-ea7b6988ebb0",
+        "name": "Ashby 220 kV grid supply",
+        "kind": "ConformLoad",
+        "nominalVoltage": 220.0,
+        "inService": true,
+        "p": 491.0,
+        "q": 95.0
+      }
+    },
+    "t_bb_a400_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "93cb88b0-6eeb-5f5e-9e83-ae4de61c3511",
+        "name": "Ashby 400 kV busbar 1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_bb_a220_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "7f690087-8b93-5164-ab3c-195d52201e49",
+        "name": "Ashby 220 kV busbar 1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_bb_b400_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "41a77617-7d8b-5e35-a168-fa67b38c97dd",
+        "name": "Brookfield 400 kV busbar 1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_brk_a_l1_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "5e1c9e5c-a0bf-5730-830c-c07daa3d2278",
+        "name": "ASH 400 L1 breaker T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_brk_a_l1_2": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "43fca4aa-9a79-55bc-a446-79e1630b69a1",
+        "name": "ASH 400 L1 breaker T2",
+        "sequenceNumber": 2,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_brk_b_l1_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "9a8c8ab5-21a0-58af-a468-9e70eda9644d",
+        "name": "BRF 400 L1 breaker T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_brk_b_l1_2": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "f9bd9f73-d1fc-53f3-b610-55ecf2afe8f9",
+        "name": "BRF 400 L1 breaker T2",
+        "sequenceNumber": 2,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_dis_a_ld_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "e8354b15-dd5b-57ff-82b1-6691bc9335a0",
+        "name": "ASH 220 load disconnector T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_dis_a_ld_2": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "75f05ff9-71d2-5f7a-bf40-576023e4fa35",
+        "name": "ASH 220 load disconnector T2",
+        "sequenceNumber": 2,
+        "connected": true,
+        "phases": "ABC"
+      }
+    },
+    "t_acls1_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "ca731c27-5aa5-5fe5-8947-596b51435979",
+        "name": "Ashby - Brookfield 1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC",
+        "p": -492.0,
+        "q": -38.5
+      }
+    },
+    "t_acls1_2": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "c8f199bf-5574-56e1-a07f-b125f75332e7",
+        "name": "Ashby - Brookfield 1 T2",
+        "sequenceNumber": 2,
+        "connected": true,
+        "phases": "ABC",
+        "p": 498.5,
+        "q": 61.2
+      }
+    },
+    "t_t1_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "69d2970d-9235-539e-a169-a6d784be02a1",
+        "name": "ASH T1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC",
+        "p": 492.0,
+        "q": 64.0,
+        "ratedU": 400.0
+      }
+    },
+    "t_t1_2": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "deecd438-3fc1-59a6-a87f-2161e1e9b89b",
+        "name": "ASH T1 T2",
+        "sequenceNumber": 2,
+        "connected": true,
+        "phases": "ABC",
+        "p": -491.0,
+        "q": -95.0,
+        "ratedU": 220.0
+      }
+    },
+    "t_t2_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "58c7bd80-7c62-558f-acff-8b4135c200d7",
+        "name": "BRF GSU 1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC",
+        "p": -498.5,
+        "q": -61.2,
+        "ratedU": 410.0
+      }
+    },
+    "t_t2_2": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "bcc22dd7-dee5-57ee-818f-29252ac187e5",
+        "name": "BRF GSU 1 T2",
+        "sequenceNumber": 2,
+        "connected": true,
+        "phases": "ABC",
+        "p": 500.0,
+        "q": 120.0,
+        "ratedU": 21.0
+      }
+    },
+    "t_sm1_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "62bf702e-f112-5745-ab2f-58f0527cfe40",
+        "name": "Brookfield G1 T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC",
+        "p": -500.0,
+        "q": -120.0
+      }
+    },
+    "t_ld1_1": {
+      "node": "Terminal",
+      "properties": {
+        "mRID": "38f3fe0d-b281-536b-a1fa-90e3d9423265",
+        "name": "Ashby 220 kV grid supply T1",
+        "sequenceNumber": 1,
+        "connected": true,
+        "phases": "ABC",
+        "p": 491.0,
+        "q": 95.0
+      }
+    },
+    "cl_patl": {
+      "node": "Limit",
+      "properties": {
+        "mRID": "291f1253-f75d-5db8-a8e4-b174d19481fc",
+        "name": "PATL",
+        "quantity": "current",
+        "value": 2000.0,
+        "kind": "patl",
+        "direction": "absoluteValue"
+      }
+    },
+    "cl_tatl": {
+      "node": "Limit",
+      "properties": {
+        "mRID": "e33a7157-2526-5cd2-b073-12874cd9c172",
+        "name": "TATL 20 min",
+        "quantity": "current",
+        "value": 2400.0,
+        "kind": "tatl",
+        "direction": "absoluteValue",
+        "acceptableDuration": 1200.0
+      }
+    }
+  },
+  "relationships": [
+    [
+      "subrgn",
+      "PART_OF",
+      "rgn"
+    ],
+    [
+      "ashby",
+      "IN_REGION",
+      "subrgn"
+    ],
+    [
+      "brook",
+      "IN_REGION",
+      "subrgn"
+    ],
+    [
+      "vl_a400",
+      "IN_SUBSTATION",
+      "ashby"
+    ],
+    [
+      "vl_a220",
+      "IN_SUBSTATION",
+      "ashby"
+    ],
+    [
+      "vl_b400",
+      "IN_SUBSTATION",
+      "brook"
+    ],
+    [
+      "vl_b21",
+      "IN_SUBSTATION",
+      "brook"
+    ],
+    [
+      "line1",
+      "IN_REGION",
+      "subrgn"
+    ],
+    [
+      "tn_a400",
+      "IN_VOLTAGE_LEVEL",
+      "vl_a400"
+    ],
+    [
+      "tn_a220",
+      "IN_VOLTAGE_LEVEL",
+      "vl_a220"
+    ],
+    [
+      "tn_b400",
+      "IN_VOLTAGE_LEVEL",
+      "vl_b400"
+    ],
+    [
+      "tn_b21",
+      "IN_VOLTAGE_LEVEL",
+      "vl_b21"
+    ],
+    [
+      "bb_a400",
+      "LOCATED_IN",
+      "vl_a400"
+    ],
+    [
+      "bb_a220",
+      "LOCATED_IN",
+      "vl_a220"
+    ],
+    [
+      "bb_b400",
+      "LOCATED_IN",
+      "vl_b400"
+    ],
+    [
+      "brk_a_l1",
+      "LOCATED_IN",
+      "vl_a400"
+    ],
+    [
+      "brk_b_l1",
+      "LOCATED_IN",
+      "vl_b400"
+    ],
+    [
+      "dis_a_ld",
+      "LOCATED_IN",
+      "vl_a220"
+    ],
+    [
+      "acls1",
+      "LOCATED_IN",
+      "line1"
+    ],
+    [
+      "t1",
+      "REGULATES_AT",
+      "t_t1_2"
+    ],
+    [
+      "t1",
+      "LOCATED_IN",
+      "ashby"
+    ],
+    [
+      "t2",
+      "LOCATED_IN",
+      "brook"
+    ],
+    [
+      "sm1",
+      "LOCATED_IN",
+      "vl_b21"
+    ],
+    [
+      "ld1",
+      "LOCATED_IN",
+      "vl_a220"
+    ],
+    [
+      "t_bb_a400_1",
+      "OF_EQUIPMENT",
+      "bb_a400"
+    ],
+    [
+      "t_bb_a400_1",
+      "CONNECTED_TO",
+      "tn_a400"
+    ],
+    [
+      "t_bb_a220_1",
+      "OF_EQUIPMENT",
+      "bb_a220"
+    ],
+    [
+      "t_bb_a220_1",
+      "CONNECTED_TO",
+      "tn_a220"
+    ],
+    [
+      "t_bb_b400_1",
+      "OF_EQUIPMENT",
+      "bb_b400"
+    ],
+    [
+      "t_bb_b400_1",
+      "CONNECTED_TO",
+      "tn_b400"
+    ],
+    [
+      "t_brk_a_l1_1",
+      "OF_EQUIPMENT",
+      "brk_a_l1"
+    ],
+    [
+      "t_brk_a_l1_1",
+      "CONNECTED_TO",
+      "tn_a400"
+    ],
+    [
+      "t_brk_a_l1_2",
+      "OF_EQUIPMENT",
+      "brk_a_l1"
+    ],
+    [
+      "t_brk_a_l1_2",
+      "CONNECTED_TO",
+      "tn_a400"
+    ],
+    [
+      "t_brk_b_l1_1",
+      "OF_EQUIPMENT",
+      "brk_b_l1"
+    ],
+    [
+      "t_brk_b_l1_1",
+      "CONNECTED_TO",
+      "tn_b400"
+    ],
+    [
+      "t_brk_b_l1_2",
+      "OF_EQUIPMENT",
+      "brk_b_l1"
+    ],
+    [
+      "t_brk_b_l1_2",
+      "CONNECTED_TO",
+      "tn_b400"
+    ],
+    [
+      "t_dis_a_ld_1",
+      "OF_EQUIPMENT",
+      "dis_a_ld"
+    ],
+    [
+      "t_dis_a_ld_1",
+      "CONNECTED_TO",
+      "tn_a220"
+    ],
+    [
+      "t_dis_a_ld_2",
+      "OF_EQUIPMENT",
+      "dis_a_ld"
+    ],
+    [
+      "t_dis_a_ld_2",
+      "CONNECTED_TO",
+      "tn_a220"
+    ],
+    [
+      "t_acls1_1",
+      "OF_EQUIPMENT",
+      "acls1"
+    ],
+    [
+      "t_acls1_1",
+      "CONNECTED_TO",
+      "tn_a400"
+    ],
+    [
+      "t_acls1_2",
+      "OF_EQUIPMENT",
+      "acls1"
+    ],
+    [
+      "t_acls1_2",
+      "CONNECTED_TO",
+      "tn_b400"
+    ],
+    [
+      "t_t1_1",
+      "OF_EQUIPMENT",
+      "t1"
+    ],
+    [
+      "t_t1_1",
+      "CONNECTED_TO",
+      "tn_a400"
+    ],
+    [
+      "t_t1_2",
+      "OF_EQUIPMENT",
+      "t1"
+    ],
+    [
+      "t_t1_2",
+      "CONNECTED_TO",
+      "tn_a220"
+    ],
+    [
+      "t_t2_1",
+      "OF_EQUIPMENT",
+      "t2"
+    ],
+    [
+      "t_t2_1",
+      "CONNECTED_TO",
+      "tn_b400"
+    ],
+    [
+      "t_t2_2",
+      "OF_EQUIPMENT",
+      "t2"
+    ],
+    [
+      "t_t2_2",
+      "CONNECTED_TO",
+      "tn_b21"
+    ],
+    [
+      "t_sm1_1",
+      "OF_EQUIPMENT",
+      "sm1"
+    ],
+    [
+      "t_sm1_1",
+      "CONNECTED_TO",
+      "tn_b21"
+    ],
+    [
+      "t_ld1_1",
+      "OF_EQUIPMENT",
+      "ld1"
+    ],
+    [
+      "t_ld1_1",
+      "CONNECTED_TO",
+      "tn_a220"
+    ],
+    [
+      "cl_patl",
+      "LIMITS",
+      "acls1"
+    ],
+    [
+      "cl_patl",
+      "MONITORED_AT",
+      "t_acls1_1"
+    ],
+    [
+      "cl_tatl",
+      "LIMITS",
+      "acls1"
+    ],
+    [
+      "cl_tatl",
+      "MONITORED_AT",
+      "t_acls1_1"
+    ]
+  ]
+}

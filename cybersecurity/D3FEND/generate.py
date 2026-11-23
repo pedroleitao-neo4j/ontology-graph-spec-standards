@@ -822,6 +822,422 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: defensive techniques act on the artifacts
+# that offensive techniques act on. The artifact classes are one Artifact node with a kind, and the many verbs that
+# link techniques and artifacts, e.g. analyzes or produces, are the action of one ACTS_ON relationship.
+SIMPLIFIED = {
+    "name": "MITRE D3FEND 1.6.0, simplified",
+    "description": (
+        "A simplified view of MITRE D3FEND 1.6.0 as a property graph. Defensive techniques enable defensive tactics, "
+        "such as Detect or Isolate, and act on digital and physical artifacts: they analyse, filter, block or harden "
+        "them. Offensive techniques, from ATT&CK, ATLAS and SPARTA, enable offensive tactics and act on the same "
+        "artifacts, which is how D3FEND joins an attack to its defences. Weaknesses affect artifacts, ATT&CK "
+        "mitigations and external controls such as NIST SP 800-53 map to defensive techniques, and references "
+        "document them. The artifact classes are one Artifact node with a kind, and the verbs between techniques "
+        "and artifacts, and between artifacts, are the action of one relationship. Derived from the full D3FEND "
+        "ontology in the folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "DefensiveTactic": {
+            "source": "DefensiveTactic",
+            "description": "A defensive tactic: what a defender aims to do, e.g. Harden, Detect, Isolate or Evict.",
+            "area": "Defensive",
+            "properties": {
+                "uri": {"source": "D3FENDClass.uri", "key": True},
+                "name": {"source": "D3FENDClass.name", "required": True},
+            },
+        },
+        "DefensiveTechnique": {
+            "source": ["DefensiveTechnique", "AnalyticTechnique"],
+            "description": (
+                "A defensive technique: a countermeasure, e.g. URL Analysis or Executable Allowlisting. Techniques "
+                "form a hierarchy, from broad ones such as File Analysis to specific ones such as Dynamic Analysis."
+            ),
+            "area": "Defensive",
+            "properties": {
+                "uri": {"source": "D3FENDClass.uri", "key": True},
+                "name": {"source": "D3FENDClass.name", "required": True},
+                "d3fendId": {"source": "D3FENDClass.d3fendId"},
+                "definition": {"source": "D3FENDClass.definition"},
+            },
+        },
+        "OffensiveTactic": {
+            "source": "OffensiveTactic",
+            "description": "An offensive tactic: an adversary's objective, from ATT&CK, ATLAS or SPARTA.",
+            "area": "Offensive",
+            "properties": {
+                "uri": {"source": "D3FENDClass.uri", "key": True},
+                "name": {"source": "D3FENDClass.name", "required": True},
+                "attackId": {"source": "D3FENDClass.attackId"},
+                "framework": {"source": "OffensiveTactic.framework"},
+            },
+        },
+        "OffensiveTechnique": {
+            "source": [
+                "OffensiveTechnique", "ATTACKICSTechnique", "ATTACKMobileTechnique", "ATLASTechnique",
+                "SPARTATechnique",
+            ],
+            "description": (
+                "An offensive technique, as D3FEND imports it from ATT&CK Enterprise, ICS or Mobile, ATLAS or SPARTA, "
+                "e.g. Spearphishing Link."
+            ),
+            "area": "Offensive",
+            "properties": {
+                "uri": {"source": "D3FENDClass.uri", "key": True},
+                "name": {"source": "D3FENDClass.name", "required": True},
+                "attackId": {"source": "D3FENDClass.attackId"},
+                "framework": {
+                    "source": [
+                        "OffensiveTechnique.framework", "ATTACKICSTechnique.framework",
+                        "ATTACKMobileTechnique.framework", "ATLASTechnique.framework", "SPARTATechnique.framework",
+                    ],
+                    "one_of": ["ATLAS", "ATT&CK Enterprise", "ATT&CK ICS", "ATT&CK Mobile", "SPARTA"],
+                    "description": "The threat model the technique comes from, e.g. ATT&CK Enterprise.",
+                },
+            },
+        },
+        "Weakness": {
+            "source": "Weakness",
+            "description": "A weakness, from MITRE CWE, that an artifact may have, e.g. CWE-79.",
+            "area": "Offensive",
+            "properties": {
+                "uri": {"source": "D3FENDClass.uri", "key": True},
+                "name": {"source": "D3FENDClass.name", "required": True},
+                "cweId": {"source": "Weakness.cweId"},
+            },
+        },
+        "Artifact": {
+            "source": [
+                "Artifact", "DigitalArtifact", "PhysicalArtifact", "File", "Software", "Process", "NetworkTraffic",
+                "NetworkNode",
+            ],
+            "description": (
+                "An artifact: a thing techniques act on, digital such as an email, a URL, a process or network "
+                "traffic, or physical such as a sensor's hardware. Artifacts form a hierarchy, e.g. an Email is a "
+                "Document File, which is a File."
+            ),
+            "area": "Artifacts",
+            "properties": {
+                "uri": {"source": "D3FENDClass.uri", "key": True},
+                "name": {"source": "D3FENDClass.name", "required": True},
+                "kind": {
+                    "source": [
+                        "File", "Software", "Process", "NetworkTraffic", "NetworkNode", "DigitalArtifact",
+                        "PhysicalArtifact",
+                    ],
+                    "one_of": [
+                        "File", "Software", "Process", "NetworkTraffic", "NetworkNode", "DigitalArtifact",
+                        "PhysicalArtifact",
+                    ],
+                    "required": True,
+                    "description": (
+                        "The broad kind of artifact: File, Software, Process, NetworkTraffic or NetworkNode for the "
+                        "digital artifacts D3FEND groups so, else DigitalArtifact or PhysicalArtifact."
+                    ),
+                },
+                "definition": {"source": "D3FENDClass.definition"},
+            },
+        },
+        "Mitigation": {
+            "source": "ATTACKEnterpriseMitigation",
+            "description": "An ATT&CK Enterprise mitigation, which D3FEND relates to the defensive techniques that realise it.",
+            "area": "Knowledge base",
+            "properties": {
+                "uri": {"source": "ATTACKEnterpriseMitigation.uri", "key": True},
+                "name": {"source": "ATTACKEnterpriseMitigation.name", "required": True},
+                "attackId": {"description": "The ATT&CK ID of the mitigation, e.g. M1021: the local name of its IRI."},
+            },
+        },
+        "Control": {
+            "source": ["ExternalControl", "ControlCatalog"],
+            "description": "A security control from an external catalogue, e.g. NIST SP 800-53 SI-3(10), mapped to D3FEND.",
+            "area": "Knowledge base",
+            "properties": {
+                "uri": {"source": "ExternalControl.uri", "key": True},
+                "name": {"source": "ExternalControl.name", "required": True},
+                "controlName": {"source": "ExternalControl.controlName"},
+                "kind": {"source": "ExternalControl.kind"},
+                "catalog": {
+                    "source": ["ControlCatalog_HAS_MEMBER_ExternalControl", "ControlCatalog.name"],
+                    "description": "The catalogue the control belongs to, by name, e.g. NIST SP 800-53 R5.",
+                },
+            },
+        },
+        "Reference": {
+            "source": "TechniqueReference",
+            "description": "A work that documents a defensive technique: a patent, paper, article or specification.",
+            "area": "Knowledge base",
+            "properties": {
+                "uri": {"source": "TechniqueReference.uri", "key": True},
+                "title": {"source": "TechniqueReference.title"},
+                "kind": {"source": "TechniqueReference.kind"},
+                "organization": {"source": "TechniqueReference.organization"},
+                "authors": {"source": "TechniqueReference.authors"},
+                "link": {"source": "TechniqueReference.link"},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "ENABLES",
+            "from": "DefensiveTechnique",
+            "to": "DefensiveTactic",
+            "source": "DefensiveTechnique_ENABLES_DefensiveTactic",
+            "description": "The tactic the defensive technique serves.",
+        },
+        {
+            "type": "ENABLES",
+            "from": "OffensiveTechnique",
+            "to": "OffensiveTactic",
+            "source": [
+                "OffensiveTechnique_ENABLES_OffensiveTactic", "ATTACKICSTechnique_ENABLES_OffensiveTactic",
+                "ATTACKMobileTechnique_ENABLES_OffensiveTactic", "ATLASTechnique_ENABLES_OffensiveTactic",
+                "SPARTATechnique_ENABLES_OffensiveTactic",
+            ],
+            "description": "The tactic the offensive technique serves.",
+        },
+        {
+            "type": "SUBTECHNIQUE_OF",
+            "from": "DefensiveTechnique",
+            "to": "DefensiveTechnique",
+            "source": "D3FENDClass_SUBCLASS_OF_D3FENDClass",
+            "description": "The broader defensive technique this one is a kind of.",
+        },
+        {
+            "type": "SUBTECHNIQUE_OF",
+            "from": "OffensiveTechnique",
+            "to": "OffensiveTechnique",
+            "source": "D3FENDClass_SUBCLASS_OF_D3FENDClass",
+            "description": "The parent technique of a sub-technique, e.g. Phishing of Spearphishing Link.",
+        },
+        {
+            "type": "SUBTYPE_OF",
+            "from": "Artifact",
+            "to": "Artifact",
+            "source": "D3FENDClass_SUBCLASS_OF_D3FENDClass",
+            "description": "The broader artifact this one is a kind of, e.g. File of Executable File.",
+        },
+        {
+            "type": "ACTS_ON",
+            "from": "DefensiveTechnique",
+            "to": "Artifact",
+            "source": [
+                "DefensiveTechnique_ANALYZES_DigitalArtifact", "DefensiveTechnique_ANALYZES_PhysicalArtifact",
+                "DefensiveTechnique_AUTHENTICATES_DigitalArtifact", "DefensiveTechnique_BLOCKS_DigitalArtifact",
+                "DefensiveTechnique_CONFIGURES_DigitalArtifact", "DefensiveTechnique_CREATES_DigitalArtifact",
+                "DefensiveTechnique_DELETES_DigitalArtifact", "DefensiveTechnique_DETECTS_DigitalArtifact",
+                "DefensiveTechnique_DISABLES_DigitalArtifact", "DefensiveTechnique_ENCRYPTS_DigitalArtifact",
+                "DefensiveTechnique_ENFORCES_DigitalArtifact", "DefensiveTechnique_ERASES_DigitalArtifact",
+                "DefensiveTechnique_ERASES_PhysicalArtifact", "DefensiveTechnique_EVALUATES_DigitalArtifact",
+                "DefensiveTechnique_EVALUATES_PhysicalArtifact", "DefensiveTechnique_FILTERS_DigitalArtifact",
+                "DefensiveTechnique_FILTERS_PhysicalArtifact", "DefensiveTechnique_HARDENS_DigitalArtifact",
+                "DefensiveTechnique_HARDENS_PhysicalArtifact", "DefensiveTechnique_INVENTORIES_DigitalArtifact",
+                "DefensiveTechnique_INVENTORIES_PhysicalArtifact", "DefensiveTechnique_ISOLATES_DigitalArtifact",
+                "DefensiveTechnique_ISOLATES_PhysicalArtifact", "DefensiveTechnique_LIMITS_DigitalArtifact",
+                "DefensiveTechnique_MANAGES_DigitalArtifact", "DefensiveTechnique_MAPS_DigitalArtifact",
+                "DefensiveTechnique_MAY_ACCESS_DigitalArtifact", "DefensiveTechnique_MAY_CONTAIN_DigitalArtifact",
+                "DefensiveTechnique_MAY_QUERY_DigitalArtifact",
+                "DefensiveTechnique_MEDIATES_ACCESS_TO_PhysicalArtifact",
+                "DefensiveTechnique_MODIFIES_DigitalArtifact", "DefensiveTechnique_MODIFIES_PhysicalArtifact",
+                "DefensiveTechnique_MONITORS_DigitalArtifact", "DefensiveTechnique_MONITORS_PhysicalArtifact",
+                "DefensiveTechnique_NEUTRALIZES_DigitalArtifact", "DefensiveTechnique_OBFUSCATES_DigitalArtifact",
+                "DefensiveTechnique_QUARANTINES_DigitalArtifact", "DefensiveTechnique_QUERIES_DigitalArtifact",
+                "DefensiveTechnique_READS_DigitalArtifact", "DefensiveTechnique_REGENERATES_DigitalArtifact",
+                "DefensiveTechnique_RESTORES_DigitalArtifact", "DefensiveTechnique_RESTRICTS_DigitalArtifact",
+                "DefensiveTechnique_SPOOFS_DigitalArtifact", "DefensiveTechnique_STRENGTHENS_DigitalArtifact",
+                "DefensiveTechnique_SUSPENDS_DigitalArtifact", "DefensiveTechnique_TERMINATES_DigitalArtifact",
+                "DefensiveTechnique_UPDATES_DigitalArtifact", "DefensiveTechnique_USES_DigitalArtifact",
+                "DefensiveTechnique_USES_PhysicalArtifact", "DefensiveTechnique_USE_LIMITS_DigitalArtifact",
+                "DefensiveTechnique_VALIDATES_DigitalArtifact", "DefensiveTechnique_VERIFIES_DigitalArtifact",
+            ],
+            "description": "An artifact the defensive technique acts on; the action says how, e.g. analyzes or blocks.",
+            "properties": {
+                "action": {
+                    "required": True,
+                    "description": (
+                        "What the technique does to the artifact, by the D3FEND property in lower case, e.g. "
+                        "analyzes, filters, blocks, hardens, isolates or may-access."
+                    ),
+                },
+            },
+        },
+        {
+            "type": "ACTS_ON",
+            "from": "OffensiveTechnique",
+            "to": "Artifact",
+            "source": [
+                "OffensiveTechnique_ABUSES_DigitalArtifact", "SPARTATechnique_ABUSES_DigitalArtifact",
+                "ATTACKICSTechnique_ACCESSES_DigitalArtifact", "OffensiveTechnique_ACCESSES_DigitalArtifact",
+                "OffensiveTechnique_ACCESSES_PhysicalArtifact", "SPARTATechnique_ACCESSES_DigitalArtifact",
+                "OffensiveTechnique_ADDS_DigitalArtifact", "ATTACKICSTechnique_BLOCKS_DigitalArtifact",
+                "OffensiveTechnique_CONNECTS_DigitalArtifact", "OffensiveTechnique_CONNECTS_PhysicalArtifact",
+                "OffensiveTechnique_COPIES_DigitalArtifact", "ATTACKICSTechnique_CREATES_DigitalArtifact",
+                "OffensiveTechnique_CREATES_DigitalArtifact", "OffensiveTechnique_DELETES_DigitalArtifact",
+                "ATTACKICSTechnique_DETECTS_DigitalArtifact", "ATTACKICSTechnique_DISABLES_DigitalArtifact",
+                "OffensiveTechnique_DISABLES_DigitalArtifact", "OffensiveTechnique_ENCRYPTS_DigitalArtifact",
+                "OffensiveTechnique_ENUMERATES_DigitalArtifact", "ATTACKICSTechnique_EXECUTES_DigitalArtifact",
+                "OffensiveTechnique_EXECUTES_DigitalArtifact", "OffensiveTechnique_EXECUTES_PhysicalArtifact",
+                "OffensiveTechnique_FORGES_DigitalArtifact", "OffensiveTechnique_HIDES_DigitalArtifact",
+                "ATTACKICSTechnique_IMPAIRS_DigitalArtifact", "SPARTATechnique_IMPAIRS_DigitalArtifact",
+                "SPARTATechnique_IMPAIRS_PhysicalArtifact", "OffensiveTechnique_INJECTS_DigitalArtifact",
+                "OffensiveTechnique_INSTALLS_DigitalArtifact", "OffensiveTechnique_INTERPRETS_DigitalArtifact",
+                "ATTACKICSTechnique_INVOKES_DigitalArtifact", "OffensiveTechnique_INVOKES_DigitalArtifact",
+                "SPARTATechnique_INVOKES_DigitalArtifact", "SPARTATechnique_JAMS_DigitalArtifact",
+                "ATTACKICSTechnique_LOADS_DigitalArtifact", "OffensiveTechnique_LOADS_DigitalArtifact",
+                "ATTACKICSTechnique_MAY_ACCESS_DigitalArtifact", "ATTACKICSTechnique_MAY_ACCESS_PhysicalArtifact",
+                "OffensiveTechnique_MAY_ACCESS_DigitalArtifact", "OffensiveTechnique_MAY_ACCESS_PhysicalArtifact",
+                "ATTACKICSTechnique_MAY_ADD_DigitalArtifact", "OffensiveTechnique_MAY_ADD_DigitalArtifact",
+                "SPARTATechnique_MAY_ADD_DigitalArtifact",
+                "ATTACKICSTechnique_MAY_BE_ASSOCIATED_WITH_DigitalArtifact",
+                "SPARTATechnique_MAY_CORRUPT_DigitalArtifact", "SPARTATechnique_MAY_CORRUPT_PhysicalArtifact",
+                "OffensiveTechnique_MAY_CREATE_DigitalArtifact", "SPARTATechnique_MAY_CREATE_DigitalArtifact",
+                "ATTACKICSTechnique_MAY_EVALUATE_DigitalArtifact", "OffensiveTechnique_MAY_EXECUTE_DigitalArtifact",
+                "ATTACKICSTechnique_MAY_INVOKE_DigitalArtifact", "OffensiveTechnique_MAY_INVOKE_DigitalArtifact",
+                "ATTACKICSTechnique_MAY_MODIFY_DigitalArtifact", "OffensiveTechnique_MAY_MODIFY_DigitalArtifact",
+                "SPARTATechnique_MAY_MODIFY_DigitalArtifact", "SPARTATechnique_MAY_MODIFY_PhysicalArtifact",
+                "ATTACKICSTechnique_MAY_PRODUCE_DigitalArtifact", "OffensiveTechnique_MAY_PRODUCE_DigitalArtifact",
+                "SPARTATechnique_MAY_PRODUCE_DigitalArtifact", "OffensiveTechnique_MAY_RUN_DigitalArtifact",
+                "OffensiveTechnique_MAY_TRANSFER_DigitalArtifact", "ATTACKICSTechnique_MODIFIES_DigitalArtifact",
+                "OffensiveTechnique_MODIFIES_DigitalArtifact", "OffensiveTechnique_MODIFIES_PhysicalArtifact",
+                "SPARTATechnique_MODIFIES_DigitalArtifact", "SPARTATechnique_MODIFIES_PhysicalArtifact",
+                "ATTACKICSTechnique_MONITORS_DigitalArtifact", "OffensiveTechnique_OBFUSCATES_DigitalArtifact",
+                "ATTACKICSTechnique_PRODUCES_DigitalArtifact", "OffensiveTechnique_PRODUCES_DigitalArtifact",
+                "SPARTATechnique_PRODUCES_DigitalArtifact", "OffensiveTechnique_QUERIES_DigitalArtifact",
+                "ATTACKICSTechnique_READS_DigitalArtifact", "OffensiveTechnique_READS_DigitalArtifact",
+                "OffensiveTechnique_RUNS_DigitalArtifact", "SPARTATechnique_SPOOFS_DigitalArtifact",
+                "SPARTATechnique_SPOOFS_PhysicalArtifact", "OffensiveTechnique_UNMOUNTS_DigitalArtifact",
+                "ATTACKICSTechnique_USES_DigitalArtifact", "ATTACKICSTechnique_USES_PhysicalArtifact",
+                "OffensiveTechnique_USES_DigitalArtifact", "SPARTATechnique_USES_DigitalArtifact",
+            ],
+            "description": "An artifact the offensive technique acts on; the action says how, e.g. produces or executes.",
+            "properties": {
+                "action": {
+                    "required": True,
+                    "description": (
+                        "What the technique does to the artifact, by the D3FEND property in lower case, e.g. "
+                        "produces, accesses, executes, modifies or may-create."
+                    ),
+                },
+            },
+        },
+        {
+            "type": "RELATES_TO",
+            "from": "Artifact",
+            "to": "Artifact",
+            "source": [
+                "DigitalArtifact_ACCESSES_DigitalArtifact", "DigitalArtifact_ACCESSES_PhysicalArtifact",
+                "PhysicalArtifact_ACCESSES_DigitalArtifact", "PhysicalArtifact_ACCESSES_PhysicalArtifact",
+                "DigitalArtifact_ADDRESSES_DigitalArtifact", "DigitalArtifact_ATTACHED_TO_DigitalArtifact",
+                "DigitalArtifact_AUTHENTICATES_DigitalArtifact", "DigitalArtifact_AUTHORIZES_DigitalArtifact",
+                "DigitalArtifact_CARRIES_DigitalArtifact", "DigitalArtifact_CARRIES_PhysicalArtifact",
+                "PhysicalArtifact_CARRIES_DigitalArtifact", "DigitalArtifact_COMMUNICATES_WITH_DigitalArtifact",
+                "DigitalArtifact_COMMUNICATES_WITH_PhysicalArtifact",
+                "PhysicalArtifact_COMMUNICATES_WITH_DigitalArtifact",
+                "PhysicalArtifact_COMMUNICATES_WITH_PhysicalArtifact", "DigitalArtifact_CONFIGURES_DigitalArtifact",
+                "DigitalArtifact_CONNECTED_TO_DigitalArtifact", "DigitalArtifact_CONNECTS_DigitalArtifact",
+                "DigitalArtifact_CONTAINS_DigitalArtifact", "DigitalArtifact_CONTAINS_PhysicalArtifact",
+                "PhysicalArtifact_CONTAINS_DigitalArtifact", "PhysicalArtifact_CONTAINS_PhysicalArtifact",
+                "DigitalArtifact_CONTROLS_DigitalArtifact", "DigitalArtifact_CONTROLS_PhysicalArtifact",
+                "DigitalArtifact_COPIES_DigitalArtifact", "DigitalArtifact_COPIES_PhysicalArtifact",
+                "DigitalArtifact_COPY_OF_DigitalArtifact", "DigitalArtifact_CREATES_DigitalArtifact",
+                "PhysicalArtifact_CREATES_DigitalArtifact", "DigitalArtifact_DELETES_DigitalArtifact",
+                "DigitalArtifact_DEPENDS_ON_DigitalArtifact", "DigitalArtifact_DERIVED_FROM_DigitalArtifact",
+                "DigitalArtifact_DRIVES_DigitalArtifact", "DigitalArtifact_DRIVES_PhysicalArtifact",
+                "DigitalArtifact_ENUMERATES_DigitalArtifact", "DigitalArtifact_EXECUTES_DigitalArtifact",
+                "DigitalArtifact_EXTENDS_DigitalArtifact", "DigitalArtifact_FILTERS_DigitalArtifact",
+                "DigitalArtifact_FORGES_DigitalArtifact", "DigitalArtifact_HAS_OPERATING_MODE_DigitalArtifact",
+                "PhysicalArtifact_HAS_OPERATING_MODE_DigitalArtifact",
+                "DigitalArtifact_HAS_PARTICIPANT_DigitalArtifact", "DigitalArtifact_HAS_RECIPIENT_DigitalArtifact",
+                "DigitalArtifact_HAS_SENDER_DigitalArtifact", "DigitalArtifact_IDENTIFIES_Artifact",
+                "DigitalArtifact_IDENTIFIES_DigitalArtifact", "DigitalArtifact_IDENTIFIES_PhysicalArtifact",
+                "DigitalArtifact_IMPLEMENTED_BY_DigitalArtifact", "DigitalArtifact_INSTRUCTED_BY_DigitalArtifact",
+                "DigitalArtifact_INSTRUCTS_DigitalArtifact", "DigitalArtifact_INTERPRETS_DigitalArtifact",
+                "DigitalArtifact_INVOKES_DigitalArtifact", "DigitalArtifact_LOADS_DigitalArtifact",
+                "DigitalArtifact_MANAGES_DigitalArtifact", "PhysicalArtifact_MANAGES_DigitalArtifact",
+                "DigitalArtifact_MAY_CONTAIN_DigitalArtifact", "DigitalArtifact_MAY_CONTAIN_PhysicalArtifact",
+                "PhysicalArtifact_MAY_CONTAIN_DigitalArtifact", "PhysicalArtifact_MAY_CONTAIN_PhysicalArtifact",
+                "DigitalArtifact_MAY_CREATE_DigitalArtifact", "DigitalArtifact_MAY_EXECUTE_DigitalArtifact",
+                "DigitalArtifact_MAY_INTERPRET_DigitalArtifact", "DigitalArtifact_MAY_PRODUCE_DigitalArtifact",
+                "DigitalArtifact_MAY_RUN_DigitalArtifact", "DigitalArtifact_MEDIATES_ACCESS_TO_DigitalArtifact",
+                "DigitalArtifact_MODIFIES_DigitalArtifact", "DigitalArtifact_MODIFIES_PhysicalArtifact",
+                "PhysicalArtifact_MODIFIES_DigitalArtifact", "PhysicalArtifact_MODIFIES_PhysicalArtifact",
+                "DigitalArtifact_MONITORS_DigitalArtifact", "DigitalArtifact_MONITORS_PhysicalArtifact",
+                "DigitalArtifact_OPERATES_DigitalArtifact", "DigitalArtifact_OPERATES_PhysicalArtifact",
+                "PhysicalArtifact_OPERATES_PhysicalArtifact", "DigitalArtifact_POWERED_BY_DigitalArtifact",
+                "DigitalArtifact_POWERED_BY_PhysicalArtifact", "DigitalArtifact_PROCESS_IMAGE_PATH_DigitalArtifact",
+                "DigitalArtifact_PROCESS_USER_DigitalArtifact", "DigitalArtifact_PRODUCES_DigitalArtifact",
+                "PhysicalArtifact_PRODUCES_PhysicalArtifact", "DigitalArtifact_QUERIES_DigitalArtifact",
+                "DigitalArtifact_READS_DigitalArtifact", "DigitalArtifact_RECEIVES_PhysicalArtifact",
+                "PhysicalArtifact_RECEIVES_PhysicalArtifact", "DigitalArtifact_RECORDS_DigitalArtifact",
+                "DigitalArtifact_RESTRICTS_DigitalArtifact", "PhysicalArtifact_RESTRICTS_DigitalArtifact",
+                "DigitalArtifact_RESUMES_DigitalArtifact", "DigitalArtifact_RUNS_DigitalArtifact",
+                "DigitalArtifact_SIGNED_BY_DigitalArtifact", "DigitalArtifact_SUMMARIZES_DigitalArtifact",
+                "DigitalArtifact_SUSPENDS_DigitalArtifact", "DigitalArtifact_TERMINATES_DigitalArtifact",
+                "DigitalArtifact_TRANSMITS_PhysicalArtifact", "PhysicalArtifact_TRANSMITS_PhysicalArtifact",
+                "DigitalArtifact_UNLOADS_DigitalArtifact", "DigitalArtifact_USES_DigitalArtifact",
+                "PhysicalArtifact_USES_DigitalArtifact", "PhysicalArtifact_USES_PhysicalArtifact",
+                "DigitalArtifact_WRITES_DigitalArtifact", "PhysicalArtifact_WRITES_DigitalArtifact",
+            ],
+            "description": "How one artifact relates to another; the relation says how, e.g. may-contain or attached-to.",
+            "properties": {
+                "relation": {
+                    "required": True,
+                    "description": (
+                        "The relation, by the D3FEND property in lower case, e.g. contains, may-contain, "
+                        "attached-to, executes or communicates-with."
+                    ),
+                },
+            },
+        },
+        {
+            "type": "AFFECTS",
+            "from": "Weakness",
+            "to": "Artifact",
+            "source": ["Weakness_WEAKNESS_OF_DigitalArtifact", "Weakness_MAY_BE_WEAKNESS_OF_DigitalArtifact"],
+            "description": "An artifact that has, or may have, the weakness.",
+        },
+        {
+            "type": "RESTRICTS",
+            "from": "DefensiveTechnique",
+            "to": "OffensiveTechnique",
+            "source": "DefensiveTechnique_RESTRICTS_OffensiveTechnique",
+            "description": "An offensive technique the defensive technique restricts directly.",
+        },
+        {
+            "type": "MAPS_TO",
+            "from": "Mitigation",
+            "to": "DefensiveTechnique",
+            "source": "ATTACKEnterpriseMitigation_RELATED_DefensiveTechnique",
+            "description": "A defensive technique D3FEND relates the mitigation to.",
+        },
+        {
+            "type": "MAPS_TO",
+            "from": "Control",
+            "to": "DefensiveTechnique",
+            "source": [
+                "ExternalControl_EXACTLY_DefensiveTechnique", "ExternalControl_BROADER_DefensiveTechnique",
+                "ExternalControl_NARROWER_DefensiveTechnique", "ExternalControl_RELATED_DefensiveTechnique",
+            ],
+            "description": "A defensive technique the control maps to; the match says how closely.",
+            "properties": {
+                "match": {
+                    "required": True,
+                    "one_of": ["exactly", "broader", "narrower", "related"],
+                    "description": "How the control matches the technique: exactly, broader, narrower or related.",
+                },
+            },
+        },
+        {
+            "type": "DOCUMENTED_BY",
+            "from": "DefensiveTechnique",
+            "to": "Reference",
+            "source": "DefensiveTechnique_KB_REFERENCE_TechniqueReference",
+            "description": "A reference from the technique's knowledge base article.",
+        },
+    ],
+}
+
+
 def main():
     if len(sys.argv) > 1:
         source = Path(sys.argv[1])
@@ -836,6 +1252,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     if skipped:
         print(f"{len(skipped)} example individuals left out, e.g. {', '.join(skipped[:5])}")
     if dropped:

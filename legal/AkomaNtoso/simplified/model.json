@@ -1,0 +1,1359 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "1.0",
+  "id": "akoma-ntoso-1.0-simplified",
+  "name": "Akoma Ntoso 1.0, simplified",
+  "description": "A simplified view of Akoma Ntoso 1.0 (OASIS LegalDocML) as a property graph. A Work, e.g. an act, is realised by Expressions, its versions in a language, each of them a document made of Provisions — chapters, articles, paragraphs and the rest of the hierarchy, and recitals — whose text mentions Entities: people, organisations, concepts, roles and events. An expression records the Events of its lifecycle and the Modifications it makes to other documents or undergoes, each from a source provision to a destination one. The FRBR identification, publication and classification are properties of the work and the expression rather than nodes, the hierarchical elements are one Provision node whose kind names the element, and the top-level classes one Entity node. Derived from the full Akoma Ntoso ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Work": {
+      "labels": {
+        "identifier": "Work"
+      },
+      "description": "A legal work as an abstract whole, e.g. the Consumer Protection Act, 2012, whatever its versions, languages and formats: the FRBR work of Akoma Ntoso's identification.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRWork.html",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The work's IRI: its FRBR work URI, e.g. /akn/zz/act/2012/12, under the publisher's base.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRuri.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRLevel.frbrUri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The type of document, its Akoma Ntoso element, e.g. Act, Bill or Judgment.",
+          "one_of": [
+            "Act",
+            "Amendment",
+            "AmendmentList",
+            "Bill",
+            "Debate",
+            "DebateReport",
+            "Doc",
+            "DocumentCollection",
+            "Judgment",
+            "OfficialGazette",
+            "Portion",
+            "Statement"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Document",
+                "Act",
+                "Amendment",
+                "AmendmentList",
+                "Bill",
+                "Debate",
+                "DebateReport",
+                "Doc",
+                "DocumentCollection",
+                "Judgment",
+                "OfficialGazette",
+                "Portion",
+                "Statement"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the work.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRname.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRWork.frbrName"
+              ]
+            }
+          }
+        },
+        "subtype": {
+          "type": "STRING",
+          "name": "subtype",
+          "description": "The element FRBRsubtype is the metadata property containing a string for the specific subtype of the document to be used in the work-level IRI of this document.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRsubtype.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRWork.frbrSubtype"
+              ]
+            }
+          }
+        },
+        "country": {
+          "type": "STRING",
+          "name": "country",
+          "description": "The element FRBRcountry is the metadata property containing a ISO 3166-1 Alpha-2 code for the country or jurisdiction to be used in the work-level IRI of this document.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRcountry.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRWork.frbrCountry"
+              ]
+            }
+          }
+        },
+        "number": {
+          "type": "STRING",
+          "name": "number",
+          "description": "The number of the work.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRnumber.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRWork.frbrNumber"
+              ]
+            }
+          }
+        },
+        "date": {
+          "type": "DATE",
+          "name": "date",
+          "description": "The date of the work, e.g. its enactment date; dateName says which.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRdate.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRLevel.frbrDate"
+              ]
+            }
+          }
+        },
+        "dateName": {
+          "type": "STRING",
+          "name": "dateName",
+          "description": "What the date is, e.g. Enactment date.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRdate.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRLevel.frbrDateName"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Work": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Work_key"
+        },
+        "exists_Work_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Work_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "FRBRWork",
+            "Identification"
+          ],
+          "area": "Documents"
+        }
+      }
+    },
+    "Expression": {
+      "labels": {
+        "identifier": "Expression"
+      },
+      "description": "A version of a work in a language — the document itself, e.g. the Act as consolidated on 1 April 2024 in English — with its publication and classification. Its provisions, lifecycle and modifications hang off it.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRExpression.html",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The expression's IRI: its FRBR expression URI, e.g. /akn/zz/act/2012/12/eng@, under the publisher's base.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRuri.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRLevel.frbrUri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The title of the document.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_name.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Act.name"
+              ]
+            }
+          }
+        },
+        "language": {
+          "type": "STRING",
+          "name": "language",
+          "description": "The language of the expression, as an ISO 639-2 code, e.g. eng.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRlanguage.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRExpression.frbrLanguage"
+              ]
+            }
+          }
+        },
+        "versionNumber": {
+          "type": "STRING",
+          "name": "versionNumber",
+          "description": "The element FRBRversionNumber is the metadata property containing the value of the version number if appropriate to identify the specific expression here contained. It allows an arbitrary string.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRversionNumber.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRExpression.frbrVersionNumber"
+              ]
+            }
+          }
+        },
+        "date": {
+          "type": "DATE",
+          "name": "date",
+          "description": "The date of the expression, e.g. its enactment or consolidation date.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRdate.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRLevel.frbrDate"
+              ]
+            }
+          }
+        },
+        "dateName": {
+          "type": "STRING",
+          "name": "dateName",
+          "description": "What the date is, e.g. Consolidation date.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRdate.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRLevel.frbrDateName"
+              ]
+            }
+          }
+        },
+        "contains": {
+          "type": "STRING",
+          "name": "contains",
+          "description": "The attribute contains is used in the root of document types to indicate whether the document is original or modified wrt the orignal version. One of `originalVersion`, `singleVersion` and `multipleVersions`.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_contains.html",
+          "one_of": [
+            "originalVersion",
+            "singleVersion",
+            "multipleVersions"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Act.contains"
+              ]
+            }
+          }
+        },
+        "format": {
+          "type": "STRING",
+          "name": "format",
+          "description": "The format of the manifestation the document is held in, e.g. application/akn+xml.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRformat.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRManifestation.frbrFormat"
+              ]
+            }
+          }
+        },
+        "publishedIn": {
+          "type": "STRING",
+          "name": "publishedIn",
+          "description": "Where the document was published, e.g. Official Gazette.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_show.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Publication.showAs"
+              ]
+            }
+          }
+        },
+        "publicationNumber": {
+          "type": "STRING",
+          "name": "publicationNumber",
+          "description": "The number of the issue or notice it was published in.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_number.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Publication.number"
+              ]
+            }
+          }
+        },
+        "publicationDate": {
+          "type": "DATE",
+          "name": "publicationDate",
+          "description": "The date it was published.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_date.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Publication.date"
+              ]
+            }
+          }
+        },
+        "keywords": {
+          "type": "LIST<STRING>",
+          "name": "keywords",
+          "description": "The keywords that classify the document, e.g. from a legal thesaurus.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_show.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Keyword.showAs",
+                "Classification_HAS_KEYWORD_Keyword"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Expression": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Expression_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "FRBRExpression",
+            "FRBRManifestation",
+            "Document",
+            "Act",
+            "Amendment",
+            "AmendmentList",
+            "Bill",
+            "Debate",
+            "DebateReport",
+            "Doc",
+            "DocumentCollection",
+            "Judgment",
+            "OfficialGazette",
+            "Portion",
+            "Statement",
+            "Publication",
+            "Keyword"
+          ],
+          "area": "Documents"
+        }
+      }
+    },
+    "Provision": {
+      "labels": {
+        "identifier": "Provision"
+      },
+      "description": "A unit of a document's text: a chapter, article, section, paragraph or any other element of the hierarchy, or a recital of the preamble. Provisions nest, down to the ones that hold text.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_Group_hierElements.html",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The document's IRI, followed by ! and the provision's path, or # and its eId.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-nc/v1.0/os/akn-nc-v1.0-os.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ContentElement.uri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The element the provision is, e.g. Chapter, Article or Paragraph.",
+          "one_of": [
+            "Alinea",
+            "Article",
+            "Book",
+            "Chapter",
+            "Clause",
+            "Division",
+            "Hcontainer",
+            "Indent",
+            "Level",
+            "List",
+            "Paragraph",
+            "Part",
+            "Point",
+            "Proviso",
+            "Rule",
+            "Section",
+            "Subchapter",
+            "Subclause",
+            "Subdivision",
+            "Sublist",
+            "Subparagraph",
+            "Subpart",
+            "Subrule",
+            "Subsection",
+            "Subtitle",
+            "Title",
+            "Tome",
+            "Transitional",
+            "Recital"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Hierarchy",
+                "Alinea",
+                "Article",
+                "Book",
+                "Chapter",
+                "Clause",
+                "Division",
+                "Hcontainer",
+                "Indent",
+                "Level",
+                "List",
+                "Paragraph",
+                "Part",
+                "Point",
+                "Proviso",
+                "Rule",
+                "Section",
+                "Subchapter",
+                "Subclause",
+                "Subdivision",
+                "Sublist",
+                "Subparagraph",
+                "Subpart",
+                "Subrule",
+                "Subsection",
+                "Subtitle",
+                "Title",
+                "Tome",
+                "Transitional",
+                "Recital"
+              ]
+            }
+          }
+        },
+        "eId": {
+          "type": "STRING",
+          "name": "eId",
+          "description": "These attributes identify the element in an absolute manner. In elements using this attribute definition the eId attribute is required whenever the Akoma Ntoso naming Convention is used. The wId is used to mark the identifier that the structure used to have in the original version, and is only needed when a renumbering occurred.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_idreq.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ContentElement.eId"
+              ]
+            }
+          }
+        },
+        "num": {
+          "type": "STRING",
+          "name": "num",
+          "description": "Its number as printed, e.g. 5.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_num.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Hierarchy.num"
+              ]
+            }
+          }
+        },
+        "heading": {
+          "type": "STRING",
+          "name": "heading",
+          "description": "Its heading.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_heading.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Hierarchy.heading"
+              ]
+            }
+          }
+        },
+        "text": {
+          "type": "STRING",
+          "name": "text",
+          "description": "The text of the provision, if it holds any directly.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Content"
+              ]
+            }
+          }
+        },
+        "status": {
+          "type": "STRING",
+          "name": "status",
+          "description": "These attributes are those already defined in attribute list \"period\", plus the attribute status, that allows to specify the status of the piece of text it wraps. One of `removed`, `temporarilyRemoved`, `translated`, `editorial`, `edited`, `verbatim`, `incomplete`, `unknown`, `undefined` and `ignored`.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_enactment.html",
+          "one_of": [
+            "removed",
+            "temporarilyRemoved",
+            "translated",
+            "editorial",
+            "edited",
+            "verbatim",
+            "incomplete",
+            "unknown",
+            "undefined",
+            "ignored"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ContentElement.status"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Provision": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Provision_key"
+        },
+        "exists_Provision_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Provision_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Hierarchy",
+            "Alinea",
+            "Article",
+            "Book",
+            "Chapter",
+            "Clause",
+            "Division",
+            "Hcontainer",
+            "Indent",
+            "Level",
+            "List",
+            "Paragraph",
+            "Part",
+            "Point",
+            "Proviso",
+            "Rule",
+            "Section",
+            "Subchapter",
+            "Subclause",
+            "Subdivision",
+            "Sublist",
+            "Subparagraph",
+            "Subpart",
+            "Subrule",
+            "Subsection",
+            "Subtitle",
+            "Title",
+            "Tome",
+            "Transitional",
+            "Recital",
+            "Content"
+          ],
+          "area": "Structure"
+        }
+      }
+    },
+    "Entity": {
+      "labels": {
+        "identifier": "Entity"
+      },
+      "description": "Something a document's text refers to: a person, organisation, concept, role, event, place and the like — a top-level class (TLC) of the document's references section, pointing at its definition in an ontology.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_Group_TLCs.html",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The document's IRI, followed by # and the entity's eId.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-nc/v1.0/os/akn-nc-v1.0-os.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RefItem.uri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "What the entity is, e.g. Person, Organization or Concept.",
+          "one_of": [
+            "Person",
+            "Organization",
+            "Concept",
+            "Event",
+            "Location",
+            "Object",
+            "Process",
+            "Role",
+            "Term",
+            "Reference"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "TLCPerson",
+                "TLCOrganization",
+                "TLCConcept",
+                "TLCEvent",
+                "TLCLocation",
+                "TLCObject",
+                "TLCProcess",
+                "TLCRole",
+                "TLCTerm",
+                "TLCReference"
+              ]
+            }
+          }
+        },
+        "eId": {
+          "type": "STRING",
+          "name": "eId",
+          "description": "These attributes identify the element in an absolute manner. In elements using this attribute definition the eId attribute is required whenever the Akoma Ntoso naming Convention is used. The wId is used to mark the identifier that the structure used to have in the original version, and is only needed when a renumbering occurred.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_idreq.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RefItem.eId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "How the entity is shown, e.g. the Speaker.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_show.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RefItem.showAs"
+              ]
+            }
+          }
+        },
+        "href": {
+          "type": "STRING",
+          "name": "href",
+          "description": "The attribute href is used to specify an internal or external destination for a reference, a citation, an access to the ontology or a hypertext link. In elements using this attribute definition the href attribute is required.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_link.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RefItem.href"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Entity": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Entity_key"
+        },
+        "exists_Entity_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Entity_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "TLC",
+            "Agent",
+            "TLCPerson",
+            "TLCOrganization",
+            "TLCConcept",
+            "TLCEvent",
+            "TLCLocation",
+            "TLCObject",
+            "TLCProcess",
+            "TLCRole",
+            "TLCTerm",
+            "TLCReference"
+          ],
+          "area": "References"
+        }
+      }
+    },
+    "Event": {
+      "labels": {
+        "identifier": "Event"
+      },
+      "description": "An event in the lifecycle of a document, e.g. its enactment or an amendment.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_eventRef.html",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The document's IRI, followed by the event's path.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-nc/v1.0/os/akn-nc-v1.0-os.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EventRef.uri"
+              ]
+            }
+          }
+        },
+        "eId": {
+          "type": "STRING",
+          "name": "eId",
+          "description": "These attributes identify the element in an absolute manner. In elements using this attribute definition the eId attribute is optional. The wId is used to mark the identifier that the structure used to have in the original version, and is only needed when a renumbering occurred.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_idopt.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EventRef.eId"
+              ]
+            }
+          }
+        },
+        "date": {
+          "type": "DATE",
+          "name": "date",
+          "description": "The attribute date is used to give a normalized value for a date according to the XSD syntax YYYY-MM-DD or a normalized value for a dateTime according to the XSD syntax YYYY-MM-DDThh:mm:ss(zzzz).",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_date.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EventRef.date"
+              ]
+            }
+          }
+        },
+        "type": {
+          "type": "STRING",
+          "name": "type",
+          "description": "The type of the EventRef. One of `generation`, `amendment` and `repeal`.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_eventType.html",
+          "one_of": [
+            "generation",
+            "amendment",
+            "repeal"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "EventRef.type"
+              ]
+            }
+          }
+        },
+        "originatingExpression": {
+          "type": "BOOLEAN",
+          "name": "originatingExpression",
+          "description": "The attribute originating is used to identify whether the event is the one originating this expression.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_originating.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EventRef.originatingExpression"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Event": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Event_key"
+        },
+        "exists_Event_date": {
+          "type": "EXISTS",
+          "properties": [
+            "date"
+          ],
+          "name": "date_Event_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "EventRef",
+            "Lifecycle"
+          ],
+          "area": "Lifecycle and changes"
+        }
+      }
+    },
+    "Modification": {
+      "labels": {
+        "identifier": "Modification"
+      },
+      "description": "A change one document makes to another, e.g. the substitution of an article: recorded by the amending document as active, and by the amended one as passive.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Complex_Type_modificationType.html",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The document's IRI, followed by the modification's path.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-nc/v1.0/os/akn-nc-v1.0-os.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Modification.uri"
+              ]
+            }
+          }
+        },
+        "eId": {
+          "type": "STRING",
+          "name": "eId",
+          "description": "These attributes identify the element in an absolute manner. In elements using this attribute definition the eId attribute is required whenever the Akoma Ntoso naming Convention is used. The wId is used to mark the identifier that the structure used to have in the original version, and is only needed when a renumbering occurred.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_idreq.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Modification.eId"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "What it changes: the text, meaning, scope, force, efficacy or legal system.",
+          "one_of": [
+            "TextualMod",
+            "MeaningMod",
+            "ScopeMod",
+            "ForceMod",
+            "EfficacyMod",
+            "LegalSystemMod"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "TextualMod",
+                "MeaningMod",
+                "ScopeMod",
+                "ForceMod",
+                "EfficacyMod",
+                "LegalSystemMod"
+              ]
+            }
+          }
+        },
+        "type": {
+          "type": "STRING",
+          "name": "type",
+          "description": "The type of the TextualMod. One of `repeal`, `substitution`, `insertion`, `replacement`, `renumbering`, `split` and `join`.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_textualModType.html",
+          "one_of": [
+            "repeal",
+            "substitution",
+            "insertion",
+            "replacement",
+            "renumbering",
+            "split",
+            "join"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "TextualMod.type"
+              ]
+            }
+          }
+        },
+        "direction": {
+          "type": "STRING",
+          "name": "direction",
+          "description": "Active when the document makes the modification, passive when it undergoes it.",
+          "one_of": [
+            "active",
+            "passive"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ActiveModifications",
+                "PassiveModifications"
+              ]
+            }
+          }
+        },
+        "effectiveFrom": {
+          "type": "DATE",
+          "name": "effectiveFrom",
+          "description": "When the modification takes effect, from its period.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_interval.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "TimeInterval.start"
+              ]
+            }
+          }
+        },
+        "effectiveTo": {
+          "type": "DATE",
+          "name": "effectiveTo",
+          "description": "When the modification ceases to have effect, if it does.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_interval.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "TimeInterval.end"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Modification": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Modification_key"
+        },
+        "exists_Modification_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Modification_exists"
+        },
+        "exists_Modification_direction": {
+          "type": "EXISTS",
+          "properties": [
+            "direction"
+          ],
+          "name": "direction_Modification_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Modification",
+            "TextualMod",
+            "MeaningMod",
+            "ScopeMod",
+            "ForceMod",
+            "EfficacyMod",
+            "LegalSystemMod",
+            "ActiveModifications",
+            "PassiveModifications",
+            "Mod",
+            "TemporalGroup",
+            "TimeInterval"
+          ],
+          "area": "Lifecycle and changes"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Expression_REALIZES_Work": {
+      "type": "REALIZES",
+      "from": {
+        "node": "Expression",
+        "count": 1
+      },
+      "to": {
+        "node": "Work"
+      },
+      "description": "The work the expression is a version of.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_identification.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Identification_HAS_FRBR_LEVEL_FRBRLevel"
+          ]
+        }
+      }
+    },
+    "Work_AUTHORED_BY_Entity": {
+      "type": "AUTHORED_BY",
+      "from": {
+        "node": "Work"
+      },
+      "to": {
+        "node": "Entity"
+      },
+      "description": "A person or organisation responsible for the work.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRExpression.html",
+      "properties": {
+        "as": {
+          "type": "STRING",
+          "name": "as",
+          "description": "Their role, e.g. drafting legislature.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_role.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRAuthor.as"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "FRBRLevel_HAS_FRBR_AUTHOR_FRBRAuthor",
+            "FRBRAuthor_LINKS_TO_Agent"
+          ]
+        }
+      }
+    },
+    "Expression_AUTHORED_BY_Entity": {
+      "type": "AUTHORED_BY",
+      "from": {
+        "node": "Expression"
+      },
+      "to": {
+        "node": "Entity"
+      },
+      "description": "A person or organisation responsible for the expression or its manifestation.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_FRBRExpression.html",
+      "properties": {
+        "as": {
+          "type": "STRING",
+          "name": "as",
+          "description": "The role they had, e.g. publisher.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_role.html",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FRBRAuthor.as"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "FRBRLevel_HAS_FRBR_AUTHOR_FRBRAuthor",
+            "FRBRAuthor_LINKS_TO_Agent"
+          ]
+        }
+      }
+    },
+    "Expression_HAS_PART_Provision": {
+      "type": "HAS_PART",
+      "from": {
+        "node": "Expression"
+      },
+      "to": {
+        "node": "Provision"
+      },
+      "description": "A top-level provision of the document: a recital of its preamble, or a part of its body.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_act.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Act_HAS_BODY_Body",
+            "Body_HAS_HIERARCHY_Hierarchy",
+            "Act_HAS_PREAMBLE_Preamble",
+            "Preamble_HAS_RECITALS_Recitals",
+            "Recitals_HAS_RECITAL_Recital"
+          ]
+        }
+      }
+    },
+    "Provision_HAS_PART_Provision": {
+      "type": "HAS_PART",
+      "from": {
+        "node": "Provision"
+      },
+      "to": {
+        "node": "Provision",
+        "max_count": 1
+      },
+      "description": "A provision nested in the provision, e.g. an article of a chapter.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_alinea.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Hierarchy_HAS_HIERARCHY_Hierarchy"
+          ]
+        }
+      }
+    },
+    "Provision_MENTIONS_Entity": {
+      "type": "MENTIONS",
+      "from": {
+        "node": "Provision"
+      },
+      "to": {
+        "node": "Entity"
+      },
+      "description": "An entity the provision's text refers to, e.g. a person or a defined term.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_content.html",
+      "properties": {
+        "element": {
+          "type": "STRING",
+          "name": "element",
+          "description": "The inline element that marks the mention, e.g. person, term or def.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InlineElement"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Content_HAS_INLINE_ELEMENT_InlineElement",
+            "ContentElement_REFERS_TO_RefItem"
+          ]
+        }
+      }
+    },
+    "Provision_CITES_Expression": {
+      "type": "CITES",
+      "from": {
+        "node": "Provision"
+      },
+      "to": {
+        "node": "Expression"
+      },
+      "description": "Another document the provision's text refers to.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_link.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Ref.href"
+          ]
+        }
+      }
+    },
+    "Expression_CITES_Expression": {
+      "type": "CITES",
+      "from": {
+        "node": "Expression"
+      },
+      "to": {
+        "node": "Expression"
+      },
+      "description": "Another document the document refers to, as its references section records.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_references.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "References_HAS_DOC_REF_DocRef"
+          ]
+        }
+      }
+    },
+    "Expression_HAS_EVENT_Event": {
+      "type": "HAS_EVENT",
+      "from": {
+        "node": "Expression"
+      },
+      "to": {
+        "node": "Event"
+      },
+      "description": "An event in the document's lifecycle.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_meta.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Meta_HAS_LIFECYCLE_Lifecycle",
+            "Lifecycle_HAS_EVENT_REF_EventRef"
+          ]
+        }
+      }
+    },
+    "Event_REFERS_TO_Entity": {
+      "type": "REFERS_TO",
+      "from": {
+        "node": "Event"
+      },
+      "to": {
+        "node": "Entity"
+      },
+      "description": "The event, as an entity of the references section, e.g. the assent of the President.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_refers.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "EventRef_REFERS_TO_RefItem"
+          ]
+        }
+      }
+    },
+    "Expression_HAS_MODIFICATION_Modification": {
+      "type": "HAS_MODIFICATION",
+      "from": {
+        "node": "Expression"
+      },
+      "to": {
+        "node": "Modification"
+      },
+      "description": "A modification the document makes, or undergoes; its direction says which.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_analysis.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Analysis_HAS_ACTIVE_MODIFICATIONS_ActiveModifications",
+            "ActiveModifications_HAS_MODIFICATION_Modification",
+            "Analysis_HAS_PASSIVE_MODIFICATIONS_PassiveModifications",
+            "PassiveModifications_HAS_MODIFICATION_Modification"
+          ]
+        }
+      }
+    },
+    "Modification_SOURCE_Provision": {
+      "type": "SOURCE",
+      "from": {
+        "node": "Modification"
+      },
+      "to": {
+        "node": "Provision"
+      },
+      "description": "The provision that makes the modification.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_efficacyMod.html",
+      "properties": {
+        "pos": {
+          "type": "STRING",
+          "name": "pos",
+          "description": "The attribute pos is used to identify the specific position of the reference (e.g., in source or destination) with respect to the element being identified with the relative eId. One of `start`, `before`, `inside`, `after`, `end` and `unspecified`.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_pos.html",
+          "one_of": [
+            "start",
+            "before",
+            "inside",
+            "after",
+            "end",
+            "unspecified"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Source.pos"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Modification_HAS_SOURCE_Source",
+            "Source.href"
+          ]
+        }
+      }
+    },
+    "Modification_DESTINATION_Provision": {
+      "type": "DESTINATION",
+      "from": {
+        "node": "Modification"
+      },
+      "to": {
+        "node": "Provision"
+      },
+      "description": "The provision the modification changes.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Element_efficacyMod.html",
+      "properties": {
+        "pos": {
+          "type": "STRING",
+          "name": "pos",
+          "description": "The attribute pos is used to identify the specific position of the reference (e.g., in source or destination) with respect to the element being identified with the relative eId. One of `start`, `before`, `inside`, `after`, `end` and `unspecified`.",
+          "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_pos.html",
+          "one_of": [
+            "start",
+            "before",
+            "inside",
+            "after",
+            "end",
+            "unspecified"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Destination.pos"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Modification_HAS_DESTINATION_Destination",
+            "Destination.href"
+          ]
+        }
+      }
+    },
+    "Modification_REFERS_TO_Entity": {
+      "type": "REFERS_TO",
+      "from": {
+        "node": "Modification"
+      },
+      "to": {
+        "node": "Entity"
+      },
+      "description": "An entity the modification concerns, e.g. the concept it changes.",
+      "reference": "https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/os-part2-specs_xsd_Attribute_Group_refers.html",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Modification_REFERS_TO_RefItem"
+          ]
+        }
+      }
+    }
+  }
+}

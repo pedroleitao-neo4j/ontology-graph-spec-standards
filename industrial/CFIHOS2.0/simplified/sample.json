@@ -1,0 +1,108 @@
+{
+  "scenario": "The same handover as the full model's sample, in the simplified model: the condensate export pumps P-2001A/B and their motors at the fictional Kestrel Gas Processing Plant. The tags sit in process unit 20 and area A20, are classed as centrifugal pumps and electric motors, and are fulfilled by serialised equipment of Halvorsen Pumps' model parts, bought on Brightwater Engineering's purchase order with spare mechanical seals. An as-built vendor data sheet refers to the pump tags, the pump model and the order. The CFIHOS codes, plant codes and company names are illustrative.",
+  "nodes": {
+    "plant": {"node": "Plant", "properties": {"plantCode": "KGP", "name": "Kestrel Gas Processing Plant", "site": "Kestrel Gas Site"}},
+    "pu20": {"node": "PlantUnit", "properties": {"plantCode": "KGP", "kind": "ProcessUnit", "code": "20", "name": "Condensate stabilisation and export"}},
+    "a20": {"node": "PlantUnit", "properties": {"plantCode": "KGP", "kind": "Area", "code": "A20", "name": "Process module 20"}},
+
+    "co-op": {"node": "Company", "properties": {"name": "Kestrel Energy", "country": "NO", "isManufacturer": false, "isSupplier": false, "email": "handover@kestrel-energy.example"}},
+    "co-epc": {"node": "Company", "properties": {"name": "Brightwater Engineering", "country": "GB", "isManufacturer": false, "isSupplier": false, "email": "documents@brightwater.example"}},
+    "co-mfr": {"node": "Company", "properties": {"name": "Halvorsen Pumps", "country": "NO", "isManufacturer": true, "isSupplier": true, "email": "orders@halvorsen-pumps.example"}},
+
+    "cls-pump": {"node": "Class", "properties": {"name": "centrifugal pump", "definition": "A pump that moves fluid by the centrifugal force of a rotating impeller.", "isTagClass": true, "isEquipmentClass": true, "cfihosCode": "CFIHOS-30000311"}},
+    "cls-motor": {"node": "Class", "properties": {"name": "electric motor", "definition": "A machine that converts electrical energy into mechanical rotation.", "isTagClass": true, "isEquipmentClass": true, "cfihosCode": "CFIHOS-30000142"}},
+    "cls-seal": {"node": "Class", "properties": {"name": "mechanical seal", "definition": "A seal that prevents leakage along a rotating shaft through two lapped faces.", "isTagClass": false, "isEquipmentClass": true, "cfihosCode": "CFIHOS-30000287"}},
+    "prop-flow": {"node": "Property", "properties": {"name": "rated volume flow rate", "definition": "The volume flow rate at the rated operating point of the pump.", "dataType": "NUM", "dimension": "L3T-1", "cfihosCode": "CFIHOS-40000512"}},
+    "prop-power": {"node": "Property", "properties": {"name": "rated power", "definition": "The power output a driver is designed to deliver continuously.", "dataType": "NUM", "dimension": "L2MT-3", "cfihosCode": "CFIHOS-40000488"}},
+
+    "tag-P-2001A": {"node": "Tag", "properties": {"plantCode": "KGP", "tagName": "P-2001A", "description": "Condensate export pump A", "status": "ASB", "productionCritical": true, "safetyCritical": false}},
+    "tag-P-2001B": {"node": "Tag", "properties": {"plantCode": "KGP", "tagName": "P-2001B", "description": "Condensate export pump B", "status": "ASB", "productionCritical": true, "safetyCritical": false}},
+    "tag-PM-2001A": {"node": "Tag", "properties": {"plantCode": "KGP", "tagName": "PM-2001A", "description": "Condensate export pump A motor", "status": "ASB", "productionCritical": true, "safetyCritical": false}},
+    "tag-PM-2001B": {"node": "Tag", "properties": {"plantCode": "KGP", "tagName": "PM-2001B", "description": "Condensate export pump B motor", "status": "ASB", "productionCritical": true, "safetyCritical": false}},
+
+    "mp-pump": {"node": "ModelPart", "properties": {"manufacturerName": "Halvorsen Pumps", "name": "HPX 80-250", "description": "Horizontal end-suction centrifugal pump, API 610 OH2, 80 mm discharge, 250 mm impeller", "kind": "EQUIPMENT"}},
+    "mp-motor": {"node": "ModelPart", "properties": {"manufacturerName": "Halvorsen Pumps", "name": "HM 315L-2", "description": "Three-phase induction motor, 90 kW, 2-pole, Ex d", "kind": "EQUIPMENT"}},
+    "mp-seal": {"node": "ModelPart", "properties": {"manufacturerName": "Halvorsen Pumps", "name": "HS-55 cartridge", "description": "Single cartridge mechanical seal, 55 mm shaft, SiC/SiC faces", "kind": "SPARE PART"}},
+
+    "eq-EQ-100231": {"node": "Equipment", "properties": {"equipmentCode": "EQ-100231", "serialNumber": "HP-24-48213", "installationDate": "2025-11-20", "warrantyEndDate": "2027-11-20", "price": 184500.0, "currency": "EUR"}},
+    "eq-EQ-100232": {"node": "Equipment", "properties": {"equipmentCode": "EQ-100232", "serialNumber": "HP-24-48214", "installationDate": "2025-11-20", "warrantyEndDate": "2027-11-20", "price": 184500.0, "currency": "EUR"}},
+    "eq-EQ-100233": {"node": "Equipment", "properties": {"equipmentCode": "EQ-100233", "serialNumber": "HM-24-77105", "installationDate": "2025-11-20", "warrantyEndDate": "2027-11-20"}},
+    "eq-EQ-100234": {"node": "Equipment", "properties": {"equipmentCode": "EQ-100234", "serialNumber": "HM-24-77106", "installationDate": "2025-11-20", "warrantyEndDate": "2027-11-20"}},
+
+    "po": {"node": "PurchaseOrder", "properties": {"issuerName": "Brightwater Engineering", "number": "4500012345", "date": "2025-02-10", "description": "Condensate export pump packages", "project": "KGP-EXP"}},
+
+    "doc": {"node": "Document", "properties": {"documentNumber": "KGP-HAL-20-MDS-0001", "title": "Data sheet, condensate export pumps P-2001A/B", "documentType": "Data sheet", "discipline": "Mechanical"}},
+    "rev": {"node": "DocumentRevision", "properties": {"documentNumber": "KGP-HAL-20-MDS-0001", "revisionCode": "02", "date": "2025-12-11", "status": "ASB", "author": "Kari Nygaard", "approver": "Tom Ashworth", "fileName": "KGP-HAL-20-MDS-0001_02.pdf", "transmittalNumber": "BWE-KGP-TR-0917"}}
+  },
+  "relationships": [
+    ["pu20", "PART_OF", "plant"],
+    ["a20", "PART_OF", "plant"],
+
+    ["tag-P-2001A", "LOCATED_IN", "pu20"],
+    ["tag-P-2001A", "LOCATED_IN", "a20"],
+    ["tag-P-2001B", "LOCATED_IN", "pu20"],
+    ["tag-P-2001B", "LOCATED_IN", "a20"],
+    ["tag-PM-2001A", "LOCATED_IN", "pu20"],
+    ["tag-PM-2001A", "LOCATED_IN", "a20"],
+    ["tag-PM-2001B", "LOCATED_IN", "pu20"],
+    ["tag-PM-2001B", "LOCATED_IN", "a20"],
+    ["tag-PM-2001A", "PART_OF", "tag-P-2001A"],
+    ["tag-PM-2001B", "PART_OF", "tag-P-2001B"],
+    ["tag-PM-2001A", "CONNECTED_TO", "tag-P-2001A"],
+    ["tag-P-2001A", "CLASSIFIED_AS", "cls-pump"],
+    ["tag-P-2001B", "CLASSIFIED_AS", "cls-pump"],
+    ["tag-PM-2001A", "CLASSIFIED_AS", "cls-motor"],
+    ["tag-PM-2001B", "CLASSIFIED_AS", "cls-motor"],
+    ["tag-P-2001A", "DESIGNED_BY", "co-epc"],
+    ["tag-P-2001B", "DESIGNED_BY", "co-epc"],
+    ["tag-PM-2001A", "DESIGNED_BY", "co-epc"],
+    ["tag-PM-2001B", "DESIGNED_BY", "co-epc"],
+    ["tag-P-2001A", "HAS_VALUE", "prop-flow", {"value": "120", "unit": "cubic metre per hour"}],
+
+    ["cls-pump", "HAS_PROPERTY", "prop-flow", {"siUnit": "cubic metre per hour"}],
+    ["cls-motor", "HAS_PROPERTY", "prop-power", {"siUnit": "kilowatt"}],
+
+    ["mp-pump", "CLASSIFIED_AS", "cls-pump"],
+    ["mp-motor", "CLASSIFIED_AS", "cls-motor"],
+    ["mp-seal", "CLASSIFIED_AS", "cls-seal"],
+    ["mp-pump", "MADE_BY", "co-mfr"],
+    ["mp-motor", "MADE_BY", "co-mfr"],
+    ["mp-seal", "MADE_BY", "co-mfr"],
+    ["mp-motor", "HAS_VALUE", "prop-power", {"value": "90", "unit": "kilowatt"}],
+
+    ["tag-P-2001A", "FULFILLED_BY", "eq-EQ-100231"],
+    ["tag-P-2001B", "FULFILLED_BY", "eq-EQ-100232"],
+    ["tag-PM-2001A", "FULFILLED_BY", "eq-EQ-100233"],
+    ["tag-PM-2001B", "FULFILLED_BY", "eq-EQ-100234"],
+    ["eq-EQ-100231", "CLASSIFIED_AS", "cls-pump"],
+    ["eq-EQ-100232", "CLASSIFIED_AS", "cls-pump"],
+    ["eq-EQ-100233", "CLASSIFIED_AS", "cls-motor"],
+    ["eq-EQ-100234", "CLASSIFIED_AS", "cls-motor"],
+    ["eq-EQ-100231", "OF_MODEL", "mp-pump"],
+    ["eq-EQ-100232", "OF_MODEL", "mp-pump"],
+    ["eq-EQ-100233", "OF_MODEL", "mp-motor"],
+    ["eq-EQ-100234", "OF_MODEL", "mp-motor"],
+    ["eq-EQ-100231", "SOLD_BY", "co-mfr"],
+    ["eq-EQ-100232", "SOLD_BY", "co-mfr"],
+    ["eq-EQ-100233", "SOLD_BY", "co-mfr"],
+    ["eq-EQ-100234", "SOLD_BY", "co-mfr"],
+    ["eq-EQ-100231", "DELIVERED_UNDER", "po", {"itemNumber": 10}],
+    ["eq-EQ-100232", "DELIVERED_UNDER", "po", {"itemNumber": 10}],
+    ["eq-EQ-100233", "DELIVERED_UNDER", "po", {"itemNumber": 10}],
+    ["eq-EQ-100234", "DELIVERED_UNDER", "po", {"itemNumber": 10}],
+    ["eq-EQ-100231", "HAS_VALUE", "prop-flow", {"value": "121.5", "unit": "cubic metre per hour"}],
+
+    ["po", "ISSUED_BY", "co-epc"],
+    ["po", "ISSUED_TO", "co-mfr"],
+    ["po", "ORDERS", "mp-pump", {"itemNumber": 10, "description": "Pump package P-2001A/B, pump with motor on common baseplate", "quantity": 2.0, "unit": "each", "deliveryDate": "2025-10-06"}],
+    ["po", "ORDERS", "mp-seal", {"itemNumber": 20, "description": "Commissioning spare mechanical seals", "quantity": 2.0, "unit": "each"}],
+
+    ["doc", "HAS_REVISION", "rev"],
+    ["rev", "ORIGINATED_BY", "co-mfr"],
+    ["rev", "REFERS_TO", "plant"],
+    ["rev", "REFERS_TO", "tag-P-2001A"],
+    ["rev", "REFERS_TO", "tag-P-2001B"],
+    ["rev", "REFERS_TO", "mp-pump"],
+    ["rev", "REFERS_TO", "po"]
+  ]
+}

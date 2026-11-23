@@ -1,0 +1,1455 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "3.0.0",
+  "id": "cim-cgmes-3.0.0-simplified",
+  "name": "IEC CIM (CGMES 3.0), simplified",
+  "description": "A simplified view of the IEC Common Information Model as profiled by CGMES 3.0 (IEC 61970-600), as a property graph: the bus-branch view of a transmission grid that a power flow works on. Substations, in regions, hold VoltageLevels; Equipment — lines, transformers, generators, loads, switches and busbars, told apart by their kind — sits in a voltage level, a substation or a line, and connects through its Terminals to Buses. The power flow solution is on the buses (voltage and angle) and the terminals (active and reactive power), and Limits on equipment are monitored at a terminal. Connectivity nodes, transformer ends, tap changers, generating units, state variables and locations are folded into properties of the nodes they describe. Derived from the full CGMES 3.0 ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Region": {
+      "labels": {
+        "identifier": "Region"
+      },
+      "description": "A geographical region of the grid, e.g. the control area of a transmission system operator, or a part of one.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5399",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the region is a geographical region or a subregion of one.",
+          "one_of": [
+            "GeographicalRegion",
+            "SubGeographicalRegion"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "GeographicalRegion",
+                "SubGeographicalRegion"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Region": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Region_key"
+        },
+        "exists_Region_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Region_exists"
+        },
+        "exists_Region_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Region_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "GeographicalRegion",
+            "SubGeographicalRegion"
+          ],
+          "area": "Network"
+        }
+      }
+    },
+    "Substation": {
+      "labels": {
+        "identifier": "Substation"
+      },
+      "description": "A substation: a site where equipment is switched and transformed, holding voltage levels.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7556",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "shortName": {
+          "type": "STRING",
+          "name": "shortName",
+          "description": "The attribute is used for an exchange of a human readable short name with length of the string 12 characters maximum.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5693",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.shortName"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "The description is a free human readable text describing or naming the object. It may be non unique and may not correlate to a naming hierarchy.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5654",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.description"
+              ]
+            }
+          }
+        },
+        "address": {
+          "type": "STRING",
+          "name": "address",
+          "description": "The address of the substation.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_GeographicalLocation-AP-Voc-RDFS2020.rdf#L147",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Location.mainAddress"
+              ]
+            }
+          }
+        },
+        "latitude": {
+          "type": "FLOAT",
+          "name": "latitude",
+          "description": "The latitude of the substation, in WGS 84 degrees.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_GeographicalLocation-AP-Voc-RDFS2020.rdf#L522",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PositionPoint.yPosition"
+              ]
+            }
+          }
+        },
+        "longitude": {
+          "type": "FLOAT",
+          "name": "longitude",
+          "description": "The longitude of the substation, in WGS 84 degrees.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_GeographicalLocation-AP-Voc-RDFS2020.rdf#L513",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PositionPoint.xPosition"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Substation": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Substation_key"
+        },
+        "exists_Substation_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Substation_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Substation",
+            "Location",
+            "PositionPoint"
+          ],
+          "area": "Network"
+        }
+      }
+    },
+    "VoltageLevel": {
+      "labels": {
+        "identifier": "VoltageLevel"
+      },
+      "description": "A collection of equipment at one common system voltage forming a switchgear. The equipment typically consists of breakers, busbars, instrumentation, control, regulation and protection devices as well as assemblies of all these.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L8172",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "nominalVoltage": {
+          "type": "FLOAT",
+          "name": "nominalVoltage",
+          "description": "The nominal voltage of the level, in kV, from its base voltage.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1823",
+          "extensions": {
+            "custom": {
+              "source": [
+                "BaseVoltage.nominalVoltage"
+              ]
+            }
+          }
+        },
+        "lowVoltageLimit": {
+          "type": "FLOAT",
+          "name": "lowVoltageLimit",
+          "description": "The bus bar's low voltage limit. The limit applies to all equipment and nodes contained in a given VoltageLevel. It is not required that it is exchanged in pair with highVoltageLimit. It is preferable to use operational VoltageLimit, which prevails, if present. CIM type Voltage, in kV.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L8190",
+          "extensions": {
+            "custom": {
+              "source": [
+                "VoltageLevel.lowVoltageLimit"
+              ]
+            }
+          }
+        },
+        "highVoltageLimit": {
+          "type": "FLOAT",
+          "name": "highVoltageLimit",
+          "description": "The bus bar's high voltage limit. The limit applies to all equipment and nodes contained in a given VoltageLevel. It is not required that it is exchanged in pair with lowVoltageLimit. It is preferable to use operational VoltageLimit, which prevails, if present. CIM type Voltage, in kV.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L8180",
+          "extensions": {
+            "custom": {
+              "source": [
+                "VoltageLevel.highVoltageLimit"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_VoltageLevel": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_VoltageLevel_key"
+        },
+        "exists_VoltageLevel_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_VoltageLevel_exists"
+        },
+        "exists_VoltageLevel_nominalVoltage": {
+          "type": "EXISTS",
+          "properties": [
+            "nominalVoltage"
+          ],
+          "name": "nominalVoltage_VoltageLevel_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "VoltageLevel",
+            "BaseVoltage"
+          ],
+          "area": "Network"
+        }
+      }
+    },
+    "Line": {
+      "labels": {
+        "identifier": "Line"
+      },
+      "description": "A transmission line between substations, holding the line segments that make it up.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5720",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "eic": {
+          "type": "STRING",
+          "name": "eic",
+          "description": "The line's Energy Identification Code.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5663",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.energyIdentCodeEic"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Line": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Line_key"
+        },
+        "exists_Line_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Line_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Line"
+          ],
+          "area": "Network"
+        }
+      }
+    },
+    "Equipment": {
+      "labels": {
+        "identifier": "Equipment"
+      },
+      "description": "A piece of the grid's conducting equipment: a line segment, transformer, generator, load, switch, busbar or compensator, told apart by its kind. A generator carries its generating unit's data, and a transformer its windings' rating and its tap changer's position and target voltage.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L3675",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The CIM class of the equipment, e.g. ACLineSegment or SynchronousMachine.",
+          "one_of": [
+            "ACLineSegment",
+            "PowerTransformer",
+            "SynchronousMachine",
+            "AsynchronousMachine",
+            "ConformLoad",
+            "NonConformLoad",
+            "EnergyConsumer",
+            "Breaker",
+            "Disconnector",
+            "LoadBreakSwitch",
+            "BusbarSection",
+            "LinearShuntCompensator",
+            "NonlinearShuntCompensator",
+            "StaticVarCompensator",
+            "SeriesCompensator",
+            "ExternalNetworkInjection",
+            "EquivalentInjection",
+            "PowerElectronicsConnection"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ACLineSegment",
+                "PowerTransformer",
+                "SynchronousMachine",
+                "AsynchronousMachine",
+                "ConformLoad",
+                "NonConformLoad",
+                "EnergyConsumer",
+                "Breaker",
+                "Disconnector",
+                "LoadBreakSwitch",
+                "BusbarSection",
+                "LinearShuntCompensator",
+                "NonlinearShuntCompensator",
+                "StaticVarCompensator",
+                "SeriesCompensator",
+                "ExternalNetworkInjection",
+                "EquivalentInjection",
+                "PowerElectronicsConnection"
+              ]
+            }
+          }
+        },
+        "nominalVoltage": {
+          "type": "FLOAT",
+          "name": "nominalVoltage",
+          "description": "The nominal voltage of the equipment, in kV, from its base voltage; a transformer has one per terminal instead.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1823",
+          "extensions": {
+            "custom": {
+              "source": [
+                "BaseVoltage.nominalVoltage",
+                "ConductingEquipment_HAS_BASE_VOLTAGE_BaseVoltage"
+              ]
+            }
+          }
+        },
+        "inService": {
+          "type": "BOOLEAN",
+          "name": "inService",
+          "description": "Specifies the availability of the equipment. True means the equipment is available for topology processing, which determines if the equipment is energized or not. False means that the equipment is treated by network applications as if it is not in the model. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L1841",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Equipment.inService"
+              ]
+            }
+          }
+        },
+        "open": {
+          "type": "BOOLEAN",
+          "name": "open",
+          "description": "Whether a switch is open.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L2383",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Switch.open"
+              ]
+            }
+          }
+        },
+        "normalOpen": {
+          "type": "BOOLEAN",
+          "name": "normalOpen",
+          "description": "Whether a switch is normally open.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7600",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Switch.normalOpen"
+              ]
+            }
+          }
+        },
+        "ratedCurrent": {
+          "type": "FLOAT",
+          "name": "ratedCurrent",
+          "description": "The rated current of a switch, in A.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7609",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Switch.ratedCurrent"
+              ]
+            }
+          }
+        },
+        "length": {
+          "type": "FLOAT",
+          "name": "length",
+          "description": "The length of a line segment, in km.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L2393",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Conductor.length"
+              ]
+            }
+          }
+        },
+        "r": {
+          "type": "FLOAT",
+          "name": "r",
+          "description": "The positive sequence series resistance of a line segment, in ohms.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1570",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ACLineSegment.r"
+              ]
+            }
+          }
+        },
+        "x": {
+          "type": "FLOAT",
+          "name": "x",
+          "description": "The positive sequence series reactance of a line segment, in ohms.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1579",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ACLineSegment.x"
+              ]
+            }
+          }
+        },
+        "ratedS": {
+          "type": "FLOAT",
+          "name": "ratedS",
+          "description": "The rated apparent power of a machine or transformer, in MVA.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7188",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RotatingMachine.ratedS",
+                "PowerTransformerEnd.ratedS"
+              ]
+            }
+          }
+        },
+        "ratedU": {
+          "type": "FLOAT",
+          "name": "ratedU",
+          "description": "The rated voltage of a machine, in kV.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7198",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RotatingMachine.ratedU"
+              ]
+            }
+          }
+        },
+        "p": {
+          "type": "FLOAT",
+          "name": "p",
+          "description": "The active power set point of a machine or load, in MW, as a load sees it: negative for generation.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L2297",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RotatingMachine.p",
+                "EnergyConsumer.p"
+              ]
+            }
+          }
+        },
+        "q": {
+          "type": "FLOAT",
+          "name": "q",
+          "description": "The reactive power set point of a machine or load, in Mvar, as a load sees it.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L2307",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RotatingMachine.q",
+                "EnergyConsumer.q"
+              ]
+            }
+          }
+        },
+        "generationType": {
+          "type": "STRING",
+          "name": "generationType",
+          "description": "What a generator's generating unit runs on.",
+          "one_of": [
+            "thermal",
+            "hydro",
+            "nuclear",
+            "wind",
+            "solar",
+            "other"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "RotatingMachine_HAS_GENERATING_UNIT_GeneratingUnit",
+                "ThermalGeneratingUnit",
+                "HydroGeneratingUnit",
+                "NuclearGeneratingUnit",
+                "WindGeneratingUnit",
+                "SolarGeneratingUnit"
+              ]
+            }
+          }
+        },
+        "maxP": {
+          "type": "FLOAT",
+          "name": "maxP",
+          "description": "The most active power a generator's unit can produce, in MW.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L4209",
+          "extensions": {
+            "custom": {
+              "source": [
+                "GeneratingUnit.maxOperatingP"
+              ]
+            }
+          }
+        },
+        "minP": {
+          "type": "FLOAT",
+          "name": "minP",
+          "description": "The least active power a generator's unit can run at, in MW.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L4218",
+          "extensions": {
+            "custom": {
+              "source": [
+                "GeneratingUnit.minOperatingP"
+              ]
+            }
+          }
+        },
+        "tapStep": {
+          "type": "FLOAT",
+          "name": "tapStep",
+          "description": "The position of a transformer's tap changer.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L2474",
+          "extensions": {
+            "custom": {
+              "source": [
+                "TapChanger.step",
+                "TapChanger_HAS_TAP_CHANGER_CONTROL_TapChangerControl"
+              ]
+            }
+          }
+        },
+        "targetVoltage": {
+          "type": "FLOAT",
+          "name": "targetVoltage",
+          "description": "The voltage, in kV, a transformer's tap changer regulates to, at the terminal it regulates.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L2254",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RegulatingControl.targetValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Equipment": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Equipment_key"
+        },
+        "exists_Equipment_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Equipment_exists"
+        },
+        "exists_Equipment_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Equipment_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Equipment",
+            "ConductingEquipment",
+            "ACLineSegment",
+            "PowerTransformer",
+            "PowerTransformerEnd",
+            "SynchronousMachine",
+            "GeneratingUnit",
+            "EnergyConsumer",
+            "Switch",
+            "BusbarSection",
+            "TapChanger",
+            "TapChangerControl"
+          ],
+          "area": "Equipment"
+        }
+      }
+    },
+    "Terminal": {
+      "labels": {
+        "identifier": "Terminal"
+      },
+      "description": "A point where equipment connects to the network: a line segment or transformer has two, a load or generator one.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7908",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "sequenceNumber": {
+          "type": "INTEGER",
+          "name": "sequenceNumber",
+          "description": "The orientation of the terminal connections for a multiple terminal conducting equipment. The sequence numbering starts with 1 and additional terminals should follow in increasing order. The first terminal is the \"starting point\" for a two terminal branch. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1427",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ACDCTerminal.sequenceNumber"
+              ]
+            }
+          }
+        },
+        "connected": {
+          "type": "BOOLEAN",
+          "name": "connected",
+          "description": "The connected status is related to a bus-branch model and the topological node to terminal relation. True implies the terminal is connected to the related topological node and false implies it is not. In a bus-branch model, the connected status is used to tell if equipment is disconnected without having to change the connectivity described by the topological node to terminal relation. A valid case is that conducting equipment can be connected in one end and open in the other. In particular for an AC line segment, where the reactive line charging can be significant, this is a relevant case. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L1218",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ACDCTerminal.connected"
+              ]
+            }
+          }
+        },
+        "phases": {
+          "type": "STRING",
+          "name": "phases",
+          "description": "Represents the normal network phasing condition. If the attribute is missing, three phases (ABC) shall be assumed, except for terminals of grounding classes (specializations of EarthFaultCompensator, GroundDisconnector, and Ground) which will be assumed to be N. Therefore, phase code ABCN is explicitly declared when needed, e.g. for star point grounding equipment. The phase code on terminals connecting same ConnectivityNode or same TopologicalNode as well as for equipment between two terminals shall be consistent.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7916",
+          "one_of": [
+            "ABCN",
+            "ABC",
+            "ABN",
+            "ACN",
+            "BCN",
+            "AB",
+            "AC",
+            "BC",
+            "AN",
+            "BN",
+            "CN",
+            "A",
+            "B",
+            "C",
+            "N",
+            "s1N",
+            "s2N",
+            "s12N",
+            "s1",
+            "s2",
+            "s12",
+            "none",
+            "X",
+            "XY",
+            "XN",
+            "XYN"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Terminal.phases"
+              ]
+            }
+          }
+        },
+        "ratedU": {
+          "type": "FLOAT",
+          "name": "ratedU",
+          "description": "For a transformer's terminal, the rated voltage of the winding behind it, in kV.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L6798",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PowerTransformerEnd.ratedU",
+                "TransformerEnd_HAS_TERMINAL_Terminal"
+              ]
+            }
+          }
+        },
+        "p": {
+          "type": "FLOAT",
+          "name": "p",
+          "description": "The active power flowing into the equipment at the terminal, in MW, from the power flow.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_StateVariables-AP-Voc-RDFS2020.rdf#L1485",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SvPowerFlow.p"
+              ]
+            }
+          }
+        },
+        "q": {
+          "type": "FLOAT",
+          "name": "q",
+          "description": "The reactive power flowing into the equipment at the terminal, in Mvar, from the power flow.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_StateVariables-AP-Voc-RDFS2020.rdf#L1494",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SvPowerFlow.q"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Terminal": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Terminal_key"
+        },
+        "exists_Terminal_sequenceNumber": {
+          "type": "EXISTS",
+          "properties": [
+            "sequenceNumber"
+          ],
+          "name": "sequenceNumber_Terminal_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Terminal",
+            "ACDCTerminal",
+            "SvPowerFlow",
+            "TransformerEnd"
+          ],
+          "area": "Topology and results"
+        }
+      }
+    },
+    "Bus": {
+      "labels": {
+        "identifier": "Bus"
+      },
+      "description": "A bus: the electrical node that terminals joined by closed switches make up, as the topology processor computes it. The power flow solves its voltage.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Topology-AP-Voc-RDFS2020.rdf#L340",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "nominalVoltage": {
+          "type": "FLOAT",
+          "name": "nominalVoltage",
+          "description": "The nominal voltage of the bus, in kV.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1823",
+          "extensions": {
+            "custom": {
+              "source": [
+                "BaseVoltage.nominalVoltage"
+              ]
+            }
+          }
+        },
+        "v": {
+          "type": "FLOAT",
+          "name": "v",
+          "description": "The voltage at the bus, in kV, from the power flow.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_StateVariables-AP-Voc-RDFS2020.rdf#L1650",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SvVoltage.v"
+              ]
+            }
+          }
+        },
+        "angle": {
+          "type": "FLOAT",
+          "name": "angle",
+          "description": "The voltage angle at the bus, in degrees, from the power flow.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_StateVariables-AP-Voc-RDFS2020.rdf#L1641",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SvVoltage.angle"
+              ]
+            }
+          }
+        },
+        "island": {
+          "type": "STRING",
+          "name": "island",
+          "description": "The name of the electrically connected island the bus is in.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "TopologicalIsland",
+                "TopologicalIsland_HAS_TOPOLOGICAL_NODES_TopologicalNode"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Bus": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Bus_key"
+        },
+        "exists_Bus_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Bus_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "TopologicalNode",
+            "ConnectivityNode",
+            "SvVoltage",
+            "TopologicalIsland",
+            "BaseVoltage"
+          ],
+          "area": "Topology and results"
+        }
+      }
+    },
+    "Limit": {
+      "labels": {
+        "identifier": "Limit"
+      },
+      "description": "An operational limit on equipment, e.g. the current a line may carry permanently, or for 20 minutes.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L6103",
+      "properties": {
+        "mRID": {
+          "type": "STRING",
+          "name": "mRID",
+          "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended. For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5674",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.mRID"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name is any free human readable and possibly non unique text naming the object.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5684",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IdentifiedObject.name"
+              ]
+            }
+          }
+        },
+        "quantity": {
+          "type": "STRING",
+          "name": "quantity",
+          "description": "What the limit is on: current in A, active power in MW, apparent power in MVA, or voltage in kV.",
+          "one_of": [
+            "current",
+            "activePower",
+            "apparentPower",
+            "voltage"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CurrentLimit",
+                "ActivePowerLimit",
+                "ApparentPowerLimit",
+                "VoltageLimit"
+              ]
+            }
+          }
+        },
+        "value": {
+          "type": "FLOAT",
+          "name": "value",
+          "description": "Limit on current flow. The attribute shall be a positive value or zero. Multiplicity 1..1. CIM type CurrentFlow, in A.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_SteadyStateHypothesis-AP-Voc-RDFS2020.rdf#L1671",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CurrentLimit.value"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of limit, e.g. patl, permanently admissible, or tatl, temporarily admissible.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L6220",
+          "one_of": [
+            "patl",
+            "patlt",
+            "tatl",
+            "tc",
+            "tct",
+            "highVoltage",
+            "lowVoltage",
+            "operationalVoltageLimit",
+            "alarmVoltage",
+            "warningVoltage",
+            "stability"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "OperationalLimitType.kind"
+              ]
+            }
+          }
+        },
+        "acceptableDuration": {
+          "type": "FLOAT",
+          "name": "acceptableDuration",
+          "description": "How long the limit may be reached, in seconds, for a temporary limit.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L6168",
+          "extensions": {
+            "custom": {
+              "source": [
+                "OperationalLimitType.acceptableDuration"
+              ]
+            }
+          }
+        },
+        "direction": {
+          "type": "STRING",
+          "name": "direction",
+          "description": "The direction of the limit. Multiplicity 1..1.",
+          "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L6177",
+          "one_of": [
+            "high",
+            "low",
+            "absoluteValue"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "OperationalLimitType.direction"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Limit": {
+          "type": "KEY",
+          "properties": [
+            "mRID"
+          ],
+          "name": "mRID_Limit_key"
+        },
+        "exists_Limit_quantity": {
+          "type": "EXISTS",
+          "properties": [
+            "quantity"
+          ],
+          "name": "quantity_Limit_exists"
+        },
+        "exists_Limit_value": {
+          "type": "EXISTS",
+          "properties": [
+            "value"
+          ],
+          "name": "value_Limit_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "OperationalLimit",
+            "CurrentLimit",
+            "ActivePowerLimit",
+            "ApparentPowerLimit",
+            "VoltageLimit",
+            "OperationalLimitSet",
+            "OperationalLimitType"
+          ],
+          "area": "Topology and results"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Region_PART_OF_Region": {
+      "type": "PART_OF",
+      "from": {
+        "node": "Region"
+      },
+      "to": {
+        "node": "Region"
+      },
+      "description": "The region a subregion is part of.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5417",
+      "extensions": {
+        "custom": {
+          "source": [
+            "SubGeographicalRegion_HAS_REGION_GeographicalRegion"
+          ]
+        }
+      }
+    },
+    "Substation_IN_REGION_Region": {
+      "type": "IN_REGION",
+      "from": {
+        "node": "Substation",
+        "count": 1
+      },
+      "to": {
+        "node": "Region"
+      },
+      "description": "The region the substation is in.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7538",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Substation_HAS_REGION_SubGeographicalRegion"
+          ]
+        }
+      }
+    },
+    "Line_IN_REGION_Region": {
+      "type": "IN_REGION",
+      "from": {
+        "node": "Line",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Region"
+      },
+      "description": "The region the line is in.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L5738",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Line_HAS_REGION_SubGeographicalRegion"
+          ]
+        }
+      }
+    },
+    "VoltageLevel_IN_SUBSTATION_Substation": {
+      "type": "IN_SUBSTATION",
+      "from": {
+        "node": "VoltageLevel",
+        "count": 1
+      },
+      "to": {
+        "node": "Substation"
+      },
+      "description": "The substation the voltage level is in.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7574",
+      "extensions": {
+        "custom": {
+          "source": [
+            "VoltageLevel_HAS_SUBSTATION_Substation"
+          ]
+        }
+      }
+    },
+    "Equipment_LOCATED_IN_VoltageLevel": {
+      "type": "LOCATED_IN",
+      "from": {
+        "node": "Equipment"
+      },
+      "to": {
+        "node": "VoltageLevel"
+      },
+      "description": "The voltage level the equipment is in, e.g. a breaker, busbar, generator or load.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L3711",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Equipment_HAS_EQUIPMENT_CONTAINER_EquipmentContainer"
+          ]
+        }
+      }
+    },
+    "Equipment_LOCATED_IN_Substation": {
+      "type": "LOCATED_IN",
+      "from": {
+        "node": "Equipment"
+      },
+      "to": {
+        "node": "Substation"
+      },
+      "description": "The substation the equipment is in, e.g. a transformer between its voltage levels.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L3711",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Equipment_HAS_EQUIPMENT_CONTAINER_EquipmentContainer"
+          ]
+        }
+      }
+    },
+    "Equipment_LOCATED_IN_Line": {
+      "type": "LOCATED_IN",
+      "from": {
+        "node": "Equipment"
+      },
+      "to": {
+        "node": "Line"
+      },
+      "description": "The line a line segment is part of.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L3711",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Equipment_HAS_EQUIPMENT_CONTAINER_EquipmentContainer"
+          ]
+        }
+      }
+    },
+    "Terminal_OF_EQUIPMENT_Equipment": {
+      "type": "OF_EQUIPMENT",
+      "from": {
+        "node": "Terminal",
+        "count": 1
+      },
+      "to": {
+        "node": "Equipment"
+      },
+      "description": "The equipment the terminal belongs to.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L2366",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Terminal_HAS_CONDUCTING_EQUIPMENT_ConductingEquipment"
+          ]
+        }
+      }
+    },
+    "Terminal_CONNECTED_TO_Bus": {
+      "type": "CONNECTED_TO",
+      "from": {
+        "node": "Terminal",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Bus"
+      },
+      "description": "The bus the terminal connects to.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Topology-AP-Voc-RDFS2020.rdf#L330",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Terminal_HAS_TOPOLOGICAL_NODE_TopologicalNode",
+            "Terminal_HAS_CONNECTIVITY_NODE_ConnectivityNode",
+            "ConnectivityNode_HAS_TOPOLOGICAL_NODE_TopologicalNode"
+          ]
+        }
+      }
+    },
+    "Bus_IN_VOLTAGE_LEVEL_VoltageLevel": {
+      "type": "IN_VOLTAGE_LEVEL",
+      "from": {
+        "node": "Bus",
+        "count": 1
+      },
+      "to": {
+        "node": "VoltageLevel"
+      },
+      "description": "The voltage level the bus is in.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Topology-AP-Voc-RDFS2020.rdf#L129",
+      "extensions": {
+        "custom": {
+          "source": [
+            "TopologicalNode_HAS_CONNECTIVITY_NODE_CONTAINER_ConnectivityNodeContainer"
+          ]
+        }
+      }
+    },
+    "Limit_LIMITS_Equipment": {
+      "type": "LIMITS",
+      "from": {
+        "node": "Limit",
+        "count": 1
+      },
+      "to": {
+        "node": "Equipment"
+      },
+      "description": "The equipment the limit applies to.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L6122",
+      "extensions": {
+        "custom": {
+          "source": [
+            "OperationalLimit_HAS_OPERATIONAL_LIMIT_SET_OperationalLimitSet",
+            "OperationalLimitSet_HAS_EQUIPMENT_Equipment"
+          ]
+        }
+      }
+    },
+    "Limit_MONITORED_AT_Terminal": {
+      "type": "MONITORED_AT",
+      "from": {
+        "node": "Limit",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Terminal"
+      },
+      "description": "The terminal where the limit is checked, e.g. one end of a line.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L1436",
+      "extensions": {
+        "custom": {
+          "source": [
+            "OperationalLimitSet_HAS_TERMINAL_ACDCTerminal"
+          ]
+        }
+      }
+    },
+    "Equipment_REGULATES_AT_Terminal": {
+      "type": "REGULATES_AT",
+      "from": {
+        "node": "Equipment"
+      },
+      "to": {
+        "node": "Terminal"
+      },
+      "description": "The terminal whose voltage the equipment regulates, e.g. by a transformer's tap changer.",
+      "reference": "https://github.com/entsoe/application-profiles-library/blob/8eff738bda72dc3a97fc24bf021dc78773814111/CGMES/RDFS/61970-600-2_Equipment-AP-Voc-RDFS2020.rdf#L7065",
+      "extensions": {
+        "custom": {
+          "source": [
+            "RegulatingControl_HAS_TERMINAL_Terminal"
+          ]
+        }
+      }
+    }
+  }
+}

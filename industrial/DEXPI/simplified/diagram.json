@@ -1,0 +1,14 @@
+{
+  "source": "the full DEXPI 2.0.1 ontology, simplified",
+  "link": "the DEXPI class it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Plant", "values": ["Plant"]},
+      {"name": "Equipment and piping", "values": ["Equipment and piping"]},
+      {"name": "Instrumentation", "values": ["Instrumentation"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

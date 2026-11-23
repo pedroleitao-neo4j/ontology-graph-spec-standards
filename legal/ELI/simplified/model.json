@@ -1,0 +1,805 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "1.4",
+  "id": "eli-1.4-simplified",
+  "name": "ELI 1.4, simplified",
+  "description": "A simplified view of ELI 1.4, the European Legislation Identifier, as a property graph. A LegalResource is an act, or a part of one such as an article; an Expression is its text in one language at one point in time; and a Format is a file or printed edition of that text, e.g. a PDF in the Official Journal. Acts amend, repeal, correct, consolidate, transpose, implement and cite each other, are passed by agents, and apply in jurisdictions. The concepts of ELI's authority tables — resource types, languages, formats, legal values, in-force statuses and versions — are values on the nodes rather than nodes. Derived from the full ELI 1.4 ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "LegalResource": {
+      "labels": {
+        "identifier": "LegalResource"
+      },
+      "description": "An act of legislation, e.g. Regulation (EU) 2016/679, or a part of one, e.g. its Article 17: the work itself, independent of its language and its files. A version of an act at a point in time, e.g. a consolidated text, is a legal resource of its own.",
+      "reference": "http://data.europa.eu/eli/ontology#LegalResource",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The ELI URI of the act.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.uri"
+              ]
+            }
+          }
+        },
+        "type_document": {
+          "type": "STRING",
+          "name": "type_document",
+          "description": "The type of act, by its label in the EU resource type table, e.g. Regulation, Directive or Corrigendum.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource_TYPE_DOCUMENT_ResourceType",
+                "ResourceType"
+              ]
+            }
+          }
+        },
+        "type_subdivision": {
+          "type": "STRING",
+          "name": "type_subdivision",
+          "description": "For a part of an act, the kind of part, e.g. Article, Chapter or Annex.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "WorkSubdivision_TYPE_SUBDIVISION_SubdivisionType",
+                "SubdivisionType"
+              ]
+            }
+          }
+        },
+        "number": {
+          "type": "STRING",
+          "name": "number",
+          "description": "An identifier or other disambiguating feature for a legal resource or legal expression. This can be the number of a legislation, the number of an article, or the issue number of an official journal.",
+          "reference": "http://data.europa.eu/eli/ontology#number",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.number"
+              ]
+            }
+          }
+        },
+        "id_local": {
+          "type": "STRING",
+          "name": "id_local",
+          "description": "The identifier of the act in a local system, e.g. its CELEX number.",
+          "reference": "http://data.europa.eu/eli/ontology#id_local",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.id_local"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "An account of the resource (definition from Dubin Core), e.g a summary.",
+          "reference": "http://data.europa.eu/eli/ontology#description",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.description"
+              ]
+            }
+          }
+        },
+        "date_document": {
+          "type": "DATE",
+          "name": "date_document",
+          "description": "Date of adoption or signature (of the form yyyy-mm-dd).",
+          "reference": "http://data.europa.eu/eli/ontology#date_document",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Work.date_document"
+              ]
+            }
+          }
+        },
+        "date_publication": {
+          "type": "DATE",
+          "name": "date_publication",
+          "description": "Date of publication of the official version of the legislation, in hard copy or online, depending on what the official publication is, and when it was published. Publication dates at the level of legal expressions can be separately asserted, using standard Dublin Core properties.",
+          "reference": "http://data.europa.eu/eli/ontology#date_publication",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.date_publication"
+              ]
+            }
+          }
+        },
+        "first_date_entry_in_force": {
+          "type": "DATE",
+          "name": "first_date_entry_in_force",
+          "description": "The first date any part of the legal resource or legal expression came into force (can be seen as the start date of a dc:valid range for this resource). See also eli:date_no_longer_in_force.",
+          "reference": "http://data.europa.eu/eli/ontology#first_date_entry_in_force",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.first_date_entry_in_force"
+              ]
+            }
+          }
+        },
+        "date_applicability": {
+          "type": "DATE",
+          "name": "date_applicability",
+          "description": "The date at which the legislation becomes applicable. This is distinct from the date of entry into force : a text may come in force today, and state it will become applicable in 3 months. The group notes that applicability dates can lead to complex situations, e.g. a text with different applicability dates for different jurisdictions; specific extensions to the model should be used for such situations.",
+          "reference": "http://data.europa.eu/eli/ontology#date_applicability",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.date_applicability"
+              ]
+            }
+          }
+        },
+        "date_no_longer_in_force": {
+          "type": "DATE",
+          "name": "date_no_longer_in_force",
+          "description": "The last date any part of the legislation is in force, if the date is known (can be seen as the end date of a dc:valid range for this resource). See also eli:first_date_entry_in_force.",
+          "reference": "http://data.europa.eu/eli/ontology#date_no_longer_in_force",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.date_no_longer_in_force"
+              ]
+            }
+          }
+        },
+        "in_force": {
+          "type": "STRING",
+          "name": "in_force",
+          "description": "Whether the act is in force, by its value in ELI's in-force table.",
+          "one_of": [
+            "inForce",
+            "notInForce",
+            "partiallyInForce"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource_IN_FORCE_InForce",
+                "InForce"
+              ]
+            }
+          }
+        },
+        "version": {
+          "type": "STRING",
+          "name": "version",
+          "description": "Which version of the act this is, e.g. the Official Journal version or a consolidated one.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource_VERSION_Version",
+                "Version"
+              ]
+            }
+          }
+        },
+        "version_date": {
+          "type": "DATE",
+          "name": "version_date",
+          "description": "The point-in-time at which the provided description of the legislation is valid.",
+          "reference": "http://data.europa.eu/eli/ontology#version_date",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalResource.version_date"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_LegalResource": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_LegalResource_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource",
+            "LegalResourceSubdivision",
+            "Work",
+            "WorkSubdivision"
+          ],
+          "area": "Acts"
+        }
+      }
+    },
+    "Expression": {
+      "labels": {
+        "identifier": "Expression"
+      },
+      "description": "The text of an act in one language, e.g. the English text of the GDPR.",
+      "reference": "http://data.europa.eu/eli/ontology#LegalExpression",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The ELI URI of the expression.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalExpression.uri"
+              ]
+            }
+          }
+        },
+        "language": {
+          "type": "STRING",
+          "name": "language",
+          "description": "The language of the text, by its label in the EU language table, e.g. English.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Expression_LANGUAGE_Language",
+                "Language"
+              ]
+            }
+          }
+        },
+        "title": {
+          "type": "STRING",
+          "name": "title",
+          "description": "The title, or name, of an expression. Note that, if needed, a title can also be stated on a legal resource using the Dublin Core \"title\" property. See also eli:title_alternative, eli:title_short.",
+          "reference": "http://data.europa.eu/eli/ontology#title",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Expression.title"
+              ]
+            }
+          }
+        },
+        "title_short": {
+          "type": "STRING",
+          "name": "title_short",
+          "description": "Established short title of the expression (if any).",
+          "reference": "http://data.europa.eu/eli/ontology#title_short",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Expression.title_short"
+              ]
+            }
+          }
+        },
+        "version_date": {
+          "type": "DATE",
+          "name": "version_date",
+          "description": "The point-in-time at which the provided description of the legislation is valid.",
+          "reference": "http://data.europa.eu/eli/ontology#version_date",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalExpression.version_date"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Expression": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Expression_key"
+        },
+        "exists_Expression_language": {
+          "type": "EXISTS",
+          "properties": [
+            "language"
+          ],
+          "name": "language_Expression_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalExpression",
+            "Expression"
+          ],
+          "area": "Texts and files"
+        }
+      }
+    },
+    "Format": {
+      "labels": {
+        "identifier": "Format"
+      },
+      "description": "A file or printed edition of an expression, e.g. the PDF published in the Official Journal.",
+      "reference": "http://data.europa.eu/eli/ontology#Format",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the file.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Format.uri"
+              ]
+            }
+          }
+        },
+        "format": {
+          "type": "STRING",
+          "name": "format",
+          "description": "The file format, e.g. PDF, HTML or XHTML.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Format_FORMAT_FormatType",
+                "FormatType"
+              ]
+            }
+          }
+        },
+        "legal_value": {
+          "type": "STRING",
+          "name": "legal_value",
+          "description": "The legal value of the file, by its value in ELI's legal value table: whether it is the authoritative, definitive or official text, or an unofficial one.",
+          "one_of": [
+            "authoritative",
+            "definitive",
+            "official",
+            "unofficial"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Format_LEGAL_VALUE_LegalValue",
+                "LegalValue"
+              ]
+            }
+          }
+        },
+        "published_in": {
+          "type": "STRING",
+          "name": "published_in",
+          "description": "Reference to the Official Journal or other publication manifestation in which this format is published. This property should be used when the value cannot be identified by a suitable URI; if a URI is available, the property \"published_in_format\" should be used. See also eli:published_in_format.",
+          "reference": "http://data.europa.eu/eli/ontology#published_in",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Format.published_in"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Format": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Format_key"
+        },
+        "exists_Format_format": {
+          "type": "EXISTS",
+          "properties": [
+            "format"
+          ],
+          "name": "format_Format_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Format",
+            "Manifestation"
+          ],
+          "area": "Texts and files"
+        }
+      }
+    },
+    "Agent": {
+      "labels": {
+        "identifier": "Agent"
+      },
+      "description": "An organisation or person that passes or publishes legislation, e.g. a parliament.",
+      "reference": "http://data.europa.eu/eli/ontology#Agent",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the agent.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Agent.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the agent is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the agent is an organisation or a person.",
+          "one_of": [
+            "Organization",
+            "Person"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Organization",
+                "Person"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Agent": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Agent_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Agent",
+            "Organization",
+            "Person"
+          ],
+          "area": "Agents and places"
+        }
+      }
+    },
+    "Jurisdiction": {
+      "labels": {
+        "identifier": "Jurisdiction"
+      },
+      "description": "A country or other administrative area that legislation applies in or is relevant to.",
+      "reference": "http://data.europa.eu/eli/ontology#AdministrativeArea",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the area.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AdministrativeArea.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the area is called, e.g. Ireland.",
+          "extensions": {
+            "custom": {}
+          }
+        }
+      },
+      "constraints": {
+        "key_Jurisdiction": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Jurisdiction_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "AdministrativeArea"
+          ],
+          "area": "Agents and places"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Expression_REALIZES_LegalResource": {
+      "type": "REALIZES",
+      "from": {
+        "node": "Expression",
+        "count": 1
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "The act whose text this is.",
+      "reference": "http://data.europa.eu/eli/ontology#realizes",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Expression_REALIZES_Work"
+          ]
+        }
+      }
+    },
+    "Format_EMBODIES_Expression": {
+      "type": "EMBODIES",
+      "from": {
+        "node": "Format",
+        "count": 1
+      },
+      "to": {
+        "node": "Expression"
+      },
+      "description": "The text this file holds.",
+      "reference": "http://data.europa.eu/eli/ontology#embodies",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Manifestation_EMBODIES_Expression"
+          ]
+        }
+      }
+    },
+    "Expression_IS_TRANSLATION_OF_Expression": {
+      "type": "IS_TRANSLATION_OF",
+      "from": {
+        "node": "Expression"
+      },
+      "to": {
+        "node": "Expression"
+      },
+      "description": "Indicates that this expression has been translated from another original expression; this can be used to distinguish original from derived expressions. Note that asserting this link does not have any implication on the legal value of the original and translated expressions : depending on the context, a translation can be as legally binding as the original version, or can be published for informative purposes only (e.g. a country translating some legal acts in English). The expressions linked with this property can be realisations of the same LegalResource, or different LegalResources. Multilingual legislations that do not need to distinguish between original and derived expressions of the same LegalResource (e.g. european legislation) will not use this property. The inverse ELI property is 'has_translation'.",
+      "reference": "http://data.europa.eu/eli/ontology#is_translation_of",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalExpression_IS_TRANSLATION_OF_LegalExpression"
+          ]
+        }
+      }
+    },
+    "LegalResource_IS_PART_OF_LegalResource": {
+      "type": "IS_PART_OF",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "The act this is a part of, e.g. the regulation an article belongs to.",
+      "reference": "http://data.europa.eu/eli/ontology#is_part_of",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Work_IS_PART_OF_Work"
+          ]
+        }
+      }
+    },
+    "LegalResource_PASSED_BY_Agent": {
+      "type": "PASSED_BY",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "Agent"
+      },
+      "description": "The body that adopted the act, e.g. a parliament or council.",
+      "reference": "http://data.europa.eu/eli/ontology#passed_by",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_PASSED_BY_Agent"
+          ]
+        }
+      }
+    },
+    "Format_PUBLISHED_BY_Agent": {
+      "type": "PUBLISHED_BY",
+      "from": {
+        "node": "Format"
+      },
+      "to": {
+        "node": "Agent"
+      },
+      "description": "The agent that publishes the file, e.g. the Publications Office.",
+      "reference": "http://data.europa.eu/eli/ontology#publisher_agent",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Format_PUBLISHER_AGENT_Agent",
+            "Format.publisher"
+          ]
+        }
+      }
+    },
+    "LegalResource_AMENDS_LegalResource": {
+      "type": "AMENDS",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "An act this one changes the text of.",
+      "reference": "http://data.europa.eu/eli/ontology#amends",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Work_AMENDS_Work"
+          ]
+        }
+      }
+    },
+    "LegalResource_REPEALS_LegalResource": {
+      "type": "REPEALS",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "An act this one ends the force of.",
+      "reference": "http://data.europa.eu/eli/ontology#repeals",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_REPEALS_LegalResource"
+          ]
+        }
+      }
+    },
+    "LegalResource_CORRECTS_LegalResource": {
+      "type": "CORRECTS",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "An act whose errors this one corrects, as a corrigendum does.",
+      "reference": "http://data.europa.eu/eli/ontology#corrects",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Work_CORRECTS_Work",
+            "Expression_CORRECTS_Expression"
+          ]
+        }
+      }
+    },
+    "LegalResource_CONSOLIDATES_LegalResource": {
+      "type": "CONSOLIDATES",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "An act, or an act amending it, whose text this consolidated version brings together.",
+      "reference": "http://data.europa.eu/eli/ontology#consolidates",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_CONSOLIDATES_LegalResource"
+          ]
+        }
+      }
+    },
+    "LegalResource_TRANSPOSES_LegalResource": {
+      "type": "TRANSPOSES",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "A directive this national act transposes into national law.",
+      "reference": "http://data.europa.eu/eli/ontology#transposes",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_TRANSPOSES_LegalResource"
+          ]
+        }
+      }
+    },
+    "LegalResource_IMPLEMENTS_LegalResource": {
+      "type": "IMPLEMENTS",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "An act, e.g. an EU regulation, whose implementation this national act ensures.",
+      "reference": "http://data.europa.eu/eli/ontology#ensures_implementation_of",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_ENSURES_IMPLEMENTATION_OF_LegalResource"
+          ]
+        }
+      }
+    },
+    "LegalResource_CITES_LegalResource": {
+      "type": "CITES",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "LegalResource"
+      },
+      "description": "An act this one cites in its text.",
+      "reference": "http://data.europa.eu/eli/ontology#cites",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource.cites"
+          ]
+        }
+      }
+    },
+    "LegalResource_JURISDICTION_Jurisdiction": {
+      "type": "JURISDICTION",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "Jurisdiction"
+      },
+      "description": "The area whose legal system the act belongs to.",
+      "reference": "http://data.europa.eu/eli/ontology#jurisdiction",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_JURISDICTION_AdministrativeArea"
+          ]
+        }
+      }
+    },
+    "LegalResource_RELEVANT_FOR_Jurisdiction": {
+      "type": "RELEVANT_FOR",
+      "from": {
+        "node": "LegalResource"
+      },
+      "to": {
+        "node": "Jurisdiction"
+      },
+      "description": "An area the act applies to or is relevant for.",
+      "reference": "http://data.europa.eu/eli/ontology#relevant_for",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalResource_RELEVANT_FOR_AdministrativeArea"
+          ]
+        }
+      }
+    }
+  }
+}

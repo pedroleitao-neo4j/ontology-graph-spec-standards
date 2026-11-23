@@ -1,0 +1,969 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "20.1",
+  "id": "mitre-attack-simplified",
+  "name": "MITRE ATT&CK 20.1, simplified",
+  "description": "A simplified view of MITRE ATT&CK 20.1 as a property graph. Techniques, and the sub-techniques under them, achieve tactics, the adversary's objectives. Groups and their campaigns use techniques and software, and software uses techniques too. Mitigations and detections answer techniques, and ICS techniques target assets. Malware and tools are one Software node with a kind; a detection strategy holds the platforms and data components of its analytics as values. Every node is keyed by its ATT&CK ID, e.g. T1566.001. Derived from the full ATT&CK ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Tactic": {
+      "labels": {
+        "identifier": "Tactic"
+      },
+      "description": "A tactic: the adversary's objective, the 'why' of a technique, e.g. Initial Access.",
+      "reference": "https://attack.mitre.org/tactics/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^TA\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^TA\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Tactic.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "shortname": {
+          "type": "STRING",
+          "name": "shortname",
+          "description": "The tactic's short name, e.g. `privilege-escalation`, as used in a technique's kill chain phases.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Tactic.shortname"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Tactic": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Tactic_key"
+        },
+        "exists_Tactic_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Tactic_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Tactic"
+          ],
+          "area": "Behaviour"
+        }
+      }
+    },
+    "Technique": {
+      "labels": {
+        "identifier": "Technique"
+      },
+      "description": "A technique or sub-technique: how an adversary achieves a tactic, e.g. Phishing, or Spearphishing Attachment under it.",
+      "reference": "https://attack.mitre.org/techniques/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^T\\d{4}(\\.\\d{3})?$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^T\\d{4}(\\.\\d{3})?$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Technique.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "isSubtechnique": {
+          "type": "BOOLEAN",
+          "name": "isSubtechnique",
+          "description": "Whether the technique is a sub-technique of another.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Technique.isSubtechnique"
+              ]
+            }
+          }
+        },
+        "platforms": {
+          "type": "LIST<STRING>",
+          "name": "platforms",
+          "description": "The platforms the technique applies to, e.g. Windows, Linux or macOS.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Technique.platforms"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Technique": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Technique_key"
+        },
+        "exists_Technique_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Technique_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Technique"
+          ],
+          "area": "Behaviour"
+        }
+      }
+    },
+    "Asset": {
+      "labels": {
+        "identifier": "Asset"
+      },
+      "description": "A device or system an ICS technique targets, e.g. a Programmable Logic Controller.",
+      "reference": "https://attack.mitre.org/assets/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^A\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^A\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "sectors": {
+          "type": "LIST<STRING>",
+          "name": "sectors",
+          "description": "The sectors the asset belongs to, e.g. General or Energy.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.sectors"
+              ]
+            }
+          }
+        },
+        "platforms": {
+          "type": "LIST<STRING>",
+          "name": "platforms",
+          "description": "The platforms the asset runs.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.platforms"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Asset": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Asset_key"
+        },
+        "exists_Asset_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Asset_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Asset"
+          ],
+          "area": "Behaviour"
+        }
+      }
+    },
+    "Group": {
+      "labels": {
+        "identifier": "Group"
+      },
+      "description": "A threat group: a set of related intrusion activity tracked under one name, e.g. APT29.",
+      "reference": "https://attack.mitre.org/groups/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^G\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^G\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Group.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "aliases": {
+          "type": "LIST<STRING>",
+          "name": "aliases",
+          "description": "The other names the group is known by.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Group.aliases"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Group": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Group_key"
+        },
+        "exists_Group_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Group_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Group"
+          ],
+          "area": "Adversary"
+        }
+      }
+    },
+    "Campaign": {
+      "labels": {
+        "identifier": "Campaign"
+      },
+      "description": "A campaign: intrusion activity over a period of time, with common targets and objectives.",
+      "reference": "https://attack.mitre.org/campaigns/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^C\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^C\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "firstSeen": {
+          "type": "ZONED DATETIME",
+          "name": "firstSeen",
+          "description": "When the campaign was first seen.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.firstSeen"
+              ]
+            }
+          }
+        },
+        "lastSeen": {
+          "type": "ZONED DATETIME",
+          "name": "lastSeen",
+          "description": "When the campaign was last seen.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.lastSeen"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Campaign": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Campaign_key"
+        },
+        "exists_Campaign_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Campaign_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign"
+          ],
+          "area": "Adversary"
+        }
+      }
+    },
+    "Software": {
+      "labels": {
+        "identifier": "Software"
+      },
+      "description": "Software adversaries use: malware, written for malicious ends, or a tool, commercial, open-source or built into the operating system, e.g. Mimikatz.",
+      "reference": "https://attack.mitre.org/software/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^S\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^S\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the software is malware or a tool.",
+          "one_of": [
+            "malware",
+            "tool"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware",
+                "Tool"
+              ]
+            }
+          }
+        },
+        "aliases": {
+          "type": "LIST<STRING>",
+          "name": "aliases",
+          "description": "The other names the malware is known by.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.aliases"
+              ]
+            }
+          }
+        },
+        "platforms": {
+          "type": "LIST<STRING>",
+          "name": "platforms",
+          "description": "The platforms the malware runs on.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.platforms"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Software": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Software_key"
+        },
+        "exists_Software_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Software_exists"
+        },
+        "exists_Software_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Software_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware",
+            "Tool"
+          ],
+          "area": "Adversary"
+        }
+      }
+    },
+    "Mitigation": {
+      "labels": {
+        "identifier": "Mitigation"
+      },
+      "description": "A mitigation: a security concept or class of technology that prevents techniques succeeding.",
+      "reference": "https://attack.mitre.org/mitigations/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^M\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^M\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Mitigation.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Mitigation": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Mitigation_key"
+        },
+        "exists_Mitigation_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Mitigation_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Mitigation"
+          ],
+          "area": "Defence"
+        }
+      }
+    },
+    "Detection": {
+      "labels": {
+        "identifier": "Detection"
+      },
+      "description": "A detection strategy: how to detect a technique, with the platforms its analytics run on and the data components, the kinds of log or telemetry, they read.",
+      "reference": "https://attack.mitre.org/detectionstrategies/",
+      "properties": {
+        "attackId": {
+          "type": "STRING",
+          "name": "attackId",
+          "description": "The ATT&CK identifier of the object, matching `^DET\\d{4}$`, e.g. `T1055.011`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "pattern": "^DET\\d{4}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "DetectionStrategy.attackId"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The ATT&CK name of the object, e.g. `Spearphishing Attachment`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.name"
+              ]
+            }
+          }
+        },
+        "platforms": {
+          "type": "LIST<STRING>",
+          "name": "platforms",
+          "description": "The platforms the strategy's analytics run on, e.g. Windows.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Analytic.platforms",
+                "DetectionStrategy_ANALYTIC_REF_Analytic"
+              ]
+            }
+          }
+        },
+        "dataComponents": {
+          "type": "LIST<STRING>",
+          "name": "dataComponents",
+          "description": "The data components the analytics read, by name, e.g. Process Creation.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Analytic_LOG_SOURCE_REF_DataComponent",
+                "DataComponent"
+              ]
+            }
+          }
+        },
+        "url": {
+          "type": "STRING",
+          "name": "url",
+          "description": "The URL of the object on attack.mitre.org, e.g. `https://attack.mitre.org/techniques/T1566/001`.",
+          "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ATTACKObject.url"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Detection": {
+          "type": "KEY",
+          "properties": [
+            "attackId"
+          ],
+          "name": "attackId_Detection_key"
+        },
+        "exists_Detection_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Detection_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "DetectionStrategy",
+            "Analytic",
+            "DataComponent"
+          ],
+          "area": "Defence"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Technique_ACHIEVES_Tactic": {
+      "type": "ACHIEVES",
+      "from": {
+        "node": "Technique",
+        "min_count": 1
+      },
+      "to": {
+        "node": "Tactic"
+      },
+      "description": "A tactic the technique achieves: its kill chain phase.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Technique_KILL_CHAIN_PHASE_Tactic"
+          ]
+        }
+      }
+    },
+    "Technique_SUBTECHNIQUE_OF_Technique": {
+      "type": "SUBTECHNIQUE_OF",
+      "from": {
+        "node": "Technique",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Technique"
+      },
+      "description": "The technique is a sub-technique of the more general technique it is of. Links 552 pairs in MITRE ATT&CK 20.1: Enterprise 479, Mobile 47, ICS 26. e.g. Download All is a sub-technique of Program Download; Online Edit is a sub-technique of Program Download; Program Append is a sub-technique of Program Download.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Technique_SUBTECHNIQUE_OF_Technique"
+          ]
+        }
+      }
+    },
+    "Technique_TARGETS_Asset": {
+      "type": "TARGETS",
+      "from": {
+        "node": "Technique"
+      },
+      "to": {
+        "node": "Asset"
+      },
+      "description": "The technique targets the asset it targets. Links 933 pairs in MITRE ATT&CK 20.1: ICS 933. e.g. Activate Firmware Update Mode targets Human-Machine Interface (HMI); Monitor Process State targets Human-Machine Interface (HMI); Automated Collection targets Programmable Logic Controller (PLC).",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Technique_TARGETS_Asset"
+          ]
+        }
+      }
+    },
+    "Group_USES_Technique": {
+      "type": "USES",
+      "from": {
+        "node": "Group"
+      },
+      "to": {
+        "node": "Technique"
+      },
+      "description": "The source uses the target in the course of an attack: a group or campaign uses a technique, malware or tool; malware or a tool uses a technique. Links 4889 pairs in MITRE ATT&CK 20.1: Enterprise 4815, Mobile 35, ICS 39. e.g. Axiom uses Steganography; Moafee uses Binary Padding; Cleaver uses LSASS Memory.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Group_USES_Technique"
+          ]
+        }
+      }
+    },
+    "Group_USES_Software": {
+      "type": "USES",
+      "from": {
+        "node": "Group"
+      },
+      "to": {
+        "node": "Software"
+      },
+      "description": "Software the group uses.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Group_USES_Malware",
+            "Group_USES_Tool"
+          ]
+        }
+      }
+    },
+    "Campaign_USES_Technique": {
+      "type": "USES",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "Technique"
+      },
+      "description": "The source uses the target in the course of an attack: a group or campaign uses a technique, malware or tool; malware or a tool uses a technique. Links 1351 pairs in MITRE ATT&CK 20.1: Enterprise 1213, Mobile 44, ICS 94. e.g. Frankenstein uses Data from Local System; Night Dragon uses Security Account Manager; CostaRicto uses Data from Local System.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_USES_Technique"
+          ]
+        }
+      }
+    },
+    "Campaign_USES_Software": {
+      "type": "USES",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "Software"
+      },
+      "description": "Software used in the campaign.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_USES_Malware",
+            "Campaign_USES_Tool"
+          ]
+        }
+      }
+    },
+    "Software_USES_Technique": {
+      "type": "USES",
+      "from": {
+        "node": "Software"
+      },
+      "to": {
+        "node": "Technique"
+      },
+      "description": "A technique the software implements or can be used for.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_USES_Technique",
+            "Tool_USES_Technique"
+          ]
+        }
+      }
+    },
+    "Campaign_ATTRIBUTED_TO_Group": {
+      "type": "ATTRIBUTED_TO",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "Group"
+      },
+      "description": "The campaign is attributed to the group it is attributed to. Links 27 pairs in MITRE ATT&CK 20.1: Enterprise 26, ICS 5, Mobile 1. e.g. C0011 is attributed to Transparent Tribe; C0017 is attributed to APT41; Operation Dream Job is attributed to Lazarus Group.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_ATTRIBUTED_TO_Group"
+          ]
+        }
+      }
+    },
+    "Mitigation_MITIGATES_Technique": {
+      "type": "MITIGATES",
+      "from": {
+        "node": "Mitigation"
+      },
+      "to": {
+        "node": "Technique"
+      },
+      "description": "The mitigation prevents, or makes harder, the technique it mitigates. Links 2068 pairs in MITRE ATT&CK 20.1: Enterprise 1477, Mobile 167, ICS 424. e.g. Authorization Enforcement mitigates Activate Firmware Update Mode; Access Management mitigates Activate Firmware Update Mode; Communication Authenticity mitigates Activate Firmware Update Mode.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Mitigation_MITIGATES_Technique"
+          ]
+        }
+      }
+    },
+    "Detection_DETECTS_Technique": {
+      "type": "DETECTS",
+      "from": {
+        "node": "Detection"
+      },
+      "to": {
+        "node": "Technique"
+      },
+      "description": "The detection strategy detects the technique it detects. Links 935 pairs in MITRE ATT&CK 20.1: Enterprise 706, Mobile 125, ICS 104. e.g. Detect Access to Cloud Instance Metadata API (IaaS) detects Cloud Instance Metadata API; Behavioral Detection of Publish/Subscribe Protocol Misuse for C2 detects Publish/Subscribe Protocols; T1136.002 Detection Strategy - Domain Account Creation Across Platforms detects Domain Account.",
+      "reference": "https://attack.mitre.org/resources/attack-data-and-tools/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "DetectionStrategy_DETECTS_Technique"
+          ]
+        }
+      }
+    }
+  }
+}

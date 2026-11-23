@@ -1,0 +1,76 @@
+{
+  "scenario": "The same fictional residential tenancy as the full model's sample, in the simplified model. A member of parliament introduces a bill, and parliament enacts a statute bearing three norms: an obligation on landlords to keep a dwelling in repair, a permission for tenants to withhold rent once they have given notice of disrepair, and a prohibition on evicting without a court order. A landlord and a tenant play their roles under a lease, which bears the tenant's obligation to pay rent and which the tenant promised to keep; the tenant's written notice, sent as a letter, leads to the landlord's repairs. The behaviours the norms qualify are values on the norms, and the moments of the full sample are dates on the actions. The people, places and dates are fictional.",
+  "nodes": {
+    "parliament": {"node": "Agent", "properties": {"uri": "https://example.org/tenancy/parliament", "name": "Parliament", "kind": "LegislativeBody"}},
+    "member": {"node": "Agent", "properties": {"uri": "https://example.org/tenancy/member", "name": "Maria Alves", "kind": "NaturalPerson"}},
+    "landlord": {"node": "Agent", "properties": {"uri": "https://example.org/tenancy/landlord", "name": "John Byrne", "kind": "NaturalPerson"}},
+    "tenant": {"node": "Agent", "properties": {"uri": "https://example.org/tenancy/tenant", "name": "Aoife Kelly", "kind": "NaturalPerson"}},
+
+    "act": {"node": "LegalSource", "properties": {"uri": "https://example.org/tenancy/act", "name": "Residential Tenancies Act", "kind": "Statute"}},
+    "lease": {"node": "LegalSource", "properties": {"uri": "https://example.org/tenancy/lease", "name": "Lease of 12 Harbour Street", "kind": "Contract"}},
+
+    "repairDuty": {"node": "Norm", "properties": {"uri": "https://example.org/tenancy/repairDuty", "name": "A landlord must keep the dwelling in repair", "kind": "Obligation", "behaviour": "repairing the dwelling"}},
+    "withholdPermission": {"node": "Norm", "properties": {"uri": "https://example.org/tenancy/withholdPermission", "name": "A tenant may withhold rent after giving notice of disrepair", "kind": "Permission", "behaviour": "withholding rent"}},
+    "evictionProhibition": {"node": "Norm", "properties": {"uri": "https://example.org/tenancy/evictionProhibition", "name": "A landlord may not evict without a court order", "kind": "Prohibition", "behaviour": "evicting without a court order"}},
+    "rentDuty": {"node": "Norm", "properties": {"uri": "https://example.org/tenancy/rentDuty", "name": "The tenant must pay the rent", "kind": "Obligation", "behaviour": "paying the rent"}},
+
+    "landlordRole": {"node": "Role", "properties": {"uri": "https://example.org/tenancy/landlordRole", "name": "landlord", "kind": "SocialLegalRole"}},
+    "tenantRole": {"node": "Role", "properties": {"uri": "https://example.org/tenancy/tenantRole", "name": "tenant", "kind": "SocialLegalRole"}},
+
+    "bill": {"node": "Statement", "properties": {"uri": "https://example.org/tenancy/bill", "name": "Residential Tenancies Bill", "kind": "StatementInWriting"}},
+    "promulgation": {"node": "Statement", "properties": {"uri": "https://example.org/tenancy/promulgation", "name": "Promulgation of the Residential Tenancies Act", "kind": "Declaration"}},
+    "notice": {"node": "Statement", "properties": {"uri": "https://example.org/tenancy/notice", "name": "Notice of disrepair", "kind": "StatementInWriting", "medium": "letter"}},
+    "rentPromise": {"node": "Statement", "properties": {"uri": "https://example.org/tenancy/rentPromise", "name": "Promise to pay the rent", "kind": "Promise"}},
+
+    "billIntroduction": {"node": "Action", "properties": {"uri": "https://example.org/tenancy/billIntroduction", "name": "Introduction of the bill", "kind": "SpeechAct", "date": "2024-01-15"}},
+    "enactment": {"node": "Action", "properties": {"uri": "https://example.org/tenancy/enactment", "name": "Enactment of the act", "kind": "ActOfLaw", "date": "2024-06-03"}},
+    "noticeGiving": {"node": "Action", "properties": {"uri": "https://example.org/tenancy/noticeGiving", "name": "Giving notice of disrepair", "kind": "SpeechAct", "date": "2025-02-10"}},
+    "repairs": {"node": "Action", "properties": {"uri": "https://example.org/tenancy/repairs", "name": "Repairs to the dwelling", "kind": "Action", "date": "2025-03-04"}},
+
+    "dwelling": {"node": "Object", "properties": {"uri": "https://example.org/tenancy/dwelling", "name": "12 Harbour Street"}}
+  },
+  "relationships": [
+    ["parliament", "HAS_MEMBER", "member"],
+
+    ["act", "CONTAINS", "repairDuty"],
+    ["act", "CONTAINS", "withholdPermission"],
+    ["act", "CONTAINS", "evictionProhibition"],
+    ["lease", "CONTAINS", "rentDuty"],
+    ["parliament", "HOLDS", "repairDuty"],
+    ["parliament", "HOLDS", "withholdPermission"],
+    ["parliament", "HOLDS", "evictionProhibition"],
+    ["landlord", "HOLDS", "rentDuty"],
+
+    ["landlord", "PLAYS", "landlordRole"],
+    ["tenant", "PLAYS", "tenantRole"],
+    ["landlordRole", "IN_CONTEXT_OF", "lease"],
+    ["tenantRole", "IN_CONTEXT_OF", "lease"],
+
+    ["member", "MAKES", "bill"],
+    ["bill", "ADDRESSED_TO", "parliament"],
+    ["bill", "STATES", "act"],
+    ["parliament", "MAKES", "promulgation"],
+    ["promulgation", "ADDRESSED_TO", "landlord"],
+    ["promulgation", "ADDRESSED_TO", "tenant"],
+    ["promulgation", "STATES", "act"],
+    ["tenant", "MAKES", "notice"],
+    ["notice", "ADDRESSED_TO", "landlord"],
+    ["tenant", "MAKES", "rentPromise"],
+    ["rentPromise", "ADDRESSED_TO", "landlord"],
+    ["rentPromise", "STATES", "lease"],
+
+    ["billIntroduction", "PERFORMED_BY", "member"],
+    ["billIntroduction", "RESULTS_IN", "bill"],
+    ["enactment", "PERFORMED_BY", "parliament"],
+    ["enactment", "REQUIRES", "bill"],
+    ["enactment", "RESULTS_IN", "act"],
+    ["enactment", "RESULTS_IN", "promulgation"],
+    ["noticeGiving", "PERFORMED_BY", "tenant"],
+    ["noticeGiving", "REQUIRES", "withholdPermission"],
+    ["noticeGiving", "RESULTS_IN", "notice"],
+    ["repairs", "PERFORMED_BY", "landlord"],
+    ["repairs", "REQUIRES", "notice"],
+    ["repairs", "INVOLVES", "dwelling"],
+    ["repairs", "RESULTS_IN", "dwelling"]
+  ]
+}

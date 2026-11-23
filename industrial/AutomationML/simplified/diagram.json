@@ -1,0 +1,13 @@
+{
+  "source": "the full AutomationML Edition 2.1 ontology, simplified",
+  "link": "the schema declaration or library download it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Instances", "values": ["Instances"]},
+      {"name": "Classes", "values": ["Classes"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

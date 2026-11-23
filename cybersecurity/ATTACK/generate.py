@@ -621,6 +621,209 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: adversaries use techniques, which serve
+# tactics, and mitigations and detections answer them. Malware and tools are one Software node with a kind, and a
+# detection strategy carries its analytics' platforms and data components as values, rather than nodes of their own.
+SIMPLIFIED = {
+    "name": "MITRE ATT&CK 20.1, simplified",
+    "description": (
+        "A simplified view of MITRE ATT&CK 20.1 as a property graph. Techniques, and the sub-techniques under them, "
+        "achieve tactics, the adversary's objectives. Groups and their campaigns use techniques and software, and "
+        "software uses techniques too. Mitigations and detections answer techniques, and ICS techniques target "
+        "assets. Malware and tools are one Software node with a kind; a detection strategy holds the platforms and "
+        "data components of its analytics as values. Every node is keyed by its ATT&CK ID, e.g. T1566.001. Derived "
+        "from the full ATT&CK ontology in the folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "Tactic": {
+            "source": "Tactic",
+            "description": "A tactic: the adversary's objective, the 'why' of a technique, e.g. Initial Access.",
+            "area": "Behaviour",
+            "properties": {
+                "attackId": {"source": "Tactic.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "shortname": {"source": "Tactic.shortname"},
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+        "Technique": {
+            "source": "Technique",
+            "description": (
+                "A technique or sub-technique: how an adversary achieves a tactic, e.g. Phishing, or Spearphishing "
+                "Attachment under it."
+            ),
+            "area": "Behaviour",
+            "properties": {
+                "attackId": {"source": "Technique.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "isSubtechnique": {"source": "Technique.isSubtechnique"},
+                "platforms": {"source": "Technique.platforms"},
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+        "Asset": {
+            "source": "Asset",
+            "description": "A device or system an ICS technique targets, e.g. a Programmable Logic Controller.",
+            "area": "Behaviour",
+            "properties": {
+                "attackId": {"source": "Asset.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "sectors": {"source": "Asset.sectors"},
+                "platforms": {"source": "Asset.platforms"},
+            },
+        },
+        "Group": {
+            "source": "Group",
+            "description": "A threat group: a set of related intrusion activity tracked under one name, e.g. APT29.",
+            "area": "Adversary",
+            "properties": {
+                "attackId": {"source": "Group.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "aliases": {"source": "Group.aliases"},
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+        "Campaign": {
+            "source": "Campaign",
+            "description": "A campaign: intrusion activity over a period of time, with common targets and objectives.",
+            "area": "Adversary",
+            "properties": {
+                "attackId": {"source": "Campaign.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "firstSeen": {"source": "Campaign.firstSeen"},
+                "lastSeen": {"source": "Campaign.lastSeen"},
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+        "Software": {
+            "source": ["Malware", "Tool"],
+            "description": (
+                "Software adversaries use: malware, written for malicious ends, or a tool, commercial, open-source or "
+                "built into the operating system, e.g. Mimikatz."
+            ),
+            "area": "Adversary",
+            "properties": {
+                "attackId": {"source": "Malware.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "kind": {
+                    "source": ["Malware", "Tool"],
+                    "one_of": ["malware", "tool"],
+                    "required": True,
+                    "description": "Whether the software is malware or a tool.",
+                },
+                "aliases": {"source": "Malware.aliases"},
+                "platforms": {"source": "Malware.platforms"},
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+        "Mitigation": {
+            "source": "Mitigation",
+            "description": "A mitigation: a security concept or class of technology that prevents techniques succeeding.",
+            "area": "Defence",
+            "properties": {
+                "attackId": {"source": "Mitigation.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+        "Detection": {
+            "source": ["DetectionStrategy", "Analytic", "DataComponent"],
+            "description": (
+                "A detection strategy: how to detect a technique, with the platforms its analytics run on and the "
+                "data components, the kinds of log or telemetry, they read."
+            ),
+            "area": "Defence",
+            "properties": {
+                "attackId": {"source": "DetectionStrategy.attackId", "key": True},
+                "name": {"source": "ATTACKObject.name", "required": True},
+                "platforms": {
+                    "source": ["Analytic.platforms", "DetectionStrategy_ANALYTIC_REF_Analytic"],
+                    "description": "The platforms the strategy's analytics run on, e.g. Windows.",
+                },
+                "dataComponents": {
+                    "source": ["Analytic_LOG_SOURCE_REF_DataComponent", "DataComponent"],
+                    "type": "LIST<STRING>",
+                    "description": "The data components the analytics read, by name, e.g. Process Creation.",
+                },
+                "url": {"source": "ATTACKObject.url"},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "ACHIEVES",
+            "from": {"node": "Technique", "min_count": 1},
+            "to": "Tactic",
+            "source": "Technique_KILL_CHAIN_PHASE_Tactic",
+            "description": "A tactic the technique achieves: its kill chain phase.",
+        },
+        {
+            "type": "SUBTECHNIQUE_OF",
+            "from": {"node": "Technique", "max_count": 1},
+            "to": "Technique",
+            "source": "Technique_SUBTECHNIQUE_OF_Technique",
+        },
+        {
+            "type": "TARGETS",
+            "from": "Technique",
+            "to": "Asset",
+            "source": "Technique_TARGETS_Asset",
+        },
+        {
+            "type": "USES",
+            "from": "Group",
+            "to": "Technique",
+            "source": "Group_USES_Technique",
+        },
+        {
+            "type": "USES",
+            "from": "Group",
+            "to": "Software",
+            "source": ["Group_USES_Malware", "Group_USES_Tool"],
+            "description": "Software the group uses.",
+        },
+        {
+            "type": "USES",
+            "from": "Campaign",
+            "to": "Technique",
+            "source": "Campaign_USES_Technique",
+        },
+        {
+            "type": "USES",
+            "from": "Campaign",
+            "to": "Software",
+            "source": ["Campaign_USES_Malware", "Campaign_USES_Tool"],
+            "description": "Software used in the campaign.",
+        },
+        {
+            "type": "USES",
+            "from": "Software",
+            "to": "Technique",
+            "source": ["Malware_USES_Technique", "Tool_USES_Technique"],
+            "description": "A technique the software implements or can be used for.",
+        },
+        {
+            "type": "ATTRIBUTED_TO",
+            "from": "Campaign",
+            "to": "Group",
+            "source": "Campaign_ATTRIBUTED_TO_Group",
+        },
+        {
+            "type": "MITIGATES",
+            "from": "Mitigation",
+            "to": "Technique",
+            "source": "Mitigation_MITIGATES_Technique",
+        },
+        {
+            "type": "DETECTS",
+            "from": "Detection",
+            "to": "Technique",
+            "source": "DetectionStrategy_DETECTS_Technique",
+        },
+    ],
+}
+
+
 def main():
     sources = []
     for arg in sys.argv[1:]:
@@ -632,6 +835,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

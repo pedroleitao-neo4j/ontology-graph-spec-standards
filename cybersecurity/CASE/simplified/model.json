@@ -1,0 +1,1039 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "1.5.0",
+  "id": "case-1.5.0-simplified",
+  "name": "CASE 1.5.0, simplified",
+  "description": "A simplified view of CASE 1.5.0, the Cyber-investigation Analysis Standard Expression, as a property graph. An Investigation is authorised by Authorizations, such as warrants and consents, and includes the Actions taken in it: each performed by a Person in a role — investigator, examiner, subject or attorney — acting on Evidence with Tools, producing more evidence, and informed by the actions before it. ProvenanceRecords give the evidence its exhibit numbers and carry its chain of custody. Roles and the kinds of action are properties rather than labels, and UCO's generic objects are split into the evidence an investigation handles and the tools it uses. Derived from the full CASE ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Investigation": {
+      "labels": {
+        "identifier": "Investigation"
+      },
+      "description": "An investigation is a grouping of characteristics unique to an exploration of the facts involved in a cyber-relevant set of suspicious activity.",
+      "reference": "https://ontology.caseontology.org/case/investigation/Investigation",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the investigation.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigation.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What it is called.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        },
+        "form": {
+          "type": "STRING",
+          "name": "form",
+          "description": "A label categorizing a type of investigation (case, incident, suspicious-activity, etc.). Suggested values, from the open vocabulary InvestigationFormVocab: `case`, `incident`, `suspicious-activity`.",
+          "reference": "https://ontology.caseontology.org/case/investigation/investigationForm",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigation.investigationForm"
+              ]
+            }
+          }
+        },
+        "status": {
+          "type": "STRING",
+          "name": "status",
+          "description": "A label characterizing the status of an investigation (open, closed, etc.).",
+          "reference": "https://ontology.caseontology.org/case/investigation/investigationStatus",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigation.investigationStatus"
+              ]
+            }
+          }
+        },
+        "focus": {
+          "type": "LIST<STRING>",
+          "name": "focus",
+          "description": "Specifies the topical focus of an investigation.",
+          "reference": "https://ontology.caseontology.org/case/investigation/focus",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigation.focus"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "What the investigation is about.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/description",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.description"
+              ]
+            }
+          }
+        },
+        "startTime": {
+          "type": "ZONED DATETIME",
+          "name": "startTime",
+          "description": "The initial time of a time range.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/startTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigation.startTime"
+              ]
+            }
+          }
+        },
+        "endTime": {
+          "type": "ZONED DATETIME",
+          "name": "endTime",
+          "description": "The ending time of a time range.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/endTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigation.endTime"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Investigation": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Investigation_key"
+        },
+        "exists_Investigation_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Investigation_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Investigation",
+            "ContextualCompilation"
+          ],
+          "area": "Investigation"
+        }
+      }
+    },
+    "Authorization": {
+      "labels": {
+        "identifier": "Authorization"
+      },
+      "description": "An authorization is a grouping of characteristics unique to some form of authoritative permission identified for investigative action.",
+      "reference": "https://ontology.caseontology.org/case/investigation/Authorization",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the authorisation.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Authorization.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the authorisation is.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        },
+        "type": {
+          "type": "STRING",
+          "name": "type",
+          "description": "A label categorizing a type of authorization (e.g. warrant).",
+          "reference": "https://ontology.caseontology.org/case/investigation/authorizationType",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Authorization.authorizationType"
+              ]
+            }
+          }
+        },
+        "identifier": {
+          "type": "STRING",
+          "name": "identifier",
+          "description": "The identifier of the authorisation, e.g. a warrant number.",
+          "reference": "https://ontology.caseontology.org/case/investigation/authorizationIdentifier",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Authorization.authorizationIdentifier"
+              ]
+            }
+          }
+        },
+        "startTime": {
+          "type": "ZONED DATETIME",
+          "name": "startTime",
+          "description": "The initial time of a time range.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/startTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Authorization.startTime"
+              ]
+            }
+          }
+        },
+        "endTime": {
+          "type": "ZONED DATETIME",
+          "name": "endTime",
+          "description": "The ending time of a time range.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/endTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Authorization.endTime"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Authorization": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Authorization_key"
+        },
+        "exists_Authorization_type": {
+          "type": "EXISTS",
+          "properties": [
+            "type"
+          ],
+          "name": "type_Authorization_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Authorization"
+          ],
+          "area": "Investigation"
+        }
+      }
+    },
+    "Person": {
+      "labels": {
+        "identifier": "Person"
+      },
+      "description": "A person taking part in an investigation, in the role CASE gives them: the investigator, a forensic examiner, the subject or an attorney.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/role/Role",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the person in their role.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Role.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "Who the person is.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        },
+        "role": {
+          "type": "STRING",
+          "name": "role",
+          "description": "The role the person plays in the investigation.",
+          "one_of": [
+            "Investigator",
+            "Examiner",
+            "Subject",
+            "Attorney"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Investigator",
+                "Examiner",
+                "Subject",
+                "Attorney"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Person": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Person_key"
+        },
+        "exists_Person_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Person_exists"
+        },
+        "exists_Person_role": {
+          "type": "EXISTS",
+          "properties": [
+            "role"
+          ],
+          "name": "role_Person_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Role",
+            "Investigator",
+            "Examiner",
+            "Subject",
+            "Attorney"
+          ],
+          "area": "People"
+        }
+      }
+    },
+    "Action": {
+      "labels": {
+        "identifier": "Action"
+      },
+      "description": "Something done: an investigative action, such as seizing a device or imaging a disk; an action under investigation, such as the subject sending an email; or an action lifecycle, which groups the actions of one party as steps.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/Action",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the action.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Action.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the action was.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "What the action is: InvestigativeAction, an action taken in the investigation; Action, an action it investigates; or an action lifecycle, from the examiner's, subject's or victim's point of view.",
+          "one_of": [
+            "InvestigativeAction",
+            "Action",
+            "ExaminerActionLifecycle",
+            "SubjectActionLifecycle",
+            "VictimActionLifecycle"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "InvestigativeAction",
+                "Action",
+                "ExaminerActionLifecycle",
+                "SubjectActionLifecycle",
+                "VictimActionLifecycle"
+              ]
+            }
+          }
+        },
+        "status": {
+          "type": "STRING",
+          "name": "status",
+          "description": "The current state of the action. Suggested values, from the open vocabulary ActionStatusTypeVocab: `Complete/Finish`, `Error`, `Fail`, `Ongoing`, `Pending`, `Success`, `Unknown`.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/action/actionStatus",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Action.actionStatus"
+              ]
+            }
+          }
+        },
+        "startTime": {
+          "type": "ZONED DATETIME",
+          "name": "startTime",
+          "description": "The time at which performance of the action began.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/action/startTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Action.startTime"
+              ]
+            }
+          }
+        },
+        "endTime": {
+          "type": "ZONED DATETIME",
+          "name": "endTime",
+          "description": "The time at which performance of the action ended.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/action/endTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Action.endTime"
+              ]
+            }
+          }
+        },
+        "count": {
+          "type": "INTEGER",
+          "name": "count",
+          "description": "The number of times that the action was performed.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/action/actionCount",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Action.actionCount"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Action": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Action_key"
+        },
+        "exists_Action_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Action_exists"
+        },
+        "exists_Action_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Action_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action",
+            "InvestigativeAction",
+            "Action",
+            "ExaminerActionLifecycle",
+            "SubjectActionLifecycle",
+            "VictimActionLifecycle",
+            "ActionLifecycle"
+          ],
+          "area": "Actions"
+        }
+      }
+    },
+    "ProvenanceRecord": {
+      "labels": {
+        "identifier": "ProvenanceRecord"
+      },
+      "description": "A provenance record is a grouping of characteristics unique to the provenantial (chronology of the ownership, custody or location) connection between an investigative action and a set of observations (items and/or actions) or interpretations that result from it.",
+      "reference": "https://ontology.caseontology.org/case/investigation/ProvenanceRecord",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the record.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProvenanceRecord.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the record is of.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        },
+        "exhibitNumber": {
+          "type": "STRING",
+          "name": "exhibitNumber",
+          "description": "The exhibit number specifies an identifier assigned to a set of objects, unique within the scope of an investigation.",
+          "reference": "https://ontology.caseontology.org/case/investigation/exhibitNumber",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProvenanceRecord.exhibitNumber"
+              ]
+            }
+          }
+        },
+        "rootExhibitNumber": {
+          "type": "LIST<STRING>",
+          "name": "rootExhibitNumber",
+          "description": "The root exhibit number specifies a unique identifier assigned to a set of objects at the start of their treatment as part of an investigation. When found on a provenance record that comes after initial investigative treatment, the root exhibit number is a reference to the initial provenance record.",
+          "reference": "https://ontology.caseontology.org/case/investigation/rootExhibitNumber",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProvenanceRecord.rootExhibitNumber"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_ProvenanceRecord": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_ProvenanceRecord_key"
+        },
+        "exists_ProvenanceRecord_exhibitNumber": {
+          "type": "EXISTS",
+          "properties": [
+            "exhibitNumber"
+          ],
+          "name": "exhibitNumber_ProvenanceRecord_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "ProvenanceRecord"
+          ],
+          "area": "Evidence"
+        }
+      }
+    },
+    "Evidence": {
+      "labels": {
+        "identifier": "Evidence"
+      },
+      "description": "Something the investigation handles: a device, a disk image or extraction, a file, a message, a log or a report. In CASE, any UCO object, usually an observable with its facets.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/UcoObject",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the object.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the object is.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description of the object.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/description",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Evidence": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Evidence_key"
+        },
+        "exists_Evidence_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Evidence_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "UcoObject"
+          ],
+          "area": "Evidence"
+        }
+      }
+    },
+    "Tool": {
+      "labels": {
+        "identifier": "Tool"
+      },
+      "description": "Software or hardware used to perform an action, e.g. a forensic imaging tool.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/UcoObject",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the tool.",
+          "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The tool and its version.",
+          "reference": "https://ontology.unifiedcyberontology.org/uco/core/name",
+          "extensions": {
+            "custom": {
+              "source": [
+                "UcoObject.name"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Tool": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Tool_key"
+        },
+        "exists_Tool_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Tool_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "UcoObject",
+            "Action_INSTRUMENT_UcoObject"
+          ],
+          "area": "Evidence"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Investigation_AUTHORIZED_BY_Authorization": {
+      "type": "AUTHORIZED_BY",
+      "from": {
+        "node": "Investigation"
+      },
+      "to": {
+        "node": "Authorization"
+      },
+      "description": "An authorisation the investigation relies on, e.g. a warrant.",
+      "reference": "https://ontology.caseontology.org/case/investigation/relevantAuthorization",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Investigation_RELEVANT_AUTHORIZATION_Authorization"
+          ]
+        }
+      }
+    },
+    "Investigation_INCLUDES_Action": {
+      "type": "INCLUDES",
+      "from": {
+        "node": "Investigation"
+      },
+      "to": {
+        "node": "Action"
+      },
+      "description": "An action that is part of the investigation.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ContextualCompilation_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Investigation_INCLUDES_Person": {
+      "type": "INCLUDES",
+      "from": {
+        "node": "Investigation"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "A person that is part of the investigation.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ContextualCompilation_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Investigation_INCLUDES_ProvenanceRecord": {
+      "type": "INCLUDES",
+      "from": {
+        "node": "Investigation"
+      },
+      "to": {
+        "node": "ProvenanceRecord"
+      },
+      "description": "A provenance record that is part of the investigation.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ContextualCompilation_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Investigation_INCLUDES_Evidence": {
+      "type": "INCLUDES",
+      "from": {
+        "node": "Investigation"
+      },
+      "to": {
+        "node": "Evidence"
+      },
+      "description": "Evidence that is part of the investigation.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ContextualCompilation_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_PERFORMED_BY_Person": {
+      "type": "PERFORMED_BY",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "The person who performed the action.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/performer",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_PERFORMER_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_INVOLVES_Person": {
+      "type": "INVOLVES",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "Another person who took part in the action.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/participant",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_PARTICIPANT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_ACTED_ON_Evidence": {
+      "type": "ACTED_ON",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Evidence"
+      },
+      "description": "What the action was performed on.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_PRODUCED_Evidence": {
+      "type": "PRODUCED",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Evidence"
+      },
+      "description": "What the action produced.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/result",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_RESULT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_ACTED_ON_ProvenanceRecord": {
+      "type": "ACTED_ON",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "ProvenanceRecord"
+      },
+      "description": "What the action was performed on.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_PRODUCED_ProvenanceRecord": {
+      "type": "PRODUCED",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "ProvenanceRecord"
+      },
+      "description": "What the action produced.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/result",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_RESULT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_ACTED_ON_Authorization": {
+      "type": "ACTED_ON",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Authorization"
+      },
+      "description": "What the action was performed on.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_OBJECT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_PRODUCED_Authorization": {
+      "type": "PRODUCED",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Authorization"
+      },
+      "description": "What the action produced.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/result",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_RESULT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_USED_Tool": {
+      "type": "USED",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Tool"
+      },
+      "description": "A tool used to perform the action.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/instrument",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_INSTRUMENT_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_REPORTED_ERROR_Evidence": {
+      "type": "REPORTED_ERROR",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Evidence"
+      },
+      "description": "A record of an error the action met, e.g. the log of a failed extraction.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/error",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_ERROR_UcoObject"
+          ]
+        }
+      }
+    },
+    "Action_INFORMED_BY_Action": {
+      "type": "INFORMED_BY",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Action"
+      },
+      "description": "An earlier action that led to this one, e.g. the seizure an examination follows.",
+      "reference": "https://ontology.caseontology.org/case/investigation/wasInformedBy",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InvestigativeAction_WAS_INFORMED_BY_InvestigativeAction"
+          ]
+        }
+      }
+    },
+    "Action_HAS_STEP_Action": {
+      "type": "HAS_STEP",
+      "from": {
+        "node": "Action"
+      },
+      "to": {
+        "node": "Action"
+      },
+      "description": "An action that is a step of the action or lifecycle.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/action/subaction",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Action_SUBACTION_Action"
+          ]
+        }
+      }
+    },
+    "ProvenanceRecord_RECORDS_Evidence": {
+      "type": "RECORDS",
+      "from": {
+        "node": "ProvenanceRecord"
+      },
+      "to": {
+        "node": "Evidence"
+      },
+      "description": "The evidence the provenance record is for, under its exhibit number.",
+      "reference": "https://ontology.unifiedcyberontology.org/uco/core/object",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ContextualCompilation_OBJECT_UcoObject"
+          ]
+        }
+      }
+    }
+  }
+}

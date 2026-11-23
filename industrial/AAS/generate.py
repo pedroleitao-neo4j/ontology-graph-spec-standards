@@ -583,6 +583,248 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: a shell describes an asset through
+# submodels of elements, whose meaning concept descriptions give. References, keys, language strings and data
+# specification contents are folded into properties, and the element classes into a kind property.
+SIMPLIFIED = {
+    "name": "Asset Administration Shell 3.2, simplified",
+    "description": (
+        "A simplified view of the Asset Administration Shell (AAS) 3.2 metamodel, IEC 63278-1, as a property graph of "
+        "a digital twin. An asset administration shell describes one asset through submodels, e.g. a digital "
+        "nameplate or technical data; each submodel holds submodel elements, properties, files, ranges and "
+        "collections of them; and concept descriptions give their meaning, through IEC 61360 data specifications. "
+        "The metamodel's references and keys are relationships to what they refer to, or the identifier they hold; "
+        "language strings, administrative information and data specification contents are properties; and the "
+        "kinds of submodel element are a kind property rather than labels. Derived from the full AAS ontology in the "
+        "folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "AssetAdministrationShell": {
+            "source": ["AssetAdministrationShell", "Identifiable", "AdministrativeInformation"],
+            "description": "The digital twin of one asset: the administration shell that holds its submodels.",
+            "area": "Shells and assets",
+            "properties": {
+                "id": {"source": "Identifiable.id", "key": True, "description": "The globally unique identifier of the shell."},
+                "idShort": {"source": "Referable.idShort", "description": "The short name of the shell."},
+                "description": {
+                    "source": ["Referable_HAS_DESCRIPTION_LangStringTextType", "LangStringTextType"],
+                    "description": "What the shell is, in English.",
+                },
+                "version": {"source": "AdministrativeInformation.version", "description": "The version of the shell."},
+                "revision": {"source": "AdministrativeInformation.revision", "description": "The revision of the shell's version."},
+            },
+        },
+        "Asset": {
+            "source": ["AssetInformation", "SpecificAssetId", "Resource"],
+            "description": (
+                "The asset a shell describes: a product type, or one instance of it such as a motor with a serial "
+                "number."
+            ),
+            "area": "Shells and assets",
+            "properties": {
+                "globalAssetId": {"source": "AssetInformation.globalAssetId", "key": True},
+                "assetKind": {"source": "AssetInformation.assetKind", "required": True},
+                "assetType": {"source": "AssetInformation.assetType"},
+                "serialNumber": {
+                    "source": ["AssetInformation_HAS_SPECIFIC_ASSET_IDS_SpecificAssetId", "SpecificAssetId.value"],
+                    "description": "The manufacturer's serial number, the specific asset ID named SerialNumber.",
+                },
+                "partNumber": {
+                    "source": ["AssetInformation_HAS_SPECIFIC_ASSET_IDS_SpecificAssetId", "SpecificAssetId.value"],
+                    "description": "The manufacturer's part number, the specific asset ID named PartNumber.",
+                },
+                "thumbnail": {
+                    "source": ["AssetInformation_HAS_DEFAULT_THUMBNAIL_Resource", "Resource.path"],
+                    "description": "The path or URI of a picture of the asset.",
+                },
+            },
+        },
+        "Submodel": {
+            "source": ["Submodel", "AdministrativeInformation"],
+            "description": (
+                "One aspect of an asset, e.g. its digital nameplate or technical data, usually following an IDTA "
+                "submodel template."
+            ),
+            "area": "Submodels",
+            "properties": {
+                "id": {"source": "Identifiable.id", "key": True, "description": "The globally unique identifier of the submodel."},
+                "idShort": {"source": "Referable.idShort", "required": True, "description": "The short name of the submodel, e.g. Nameplate."},
+                "kind": {"source": "HasKind.kind", "description": "Whether the submodel is a Template or an Instance."},
+                "semanticId": {
+                    "source": ["HasSemantics_HAS_SEMANTIC_ID_Reference", "Key.value"],
+                    "description": "The identifier of what the submodel means, e.g. the IRI of the IDTA template it follows.",
+                },
+                "version": {"source": "AdministrativeInformation.version", "description": "The version of the submodel."},
+                "revision": {"source": "AdministrativeInformation.revision", "description": "The revision of the submodel's version."},
+            },
+        },
+        "SubmodelElement": {
+            "source": [
+                "SubmodelElement", "Property", "MultiLanguageProperty", "Range", "File", "Blob", "ReferenceElement",
+                "SubmodelElementCollection", "SubmodelElementList", "Entity", "RelationshipElement",
+                "AnnotatedRelationshipElement", "Operation", "Capability", "BasicEventElement",
+            ],
+            "description": (
+                "An element of a submodel: a property with a value, a multi-language property, a range, a file, or "
+                "a collection or list of other elements, e.g. an address."
+            ),
+            "area": "Submodels",
+            "properties": {
+                "uid": {
+                    "source": "SubmodelElement.uid",
+                    "key": True,
+                    "description": "An identifier of the element, unique in the data: e.g. its submodel's id and idShort path.",
+                },
+                "idShort": {"source": "Referable.idShort", "description": "The short name of the element, e.g. RatedTorque."},
+                "kind": {
+                    "source": [
+                        "Property", "MultiLanguageProperty", "Range", "File", "Blob", "ReferenceElement",
+                        "SubmodelElementCollection", "SubmodelElementList", "Entity", "RelationshipElement",
+                        "AnnotatedRelationshipElement", "Operation", "Capability", "BasicEventElement",
+                    ],
+                    "one_of": [
+                        "Property", "MultiLanguageProperty", "Range", "File", "Blob", "ReferenceElement",
+                        "SubmodelElementCollection", "SubmodelElementList", "Entity", "RelationshipElement",
+                        "AnnotatedRelationshipElement", "Operation", "Capability", "BasicEventElement",
+                    ],
+                    "required": True,
+                    "description": "The kind of element, the metamodel class it is, e.g. Property or SubmodelElementCollection.",
+                },
+                "value": {
+                    "source": ["Property.value", "File.value", "MultiLanguageProperty_HAS_VALUE_LangStringTextType"],
+                    "description": (
+                        "The element's value as a string: a property's value, a file's path, or a multi-language "
+                        "property's text, in English if it has it."
+                    ),
+                },
+                "valueType": {"source": "Property.valueType"},
+                "min": {"source": "Range.min"},
+                "max": {"source": "Range.max"},
+                "contentType": {"source": "File.contentType"},
+                "semanticId": {
+                    "source": ["HasSemantics_HAS_SEMANTIC_ID_Reference", "Key.value"],
+                    "description": "The identifier of what the element means, e.g. an ECLASS IRDI such as 0173-1#02-AAO677#002.",
+                },
+            },
+        },
+        "ConceptDescription": {
+            "source": [
+                "ConceptDescription", "EmbeddedDataSpecification", "DataSpecificationIec61360", "DataSpecificationUom",
+                "ValueList", "ValueReferencePair",
+            ],
+            "description": (
+                "The meaning of a submodel element, or of a unit, described through an IEC 61360 data specification: "
+                "its name, definition, data type, unit and allowed values."
+            ),
+            "area": "Semantics",
+            "properties": {
+                "id": {"source": "Identifiable.id", "key": True, "description": "The globally unique identifier of the concept description."},
+                "idShort": {"source": "Referable.idShort", "description": "The short name of the concept description, e.g. RatedTorque."},
+                "category": {"source": "Referable.category", "description": "What the concept is, e.g. PROPERTY or UNIT."},
+                "preferredName": {
+                    "source": ["DataSpecificationIec61360_HAS_PREFERRED_NAME_LangStringPreferredNameTypeIec61360", "DataSpecificationUom_HAS_PREFERRED_NAME_LangStringUom"],
+                    "description": "The concept's name, in English, e.g. rated torque.",
+                },
+                "shortName": {
+                    "source": ["DataSpecificationIec61360_HAS_SHORT_NAME_LangStringShortNameTypeIec61360"],
+                    "description": "The concept's short name or symbol in formulas, in English, e.g. M_N.",
+                },
+                "definition": {
+                    "source": ["DataSpecificationIec61360_HAS_DEFINITION_LangStringDefinitionTypeIec61360", "DataSpecificationUom_HAS_DEFINITION_LangStringDefinitionTypeUom"],
+                    "description": "The concept's definition, in English.",
+                },
+                "dataType": {"source": "DataSpecificationIec61360.dataType"},
+                "unit": {"source": "DataSpecificationIec61360.unit", "description": "The unit of the concept's values, e.g. N·m."},
+                "symbol": {
+                    "source": ["DataSpecificationIec61360.symbol", "DataSpecificationUom.symbol"],
+                    "description": "The symbol of the concept, or of a unit, e.g. N·m.",
+                },
+                "sourceOfDefinition": {
+                    "source": "DataSpecificationIec61360.sourceOfDefinition",
+                    "description": "Who or what defines the concept, e.g. a standard or a manufacturer.",
+                },
+                "allowedValues": {
+                    "source": ["DataSpecificationIec61360_HAS_VALUE_LIST_ValueList", "ValueReferencePair.value"],
+                    "type": "LIST<STRING>",
+                    "description": "The values a property of this concept may take, e.g. IP54, IP65, IP67.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "DESCRIBES",
+            "from": {"node": "AssetAdministrationShell", "count": 1},
+            "to": {"node": "Asset", "max_count": 1},
+            "source": "AssetAdministrationShell_HAS_ASSET_INFORMATION_AssetInformation",
+            "description": "The asset the shell is the digital twin of.",
+        },
+        {
+            "type": "DERIVED_FROM",
+            "from": "AssetAdministrationShell",
+            "to": "AssetAdministrationShell",
+            "source": "AssetAdministrationShell_HAS_DERIVED_FROM_Reference",
+            "description": "The shell of the asset type this shell's asset is an instance of.",
+        },
+        {
+            "type": "HAS_SUBMODEL",
+            "from": "AssetAdministrationShell",
+            "to": "Submodel",
+            "source": ["AssetAdministrationShell_HAS_SUBMODELS_Reference", "Reference_RESOLVES_TO_Referable"],
+            "description": "A submodel of the shell.",
+        },
+        {
+            "type": "HAS_ELEMENT",
+            "from": "Submodel",
+            "to": {"node": "SubmodelElement", "max_count": 1},
+            "source": "Submodel_HAS_SUBMODEL_ELEMENTS_SubmodelElement",
+            "description": "A top-level element of the submodel.",
+        },
+        {
+            "type": "HAS_ELEMENT",
+            "from": "SubmodelElement",
+            "to": {"node": "SubmodelElement", "max_count": 1},
+            "source": [
+                "SubmodelElementCollection_HAS_VALUE_SubmodelElement", "SubmodelElementList_HAS_VALUE_SubmodelElement",
+                "Entity_HAS_STATEMENTS_SubmodelElement",
+            ],
+            "description": "An element of a collection, a list or an entity.",
+            "properties": {
+                "index": {
+                    "source": "SubmodelElementList_HAS_VALUE_SubmodelElement",
+                    "type": "INTEGER",
+                    "description": "The position of the element in a list, from 0.",
+                },
+            },
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "SubmodelElement",
+            "to": "SubmodelElement",
+            "source": [
+                "ReferenceElement_HAS_VALUE_Reference", "RelationshipElement_HAS_FIRST_Reference",
+                "RelationshipElement_HAS_SECOND_Reference", "Reference_RESOLVES_TO_Referable",
+            ],
+            "description": "The element a reference element, or a relationship element, refers to.",
+        },
+        {
+            "type": "DEFINED_BY",
+            "from": "SubmodelElement",
+            "to": "ConceptDescription",
+            "source": ["HasSemantics_HAS_SEMANTIC_ID_Reference", "Reference_RESOLVES_TO_Referable"],
+            "description": "The concept description giving the element its meaning, when the shell's environment holds it.",
+        },
+        {
+            "type": "HAS_UNIT",
+            "from": "ConceptDescription",
+            "to": "ConceptDescription",
+            "source": "DataSpecificationIec61360_HAS_UNIT_ID_Reference",
+            "description": "The concept description of the unit of measure of the concept's values.",
+        },
+    ],
+}
+
+
 def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else download(SOURCE_URL, "aas-specs-metamodel-3.2.0.zip")
     model = build(*read_sources(source))
@@ -590,6 +832,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

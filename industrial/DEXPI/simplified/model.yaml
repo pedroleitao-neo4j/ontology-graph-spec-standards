@@ -1,0 +1,1081 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "2.0.1"
+"id": "dexpi-2.0.1-simplified"
+"name": "DEXPI 2.0.1, simplified"
+"description": "A simplified view of DEXPI 2.0.1, the P&ID data exchange standard of the process industry, as a property graph. A Drawing shows tagged Equipment, located in the plant's breakdown, with Nozzles that piping lines connect to. A PipingLine is divided into PipingSegments, which hold PipingComponents such as valves and flow elements, and FLOWS_TO relationships trace the flow from nozzle to component to nozzle. Instrument functions, grouped in loops, sense the piping, signal one another and operate valves. The hundreds of DEXPI classes become a kind on these few nodes, and the exchange format's helper objects (piping nodes, connections, references, measuring and actuating systems) become relationships. Derived from the full DEXPI 2.0.1 ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Drawing":
+    "labels":
+      "identifier": "Drawing"
+    "description": "A P&ID, as exchanged between engineering tools: the plant model and its drawing metadata."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantModel.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the PlantModel: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "PlantModel.id"
+      "drawingNumber":
+        "type": "STRING"
+        "name": "drawingNumber"
+        "description": "The drawing number. e.g. `123/A93`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.drawingnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.drawingNumber"
+      "drawingName":
+        "type": "STRING"
+        "name": "drawingName"
+        "description": "The drawing name. e.g. `DEXPI example PID`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.drawingname"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.drawingName"
+      "sheetNumber":
+        "type": "STRING"
+        "name": "sheetNumber"
+        "description": "The sheet number of the drawing. e.g. `2a`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.sheetnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.sheetNumber"
+      "revisionNumber":
+        "type": "STRING"
+        "name": "revisionNumber"
+        "description": "The revision number of the drawing. e.g. `R2.2`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.revisionnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.revisionNumber"
+      "projectName":
+        "type": "STRING"
+        "name": "projectName"
+        "description": "The name of the related project. e.g. `a project`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.projectname"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.projectName"
+      "creatorName":
+        "type": "STRING"
+        "name": "creatorName"
+        "description": "The name of the creator of the drawing. e.g. `A. Creator`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.creatorname"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.creatorName"
+      "approverName":
+        "type": "STRING"
+        "name": "approverName"
+        "description": "The name of the approver of the drawing. e.g. `A. P. Prover`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.approvername"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.approverName"
+      "lastModified":
+        "type": "STRING"
+        "name": "lastModified"
+        "description": "A representation of the last modification date of the drawing. The format of the representation is not prescribed. e.g. `2016-04-02`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Core/Diagram/MetaData.html#sp:core.diagram.metadata.lastmodificationdaterepresentation"
+        "extensions":
+          "custom":
+            "source":
+              - "MetaData.lastModificationDateRepresentation"
+    "constraints":
+      "key_Drawing":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_Drawing_key"
+    "extensions":
+      "custom":
+        "source":
+          - "PlantModel"
+          - "PlantMetaData"
+          - "MetaData"
+        "area": "Plant"
+  "PlantBreakdown":
+    "labels":
+      "identifier": "PlantBreakdown"
+    "description": "A level of the plant's breakdown: the enterprise, its sites and industrial complexes, the process plant and its sections, and the areas, systems and trains equipment is located in."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantStructure/PlantStructureItem.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the PlantStructureItem: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "PlantStructureItem.id"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The level of the breakdown, by its DEXPI class."
+        "one_of":
+          - "Enterprise"
+          - "Site"
+          - "IndustrialComplex"
+          - "ProcessPlant"
+          - "PlantSection"
+          - "PlantArea"
+          - "PlantSystem"
+          - "PlantTrain"
+        "extensions":
+          "custom":
+            "source":
+              - "Enterprise"
+              - "Site"
+              - "IndustrialComplex"
+              - "ProcessPlant"
+              - "PlantSection"
+              - "PlantArea"
+              - "PlantSystem"
+              - "PlantTrain"
+      "code":
+        "type": "STRING"
+        "name": "code"
+        "description": "The identification code of the item, e.g. 20 for a plant section."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantStructure/Enterprise.html#sp:plant.plantstructure.enterprise.enterpriseidentificationcode"
+        "extensions":
+          "custom":
+            "source":
+              - "Enterprise.enterpriseIdentificationCode"
+              - "PlantSection.plantSectionIdentificationCode"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the item."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantStructure/Enterprise.html#sp:plant.plantstructure.enterprise.enterprisename"
+        "extensions":
+          "custom":
+            "source":
+              - "Enterprise.enterpriseName"
+              - "PlantSection.plantSectionName"
+    "constraints":
+      "key_PlantBreakdown":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_PlantBreakdown_key"
+      "exists_PlantBreakdown_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_PlantBreakdown_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PlantStructureItem"
+          - "Enterprise"
+          - "Site"
+          - "IndustrialComplex"
+          - "ProcessPlant"
+          - "PlantSection"
+          - "PlantArea"
+          - "PlantSystem"
+          - "PlantTrain"
+        "area": "Plant"
+  "Equipment":
+    "labels":
+      "identifier": "Equipment"
+    "description": "A tagged item of process equipment, e.g. a centrifugal pump or a pressure vessel, or a component of one, e.g. its motor or impeller."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/TaggedPlantItem.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the TaggedPlantItem: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "TaggedPlantItem.id"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The DEXPI class of the item, e.g. CentrifugalPump, PressureVessel or Impeller."
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessEquipment"
+              - "MotorAsComponent"
+              - "Impeller"
+      "tagName":
+        "type": "STRING"
+        "name": "tagName"
+        "description": "The tag of a tagged item, e.g. P-2001A."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/TaggedPlantItem.html#sp:plant.processequipment.taggedplantitem.tagname"
+        "extensions":
+          "custom":
+            "source":
+              - "TaggedPlantItem.tagName"
+      "subTagName":
+        "type": "STRING"
+        "name": "subTagName"
+        "description": "The sub-tag of a component within its equipment."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/MotorAsComponent.html#sp:plant.processequipment.motorascomponent.subtagname"
+        "extensions":
+          "custom":
+            "source":
+              - "MotorAsComponent.subTagName"
+      "description":
+        "type": "STRING"
+        "name": "description"
+        "description": "A short description of the ProcessEquipment in natural language. e.g. `de: Prozessgaskühler; en: process gas cooler`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/ProcessEquipment.html#sp:plant.processequipment.processequipment.equipmentdescription"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessEquipment.equipmentDescription"
+    "constraints":
+      "key_Equipment":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_Equipment_key"
+      "exists_Equipment_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Equipment_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "TaggedPlantItem"
+          - "ProcessEquipment"
+          - "MotorAsComponent"
+          - "Impeller"
+        "area": "Equipment and piping"
+  "Nozzle":
+    "labels":
+      "identifier": "Nozzle"
+    "description": "A projecting short piece of pipe that is attached to another (hollow) body."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/Nozzle.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the Nozzle: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "Nozzle.id"
+      "subTagName":
+        "type": "STRING"
+        "name": "subTagName"
+        "description": "The name of the nozzle on its equipment, e.g. N1, or S and D for suction and discharge."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/Nozzle.html#sp:plant.processequipment.nozzle.subtagname"
+        "extensions":
+          "custom":
+            "source":
+              - "Nozzle.subTagName"
+      "nominalPressure":
+        "type": "STRING"
+        "name": "nominalPressure"
+        "description": "A readable representation of the nominal pressure of the Nozzle. It normally contains a numerical value and a type or unit of measure. e.g. `PN 40`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/Nozzle.html#sp:plant.processequipment.nozzle.nominalpressurerepresentation"
+        "extensions":
+          "custom":
+            "source":
+              - "Nozzle.nominalPressureRepresentation"
+    "constraints":
+      "key_Nozzle":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_Nozzle_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Nozzle"
+        "area": "Equipment and piping"
+  "PipingLine":
+    "labels":
+      "identifier": "PipingLine"
+    "description": "A piping line: a network of piping with one line number, fluid and piping class."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSystem.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the PipingNetworkSystem: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSystem.id"
+      "lineNumber":
+        "type": "STRING"
+        "name": "lineNumber"
+        "description": "The line number of a PipingNetworkSystem. Values are typically (but not necessarily) string representations of numbers. e.g. `47126`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSystem.html#sp:plant.piping.pipingnetworksystem.linenumber"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSystem.lineNumber"
+      "fluidCode":
+        "type": "STRING"
+        "name": "fluidCode"
+        "description": "The identification code of the fluid related to the PipingNetworkSystem. So far, DEXPI does not define restrictions for valid values. e.g. `MNb`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSystem.html#sp:plant.piping.pipingnetworksystem.fluidcode"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSystem.fluidCode"
+      "pipingClass":
+        "type": "STRING"
+        "name": "pipingClass"
+        "description": "The identification code of the piping class of the PipingNetworkSystem. So far, DEXPI does not define restrictions for valid values. e.g. `75HB13`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSystem.html#sp:plant.piping.pipingnetworksystem.pipingclasscode"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSystem.pipingClassCode"
+      "nominalDiameter":
+        "type": "STRING"
+        "name": "nominalDiameter"
+        "description": "A readable representation of the nominal diameter of the PipingNetworkSystem. It normally contains a numerical value and a type or unit of measure. e.g. `DN 25`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSystem.html#sp:plant.piping.pipingnetworksystem.nominaldiameterrepresentation"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSystem.nominalDiameterRepresentation"
+    "constraints":
+      "key_PipingLine":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_PipingLine_key"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingNetworkSystem"
+        "area": "Equipment and piping"
+  "PipingSegment":
+    "labels":
+      "identifier": "PipingSegment"
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSegment.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the PipingNetworkSegment: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSegment.id"
+      "segmentNumber":
+        "type": "STRING"
+        "name": "segmentNumber"
+        "description": "The segment number of a PipingNetworkSegment. Values are typically (but not necessarily) string representations of numbers with a prefix. e.g. `S3`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSegment.html#sp:plant.piping.pipingnetworksegment.segmentnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSegment.segmentNumber"
+      "flowDirection":
+        "type": "STRING"
+        "name": "flowDirection"
+        "description": "A specialization indicating if the PipingNetworkSegment enables dual flow or not. e.g. `DualFlowPipingNetworkSegment`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSegment.html#sp:plant.piping.pipingnetworksegment.flowdirection"
+        "one_of":
+          - "dualFlowPipingNetworkSegment"
+          - "singleFlowPipingNetworkSegment"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSegment.flowDirection"
+      "nominalDiameter":
+        "type": "STRING"
+        "name": "nominalDiameter"
+        "description": "A readable representation of the nominal diameter of the PipingNetworkSegment. It normally contains a numerical value and a type or unit of measure. e.g. `DN 25`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSegment.html#sp:plant.piping.pipingnetworksegment.nominaldiameterrepresentation"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSegment.nominalDiameterRepresentation"
+      "operatingTemperature":
+        "type": "STRING"
+        "name": "operatingTemperature"
+        "description": "The operating temperature of the PipingNetworkSegment. e.g. `100 DegreeCelsius`. Values of DEXPI type PhysicalQuantity with UnitType → TemperatureUnit."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSegment.html#sp:plant.piping.pipingnetworksegment.operatingtemperature"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSegment.operatingTemperature"
+    "constraints":
+      "key_PipingSegment":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_PipingSegment_key"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingNetworkSegment"
+        "area": "Equipment and piping"
+  "PipingComponent":
+    "labels":
+      "identifier": "PipingComponent"
+    "description": "An item in a piping segment: a valve, a flow element, a fitting, or an off-page connector to the piping's continuation on another drawing."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingComponent.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the PipingNetworkSegmentItem: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingNetworkSegmentItem.id"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The DEXPI class of the item, e.g. GateValve, GlobeValve or FlowOutPipeOffPageConnector."
+        "extensions":
+          "custom":
+            "source":
+              - "PipingComponent"
+              - "PipeOffPageConnector"
+      "number":
+        "type": "STRING"
+        "name": "number"
+        "description": "An identifier of the OperatedValve. DEXPI does not prescribe the scope of the identifier, i.e., whether it should be unique in, e.g., a PipingNetworkSegment or a PipingNetworkSystem. e.g. `C2`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/OperatedValve.html#sp:plant.piping.operatedvalve.pipingcomponentnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "OperatedValve.pipingComponentNumber"
+              - "PipeOffPageConnector.pipeConnectorNumber"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "A string to classify the OperatedValve. DEXPI does not prescribe the classification system. Typically, company or site site standards are used. e.g. `73KH12`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/OperatedValve.html#sp:plant.piping.operatedvalve.pipingcomponentname"
+        "extensions":
+          "custom":
+            "source":
+              - "OperatedValve.pipingComponentName"
+              - "PipeOffPageConnector.pipeConnectorDescription"
+      "fluidCode":
+        "type": "STRING"
+        "name": "fluidCode"
+        "description": "The identification code of the fluid related to the PipingComponent. So far, DEXPI does not define restrictions for valid values. e.g. `MNb`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingComponent.html#sp:plant.piping.pipingcomponent.fluidcode"
+        "extensions":
+          "custom":
+            "source":
+              - "PipingComponent.fluidCode"
+      "toDrawing":
+        "type": "STRING"
+        "name": "toDrawing"
+        "description": "For an off-page connector, the drawing the piping continues on."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipeOffPageConnectorReferenceByNumber.html#sp:plant.piping.pipeoffpageconnectorreferencebynumber.referenceddrawingnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "PipeOffPageConnectorReferenceByNumber.referencedDrawingNumber"
+    "constraints":
+      "key_PipingComponent":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_PipingComponent_key"
+      "exists_PipingComponent_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_PipingComponent_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingComponent"
+          - "PipingNetworkSegmentItem"
+          - "PipeOffPageConnector"
+          - "PipeOffPageConnectorReferenceByNumber"
+        "area": "Equipment and piping"
+  "InstrumentLoop":
+    "labels":
+      "identifier": "InstrumentLoop"
+    "description": "An identified collection of related ProcessInstrumentationFunctions that interact for a known purpose."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/InstrumentationLoopFunction.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the InstrumentationLoopFunction: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "InstrumentationLoopFunction.id"
+      "number":
+        "type": "STRING"
+        "name": "number"
+        "description": "The identification number of the InstrumentationLoopFunction. e.g. `4750.01`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/InstrumentationLoopFunction.html#sp:plant.instrumentation.instrumentationloopfunction.instrumentationloopfunctionnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "InstrumentationLoopFunction.instrumentationLoopFunctionNumber"
+    "constraints":
+      "key_InstrumentLoop":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_InstrumentLoop_key"
+    "extensions":
+      "custom":
+        "source":
+          - "InstrumentationLoopFunction"
+        "area": "Instrumentation"
+  "InstrumentFunction":
+    "labels":
+      "identifier": "InstrumentFunction"
+    "description": "An instrumentation function: a process instrumentation function such as the controller FIC-2010, the signal generating function that senses the process, or the actuating function that drives a valve, with the device that carries it out."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the ProcessInstrumentationFunction: the id attribute of its Object element in a DEXPI XML exchange file. Unique within that file."
+        "reference": "https://dexpi.org/specification/2.0.1/html/_static/DEXPI_XML_Schema_doc/schemas/DEXPI_XML_Schema_xsd/complexTypes/Object.html"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction.id"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the function controls, senses or actuates."
+        "one_of":
+          - "ProcessInstrumentationFunction"
+          - "ProcessSignalGeneratingFunction"
+          - "ActuatingFunction"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction"
+              - "ProcessSignalGeneratingFunction"
+              - "ActuatingFunction"
+      "number":
+        "type": "STRING"
+        "name": "number"
+        "description": "The number of the function, e.g. F20.001."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html#sp:plant.instrumentation.processinstrumentationfunction.processinstrumentationfunctionnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction.processInstrumentationFunctionNumber"
+              - "ProcessSignalGeneratingFunction.processSignalGeneratingFunctionNumber"
+              - "ActuatingFunction.actuatingFunctionNumber"
+      "functions":
+        "type": "STRING"
+        "name": "functions"
+        "description": "Additional functions of the ProcessInstrumentationFunction (i.e., in addition to the function category, see ProcessInstrumentationFunctionCategory). e.g. `HS`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html#sp:plant.instrumentation.processinstrumentationfunction.processinstrumentationfunctions"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction.processInstrumentationFunctions"
+      "category":
+        "type": "STRING"
+        "name": "category"
+        "description": "The function category of the ProcessInstrumentationFunction. The value is a string, typically one or two letters. Recent standards for PIDs normally enforce a single letter from a fixed list. However, there are no formal DEXPI restrictions for valid strings. e.g. `H`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html#sp:plant.instrumentation.processinstrumentationfunction.processinstrumentationfunctioncategory"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction.processInstrumentationFunctionCategory"
+      "location":
+        "type": "STRING"
+        "name": "location"
+        "description": "A specialization indicating the location of the ProcessInstrumentationFunction. e.g. `Field`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html#sp:plant.instrumentation.processinstrumentationfunction.location"
+        "one_of":
+          - "centralLocation"
+          - "controlPanel"
+          - "field"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction.location"
+      "vendor":
+        "type": "STRING"
+        "name": "vendor"
+        "description": "The vendor company name the ProcessInstrumentationFunction. e.g. `Emerson`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html#sp:plant.instrumentation.processinstrumentationfunction.vendorcompanyname"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessInstrumentationFunction.vendorCompanyName"
+      "sensorType":
+        "type": "STRING"
+        "name": "sensorType"
+        "description": "The sensor type of the ProcessSignalGeneratingFunction. e.g. `MDM`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessSignalGeneratingFunction.html#sp:plant.instrumentation.processsignalgeneratingfunction.sensortype"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessSignalGeneratingFunction.sensorType"
+      "deviceType":
+        "type": "STRING"
+        "name": "deviceType"
+        "description": "The device that carries out the function, e.g. flow transmitter or pneumatic diaphragm actuator."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/Transmitter.html#sp:plant.instrumentation.transmitter.devicetypename"
+        "extensions":
+          "custom":
+            "source":
+              - "Transmitter.deviceTypeName"
+              - "ControlledActuator.deviceTypeName"
+      "failAction":
+        "type": "STRING"
+        "name": "failAction"
+        "description": "The fail action of the ControlledActuator. e.g. `FailOpen`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ControlledActuator.html#sp:plant.instrumentation.controlledactuator.failaction"
+        "one_of":
+          - "failClose"
+          - "failOpen"
+          - "failRetainPosition"
+        "extensions":
+          "custom":
+            "source":
+              - "ControlledActuator.failAction"
+    "constraints":
+      "key_InstrumentFunction":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_InstrumentFunction_key"
+      "exists_InstrumentFunction_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_InstrumentFunction_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessInstrumentationFunction"
+          - "ProcessSignalGeneratingFunction"
+          - "ActuatingFunction"
+          - "Transmitter"
+          - "ControlledActuator"
+        "area": "Instrumentation"
+"relationships":
+  "Drawing_SHOWS_Equipment":
+    "type": "SHOWS"
+    "from":
+      "node": "Drawing"
+    "to":
+      "node": "Equipment"
+    "description": "A tagged item on the drawing."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantModel.html#sp:plant.plantmodel.taggedplantitems"
+    "extensions":
+      "custom":
+        "source":
+          - "PlantModel_HAS_TAGGED_PLANT_ITEMS_TaggedPlantItem"
+  "Drawing_SHOWS_PipingLine":
+    "type": "SHOWS"
+    "from":
+      "node": "Drawing"
+    "to":
+      "node": "PipingLine"
+    "description": "A piping line on the drawing."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantModel.html#sp:plant.plantmodel.pipingnetworksystems"
+    "extensions":
+      "custom":
+        "source":
+          - "PlantModel_HAS_PIPING_NETWORK_SYSTEMS_PipingNetworkSystem"
+  "Drawing_SHOWS_InstrumentLoop":
+    "type": "SHOWS"
+    "from":
+      "node": "Drawing"
+    "to":
+      "node": "InstrumentLoop"
+    "description": "An instrumentation loop on the drawing."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantModel.html#sp:plant.plantmodel.instrumentationloopfunctions"
+    "extensions":
+      "custom":
+        "source":
+          - "PlantModel_HAS_INSTRUMENTATION_LOOP_FUNCTIONS_InstrumentationLoopFunction"
+  "Drawing_SHOWS_InstrumentFunction":
+    "type": "SHOWS"
+    "from":
+      "node": "Drawing"
+    "to":
+      "node": "InstrumentFunction"
+    "description": "An instrument function on the drawing."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantModel.html#sp:plant.plantmodel.processinstrumentationfunctions"
+    "extensions":
+      "custom":
+        "source":
+          - "PlantModel_HAS_PROCESS_INSTRUMENTATION_FUNCTIONS_ProcessInstrumentationFunction"
+  "PlantBreakdown_PART_OF_PlantBreakdown":
+    "type": "PART_OF"
+    "from":
+      "node": "PlantBreakdown"
+      "max_count": 1
+    "to":
+      "node": "PlantBreakdown"
+    "description": "The level above in the plant's breakdown, e.g. the process plant of a plant section."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantStructure/Site.html#sp:plant.plantstructure.site.parentstructure"
+    "extensions":
+      "custom":
+        "source":
+          - "Site_HAS_PARENT_STRUCTURE_Enterprise"
+          - "IndustrialComplex_HAS_PARENT_STRUCTURE_IndustrialComplexParentStructure"
+          - "ProcessPlant_HAS_PARENT_STRUCTURE_ProcessPlantParentStructure"
+          - "PlantSection_HAS_PARENT_STRUCTURE_PlantSectionParentStructure"
+  "Equipment_LOCATED_IN_PlantBreakdown":
+    "type": "LOCATED_IN"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "PlantBreakdown"
+    "description": "Where the item sits in the plant's breakdown: its plant section, area, system and train."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantStructure/TechnicalItem.html#sp:plant.plantstructure.technicalitem.parentstructure"
+    "extensions":
+      "custom":
+        "source":
+          - "TechnicalItem_HAS_PARENT_STRUCTURE_TechnicalItemParentStructure"
+          - "PlantAreaLocatedStructure_HAS_PLANT_AREA_PlantArea"
+          - "PlantSystemLocatedStructure_HAS_PLANT_SYSTEM_PlantSystem"
+          - "PlantTrainLocatedStructure_HAS_PLANT_TRAIN_PlantTrain"
+  "InstrumentFunction_LOCATED_IN_PlantBreakdown":
+    "type": "LOCATED_IN"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "PlantBreakdown"
+    "description": "Where the function sits in the plant's breakdown."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/PlantStructure/TechnicalItem.html#sp:plant.plantstructure.technicalitem.parentstructure"
+    "extensions":
+      "custom":
+        "source":
+          - "TechnicalItem_HAS_PARENT_STRUCTURE_TechnicalItemParentStructure"
+          - "PlantAreaLocatedStructure_HAS_PLANT_AREA_PlantArea"
+          - "PlantSystemLocatedStructure_HAS_PLANT_SYSTEM_PlantSystem"
+          - "PlantTrainLocatedStructure_HAS_PLANT_TRAIN_PlantTrain"
+  "Equipment_HAS_PART_Equipment":
+    "type": "HAS_PART"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "Equipment"
+      "max_count": 1
+    "description": "A component of the equipment, e.g. a pump's motor or impeller."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/ProcessEquipment.html#sp:plant.processequipment.processequipment.motors"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessEquipment_HAS_MOTORS_MotorAsComponent"
+          - "CentrifugalPump_HAS_IMPELLERS_Impeller"
+  "Equipment_HAS_NOZZLE_Nozzle":
+    "type": "HAS_NOZZLE"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "Nozzle"
+      "max_count": 1
+    "description": "A nozzle of the equipment, where piping connects to it."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/ProcessEquipment/NozzleOwner.html#sp:plant.processequipment.nozzleowner.nozzles"
+    "extensions":
+      "custom":
+        "source":
+          - "NozzleOwner_HAS_NOZZLES_Nozzle"
+  "PipingLine_HAS_SEGMENT_PipingSegment":
+    "type": "HAS_SEGMENT"
+    "from":
+      "node": "PipingLine"
+    "to":
+      "node": "PipingSegment"
+      "max_count": 1
+    "description": "A segment of the piping line."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSystem.html#sp:plant.piping.pipingnetworksystem.segments"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingNetworkSystem_HAS_SEGMENTS_PipingNetworkSegment"
+  "PipingSegment_CONTAINS_PipingComponent":
+    "type": "CONTAINS"
+    "from":
+      "node": "PipingSegment"
+    "to":
+      "node": "PipingComponent"
+      "max_count": 1
+    "description": "A component in the segment."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingNetworkSegment.html#sp:plant.piping.pipingnetworksegment.items"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingNetworkSegment_HAS_ITEMS_PipingNetworkSegmentItem"
+  "Nozzle_FLOWS_TO_PipingComponent":
+    "type": "FLOWS_TO"
+    "from":
+      "node": "Nozzle"
+    "to":
+      "node": "PipingComponent"
+    "description": "A piping connection from one item to the next, in the direction of flow: a pipe, or a direct connection between two components."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingConnection.html"
+    "properties":
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the connection is a pipe or a direct connection."
+        "one_of":
+          - "Pipe"
+          - "DirectPipingConnection"
+        "extensions":
+          "custom":
+            "source":
+              - "Pipe"
+              - "DirectPipingConnection"
+    "constraints":
+      "exists_Nozzle_FLOWS_TO_PipingComponent_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Nozzle_FLOWS_TO_PipingComponent_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingConnection"
+          - "Pipe"
+          - "DirectPipingConnection"
+          - "PipingNetworkSegment_HAS_CONNECTIONS_PipingConnection"
+          - "PipingConnection_HAS_SOURCE_ITEM_PipingSourceItem"
+          - "PipingConnection_HAS_TARGET_ITEM_PipingTargetItem"
+  "PipingComponent_FLOWS_TO_PipingComponent":
+    "type": "FLOWS_TO"
+    "from":
+      "node": "PipingComponent"
+    "to":
+      "node": "PipingComponent"
+    "description": "A piping connection from one item to the next, in the direction of flow: a pipe, or a direct connection between two components."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingConnection.html"
+    "properties":
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the connection is a pipe or a direct connection."
+        "one_of":
+          - "Pipe"
+          - "DirectPipingConnection"
+        "extensions":
+          "custom":
+            "source":
+              - "Pipe"
+              - "DirectPipingConnection"
+    "constraints":
+      "exists_PipingComponent_FLOWS_TO_PipingComponent_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_PipingComponent_FLOWS_TO_PipingComponent_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingConnection"
+          - "Pipe"
+          - "DirectPipingConnection"
+          - "PipingNetworkSegment_HAS_CONNECTIONS_PipingConnection"
+          - "PipingConnection_HAS_SOURCE_ITEM_PipingSourceItem"
+          - "PipingConnection_HAS_TARGET_ITEM_PipingTargetItem"
+  "PipingComponent_FLOWS_TO_Nozzle":
+    "type": "FLOWS_TO"
+    "from":
+      "node": "PipingComponent"
+    "to":
+      "node": "Nozzle"
+    "description": "A piping connection from one item to the next, in the direction of flow: a pipe, or a direct connection between two components."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingConnection.html"
+    "properties":
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the connection is a pipe or a direct connection."
+        "one_of":
+          - "Pipe"
+          - "DirectPipingConnection"
+        "extensions":
+          "custom":
+            "source":
+              - "Pipe"
+              - "DirectPipingConnection"
+    "constraints":
+      "exists_PipingComponent_FLOWS_TO_Nozzle_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_PipingComponent_FLOWS_TO_Nozzle_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingConnection"
+          - "Pipe"
+          - "DirectPipingConnection"
+          - "PipingNetworkSegment_HAS_CONNECTIONS_PipingConnection"
+          - "PipingConnection_HAS_SOURCE_ITEM_PipingSourceItem"
+          - "PipingConnection_HAS_TARGET_ITEM_PipingTargetItem"
+  "Nozzle_FLOWS_TO_Nozzle":
+    "type": "FLOWS_TO"
+    "from":
+      "node": "Nozzle"
+    "to":
+      "node": "Nozzle"
+    "description": "A piping connection from one item to the next, in the direction of flow: a pipe, or a direct connection between two components."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Piping/PipingConnection.html"
+    "properties":
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the connection is a pipe or a direct connection."
+        "one_of":
+          - "Pipe"
+          - "DirectPipingConnection"
+        "extensions":
+          "custom":
+            "source":
+              - "Pipe"
+              - "DirectPipingConnection"
+    "constraints":
+      "exists_Nozzle_FLOWS_TO_Nozzle_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Nozzle_FLOWS_TO_Nozzle_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PipingConnection"
+          - "Pipe"
+          - "DirectPipingConnection"
+          - "PipingNetworkSegment_HAS_CONNECTIONS_PipingConnection"
+          - "PipingConnection_HAS_SOURCE_ITEM_PipingSourceItem"
+          - "PipingConnection_HAS_TARGET_ITEM_PipingTargetItem"
+  "InstrumentFunction_IN_LOOP_InstrumentLoop":
+    "type": "IN_LOOP"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "InstrumentLoop"
+    "description": "The instrumentation loop the function belongs to."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/InstrumentationLoopFunction.html#sp:plant.instrumentation.instrumentationloopfunction.processinstrumentationfunctions"
+    "extensions":
+      "custom":
+        "source":
+          - "InstrumentationLoopFunction_HAS_PROCESS_INSTRUMENTATION_FUNCTIONS_ProcessInstrumentationFunction"
+  "InstrumentFunction_HAS_PART_InstrumentFunction":
+    "type": "HAS_PART"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "InstrumentFunction"
+      "max_count": 1
+    "description": "A signal generating or actuating function of a process instrumentation function."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessInstrumentationFunction.html#sp:plant.instrumentation.processinstrumentationfunction.processsignalgeneratingfunctions"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessInstrumentationFunction_HAS_PROCESS_SIGNAL_GENERATING_FUNCTIONS_ProcessSignalGeneratingFunction"
+          - "ProcessInstrumentationFunction_HAS_ACTUATING_FUNCTIONS_ActuatingFunction"
+  "InstrumentFunction_SIGNALS_InstrumentFunction":
+    "type": "SIGNALS"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "InstrumentFunction"
+    "description": "A signal from one function to another, e.g. from a sensor to its controller."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/SignalConveyingFunction.html"
+    "properties":
+      "signalType":
+        "type": "STRING"
+        "name": "signalType"
+        "description": "A classification indicating the signal conveying type of the SignalConveyingFunction. e.g. `ElectricalSignalConveying`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/SignalConveyingFunction.html#sp:plant.instrumentation.signalconveyingfunction.signalconveyingtype"
+        "one_of":
+          - "capillarySignalConveying"
+          - "conductedRadiationSignalConveying"
+          - "electricalSignalConveying"
+          - "hydraulicSignalConveying"
+          - "pneumaticSignalConveying"
+        "extensions":
+          "custom":
+            "source":
+              - "SignalConveyingFunction.signalConveyingType"
+      "signalPointNumber":
+        "type": "STRING"
+        "name": "signalPointNumber"
+        "description": "The signal point number of the SignalConveyingFunction. Typical values are 1 to 6. e.g. `2`."
+        "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/SignalConveyingFunction.html#sp:plant.instrumentation.signalconveyingfunction.signalpointnumber"
+        "extensions":
+          "custom":
+            "source":
+              - "SignalConveyingFunction.signalPointNumber"
+    "extensions":
+      "custom":
+        "source":
+          - "SignalConveyingFunction"
+          - "ProcessInstrumentationFunction_HAS_SIGNAL_CONVEYING_FUNCTIONS_SignalConveyingFunction"
+          - "SignalConveyingFunction_HAS_SOURCE_SignalConveyingFunctionSource"
+          - "SignalConveyingFunction_HAS_TARGET_SignalConveyingFunctionTarget"
+  "InstrumentFunction_LOCATED_ON_PipingSegment":
+    "type": "LOCATED_ON"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "PipingSegment"
+    "description": "The piping segment a function senses or acts on."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ProcessSignalGeneratingFunction.html#sp:plant.instrumentation.processsignalgeneratingfunction.sensinglocation"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessSignalGeneratingFunction_HAS_SENSING_LOCATION_SensingLocation"
+          - "ActuatingFunction_HAS_ACTUATING_LOCATION_PipingNetworkSegment"
+  "InstrumentFunction_MEASURES_WITH_PipingComponent":
+    "type": "MEASURES_WITH"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "PipingComponent"
+    "description": "The inline measuring element, e.g. an orifice plate, a signal generating function measures with."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/MeasuringSystem.html"
+    "extensions":
+      "custom":
+        "source":
+          - "MeasuringSystem"
+          - "InlineMeasuringElementReference"
+          - "ProcessSignalGeneratingFunction_HAS_SYSTEMS_MeasuringSystem"
+          - "MeasuringSystem_HAS_MEASURING_ELEMENT_MeasuringElement"
+          - "InlineMeasuringElementReference_HAS_INLINE_MEASURING_ELEMENT_InlineMeasuringElement"
+  "InstrumentFunction_OPERATES_PipingComponent":
+    "type": "OPERATES"
+    "from":
+      "node": "InstrumentFunction"
+    "to":
+      "node": "PipingComponent"
+    "description": "The valve an actuating function operates."
+    "reference": "https://dexpi.org/specification/2.0.1/html/models/Plant/Instrumentation/ActuatingSystem.html"
+    "extensions":
+      "custom":
+        "source":
+          - "ActuatingSystem"
+          - "OperatedValveReference"
+          - "ActuatingFunction_HAS_SYSTEMS_ActuatingSystem"
+          - "ActuatingSystem_HAS_OPERATED_VALVE_REFERENCE_OperatedValveReference"
+          - "OperatedValveReference_HAS_VALVE_OperatedValve"

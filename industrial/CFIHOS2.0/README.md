@@ -14,6 +14,7 @@ hand over to the owner/operator of a process or energy facility.
 | [`../../cypher.py`](../../cypher.py) | Checks the sample data against `model.json` (shared by every standard) and writes `model.cypher` |
 | [`sample.json`](sample.json) | Sample data: the handover of the condensate export pumps at a fictional gas plant, from tags and equipment to the purchase order, SPIR and as-built data sheet |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 
 ## Source
 

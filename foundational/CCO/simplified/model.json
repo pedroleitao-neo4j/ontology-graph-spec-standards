@@ -1,0 +1,975 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2.2",
+  "id": "cco-2.2-simplified",
+  "name": "Common Core Ontologies 2.2, simplified",
+  "description": "A simplified view of the Common Core Ontologies (CCO) 2.2 as a property graph: who did what, with what, where and when, and what was written about it. People are members of Organizations, which are part of others and have jurisdiction over Places; Acts are performed by people and organizations, involve Artifacts, happen at Places, and produce Documents about them; Facilities stand at Places. Kinds are properties rather than labels, and names, identifiers, dates, coordinates and measurements are values on the nodes, where CCO gives each an information content entity, a bearer and a unit of its own. The roles, capabilities and temporal regions of the full ontology are folded into properties or left out, and BFO with them. Derived from the full CCO 2.2 ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Organization": {
+      "labels": {
+        "identifier": "Organization"
+      },
+      "description": "An organization, e.g. a company or a government body, or another group of people acting together, such as a crew.",
+      "reference": "https://www.commoncoreontologies.org/ont00001180",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the organization.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Organization.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the organization is called, e.g. its legal name.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalName"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of organization or group, by its CCO class.",
+          "one_of": [
+            "CommercialOrganization",
+            "GovernmentOrganization",
+            "Government",
+            "CivilOrganization",
+            "Crew",
+            "Organization"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CommercialOrganization",
+                "GovernmentOrganization",
+                "Government",
+                "CivilOrganization",
+                "Crew"
+              ]
+            }
+          }
+        },
+        "capabilities": {
+          "type": "LIST<STRING>",
+          "name": "capabilities",
+          "description": "What the organization is able to do, e.g. cargo shipping.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Organization_HAS_CAPABILITY_OrganizationCapability",
+                "OrganizationCapability"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Organization": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Organization_key"
+        },
+        "exists_Organization_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Organization_exists"
+        },
+        "exists_Organization_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Organization_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Organization",
+            "CommercialOrganization",
+            "GovernmentOrganization",
+            "Government",
+            "CivilOrganization",
+            "GroupOfPersons",
+            "Crew",
+            "LegalName"
+          ],
+          "area": "Agents"
+        }
+      }
+    },
+    "Person": {
+      "labels": {
+        "identifier": "Person"
+      },
+      "description": "A person, acting as an agent.",
+      "reference": "https://www.commoncoreontologies.org/ont00001262",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the person.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The person's name.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProperName"
+              ]
+            }
+          }
+        },
+        "occupation": {
+          "type": "STRING",
+          "name": "occupation",
+          "description": "The person's occupation, e.g. master mariner.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "OccupationRole"
+              ]
+            }
+          }
+        },
+        "capabilities": {
+          "type": "LIST<STRING>",
+          "name": "capabilities",
+          "description": "What the person is able to do, e.g. ship handling.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Agent_HAS_CAPABILITY_AgentCapability",
+                "AgentCapability"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Person": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Person_key"
+        },
+        "exists_Person_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Person_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Person",
+            "Agent",
+            "OrganizationMember",
+            "OccupationRole",
+            "ProperName"
+          ],
+          "area": "Agents"
+        }
+      }
+    },
+    "Artifact": {
+      "labels": {
+        "identifier": "Artifact"
+      },
+      "description": "Something made by people for a purpose, e.g. a vehicle, a weapon, a tool or a document's paper.",
+      "reference": "https://www.commoncoreontologies.org/ont00000995",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the artifact.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "MaterialArtifact.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the artifact is called.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProperName"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of artifact, by its CCO class, e.g. Watercraft.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Vehicle",
+                "Watercraft"
+              ]
+            }
+          }
+        },
+        "identifier": {
+          "type": "STRING",
+          "name": "identifier",
+          "description": "An identifier of the artifact, e.g. a ship's IMO number or a serial number.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ArtifactIdentifier_DESIGNATES_MaterialArtifact",
+                "ArtifactIdentifier"
+              ]
+            }
+          }
+        },
+        "lengthMetres": {
+          "type": "FLOAT",
+          "name": "lengthMetres",
+          "description": "The artifact's length, in metres.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Length",
+                "RatioMeasurementInformationContentEntity",
+                "MeasurementUnitOfLength"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Artifact": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Artifact_key"
+        },
+        "exists_Artifact_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Artifact_exists"
+        },
+        "exists_Artifact_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Artifact_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "MaterialArtifact",
+            "Vehicle",
+            "Watercraft",
+            "ArtifactIdentifier",
+            "Length",
+            "RatioMeasurementInformationContentEntity",
+            "MeasurementUnitOfLength"
+          ],
+          "area": "Artifacts and places"
+        }
+      }
+    },
+    "Facility": {
+      "labels": {
+        "identifier": "Facility"
+      },
+      "description": "A building or installation built for a purpose, e.g. a port, an airport or a hospital.",
+      "reference": "https://www.commoncoreontologies.org/ont00000192",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the facility.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Facility.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the facility is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of facility, by its CCO class, e.g. Port.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "TransportationFacility",
+                "Port"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Facility": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Facility_key"
+        },
+        "exists_Facility_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Facility_exists"
+        },
+        "exists_Facility_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Facility_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Facility",
+            "TransportationFacility",
+            "Port"
+          ],
+          "area": "Artifacts and places"
+        }
+      }
+    },
+    "Place": {
+      "labels": {
+        "identifier": "Place"
+      },
+      "description": "Somewhere on Earth: a location such as a berth, a region an organization governs, or a portion of the geosphere such as a shore.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000029",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the place.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Site.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the place is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of place, by its CCO class, e.g. GeospatialLocation or DelimitingDomain.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "GeospatialLocation",
+                "DelimitingDomain",
+                "PortionOfGeosphere"
+              ]
+            }
+          }
+        },
+        "latitude": {
+          "type": "FLOAT",
+          "name": "latitude",
+          "description": "The latitude of the place, in decimal degrees, WGS 84.",
+          "reference": "https://www.commoncoreontologies.org/ont00001766",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Entity.hasLatitudeValue"
+              ]
+            }
+          }
+        },
+        "longitude": {
+          "type": "FLOAT",
+          "name": "longitude",
+          "description": "The longitude of the place, in decimal degrees, WGS 84.",
+          "reference": "https://www.commoncoreontologies.org/ont00001764",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Entity.hasLongitudeValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Place": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Place_key"
+        },
+        "exists_Place_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Place_exists"
+        },
+        "exists_Place_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Place_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Site",
+            "GeospatialRegion",
+            "GeospatialLocation",
+            "DelimitingDomain",
+            "PortionOfGeosphere",
+            "ThreeDimensionalSpatialRegion",
+            "SpatialRegionIdentifier"
+          ],
+          "area": "Artifacts and places"
+        }
+      }
+    },
+    "Act": {
+      "labels": {
+        "identifier": "Act"
+      },
+      "description": "Something people or organizations do, e.g. employ someone, own something, transport cargo, arrive somewhere or report; or another process they take part in.",
+      "reference": "https://www.commoncoreontologies.org/ont00000005",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the act.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Act.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the act is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of act, by its CCO class, e.g. ActOfArrival.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ActOfArrival",
+                "ActOfCargoTransportation",
+                "ActOfOwnership",
+                "ActOfEmploymentByAnOrganization",
+                "ActOfReporting"
+              ]
+            }
+          }
+        },
+        "date": {
+          "type": "DATE",
+          "name": "date",
+          "description": "The day the act happened, or began.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Process_OCCUPIES_TEMPORAL_REGION_TemporalRegion",
+                "DateIdentifier_DESIGNATES_Day",
+                "InformationBearingEntity.hasDateValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Act": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Act_key"
+        },
+        "exists_Act_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Act_exists"
+        },
+        "exists_Act_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Act_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Act",
+            "PlannedAct",
+            "Process",
+            "ActOfArrival",
+            "ActOfCargoTransportation",
+            "ActOfOwnership",
+            "ActOfEmploymentByAnOrganization",
+            "ActOfReporting",
+            "TemporalInterval",
+            "Day",
+            "DateIdentifier"
+          ],
+          "area": "Acts and information"
+        }
+      }
+    },
+    "Document": {
+      "labels": {
+        "identifier": "Document"
+      },
+      "description": "Information written down, e.g. a report, a register entry or a log; CCO separates the content from the paper or file that carries it.",
+      "reference": "https://www.commoncoreontologies.org/ont00000958",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the document.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InformationContentEntity.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the document is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of document, by its CCO class, e.g. Report.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Report",
+                "DocumentContentEntity"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Document": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Document_key"
+        },
+        "exists_Document_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Document_exists"
+        },
+        "exists_Document_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Document_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "InformationContentEntity",
+            "DocumentContentEntity",
+            "Report",
+            "InformationBearingEntity",
+            "InformationBearingArtifact"
+          ],
+          "area": "Acts and information"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Person_MEMBER_OF_Organization": {
+      "type": "MEMBER_OF",
+      "from": {
+        "node": "Person"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "An organization or group the person is a member of.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000115",
+      "extensions": {
+        "custom": {
+          "source": [
+            "GroupOfAgents_HAS_MEMBER_PART_Agent",
+            "Organization_HAS_AFFILIATE_OrganizationMember"
+          ]
+        }
+      }
+    },
+    "Organization_PART_OF_Organization": {
+      "type": "PART_OF",
+      "from": {
+        "node": "Organization"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "The larger organization the organization is part of, e.g. the government of a port authority.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000115",
+      "extensions": {
+        "custom": {
+          "source": [
+            "GroupOfAgents_HAS_MEMBER_PART_Agent",
+            "Continuant_HAS_CONTINUANT_PART_Continuant"
+          ]
+        }
+      }
+    },
+    "Organization_HAS_JURISDICTION_Place": {
+      "type": "HAS_JURISDICTION",
+      "from": {
+        "node": "Organization"
+      },
+      "to": {
+        "node": "Place"
+      },
+      "description": "The region the organization governs or operates in.",
+      "reference": "https://www.commoncoreontologies.org/ont00001864",
+      "extensions": {
+        "custom": {
+          "source": [
+            "DelimitingDomain_DELIMITS_Organization",
+            "DelimitingDomain_DELIMITS_Government"
+          ]
+        }
+      }
+    },
+    "Act_PERFORMED_BY_Person": {
+      "type": "PERFORMED_BY",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "A person who performs the act, or sends the communication.",
+      "reference": "https://www.commoncoreontologies.org/ont00001833",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_AGENT_Agent",
+            "ActOfCommunication_HAS_SENDER_Agent"
+          ]
+        }
+      }
+    },
+    "Act_PERFORMED_BY_Organization": {
+      "type": "PERFORMED_BY",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "An organization that performs the act.",
+      "reference": "https://www.commoncoreontologies.org/ont00001833",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_AGENT_Agent",
+            "ActOfCommunication_HAS_SENDER_Agent"
+          ]
+        }
+      }
+    },
+    "Act_INVOLVES_Person": {
+      "type": "INVOLVES",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "A person who takes part in the act without performing it, e.g. the person employed.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_PARTICIPANT_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Act_INVOLVES_Organization": {
+      "type": "INVOLVES",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "An organization or group that takes part in the act, e.g. a crew.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_PARTICIPANT_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Act_INVOLVES_Artifact": {
+      "type": "INVOLVES",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Artifact"
+      },
+      "description": "An artifact the act uses or acts on, e.g. the vessel owned or sailed.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_PARTICIPANT_IndependentContinuant",
+            "Process_HAS_OBJECT_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Act_ADDRESSED_TO_Organization": {
+      "type": "ADDRESSED_TO",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "The recipient of a communication, e.g. the authority a report is sent to.",
+      "reference": "https://www.commoncoreontologies.org/ont00001922",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ActOfCommunication_HAS_RECIPIENT_Agent"
+          ]
+        }
+      }
+    },
+    "Act_PART_OF_Act": {
+      "type": "PART_OF",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Act"
+      },
+      "description": "The larger act this one is part of, e.g. the voyage an arrival ends.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000117",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_OCCURRENT_PART_Process"
+          ]
+        }
+      }
+    },
+    "Act_PRECEDES_Act": {
+      "type": "PRECEDES",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Act"
+      },
+      "description": "The act happens before the other.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000063",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Occurrent_PRECEDES_Occurrent"
+          ]
+        }
+      }
+    },
+    "Act_OCCURS_AT_Place": {
+      "type": "OCCURS_AT",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Place"
+      },
+      "description": "Where the act happens.",
+      "reference": "https://www.commoncoreontologies.org/ont00001918",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_OCCURS_AT_Site"
+          ]
+        }
+      }
+    },
+    "Facility_LOCATED_IN_Place": {
+      "type": "LOCATED_IN",
+      "from": {
+        "node": "Facility"
+      },
+      "to": {
+        "node": "Place"
+      },
+      "description": "Where the facility stands.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000171",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Facility_LOCATED_IN_PortionOfGeosphere",
+            "IndependentContinuant_LOCATED_IN_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Place_LOCATED_IN_Facility": {
+      "type": "LOCATED_IN",
+      "from": {
+        "node": "Place"
+      },
+      "to": {
+        "node": "Facility"
+      },
+      "description": "The facility a place is within, e.g. the port of a berth.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000171",
+      "extensions": {
+        "custom": {
+          "source": [
+            "IndependentContinuant_LOCATED_IN_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Act_PRODUCES_Document": {
+      "type": "PRODUCES",
+      "from": {
+        "node": "Act"
+      },
+      "to": {
+        "node": "Document"
+      },
+      "description": "A document the act produces, e.g. the report of an act of reporting.",
+      "reference": "https://www.commoncoreontologies.org/ont00001986",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_OUTPUT_GenericallyDependentContinuant"
+          ]
+        }
+      }
+    },
+    "Document_IS_ABOUT_Act": {
+      "type": "IS_ABOUT",
+      "from": {
+        "node": "Document"
+      },
+      "to": {
+        "node": "Act"
+      },
+      "description": "The act the document is about.",
+      "reference": "https://www.commoncoreontologies.org/ont00001808",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InformationContentEntity_IS_ABOUT_Entity"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,712 @@
+{
+  "scenario": "The same threat intelligence bundle as the full model's sample, in the simplified model: Operation Quiet Invoice, a fictional phishing campaign against a UK building society. It holds the threat actor Scarlet Ledger and the LEDGERFALL intrusion set, both ThreatActor nodes; the campaign; the real ATT&CK attack patterns it uses; the InvoiceDrop dropper, the LedgerRAT implant and the Rclone tool, all Malware nodes; the command and control infrastructure; the email, files, processes, domain, addresses and network traffic observed on the victim's network, as Observable nodes; and the indicators, sighting and courses of action around them. The observed data object is folded into the observables, and the TLP marking, sandbox analysis, opinion and report are left out. Names, domains (example.*) and addresses (203.0.113.0/24) are reserved for documentation; hashes are illustrative.",
+  "nodes": {
+    "fenwick": {
+      "node": "Identity",
+      "properties": {
+        "id": "identity--b31b24c4-0402-41fa-8802-f57a97cd28fa",
+        "name": "Fenwick Threat Intelligence",
+        "identity_class": "organization",
+        "sectors": [
+          "technology"
+        ],
+        "description": "Threat intelligence team that tracks financially motivated phishing operations."
+      }
+    },
+    "harbour": {
+      "node": "Identity",
+      "properties": {
+        "id": "identity--891b1d2d-67bd-4f9e-af4a-84d0df137139",
+        "name": "Harbour Mutual Building Society",
+        "identity_class": "organization",
+        "sectors": [
+          "financial-services"
+        ],
+        "description": "UK building society whose staff received the phishing emails."
+      }
+    },
+    "uk": {
+      "node": "Location",
+      "properties": {
+        "id": "location--310c0c45-cb33-43e5-8bec-bf6386c66b20",
+        "name": "United Kingdom",
+        "region": "northern-europe",
+        "country": "GB"
+      }
+    },
+    "actor": {
+      "node": "ThreatActor",
+      "properties": {
+        "id": "threat-actor--7326a5b0-f00d-42d7-914d-6b1c5ac7eea4",
+        "name": "Scarlet Ledger",
+        "aliases": [
+          "SL-17"
+        ],
+        "types": [
+          "crime-syndicate"
+        ],
+        "sophistication": "intermediate",
+        "primary_motivation": "personal-gain",
+        "first_seen": "2025-11-03T00:00:00.000Z",
+        "description": "Financially motivated group running invoice-themed phishing against UK financial institutions.",
+        "kind": "threat-actor"
+      }
+    },
+    "intrusion": {
+      "node": "ThreatActor",
+      "properties": {
+        "id": "intrusion-set--983273f3-6e3a-4e91-9f06-9f29006b4ede",
+        "name": "LEDGERFALL",
+        "primary_motivation": "personal-gain",
+        "first_seen": "2025-11-03T00:00:00.000Z",
+        "description": "Activity cluster of shared infrastructure, InvoiceDrop loaders and LedgerRAT implants.",
+        "kind": "intrusion-set"
+      }
+    },
+    "campaign": {
+      "node": "Campaign",
+      "properties": {
+        "id": "campaign--d5400c8c-f83f-453b-8d64-f26149d4cb64",
+        "name": "Operation Quiet Invoice",
+        "objective": "Gain a foothold in building society networks through finance staff mailboxes.",
+        "first_seen": "2026-09-02T07:12:00.000Z",
+        "last_seen": "2026-09-17T16:40:00.000Z",
+        "description": "Emails posing as overdue supplier invoices, carrying macro-enabled spreadsheets that install LedgerRAT."
+      }
+    },
+    "t1566_001": {
+      "node": "AttackPattern",
+      "properties": {
+        "id": "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597",
+        "name": "Spearphishing Attachment",
+        "external_id": "T1566.001",
+        "kill_chain_phases": [
+          "initial-access"
+        ]
+      }
+    },
+    "t1204_002": {
+      "node": "AttackPattern",
+      "properties": {
+        "id": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+        "name": "Malicious File",
+        "external_id": "T1204.002",
+        "kill_chain_phases": [
+          "execution"
+        ]
+      }
+    },
+    "t1071_001": {
+      "node": "AttackPattern",
+      "properties": {
+        "id": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161",
+        "name": "Web Protocols",
+        "external_id": "T1071.001",
+        "kill_chain_phases": [
+          "command-and-control"
+        ]
+      }
+    },
+    "t1567_002": {
+      "node": "AttackPattern",
+      "properties": {
+        "id": "attack-pattern--bf1b6176-597c-4600-bfcd-ac989670f96b",
+        "name": "Exfiltration to Cloud Storage",
+        "external_id": "T1567.002",
+        "kill_chain_phases": [
+          "exfiltration"
+        ]
+      }
+    },
+    "invoicedrop": {
+      "node": "Malware",
+      "properties": {
+        "id": "malware--dc4d0865-6136-4769-9d17-41f1f96ed40b",
+        "name": "InvoiceDrop",
+        "types": [
+          "dropper",
+          "downloader"
+        ],
+        "is_family": true,
+        "capabilities": [
+          "installs-other-components"
+        ],
+        "first_seen": "2025-11-03T00:00:00.000Z",
+        "description": "VBA macro that writes a DLL to the user's temporary folder and runs it with rundll32.",
+        "kind": "malware"
+      }
+    },
+    "ledgerrat": {
+      "node": "Malware",
+      "properties": {
+        "id": "malware--78f04804-a7e0-49ad-ae9c-a6f924520dd2",
+        "name": "LedgerRAT",
+        "types": [
+          "remote-access-trojan",
+          "spyware"
+        ],
+        "is_family": true,
+        "capabilities": [
+          "communicates-with-c2",
+          "captures-input-peripherals",
+          "exfiltrates-data"
+        ],
+        "first_seen": "2025-11-20T00:00:00.000Z",
+        "description": "Remote access trojan that beacons over HTTPS and logs keystrokes in browser sessions.",
+        "kind": "malware"
+      }
+    },
+    "rclone": {
+      "node": "Malware",
+      "properties": {
+        "id": "tool--59096109-a1dd-463b-87e7-a8d110fe3a79",
+        "name": "Rclone",
+        "types": [
+          "exfiltration"
+        ],
+        "description": "Open-source command line program for syncing files with cloud storage, used to exfiltrate data.",
+        "kind": "tool"
+      }
+    },
+    "c2": {
+      "node": "Infrastructure",
+      "properties": {
+        "id": "infrastructure--feb49b10-1df4-4579-bb80-0b4b6c0fd822",
+        "name": "LEDGERFALL C2 server",
+        "types": [
+          "command-and-control"
+        ],
+        "first_seen": "2026-08-28T00:00:00.000Z",
+        "description": "VPS answering LedgerRAT beacons on cdn-ledger.example.net."
+      }
+    },
+    "coa_macro": {
+      "node": "CourseOfAction",
+      "properties": {
+        "id": "course-of-action--547b8628-d139-408d-960d-28c18694b978",
+        "name": "Block macro-enabled Office attachments from external senders",
+        "description": "Quarantine .xlsm, .docm and .pptm attachments at the mail gateway unless the sender is allow-listed."
+      }
+    },
+    "coa_block": {
+      "node": "CourseOfAction",
+      "properties": {
+        "id": "course-of-action--8688d322-5db1-4a6a-8dd9-70fa9d62d46a",
+        "name": "Block LEDGERFALL command and control",
+        "description": "Sinkhole cdn-ledger.example.net and block 203.0.113.45 at the perimeter firewall and web proxy."
+      }
+    },
+    "ind_xlsm": {
+      "node": "Indicator",
+      "properties": {
+        "id": "indicator--0a374a0f-413a-4342-898a-f798fd6e0598",
+        "name": "InvoiceDrop spreadsheet",
+        "types": [
+          "malicious-activity"
+        ],
+        "pattern": "[file:hashes.'SHA-256' = '8615033f148624655c4246b1f72d9a754b4ec050577386b2a4983ae284e43f57']",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-18T09:30:00.000Z",
+        "valid_until": "2027-03-18T00:00:00.000Z",
+        "description": "SHA-256 of the macro-enabled invoice spreadsheet attached to the phishing emails."
+      }
+    },
+    "ind_dll": {
+      "node": "Indicator",
+      "properties": {
+        "id": "indicator--2bbe7668-40ce-451e-834a-6e766680d6a2",
+        "name": "LedgerRAT loader DLL",
+        "types": [
+          "malicious-activity"
+        ],
+        "pattern": "[file:hashes.'SHA-256' = '3383cc5e89ff232f205c71128f329d1242cfe36ccfb22dab643ac9a4cbb85108']",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-18T09:30:00.000Z",
+        "valid_until": "2027-03-18T00:00:00.000Z",
+        "description": "SHA-256 of the LedgerRAT DLL written to the temporary folder."
+      }
+    },
+    "ind_domain": {
+      "node": "Indicator",
+      "properties": {
+        "id": "indicator--a5ab69f2-547c-4f79-bd89-0ac5546fcc87",
+        "name": "LEDGERFALL C2 domain",
+        "types": [
+          "malicious-activity",
+          "attribution"
+        ],
+        "pattern": "[domain-name:value = 'cdn-ledger.example.net']",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-18T09:30:00.000Z",
+        "valid_until": "2027-03-18T00:00:00.000Z",
+        "description": "Domain LedgerRAT beacons to over HTTPS."
+      }
+    },
+    "ind_sender": {
+      "node": "Indicator",
+      "properties": {
+        "id": "indicator--82cba928-c140-46d6-b7ae-fd70af9d09ee",
+        "name": "Quiet Invoice sender",
+        "types": [
+          "malicious-activity"
+        ],
+        "pattern": "[email-message:from_ref.value = 'accounts@paylink-invoices.example.org']",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-18T09:30:00.000Z",
+        "valid_until": "2027-03-18T00:00:00.000Z",
+        "description": "Sender address of the Operation Quiet Invoice emails."
+      }
+    },
+    "sighting": {
+      "node": "Sighting",
+      "properties": {
+        "id": "sighting--137dcd05-36e6-49ef-b008-d7149847b343",
+        "first_seen": "2026-09-16T09:58:12.000Z",
+        "last_seen": "2026-09-17T08:21:40.000Z",
+        "count": 14,
+        "description": "Fourteen copies of the email reached Harbour Mutual mailboxes; one attachment was opened."
+      }
+    },
+    "sender": {
+      "node": "Observable",
+      "properties": {
+        "id": "email-addr--8dda224b-7b64-5073-b623-1565e46ab00f",
+        "kind": "email-addr",
+        "value": "accounts@paylink-invoices.example.org"
+      }
+    },
+    "recipient": {
+      "node": "Observable",
+      "properties": {
+        "id": "email-addr--92b48876-eb65-5a63-ab55-51352677721a",
+        "kind": "email-addr",
+        "value": "j.okafor@harbourmutual.example.co.uk"
+      }
+    },
+    "xlsm": {
+      "node": "Observable",
+      "properties": {
+        "id": "file--457f726e-ba42-5c3c-a123-e03236278c30",
+        "kind": "file",
+        "value": "INV-20931.xlsm",
+        "sha256": "8615033f148624655c4246b1f72d9a754b4ec050577386b2a4983ae284e43f57"
+      }
+    },
+    "dll": {
+      "node": "Observable",
+      "properties": {
+        "id": "file--c2337eb2-5f63-5d2f-991b-c954dbfc6ee4",
+        "kind": "file",
+        "value": "upd.dll",
+        "sha256": "3383cc5e89ff232f205c71128f329d1242cfe36ccfb22dab643ac9a4cbb85108"
+      }
+    },
+    "temp": {
+      "node": "Observable",
+      "properties": {
+        "id": "directory--a30c40be-887f-59fa-94fb-e4b99b35aff7",
+        "kind": "directory",
+        "value": "C:\\Users\\jokafor\\AppData\\Local\\Temp"
+      }
+    },
+    "email": {
+      "node": "Observable",
+      "properties": {
+        "id": "email-message--d41b3ab4-ccbc-589b-b574-cf848443979d",
+        "kind": "email-message",
+        "value": "Invoice INV-20931 overdue",
+        "observed_at": "2026-09-16T09:58:12.000Z"
+      }
+    },
+    "domain": {
+      "node": "Observable",
+      "properties": {
+        "id": "domain-name--4fbb0a2a-ea66-5bc7-a574-7fc6e66305ff",
+        "kind": "domain-name",
+        "value": "cdn-ledger.example.net"
+      }
+    },
+    "ip": {
+      "node": "Observable",
+      "properties": {
+        "id": "ipv4-addr--cb9d70c5-d244-531c-9efb-bcae57adc793",
+        "kind": "ipv4-addr",
+        "value": "203.0.113.45"
+      }
+    },
+    "victim_ip": {
+      "node": "Observable",
+      "properties": {
+        "id": "ipv4-addr--bc37a198-2391-5c98-b28b-29bffbf410a4",
+        "kind": "ipv4-addr",
+        "value": "10.20.4.17"
+      }
+    },
+    "url": {
+      "node": "Observable",
+      "properties": {
+        "id": "url--ab44a9ef-fd7b-5944-929a-5daa62df4d0c",
+        "kind": "url",
+        "value": "https://cdn-ledger.example.net/api/v2/sync"
+      }
+    },
+    "excel": {
+      "node": "Observable",
+      "properties": {
+        "id": "process--4d583861-e3cd-5f6f-a742-e1d208541654",
+        "kind": "process",
+        "value": "\"C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE\" /dde",
+        "observed_at": "2026-09-16T10:04:40.000Z"
+      }
+    },
+    "rundll": {
+      "node": "Observable",
+      "properties": {
+        "id": "process--6e3d9ddf-aa90-53ae-a5c0-bda58832d091",
+        "kind": "process",
+        "value": "rundll32.exe C:\\Users\\jokafor\\AppData\\Local\\Temp\\upd.dll,Start",
+        "observed_at": "2026-09-16T10:04:52.000Z"
+      }
+    },
+    "account": {
+      "node": "Observable",
+      "properties": {
+        "id": "user-account--93b7f181-8922-5fd0-97c0-39ecbc7f4f16",
+        "kind": "user-account",
+        "value": "jokafor"
+      }
+    },
+    "traffic": {
+      "node": "Observable",
+      "properties": {
+        "id": "network-traffic--1b5719f5-2d94-581b-9ddf-eb8efdc54179",
+        "kind": "network-traffic",
+        "value": "10.20.4.17:51544 → 203.0.113.45:443 (tls)",
+        "observed_at": "2026-09-16T10:05:03.000Z"
+      }
+    }
+  },
+  "relationships": [
+    [
+      "sighting",
+      "SIGHTING_OF",
+      "ind_sender"
+    ],
+    [
+      "sighting",
+      "SEEN_BY",
+      "harbour"
+    ],
+    [
+      "email",
+      "REFERS_TO",
+      "sender",
+      {
+        "via": "from_ref"
+      }
+    ],
+    [
+      "email",
+      "REFERS_TO",
+      "recipient",
+      {
+        "via": "to_refs"
+      }
+    ],
+    [
+      "email",
+      "REFERS_TO",
+      "xlsm",
+      {
+        "via": "body_raw_ref"
+      }
+    ],
+    [
+      "dll",
+      "REFERS_TO",
+      "temp",
+      {
+        "via": "parent_directory_ref"
+      }
+    ],
+    [
+      "domain",
+      "REFERS_TO",
+      "ip",
+      {
+        "via": "resolves_to_refs"
+      }
+    ],
+    [
+      "traffic",
+      "REFERS_TO",
+      "victim_ip",
+      {
+        "via": "src_ref"
+      }
+    ],
+    [
+      "traffic",
+      "REFERS_TO",
+      "ip",
+      {
+        "via": "dst_ref"
+      }
+    ],
+    [
+      "rundll",
+      "REFERS_TO",
+      "excel",
+      {
+        "via": "parent_ref"
+      }
+    ],
+    [
+      "rundll",
+      "REFERS_TO",
+      "dll",
+      {
+        "via": "image_ref"
+      }
+    ],
+    [
+      "rundll",
+      "REFERS_TO",
+      "traffic",
+      {
+        "via": "opened_connection_refs"
+      }
+    ],
+    [
+      "rundll",
+      "REFERS_TO",
+      "account",
+      {
+        "via": "creator_user_ref"
+      }
+    ],
+    [
+      "recipient",
+      "REFERS_TO",
+      "account",
+      {
+        "via": "belongs_to_ref"
+      }
+    ],
+    [
+      "invoicedrop",
+      "HAS_SAMPLE",
+      "xlsm"
+    ],
+    [
+      "ledgerrat",
+      "HAS_SAMPLE",
+      "dll"
+    ],
+    [
+      "intrusion",
+      "ATTRIBUTED_TO",
+      "actor"
+    ],
+    [
+      "campaign",
+      "ATTRIBUTED_TO",
+      "intrusion"
+    ],
+    [
+      "actor",
+      "LOCATED_AT",
+      "uk"
+    ],
+    [
+      "campaign",
+      "TARGETS",
+      "harbour"
+    ],
+    [
+      "campaign",
+      "TARGETS",
+      "uk"
+    ],
+    [
+      "campaign",
+      "USES",
+      "t1566_001"
+    ],
+    [
+      "campaign",
+      "USES",
+      "t1204_002"
+    ],
+    [
+      "campaign",
+      "USES",
+      "t1071_001"
+    ],
+    [
+      "campaign",
+      "USES",
+      "t1567_002"
+    ],
+    [
+      "campaign",
+      "USES",
+      "invoicedrop"
+    ],
+    [
+      "campaign",
+      "USES",
+      "ledgerrat"
+    ],
+    [
+      "campaign",
+      "USES",
+      "rclone"
+    ],
+    [
+      "intrusion",
+      "USES",
+      "ledgerrat"
+    ],
+    [
+      "intrusion",
+      "USES",
+      "c2"
+    ],
+    [
+      "t1566_001",
+      "DELIVERS",
+      "invoicedrop"
+    ],
+    [
+      "invoicedrop",
+      "USES",
+      "t1204_002"
+    ],
+    [
+      "invoicedrop",
+      "DROPS",
+      "ledgerrat"
+    ],
+    [
+      "ledgerrat",
+      "USES",
+      "t1071_001"
+    ],
+    [
+      "ledgerrat",
+      "USES",
+      "c2"
+    ],
+    [
+      "ledgerrat",
+      "COMMUNICATES_WITH",
+      "domain"
+    ],
+    [
+      "ledgerrat",
+      "COMMUNICATES_WITH",
+      "url"
+    ],
+    [
+      "ledgerrat",
+      "USES",
+      "t1567_002"
+    ],
+    [
+      "c2",
+      "CONSISTS_OF",
+      "domain"
+    ],
+    [
+      "c2",
+      "CONSISTS_OF",
+      "ip"
+    ],
+    [
+      "ind_xlsm",
+      "INDICATES",
+      "invoicedrop"
+    ],
+    [
+      "ind_dll",
+      "INDICATES",
+      "ledgerrat"
+    ],
+    [
+      "ind_domain",
+      "INDICATES",
+      "c2"
+    ],
+    [
+      "ind_sender",
+      "INDICATES",
+      "campaign"
+    ],
+    [
+      "coa_macro",
+      "MITIGATES",
+      "t1566_001"
+    ],
+    [
+      "coa_macro",
+      "MITIGATES",
+      "invoicedrop"
+    ],
+    [
+      "coa_block",
+      "MITIGATES",
+      "ledgerrat"
+    ],
+    [
+      "ind_xlsm",
+      "BASED_ON",
+      "xlsm"
+    ],
+    [
+      "ind_sender",
+      "BASED_ON",
+      "sender"
+    ],
+    [
+      "ind_dll",
+      "BASED_ON",
+      "dll"
+    ],
+    [
+      "ind_domain",
+      "BASED_ON",
+      "domain"
+    ],
+    [
+      "sighting",
+      "OBSERVED",
+      "email"
+    ],
+    [
+      "sighting",
+      "OBSERVED",
+      "xlsm"
+    ],
+    [
+      "sighting",
+      "OBSERVED",
+      "dll"
+    ],
+    [
+      "sighting",
+      "OBSERVED",
+      "rundll"
+    ],
+    [
+      "sighting",
+      "OBSERVED",
+      "traffic"
+    ],
+    [
+      "sighting",
+      "OBSERVED",
+      "domain"
+    ]
+  ]
+}

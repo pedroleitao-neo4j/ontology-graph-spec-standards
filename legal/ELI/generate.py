@@ -596,6 +596,238 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: an act, its language versions and their
+# files, and the links between acts. The concepts of the authority tables, e.g. the resource type, the language or
+# whether an act is in force, are values on the nodes rather than nodes, and the work and expression levels of ELI's
+# legal resources are the only ones kept.
+SIMPLIFIED = {
+    "name": "ELI 1.4, simplified",
+    "description": (
+        "A simplified view of ELI 1.4, the European Legislation Identifier, as a property graph. A LegalResource is "
+        "an act, or a part of one such as an article; an Expression is its text in one language at one point in "
+        "time; and a Format is a file or printed edition of that text, e.g. a PDF in the Official Journal. Acts "
+        "amend, repeal, correct, consolidate, transpose, implement and cite each other, are passed by agents, and "
+        "apply in jurisdictions. The concepts of ELI's authority tables — resource types, languages, formats, "
+        "legal values, in-force statuses and versions — are values on the nodes rather than nodes. Derived from the "
+        "full ELI 1.4 ontology in the folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "LegalResource": {
+            "source": ["LegalResource", "LegalResourceSubdivision", "Work", "WorkSubdivision"],
+            "description": (
+                "An act of legislation, e.g. Regulation (EU) 2016/679, or a part of one, e.g. its Article 17: the "
+                "work itself, independent of its language and its files. A version of an act at a point in time, "
+                "e.g. a consolidated text, is a legal resource of its own."
+            ),
+            "area": "Acts",
+            "properties": {
+                "uri": {"source": "LegalResource.uri", "key": True, "description": "The ELI URI of the act."},
+                "type_document": {
+                    "source": ["LegalResource_TYPE_DOCUMENT_ResourceType", "ResourceType"],
+                    "description": (
+                        "The type of act, by its label in the EU resource type table, e.g. Regulation, Directive "
+                        "or Corrigendum."
+                    ),
+                },
+                "type_subdivision": {
+                    "source": ["WorkSubdivision_TYPE_SUBDIVISION_SubdivisionType", "SubdivisionType"],
+                    "description": "For a part of an act, the kind of part, e.g. Article, Chapter or Annex.",
+                },
+                "number": {"source": "LegalResource.number", "type": "STRING"},
+                "id_local": {
+                    "source": "LegalResource.id_local",
+                    "type": "STRING",
+                    "description": "The identifier of the act in a local system, e.g. its CELEX number.",
+                },
+                "description": {"source": "LegalResource.description", "type": "STRING"},
+                "date_document": {"source": "Work.date_document"},
+                "date_publication": {"source": "LegalResource.date_publication"},
+                "first_date_entry_in_force": {"source": "LegalResource.first_date_entry_in_force"},
+                "date_applicability": {"source": "LegalResource.date_applicability", "type": "DATE"},
+                "date_no_longer_in_force": {"source": "LegalResource.date_no_longer_in_force"},
+                "in_force": {
+                    "source": ["LegalResource_IN_FORCE_InForce", "InForce"],
+                    "one_of": ["inForce", "notInForce", "partiallyInForce"],
+                    "description": "Whether the act is in force, by its value in ELI's in-force table.",
+                },
+                "version": {
+                    "source": ["LegalResource_VERSION_Version", "Version"],
+                    "description": "Which version of the act this is, e.g. the Official Journal version or a consolidated one.",
+                },
+                "version_date": {"source": "LegalResource.version_date"},
+            },
+        },
+        "Expression": {
+            "source": ["LegalExpression", "Expression"],
+            "description": "The text of an act in one language, e.g. the English text of the GDPR.",
+            "area": "Texts and files",
+            "properties": {
+                "uri": {"source": "LegalExpression.uri", "key": True, "description": "The ELI URI of the expression."},
+                "language": {
+                    "source": ["Expression_LANGUAGE_Language", "Language"],
+                    "required": True,
+                    "description": "The language of the text, by its label in the EU language table, e.g. English.",
+                },
+                "title": {"source": "Expression.title", "type": "STRING"},
+                "title_short": {"source": "Expression.title_short", "type": "STRING"},
+                "version_date": {"source": "LegalExpression.version_date"},
+            },
+        },
+        "Format": {
+            "source": ["Format", "Manifestation"],
+            "description": "A file or printed edition of an expression, e.g. the PDF published in the Official Journal.",
+            "area": "Texts and files",
+            "properties": {
+                "uri": {"source": "Format.uri", "key": True, "description": "The URI of the file."},
+                "format": {
+                    "source": ["Format_FORMAT_FormatType", "FormatType"],
+                    "required": True,
+                    "description": "The file format, e.g. PDF, HTML or XHTML.",
+                },
+                "legal_value": {
+                    "source": ["Format_LEGAL_VALUE_LegalValue", "LegalValue"],
+                    "one_of": ["authoritative", "definitive", "official", "unofficial"],
+                    "description": (
+                        "The legal value of the file, by its value in ELI's legal value table: whether it is the "
+                        "authoritative, definitive or official text, or an unofficial one."
+                    ),
+                },
+                "published_in": {"source": "Format.published_in", "type": "STRING"},
+            },
+        },
+        "Agent": {
+            "source": ["Agent", "Organization", "Person"],
+            "description": "An organisation or person that passes or publishes legislation, e.g. a parliament.",
+            "area": "Agents and places",
+            "properties": {
+                "uri": {"source": "Agent.uri", "key": True, "description": "The URI of the agent."},
+                "name": {"description": "What the agent is called."},
+                "kind": {
+                    "source": ["Organization", "Person"],
+                    "one_of": ["Organization", "Person"],
+                    "description": "Whether the agent is an organisation or a person.",
+                },
+            },
+        },
+        "Jurisdiction": {
+            "source": ["AdministrativeArea"],
+            "description": "A country or other administrative area that legislation applies in or is relevant to.",
+            "area": "Agents and places",
+            "properties": {
+                "uri": {"source": "AdministrativeArea.uri", "key": True, "description": "The URI of the area."},
+                "name": {"description": "What the area is called, e.g. Ireland."},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "REALIZES",
+            "from": {"node": "Expression", "count": 1},
+            "to": "LegalResource",
+            "source": "Expression_REALIZES_Work",
+            "description": "The act whose text this is.",
+        },
+        {
+            "type": "EMBODIES",
+            "from": {"node": "Format", "count": 1},
+            "to": "Expression",
+            "source": "Manifestation_EMBODIES_Expression",
+            "description": "The text this file holds.",
+        },
+        {
+            "type": "IS_TRANSLATION_OF",
+            "from": "Expression",
+            "to": "Expression",
+            "source": "LegalExpression_IS_TRANSLATION_OF_LegalExpression",
+        },
+        {
+            "type": "IS_PART_OF",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "Work_IS_PART_OF_Work",
+            "description": "The act this is a part of, e.g. the regulation an article belongs to.",
+        },
+        {
+            "type": "PASSED_BY",
+            "from": "LegalResource",
+            "to": "Agent",
+            "source": "LegalResource_PASSED_BY_Agent",
+            "description": "The body that adopted the act, e.g. a parliament or council.",
+        },
+        {
+            "type": "PUBLISHED_BY",
+            "from": "Format",
+            "to": "Agent",
+            "source": ["Format_PUBLISHER_AGENT_Agent", "Format.publisher"],
+            "description": "The agent that publishes the file, e.g. the Publications Office.",
+        },
+        {
+            "type": "AMENDS",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "Work_AMENDS_Work",
+            "description": "An act this one changes the text of.",
+        },
+        {
+            "type": "REPEALS",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "LegalResource_REPEALS_LegalResource",
+            "description": "An act this one ends the force of.",
+        },
+        {
+            "type": "CORRECTS",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": ["Work_CORRECTS_Work", "Expression_CORRECTS_Expression"],
+            "description": "An act whose errors this one corrects, as a corrigendum does.",
+        },
+        {
+            "type": "CONSOLIDATES",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "LegalResource_CONSOLIDATES_LegalResource",
+            "description": "An act, or an act amending it, whose text this consolidated version brings together.",
+        },
+        {
+            "type": "TRANSPOSES",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "LegalResource_TRANSPOSES_LegalResource",
+            "description": "A directive this national act transposes into national law.",
+        },
+        {
+            "type": "IMPLEMENTS",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "LegalResource_ENSURES_IMPLEMENTATION_OF_LegalResource",
+            "description": "An act, e.g. an EU regulation, whose implementation this national act ensures.",
+        },
+        {
+            "type": "CITES",
+            "from": "LegalResource",
+            "to": "LegalResource",
+            "source": "LegalResource.cites",
+            "description": "An act this one cites in its text.",
+        },
+        {
+            "type": "JURISDICTION",
+            "from": "LegalResource",
+            "to": "Jurisdiction",
+            "source": "LegalResource_JURISDICTION_AdministrativeArea",
+            "description": "The area whose legal system the act belongs to.",
+        },
+        {
+            "type": "RELEVANT_FOR",
+            "from": "LegalResource",
+            "to": "Jurisdiction",
+            "source": "LegalResource_RELEVANT_FOR_AdministrativeArea",
+            "description": "An area the act applies to or is relevant for.",
+        },
+    ],
+}
+
+
 def main():
     if len(sys.argv) > 1:
         source = Path(sys.argv[1])
@@ -610,6 +842,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     if as_properties:
         print(f"to any resource, and so properties holding IRIs: {', '.join(as_properties)}")
     if left_out:

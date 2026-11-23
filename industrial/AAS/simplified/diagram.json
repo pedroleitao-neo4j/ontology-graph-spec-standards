@@ -1,0 +1,14 @@
+{
+  "source": "the full Asset Administration Shell 3.2 ontology, simplified",
+  "link": "the class in the AAS specification it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Shells and assets", "values": ["Shells and assets"]},
+      {"name": "Submodels", "values": ["Submodels"]},
+      {"name": "Semantics", "values": ["Semantics"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

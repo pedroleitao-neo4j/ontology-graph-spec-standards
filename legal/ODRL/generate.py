@@ -716,6 +716,291 @@ META = {
 }
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: policies hold rules, each rule an action
+# over assets for parties, limited by constraints. The kinds of policy and rule are properties rather than labels, and
+# the actions, operators and left operands are values on the rule and the constraint rather than nodes.
+SIMPLIFIED = {
+    "name": "ODRL 2.2, simplified",
+    "description": (
+        "A simplified view of ODRL 2.2, the W3C Open Digital Rights Language, as a property graph. A Policy holds "
+        "Rules — permissions, prohibitions and duties — and each Rule lets, forbids or obliges a Party to perform "
+        "an action on an Asset, limited by Constraints. The kinds of policy and rule are properties rather than "
+        "labels; ODRL's actions, operators and left operands are values on the rules and constraints rather than "
+        "nodes; and the many party functions of ODRL are one INVOLVES relationship naming the function. Derived "
+        "from the full ODRL 2.2 ontology in the folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "Policy": {
+            "source": ["Policy", "Set", "Offer", "Agreement", "Request", "Ticket", "Assertion", "Privacy"],
+            "description": (
+                "A policy: a group of rules over assets. An Offer is proposed by an assigner, an Agreement is "
+                "granted to an assignee, and a Set states rules without saying to whom they apply."
+            ),
+            "area": "Policies and rules",
+            "properties": {
+                "uri": {"source": "Policy.uri", "key": True, "description": "The IRI of the policy."},
+                "kind": {
+                    "source": ["Set", "Offer", "Agreement", "Request", "Ticket", "Assertion", "Privacy"],
+                    "one_of": ["Set", "Offer", "Agreement", "Request", "Ticket", "Assertion", "Privacy"],
+                    "required": True,
+                    "description": "The kind of policy, the ODRL subclass of Policy it is, e.g. Offer or Agreement.",
+                },
+                "profile": {
+                    "source": "Policy.profile",
+                    "type": "STRING",
+                    "description": "The IRI of the ODRL profile the policy conforms to, if it uses one.",
+                },
+                "conflict": {
+                    "source": ["Policy_CONFLICT_ConflictTerm", "ConflictTerm"],
+                    "one_of": ["perm", "prohibit", "invalid"],
+                    "description": (
+                        "How conflicts between a permission and a prohibition are resolved: perm, the permission "
+                        "wins; prohibit, the prohibition wins; invalid, the policy is void."
+                    ),
+                },
+            },
+        },
+        "Rule": {
+            "source": ["Rule", "Permission", "Prohibition", "Duty"],
+            "description": (
+                "A rule of a policy: a permission to perform an action, a prohibition from performing it, or a duty "
+                "to perform it. Duties are also the conditions of a permission, the consequence of failing another "
+                "duty, and the remedy of breaking a prohibition."
+            ),
+            "area": "Policies and rules",
+            "properties": {
+                "uri": {"source": "Rule.uri", "key": True, "description": "The IRI of the rule."},
+                "kind": {
+                    "source": ["Permission", "Prohibition", "Duty"],
+                    "one_of": ["Permission", "Prohibition", "Duty"],
+                    "required": True,
+                    "description": "Whether the rule permits, prohibits or obliges its action.",
+                },
+                "action": {
+                    "source": ["Rule_ACTION_Action", "Action"],
+                    "required": True,
+                    "description": (
+                        "The action the rule is about, by its ODRL name, e.g. play, stream, distribute, compensate "
+                        "or attribute."
+                    ),
+                },
+            },
+        },
+        "Asset": {
+            "source": ["Asset", "AssetCollection"],
+            "description": "A resource, or a collection of them, that rules are about: a work, a data set, a service.",
+            "area": "Assets and parties",
+            "properties": {
+                "uri": {"source": "Asset.uri", "key": True, "description": "The IRI of the asset."},
+                "name": {"description": "What the asset is called."},
+                "identifier": {
+                    "source": "Asset.uid",
+                    "type": "STRING",
+                    "description": "An identifier of the asset other than its IRI, e.g. an ISRC or UPC.",
+                },
+                "isCollection": {
+                    "source": "AssetCollection",
+                    "type": "BOOLEAN",
+                    "description": "Whether the asset is a collection of other assets, its parts.",
+                },
+            },
+        },
+        "Party": {
+            "source": ["Party", "PartyCollection"],
+            "description": "A person, organisation or group that rules are granted to, imposed on or involve.",
+            "area": "Assets and parties",
+            "properties": {
+                "uri": {"source": "Party.uri", "key": True, "description": "The IRI of the party."},
+                "name": {"description": "What the party is called."},
+                "identifier": {
+                    "source": "Party.uid",
+                    "type": "STRING",
+                    "description": "An identifier of the party other than its IRI, e.g. an LEI.",
+                },
+                "isCollection": {
+                    "source": "PartyCollection",
+                    "type": "BOOLEAN",
+                    "description": "Whether the party is a group of other parties, its members.",
+                },
+            },
+        },
+        "Constraint": {
+            "source": ["Constraint", "LogicalConstraint", "LeftOperand", "Operator", "RightOperand"],
+            "description": (
+                "A condition limiting a rule, comparing a left operand to a value, e.g. spatial eq the EU. A logical "
+                "constraint combines other constraints instead, with or, and, xone or andSequence as its operator."
+            ),
+            "area": "Constraints",
+            "properties": {
+                "uri": {"source": "Constraint.uri", "key": True, "description": "The IRI of the constraint."},
+                "leftOperand": {
+                    "source": ["Constraint_LEFT_OPERAND_LeftOperand", "LeftOperand"],
+                    "description": "What is compared, by its ODRL name, e.g. dateTime, spatial or payAmount.",
+                },
+                "operator": {
+                    "source": ["Constraint_OPERATOR_Operator", "Operator", "LogicalConstraint"],
+                    "required": True,
+                    "one_of": [
+                        "eq", "gt", "gteq", "lt", "lteq", "neq", "hasPart", "isA", "isAllOf", "isAnyOf",
+                        "isNoneOf", "isPartOf", "or", "and", "xone", "andSequence",
+                    ],
+                    "description": (
+                        "How the left operand is compared with the value, e.g. eq or lteq; or, for a logical "
+                        "constraint, how its operands combine: or, and, xone or andSequence."
+                    ),
+                },
+                "rightOperand": {
+                    "source": "Constraint.rightOperand",
+                    "type": "STRING",
+                    "description": "The value compared with, e.g. 2027-12-31 or the IRI of a place.",
+                },
+                "dataType": {
+                    "source": "Constraint.dataType",
+                    "type": "STRING",
+                    "description": "The datatype of the value, e.g. xsd:date, if it isn't a string.",
+                },
+                "unit": {
+                    "source": "Constraint.unit",
+                    "type": "STRING",
+                    "description": "The unit of the value, e.g. the IRI of a currency.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "HAS_RULE",
+            "from": "Policy",
+            "to": "Rule",
+            "source": ["Policy_PERMISSION_Permission", "Policy_PROHIBITION_Prohibition", "Policy_OBLIGATION_Duty"],
+            "description": "A permission, prohibition or duty of the policy; the rule's kind says which.",
+        },
+        {
+            "type": "INHERITS_FROM",
+            "from": "Policy",
+            "to": "Policy",
+            "source": "Policy_INHERIT_FROM_Policy",
+            "description": "The policy includes the rules of the policy it inherits from.",
+        },
+        {
+            "type": "HAS_POLICY",
+            "from": "Asset",
+            "to": "Policy",
+            "source": "Asset_HAS_POLICY_Policy",
+            "description": "A policy that applies to the asset.",
+        },
+        {
+            "type": "REQUIRES",
+            "from": "Rule",
+            "to": "Rule",
+            "source": "Permission_DUTY_Duty",
+            "description": "A duty that must be fulfilled for the permission to be exercised.",
+        },
+        {
+            "type": "CONSEQUENCE",
+            "from": "Rule",
+            "to": "Rule",
+            "source": "Duty_CONSEQUENCE_Duty",
+            "description": "A duty that applies if the duty is not fulfilled.",
+        },
+        {
+            "type": "REMEDY",
+            "from": "Rule",
+            "to": "Rule",
+            "source": "Prohibition_REMEDY_Duty",
+            "description": "A duty that applies if the prohibition is broken.",
+        },
+        {
+            "type": "TARGETS",
+            "from": "Rule",
+            "to": "Asset",
+            "source": ["Rule_TARGET_Asset", "Policy_TARGET_Asset"],
+            "description": "The asset the rule's action is performed on.",
+        },
+        {
+            "type": "ASSIGNER",
+            "from": "Policy",
+            "to": "Party",
+            "source": "Policy_ASSIGNER_Party",
+            "description": "The party that issues the policy, e.g. the rights holder making an offer.",
+        },
+        {
+            "type": "ASSIGNEE",
+            "from": "Policy",
+            "to": "Party",
+            "source": "Policy_ASSIGNEE_Party",
+            "description": "The party the policy is granted to.",
+        },
+        {
+            "type": "ASSIGNER",
+            "from": "Rule",
+            "to": "Party",
+            "source": "Rule_ASSIGNER_Party",
+            "description": "The party that issues the rule.",
+        },
+        {
+            "type": "ASSIGNEE",
+            "from": "Rule",
+            "to": "Party",
+            "source": "Rule_ASSIGNEE_Party",
+            "description": "The party the rule is granted to, or imposed on.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Rule",
+            "to": "Party",
+            "source": [
+                "Rule_ATTRIBUTED_PARTY_Party", "Rule_ATTRIBUTING_PARTY_Party", "Rule_COMPENSATED_PARTY_Party",
+                "Rule_COMPENSATING_PARTY_Party", "Rule_CONSENTED_PARTY_Party", "Rule_CONSENTING_PARTY_Party",
+                "Rule_CONTRACTED_PARTY_Party", "Rule_CONTRACTING_PARTY_Party", "Rule_INFORMED_PARTY_Party",
+                "Rule_INFORMING_PARTY_Party", "Rule_TRACKED_PARTY_Party", "Rule_TRACKING_PARTY_Party",
+            ],
+            "description": "Another part a party plays in a duty, e.g. the party paid, or the party to be credited.",
+            "properties": {
+                "function": {
+                    "source": "Rule_FUNCTION_Party",
+                    "required": True,
+                    "one_of": [
+                        "attributedParty", "attributingParty", "compensatedParty", "compensatingParty",
+                        "consentedParty", "consentingParty", "contractedParty", "contractingParty",
+                        "informedParty", "informingParty", "trackedParty", "trackingParty",
+                    ],
+                    "description": "The function of the party, by its ODRL name, e.g. compensatedParty.",
+                },
+            },
+        },
+        {
+            "type": "CONSTRAINED_BY",
+            "from": "Rule",
+            "to": "Constraint",
+            "source": ["Rule_CONSTRAINT_Constraint", "Rule_CONSTRAINT_LogicalConstraint"],
+            "description": "A condition that must hold for the rule to apply.",
+        },
+        {
+            "type": "HAS_OPERAND",
+            "from": "Constraint",
+            "to": "Constraint",
+            "source": ["LogicalConstraint.operand", "LogicalConstraint.or", "LogicalConstraint.and"],
+            "description": "A constraint a logical constraint combines.",
+        },
+        {
+            "type": "PART_OF",
+            "from": "Asset",
+            "to": "Asset",
+            "source": "Asset_PART_OF_AssetCollection",
+            "description": "The collection the asset belongs to, e.g. the album of a track.",
+        },
+        {
+            "type": "MEMBER_OF",
+            "from": "Party",
+            "to": "Party",
+            "source": "Party_PART_OF_PartyCollection",
+            "description": "The group the party belongs to.",
+        },
+    ],
+}
+
+
 def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else download(SOURCE_URL, "ODRL22.ttl")
     graph = {}
@@ -726,6 +1011,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     counts = Counter()
     for po in onto.individuals.values():
         for value in po.get(TYPE, []):

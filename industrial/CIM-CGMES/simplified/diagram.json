@@ -1,0 +1,22 @@
+{
+  "source": "the full CGMES 3.0 ontology, simplified",
+  "link": "the CIM class it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Network", "values": ["Network"]},
+      {"name": "Equipment", "values": ["Equipment"]},
+      {"name": "Topology and results", "values": ["Topology and results"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true,
+  "lines": {
+    "by": "from",
+    "legend": {
+      "main": "required: every source has one",
+      "dashed": "every source has at most one",
+      "thin": "otherwise unconstrained"
+    }
+  }
+}

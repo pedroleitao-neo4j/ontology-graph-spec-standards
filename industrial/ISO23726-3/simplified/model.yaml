@@ -1,0 +1,691 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "4.2"
+"id": "ido-4.2-simplified"
+"name": "ISO 23726-3 (IDO), simplified"
+"description": "A simplified view of the Industrial Data Ontology (IDO, ISO 23726-3), the OWL rendering of ISO 15926-2, as a property graph of an industrial plant. Systems are made of functional objects, the tags of a design, e.g. pump P-2001A; physical objects, e.g. a pump with a serial number, implement them, reside in locations, have parts and are connected to each other. A quantity holds a value and unit of a physical object, as recorded on a document, and activities, performed by organisations and people, involve physical objects at a location, from a start to an end. The IDO class hierarchy is folded into a kind property, the function and role of a functional object are properties, and IDO's chain of quality, quality datum and unit of measure is one Quantity node. Derived from the full IDO ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Location":
+    "labels":
+      "identifier": "Location"
+    "description": "A place in a plant, e.g. a site, an area or a process module, which can hold others."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/Location"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the location."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Location.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the location is called, e.g. Process module 20."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Location":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Location_key"
+      "exists_Location_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Location_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Location"
+          - "Site"
+          - "SpatialLocation"
+        "area": "Plant"
+  "System":
+    "labels":
+      "identifier": "System"
+    "description": "A functional system of the plant, e.g. a condensate export system, made of functional objects."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/System"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the system."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "System.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the system is called."
+        "extensions":
+          "custom": {}
+      "function":
+        "type": "STRING"
+        "name": "function"
+        "description": "What the system is for, e.g. condensate export."
+        "extensions":
+          "custom":
+            "source":
+              - "Object_HAS_FUNCTION_Function"
+              - "Function"
+    "constraints":
+      "key_System":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_System_key"
+      "exists_System_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_System_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "System"
+          - "Function"
+        "area": "Design"
+  "FunctionalObject":
+    "labels":
+      "identifier": "FunctionalObject"
+    "description": "A functional object: a tag of the design, e.g. pump P-2001A, specified by what it must do rather than by what it is. A physical object implements it, and can be replaced without changing it."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/FunctionalObject"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the functional object."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "FunctionalObject.uri"
+      "tag":
+        "type": "STRING"
+        "name": "tag"
+        "description": "The tag number of the functional object, e.g. P-2001A."
+        "extensions":
+          "custom": {}
+      "function":
+        "type": "STRING"
+        "name": "function"
+        "description": "What the functional object must do, e.g. pump condensate."
+        "extensions":
+          "custom":
+            "source":
+              - "FunctionalObject_HAS_FUNCTION_Function"
+              - "Function"
+      "role":
+        "type": "STRING"
+        "name": "role"
+        "description": "The role it plays, e.g. duty or standby."
+        "extensions":
+          "custom":
+            "source":
+              - "Object_HAS_ROLE_Role"
+              - "Role"
+      "classifiedAs":
+        "type": "STRING"
+        "name": "classifiedAs"
+        "description": "The reference data library class it is, e.g. centrifugal pump in PCA RDS."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_FunctionalObject":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_FunctionalObject_key"
+      "exists_FunctionalObject_tag":
+        "type": "EXISTS"
+        "properties":
+          - "tag"
+        "name": "tag_FunctionalObject_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "FunctionalObject"
+          - "Specified"
+          - "Function"
+          - "Role"
+        "area": "Design"
+  "PhysicalObject":
+    "labels":
+      "identifier": "PhysicalObject"
+    "description": "A physical thing in the plant: an artefact such as a pump, its parts and the lines between them, a feature of an artefact such as a nozzle, or a stream of fluid."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/PhysicalObject"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the physical object."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "PhysicalObject.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the physical object is called, e.g. Impeller."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of physical object, the IDO class it is: an artefact, made by people; a feature, a part of an artefact such as a nozzle; a stream of fluid; or a phase of a stream."
+        "one_of":
+          - "PhysicalArtefact"
+          - "Feature"
+          - "Stream"
+          - "Phase"
+        "extensions":
+          "custom":
+            "source":
+              - "PhysicalArtefact"
+              - "Feature"
+              - "Stream"
+              - "Phase"
+      "classifiedAs":
+        "type": "STRING"
+        "name": "classifiedAs"
+        "description": "The reference data library class it is, e.g. centrifugal pump in PCA RDS."
+        "extensions":
+          "custom": {}
+      "serialNumber":
+        "type": "STRING"
+        "name": "serialNumber"
+        "description": "The manufacturer's serial number of an artefact."
+        "extensions":
+          "custom": {}
+      "material":
+        "type": "STRING"
+        "name": "material"
+        "description": "What the object is made of, e.g. duplex stainless steel."
+        "extensions":
+          "custom":
+            "source":
+              - "PhysicalObject_HAS_MATERIAL_PART_MateriallyClassifiedObject"
+              - "MaterialCompositionQuality"
+      "phase":
+        "type": "STRING"
+        "name": "phase"
+        "description": "The phase of a stream, e.g. liquid."
+        "extensions":
+          "custom":
+            "source":
+              - "Phase_HAS_QUALITY_PhaseQuality"
+              - "PhaseQuality"
+    "constraints":
+      "key_PhysicalObject":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_PhysicalObject_key"
+      "exists_PhysicalObject_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_PhysicalObject_exists"
+      "exists_PhysicalObject_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_PhysicalObject_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject"
+          - "Actual"
+          - "PhysicalArtefact"
+          - "Feature"
+          - "Stream"
+          - "Phase"
+          - "MateriallyClassifiedObject"
+          - "MaterialCompositionQuality"
+          - "PhaseQuality"
+        "area": "Plant"
+  "Quantity":
+    "labels":
+      "identifier": "Quantity"
+    "description": "A physical quantity of a physical object, e.g. its rated flow, with the value and unit it is quantified as."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/PhysicalQuantity"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the quantity."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "PhysicalQuantity.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the quantity is, e.g. rated flow or measured flow."
+        "extensions":
+          "custom": {}
+      "value":
+        "type": "FLOAT"
+        "name": "value"
+        "description": "The value the quantity is quantified as, in its unit, e.g. 120."
+        "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/datumValue"
+        "extensions":
+          "custom":
+            "source":
+              - "QualityDatum.datumValue"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of measure of the value, e.g. m3/h."
+        "extensions":
+          "custom":
+            "source":
+              - "ScalarQuantityDatum_DATUM_UOM_UnitOfMeasure"
+              - "UnitOfMeasure"
+    "constraints":
+      "key_Quantity":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Quantity_key"
+      "exists_Quantity_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Quantity_exists"
+      "exists_Quantity_value":
+        "type": "EXISTS"
+        "properties":
+          - "value"
+        "name": "value_Quantity_exists"
+      "exists_Quantity_unit":
+        "type": "EXISTS"
+        "properties":
+          - "unit"
+        "name": "unit_Quantity_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalQuantity"
+          - "ScalarQuantityDatum"
+          - "QualityDatum"
+          - "UnitOfMeasure"
+        "area": "Data"
+  "Document":
+    "labels":
+      "identifier": "Document"
+    "description": "A document, e.g. a datasheet, whose content records quantities."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/InformationObject"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the document."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "InformationObject.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the document is called, e.g. Datasheet P-2001A."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Document":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Document_key"
+      "exists_Document_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Document_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "InformationObject"
+        "area": "Data"
+  "Activity":
+    "labels":
+      "identifier": "Activity"
+    "description": "Something that happens to physical objects over a period of time, e.g. installing a pump or testing it, performed by organisations and people."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/Activity"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the activity."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Activity.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the activity is, e.g. Installation of pump 48213."
+        "extensions":
+          "custom": {}
+      "classifiedAs":
+        "type": "STRING"
+        "name": "classifiedAs"
+        "description": "The reference data library class it is, e.g. installing in PCA RDS."
+        "extensions":
+          "custom": {}
+      "start":
+        "type": "ZONED DATETIME"
+        "name": "start"
+        "description": "When the activity begins: the time of its beginning event."
+        "extensions":
+          "custom":
+            "source":
+              - "Activity_HAS_BEGINNING_Event"
+              - "Event"
+              - "TemporalDatum.temporalValue"
+      "end":
+        "type": "ZONED DATETIME"
+        "name": "end"
+        "description": "When the activity ends: the time of its ending event."
+        "extensions":
+          "custom":
+            "source":
+              - "Activity_HAS_ENDING_Event"
+              - "Event"
+              - "TemporalDatum.temporalValue"
+    "constraints":
+      "key_Activity":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Activity_key"
+      "exists_Activity_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Activity_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Activity"
+          - "Event"
+          - "Instant"
+          - "Interval"
+          - "TemporalDatum"
+          - "ActivityProfile"
+        "area": "Activities"
+  "Party":
+    "labels":
+      "identifier": "Party"
+    "description": "An organisation or person that takes an active part in activities."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/Organization"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the party."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Organization.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the party is called."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the party is an organisation or a person."
+        "one_of":
+          - "Organization"
+          - "Person"
+        "extensions":
+          "custom":
+            "source":
+              - "Organization"
+              - "Person"
+    "constraints":
+      "key_Party":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Party_key"
+      "exists_Party_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Party_exists"
+      "exists_Party_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Party_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Organization"
+          - "Person"
+        "area": "Activities"
+"relationships":
+  "Location_HAS_SUB_LOCATION_Location":
+    "type": "HAS_SUB_LOCATION"
+    "from":
+      "node": "Location"
+    "to":
+      "node": "Location"
+    "description": "A location within the location, e.g. a process module of a site."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasSubLocation"
+    "extensions":
+      "custom":
+        "source":
+          - "Location_HAS_SUB_LOCATION_Location"
+  "System_HAS_FUNCTIONAL_PART_FunctionalObject":
+    "type": "HAS_FUNCTIONAL_PART"
+    "from":
+      "node": "System"
+    "to":
+      "node": "FunctionalObject"
+    "description": "A functional object the system is made of."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasFunctionalPart"
+    "extensions":
+      "custom":
+        "source":
+          - "System_HAS_FUNCTIONAL_PART_FunctionalObject"
+  "PhysicalObject_IMPLEMENTS_FunctionalObject":
+    "type": "IMPLEMENTS"
+    "from":
+      "node": "PhysicalObject"
+    "to":
+      "node": "FunctionalObject"
+    "description": "The functional object, the tag, the physical object is installed to fulfil."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/implements"
+    "extensions":
+      "custom":
+        "source":
+          - "Actual_IMPLEMENTS_Specified"
+  "PhysicalObject_RESIDES_IN_Location":
+    "type": "RESIDES_IN"
+    "from":
+      "node": "PhysicalObject"
+    "to":
+      "node": "Location"
+    "description": "The location the physical object is in."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/residesIn"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject_RESIDES_IN_Site"
+  "PhysicalObject_HAS_PART_PhysicalObject":
+    "type": "HAS_PART"
+    "from":
+      "node": "PhysicalObject"
+    "to":
+      "node": "PhysicalObject"
+    "description": "A part of the physical object: an assembled part such as an impeller, or a feature such as a nozzle."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasAssembledPart"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject_HAS_ASSEMBLED_PART_PhysicalObject"
+          - "PhysicalObject_HAS_ARRANGED_PART_PhysicalObject"
+          - "PhysicalObject_HAS_FEATURE_Feature"
+  "PhysicalObject_CONNECTED_TO_PhysicalObject":
+    "type": "CONNECTED_TO"
+    "from":
+      "node": "PhysicalObject"
+    "to":
+      "node": "PhysicalObject"
+    "description": "A physical object this one is connected to, e.g. the line a pump discharges into."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/connectedTo"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject_CONNECTED_TO_PhysicalObject"
+          - "PhysicalObject_DIRECTLY_CONNECTED_TO_PhysicalObject"
+  "PhysicalObject_CONTAINS_PhysicalObject":
+    "type": "CONTAINS"
+    "from":
+      "node": "PhysicalObject"
+    "to":
+      "node": "PhysicalObject"
+    "description": "A physical object inside this one, e.g. the stream in a line."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/contains"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject_CONTAINS_PhysicalObject"
+  "PhysicalObject_HAS_QUANTITY_Quantity":
+    "type": "HAS_QUANTITY"
+    "from":
+      "node": "PhysicalObject"
+    "to":
+      "node": "Quantity"
+    "description": "A physical quantity of the physical object, e.g. its rated flow."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasPhysicalQuantity"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject_HAS_PHYSICAL_QUANTITY_PhysicalQuantity"
+          - "Quality_QUALITY_QUANTIFIED_AS_QualityDatum"
+  "Document_RECORDS_Quantity":
+    "type": "RECORDS"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Quantity"
+    "description": "A quantity the document records, e.g. a rated value on a datasheet."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasContentPart"
+    "extensions":
+      "custom":
+        "source":
+          - "InformationObject_HAS_CONTENT_PART_InformationObject"
+  "Activity_INVOLVES_PhysicalObject":
+    "type": "INVOLVES"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "PhysicalObject"
+    "description": "A physical object that takes part in the activity, e.g. the pump being installed."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasParticipant"
+    "extensions":
+      "custom":
+        "source":
+          - "Activity_HAS_PARTICIPANT_Object"
+          - "Activity_HAS_PASSIVE_PARTICIPANT_Object"
+  "Activity_CONSUMES_PhysicalObject":
+    "type": "CONSUMES"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "PhysicalObject"
+    "description": "A physical object the activity uses up or removes, e.g. a worn seal."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/consumes"
+    "extensions":
+      "custom":
+        "source":
+          - "Activity_CONSUMES_Object"
+  "Activity_PERFORMED_BY_Party":
+    "type": "PERFORMED_BY"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "Party"
+    "description": "An organisation or person that performs the activity."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasActiveParticipant"
+    "extensions":
+      "custom":
+        "source":
+          - "Activity_HAS_ACTIVE_PARTICIPANT_Object"
+  "Activity_TAKES_PLACE_AT_Location":
+    "type": "TAKES_PLACE_AT"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "Location"
+    "description": "The location where the activity happens."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/siteOf"
+    "extensions":
+      "custom":
+        "source":
+          - "Site_SITE_OF_Activity"
+  "Activity_HAS_PART_Activity":
+    "type": "HAS_PART"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "Activity"
+    "description": "An activity that is part of this one, e.g. the test at the end of a repair."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasActivityPart"
+    "extensions":
+      "custom":
+        "source":
+          - "Activity_HAS_ACTIVITY_PART_Activity"
+  "Activity_BEFORE_Activity":
+    "type": "BEFORE"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "Activity"
+    "description": "An activity that happens after this one."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/before"
+    "extensions":
+      "custom":
+        "source":
+          - "Temporal_BEFORE_Temporal"
+  "Activity_REALIZES_FunctionalObject":
+    "type": "REALIZES"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "FunctionalObject"
+    "description": "The functional object whose function the activity realises, e.g. a test run of a pump."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/realizedIn"
+    "extensions":
+      "custom":
+        "source":
+          - "Potential_REALIZED_IN_Activity"
+  "Activity_MEASURES_Quantity":
+    "type": "MEASURES"
+    "from":
+      "node": "Activity"
+    "to":
+      "node": "Quantity"
+    "description": "A quantity measured during the activity, e.g. the flow in a performance test."
+    "reference": "http://rds.posccaesar.org/ontology/lis14/rdl/hasParticipantQualityQuantifiedAs"
+    "extensions":
+      "custom":
+        "source":
+          - "Activity_HAS_PARTICIPANT_QUALITY_QUANTIFIED_AS_QualityDatum"
+          - "ActivityProfile_PROFILE_QUANTITY_DATUM_QualityDatum"

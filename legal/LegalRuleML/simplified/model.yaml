@@ -1,0 +1,636 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "1.0"
+"id": "legalruleml-1.0-simplified"
+"name": "LegalRuleML 1.0, simplified"
+"description": "A simplified view of LegalRuleML 1.0, the OASIS Legal Rule Modelling Language, as a property graph. A Document holds Statements: the rules drawn from a Legal Source, issued by an Authority and holding in a Jurisdiction. A prescriptive statement expresses a Norm — an obligation, permission, prohibition or right — borne by a Figure, such as the tenant, which an Agent plays. Defeasible statements can override one another, and a penalty statement repairs the breach of another. The kinds of statement and norm are properties rather than labels; the strength, legal status and text of a statement are values on it; and the collections, wrappers and associations of the metamodel become direct relationships. Derived from the full LegalRuleML ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Document":
+    "labels":
+      "identifier": "Document"
+    "description": "A LegalRuleML document: the rules modelled from one or more legal texts, with their metadata."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#LegalRuleMLDocument"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the document."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "LegalRuleMLDocument.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the document models, e.g. the act its rules come from."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Document":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Document_key"
+    "extensions":
+      "custom":
+        "source":
+          - "LegalRuleMLDocument"
+        "area": "Documents and sources"
+  "LegalSource":
+    "labels":
+      "identifier": "LegalSource"
+    "description": "A legal text, or a part of one, that statements are drawn from, e.g. a section of an act; with the reference that identifies it in a citation system."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#LegalSource"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the legal source."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "LegalSource.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the source is called, e.g. Section 30."
+        "extensions":
+          "custom": {}
+      "reference":
+        "type": "STRING"
+        "name": "reference"
+        "description": "The identifier of the source in its citation system, e.g. an act and section."
+        "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#refID"
+        "extensions":
+          "custom":
+            "source":
+              - "Reference.refID"
+      "referenceSystem":
+        "type": "STRING"
+        "name": "referenceSystem"
+        "description": "The name of the citation system the reference belongs to."
+        "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#refIDSystemName"
+        "extensions":
+          "custom":
+            "source":
+              - "Reference.refIDSystemName"
+              - "Reference_REF_ID_SYSTEM_SOURCE_Source"
+    "constraints":
+      "key_LegalSource":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_LegalSource_key"
+    "extensions":
+      "custom":
+        "source":
+          - "LegalSource"
+          - "LegalReference"
+          - "Reference"
+        "area": "Documents and sources"
+  "Statement":
+    "labels":
+      "identifier": "Statement"
+    "description": "A statement of a document: a prescriptive rule, which gives rise to a norm; a constitutive rule, which defines a term; a fact; or a penalty for breaking another rule."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Statement"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the statement."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Statement.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "A short name for the statement."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of statement, the LegalRuleML subclass of Statement it is."
+        "one_of":
+          - "Prescriptive"
+          - "Constitutive"
+          - "Factual"
+          - "Penalty"
+        "extensions":
+          "custom":
+            "source":
+              - "PrescriptiveStatement"
+              - "ConstitutiveStatement"
+              - "FactualStatement"
+              - "PenaltyStatement"
+      "strength":
+        "type": "STRING"
+        "name": "strength"
+        "description": "How the rule stands up to rebuttal: strict, it cannot be defeated; defeasible, a stronger rule can override it; defeater, it only blocks other rules."
+        "one_of":
+          - "strict"
+          - "defeasible"
+          - "defeater"
+        "extensions":
+          "custom":
+            "source":
+              - "Statement_HAS_STRENGTH_Strength"
+              - "StrictStrength"
+              - "DefeasibleStrength"
+              - "Defeater"
+      "status":
+        "type": "STRING"
+        "name": "status"
+        "description": "The legal status the statement has, e.g. InForce."
+        "one_of":
+          - "Applicable"
+          - "Efficacious"
+          - "InForce"
+        "extensions":
+          "custom":
+            "source":
+              - "TemporalCharacteristic_FOR_STATUS_LegalStatus"
+              - "LegalStatus"
+      "statusChange":
+        "type": "STRING"
+        "name": "statusChange"
+        "description": "Whether the status starts or ends at statusDate."
+        "one_of":
+          - "Starts"
+          - "Ends"
+        "extensions":
+          "custom":
+            "source":
+              - "TemporalCharacteristic_HAS_STATUS_DEVELOPMENT_StatusDevelopment"
+              - "StatusDevelopment"
+      "statusDate":
+        "type": "DATE"
+        "name": "statusDate"
+        "description": "When the status starts or ends."
+        "extensions":
+          "custom":
+            "source":
+              - "TimeTerm"
+      "paraphrase":
+        "type": "STRING"
+        "name": "paraphrase"
+        "description": "The statement in plain language."
+        "extensions":
+          "custom":
+            "source":
+              - "Expression_HAS_PARAPHRASE_Paraphrase"
+              - "Paraphrase"
+      "comment":
+        "type": "STRING"
+        "name": "comment"
+        "description": "A comment on the statement."
+        "extensions":
+          "custom":
+            "source":
+              - "Commentable_HAS_COMMENT_Comment"
+              - "Comment"
+      "template":
+        "type": "STRING"
+        "name": "template"
+        "description": "A template the statement follows, with placeholders for its terms."
+        "extensions":
+          "custom":
+            "source":
+              - "Statement_HAS_TEMPLATE_Template"
+              - "Template"
+    "constraints":
+      "key_Statement":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Statement_key"
+      "exists_Statement_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Statement_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Statement"
+          - "PrescriptiveStatement"
+          - "ConstitutiveStatement"
+          - "FactualStatement"
+          - "PenaltyStatement"
+          - "Strength"
+          - "TemporalCharacteristic"
+          - "Paraphrase"
+          - "Comment"
+          - "Template"
+        "area": "Rules and norms"
+  "Norm":
+    "labels":
+      "identifier": "Norm"
+    "description": "A deontic specification: an obligation, permission, prohibition or right that a rule gives rise to, or the violation or compliance of one."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#DeonticSpecification"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the norm."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "DeonticSpecification.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the norm requires or allows, in a few words."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of norm, the LegalRuleML subclass of DeonticSpecification it is."
+        "one_of":
+          - "Obligation"
+          - "Permission"
+          - "Prohibition"
+          - "Right"
+          - "Violation"
+          - "Compliance"
+          - "SuborderList"
+        "extensions":
+          "custom":
+            "source":
+              - "Obligation"
+              - "Permission"
+              - "Prohibition"
+              - "Right"
+              - "Violation"
+              - "Compliance"
+              - "SuborderList"
+    "constraints":
+      "key_Norm":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Norm_key"
+      "exists_Norm_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Norm_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "DeonticSpecification"
+          - "Obligation"
+          - "Permission"
+          - "Prohibition"
+          - "Right"
+          - "Violation"
+          - "Compliance"
+          - "SuborderList"
+        "area": "Rules and norms"
+  "Figure":
+    "labels":
+      "identifier": "Figure"
+    "description": "A function in the law that norms are borne by, e.g. the tenant or the landlord."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Figure"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the figure."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Figure.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The function, e.g. tenant."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Figure":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Figure_key"
+      "exists_Figure_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Figure_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Figure"
+          - "Function"
+          - "Data"
+        "area": "Parties and authorities"
+  "Agent":
+    "labels":
+      "identifier": "Agent"
+    "description": "A person or organisation: one that plays a figure, or one that drafted the rules."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Agent"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the agent."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Agent.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the agent is called."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Agent":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Agent_key"
+      "exists_Agent_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Agent_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Agent"
+          - "Actor"
+        "area": "Parties and authorities"
+  "Authority":
+    "labels":
+      "identifier": "Authority"
+    "description": "A person or organization with the power to create, endorse, or enforce Legal Norms."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Authority"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the authority."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Authority.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the authority is called, e.g. a parliament or a court."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Authority":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Authority_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Authority"
+        "area": "Parties and authorities"
+  "Jurisdiction":
+    "labels":
+      "identifier": "Jurisdiction"
+    "description": "A geographic area or subject-matter over which an Authority applies its legal power."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Jurisdiction"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the jurisdiction."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Jurisdiction.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the jurisdiction is called, e.g. a state or country."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Jurisdiction":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Jurisdiction_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Jurisdiction"
+        "area": "Parties and authorities"
+"relationships":
+  "Document_CONTAINS_Statement":
+    "type": "CONTAINS"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Statement"
+    "description": "A statement of the document."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#hasStatements"
+    "extensions":
+      "custom":
+        "source":
+          - "Collector_HAS_STATEMENTS_Statements"
+          - "Statements_HAS_STATEMENT_Statement"
+  "Document_HAS_SOURCE_LegalSource":
+    "type": "HAS_SOURCE"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "LegalSource"
+    "description": "A legal source the document models."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#hasLegalSources"
+    "extensions":
+      "custom":
+        "source":
+          - "Collector_HAS_LEGAL_SOURCES_LegalSources"
+          - "LegalSources_HAS_LEGAL_SOURCE_LegalSource"
+  "Document_QUALIFIED_BY_Norm":
+    "type": "QUALIFIED_BY"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Norm"
+    "description": "A norm that holds for every statement of the document, e.g. a right that frames them."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#hasQualification"
+    "extensions":
+      "custom":
+        "source":
+          - "Statements_HAS_QUALIFICATION_Formula"
+  "Statement_BASED_ON_LegalSource":
+    "type": "BASED_ON"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "LegalSource"
+    "description": "The legal source the statement is drawn from."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#appliesSource"
+    "extensions":
+      "custom":
+        "source":
+          - "Associator_APPLIES_SOURCE_Source"
+          - "Association_TO_TARGET_Expression"
+  "Statement_ISSUED_BY_Authority":
+    "type": "ISSUED_BY"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Authority"
+    "description": "The authority that issued the rule."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#appliesAuthority"
+    "extensions":
+      "custom":
+        "source":
+          - "Associator_APPLIES_AUTHORITY_Authority"
+          - "Association_TO_TARGET_Expression"
+  "Statement_APPLIES_IN_Jurisdiction":
+    "type": "APPLIES_IN"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Jurisdiction"
+    "description": "The jurisdiction the rule holds in."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#appliesJurisdiction"
+    "extensions":
+      "custom":
+        "source":
+          - "Associator_APPLIES_JURISDICTION_Jurisdiction"
+          - "Association_TO_TARGET_Expression"
+  "Statement_EXPRESSES_Norm":
+    "type": "EXPRESSES"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Norm"
+    "description": "The norm the statement gives rise to, or states."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#RuleStatement"
+    "extensions":
+      "custom":
+        "source":
+          - "RuleStatement"
+          - "DeonticSpecification"
+  "Statement_OVERRIDES_Statement":
+    "type": "OVERRIDES"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Statement"
+    "description": "The statement prevails over the other where both apply."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#over"
+    "extensions":
+      "custom":
+        "source":
+          - "Override_OVER_Statement"
+          - "Override_UNDER_Statement"
+          - "OverrideStatement"
+  "Statement_REPAIRED_BY_Statement":
+    "type": "REPAIRED_BY"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Statement"
+    "description": "The penalty that applies when the prescriptive statement is breached."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#toPrescriptiveStatement"
+    "extensions":
+      "custom":
+        "source":
+          - "Reparation_TO_PRESCRIPTIVE_STATEMENT_PrescriptiveStatement"
+          - "Reparation_APPLIES_PENALTY_PenaltyStatement"
+          - "ReparationStatement"
+  "Statement_ALTERNATIVE_TO_Statement":
+    "type": "ALTERNATIVE_TO"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Statement"
+    "description": "The statement is another reading of the same legal source as the other."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#hasAlternative"
+    "extensions":
+      "custom":
+        "source":
+          - "Alternatives_HAS_ALTERNATIVE_Alternative"
+          - "Alternatives"
+  "Norm_BEARER_Figure":
+    "type": "BEARER"
+    "from":
+      "node": "Norm"
+    "to":
+      "node": "Figure"
+    "description": "The figure the norm is on: who must, may or must not act, or who holds the right."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Bearer"
+    "extensions":
+      "custom":
+        "source":
+          - "DeonticSpecification_BEARER_Term"
+  "Norm_AUXILIARY_PARTY_Figure":
+    "type": "AUXILIARY_PARTY"
+    "from":
+      "node": "Norm"
+    "to":
+      "node": "Figure"
+    "description": "The figure the norm is towards, e.g. the landlord the tenant must pay."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#AuxiliaryParty"
+    "extensions":
+      "custom":
+        "source":
+          - "DeonticSpecification_AUXILIARY_PARTY_Term"
+  "Figure_PLAYED_BY_Agent":
+    "type": "PLAYED_BY"
+    "from":
+      "node": "Figure"
+    "to":
+      "node": "Agent"
+    "description": "An agent who plays the figure, e.g. a tenant by name."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#hasActor"
+    "extensions":
+      "custom":
+        "source":
+          - "Figure_HAS_ACTOR_Actor"
+  "Agent_CONTRIBUTED_TO_Statement":
+    "type": "CONTRIBUTED_TO"
+    "from":
+      "node": "Agent"
+    "to":
+      "node": "Statement"
+    "description": "The agent had a part in writing the statement."
+    "reference": "http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#Role"
+    "properties":
+      "role":
+        "type": "STRING"
+        "name": "role"
+        "description": "The agent's part: Author or Editor."
+        "one_of":
+          - "Author"
+          - "Editor"
+        "extensions":
+          "custom":
+            "source":
+              - "Author"
+              - "Editor"
+    "constraints":
+      "exists_Agent_CONTRIBUTED_TO_Statement_role":
+        "type": "EXISTS"
+        "properties":
+          - "role"
+        "name": "role_Agent_CONTRIBUTED_TO_Statement_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Role"
+          - "Role_FILLED_BY_Actor"
+          - "Role_FOR_EXPRESSION_Expression"

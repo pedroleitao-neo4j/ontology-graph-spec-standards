@@ -808,12 +808,379 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: a document is an expression of a work, made
+# of provisions that mention people, organisations and concepts, with the events of its lifecycle and the
+# modifications it makes or undergoes. The FRBR levels, publication and classification are properties of the work and
+# the expression, the hierarchy's many elements one Provision node with a kind, and the top-level classes one Entity.
+HIERARCHY = [
+    "Alinea", "Article", "Book", "Chapter", "Clause", "Division", "Hcontainer", "Indent", "Level", "List",
+    "Paragraph", "Part", "Point", "Proviso", "Rule", "Section", "Subchapter", "Subclause", "Subdivision", "Sublist",
+    "Subparagraph", "Subpart", "Subrule", "Subsection", "Subtitle", "Title", "Tome", "Transitional",
+]
+DOCUMENTS = [
+    "Act", "Amendment", "AmendmentList", "Bill", "Debate", "DebateReport", "Doc", "DocumentCollection", "Judgment",
+    "OfficialGazette", "Portion", "Statement",
+]
+ENTITIES = {
+    "Person": "TLCPerson", "Organization": "TLCOrganization", "Concept": "TLCConcept", "Event": "TLCEvent",
+    "Location": "TLCLocation", "Object": "TLCObject", "Process": "TLCProcess", "Role": "TLCRole", "Term": "TLCTerm",
+    "Reference": "TLCReference",
+}
+MODIFICATIONS = ["TextualMod", "MeaningMod", "ScopeMod", "ForceMod", "EfficacyMod", "LegalSystemMod"]
+
+SIMPLIFIED = {
+    "name": "Akoma Ntoso 1.0, simplified",
+    "description": (
+        "A simplified view of Akoma Ntoso 1.0 (OASIS LegalDocML) as a property graph. A Work, e.g. an act, is realised "
+        "by Expressions, its versions in a language, each of them a document made of Provisions — chapters, "
+        "articles, paragraphs and the rest of the hierarchy, and recitals — whose text mentions Entities: people, "
+        "organisations, concepts, roles and events. An expression records the Events of its lifecycle and the "
+        "Modifications it makes to other documents or undergoes, each from a source provision to a destination one. "
+        "The FRBR identification, publication and classification are properties of the work and the expression "
+        "rather than nodes, the hierarchical elements are one Provision node whose kind names the element, and the "
+        "top-level classes one Entity node. Derived from the full Akoma Ntoso ontology in the folder above, which "
+        "every node, property and relationship cites."
+    ),
+    "nodes": {
+        "Work": {
+            "source": ["FRBRWork", "Identification"],
+            "description": (
+                "A legal work as an abstract whole, e.g. the Consumer Protection Act, 2012, whatever its versions, "
+                "languages and formats: the FRBR work of Akoma Ntoso's identification."
+            ),
+            "area": "Documents",
+            "properties": {
+                "uri": {
+                    "source": "FRBRLevel.frbrUri",
+                    "type": "STRING",
+                    "key": True,
+                    "description": (
+                        "The work's IRI: its FRBR work URI, e.g. /akn/zz/act/2012/12, under the publisher's base."
+                    ),
+                },
+                "kind": {
+                    "source": ["Document", *DOCUMENTS],
+                    "one_of": DOCUMENTS,
+                    "required": True,
+                    "description": "The type of document, its Akoma Ntoso element, e.g. Act, Bill or Judgment.",
+                },
+                "name": {"source": "FRBRWork.frbrName", "type": "STRING", "description": "The name of the work."},
+                "subtype": {"source": "FRBRWork.frbrSubtype"},
+                "country": {"source": "FRBRWork.frbrCountry"},
+                "number": {"source": "FRBRWork.frbrNumber", "type": "STRING", "description": "The number of the work."},
+                "date": {
+                    "source": "FRBRLevel.frbrDate",
+                    "type": "DATE",
+                    "description": "The date of the work, e.g. its enactment date; dateName says which.",
+                },
+                "dateName": {
+                    "source": "FRBRLevel.frbrDateName",
+                    "type": "STRING",
+                    "description": "What the date is, e.g. Enactment date.",
+                },
+            },
+        },
+        "Expression": {
+            "source": ["FRBRExpression", "FRBRManifestation", "Document", *DOCUMENTS, "Publication", "Keyword"],
+            "description": (
+                "A version of a work in a language — the document itself, e.g. the Act as consolidated on 1 April "
+                "2024 in English — with its publication and classification. Its provisions, lifecycle and "
+                "modifications hang off it."
+            ),
+            "area": "Documents",
+            "properties": {
+                "uri": {
+                    "source": "FRBRLevel.frbrUri",
+                    "type": "STRING",
+                    "key": True,
+                    "description": (
+                        "The expression's IRI: its FRBR expression URI, e.g. /akn/zz/act/2012/12/eng@, under the "
+                        "publisher's base."
+                    ),
+                },
+                "name": {"source": "Act.name", "description": "The title of the document."},
+                "language": {
+                    "source": "FRBRExpression.frbrLanguage",
+                    "type": "STRING",
+                    "description": "The language of the expression, as an ISO 639-2 code, e.g. eng.",
+                },
+                "versionNumber": {"source": "FRBRExpression.frbrVersionNumber"},
+                "date": {
+                    "source": "FRBRLevel.frbrDate",
+                    "type": "DATE",
+                    "description": "The date of the expression, e.g. its enactment or consolidation date.",
+                },
+                "dateName": {
+                    "source": "FRBRLevel.frbrDateName",
+                    "type": "STRING",
+                    "description": "What the date is, e.g. Consolidation date.",
+                },
+                "contains": {"source": "Act.contains"},
+                "format": {
+                    "source": "FRBRManifestation.frbrFormat",
+                    "description": "The format of the manifestation the document is held in, e.g. application/akn+xml.",
+                },
+                "publishedIn": {
+                    "source": "Publication.showAs",
+                    "description": "Where the document was published, e.g. Official Gazette.",
+                },
+                "publicationNumber": {
+                    "source": "Publication.number",
+                    "description": "The number of the issue or notice it was published in.",
+                },
+                "publicationDate": {
+                    "source": "Publication.date",
+                    "type": "DATE",
+                    "description": "The date it was published.",
+                },
+                "keywords": {
+                    "source": ["Keyword.showAs", "Classification_HAS_KEYWORD_Keyword"],
+                    "type": "LIST<STRING>",
+                    "description": "The keywords that classify the document, e.g. from a legal thesaurus.",
+                },
+            },
+        },
+        "Provision": {
+            "source": ["Hierarchy", *HIERARCHY, "Recital", "Content"],
+            "description": (
+                "A unit of a document's text: a chapter, article, section, paragraph or any other element of the "
+                "hierarchy, or a recital of the preamble. Provisions nest, down to the ones that hold text."
+            ),
+            "area": "Structure",
+            "properties": {
+                "uri": {
+                    "source": "ContentElement.uri",
+                    "key": True,
+                    "description": "The document's IRI, followed by ! and the provision's path, or # and its eId.",
+                },
+                "kind": {
+                    "source": ["Hierarchy", *HIERARCHY, "Recital"],
+                    "one_of": [*HIERARCHY, "Recital"],
+                    "required": True,
+                    "description": "The element the provision is, e.g. Chapter, Article or Paragraph.",
+                },
+                "eId": {"source": "ContentElement.eId"},
+                "num": {"source": "Hierarchy.num", "type": "STRING", "description": "Its number as printed, e.g. 5."},
+                "heading": {"source": "Hierarchy.heading", "type": "STRING", "description": "Its heading."},
+                "text": {"source": "Content", "description": "The text of the provision, if it holds any directly."},
+                "status": {"source": "ContentElement.status"},
+            },
+        },
+        "Entity": {
+            "source": ["TLC", "Agent", *ENTITIES.values()],
+            "description": (
+                "Something a document's text refers to: a person, organisation, concept, role, event, place and the "
+                "like — a top-level class (TLC) of the document's references section, pointing at its definition "
+                "in an ontology."
+            ),
+            "area": "References",
+            "properties": {
+                "uri": {
+                    "source": "RefItem.uri",
+                    "key": True,
+                    "description": "The document's IRI, followed by # and the entity's eId.",
+                },
+                "kind": {
+                    "source": list(ENTITIES.values()),
+                    "one_of": list(ENTITIES),
+                    "required": True,
+                    "description": "What the entity is, e.g. Person, Organization or Concept.",
+                },
+                "eId": {"source": "RefItem.eId"},
+                "name": {"source": "RefItem.showAs", "description": "How the entity is shown, e.g. the Speaker."},
+                "href": {"source": "RefItem.href"},
+            },
+        },
+        "Event": {
+            "source": ["EventRef", "Lifecycle"],
+            "description": "An event in the lifecycle of a document, e.g. its enactment or an amendment.",
+            "area": "Lifecycle and changes",
+            "properties": {
+                "uri": {
+                    "source": "EventRef.uri",
+                    "key": True,
+                    "description": "The document's IRI, followed by the event's path.",
+                },
+                "eId": {"source": "EventRef.eId"},
+                "date": {"source": "EventRef.date", "type": "DATE", "required": True},
+                "type": {"source": "EventRef.type"},
+                "originatingExpression": {"source": "EventRef.originatingExpression"},
+            },
+        },
+        "Modification": {
+            "source": [
+                "Modification", *MODIFICATIONS, "ActiveModifications", "PassiveModifications", "Mod",
+                "TemporalGroup", "TimeInterval",
+            ],
+            "description": (
+                "A change one document makes to another, e.g. the substitution of an article: recorded by the "
+                "amending document as active, and by the amended one as passive."
+            ),
+            "area": "Lifecycle and changes",
+            "properties": {
+                "uri": {
+                    "source": "Modification.uri",
+                    "key": True,
+                    "description": "The document's IRI, followed by the modification's path.",
+                },
+                "eId": {"source": "Modification.eId"},
+                "kind": {
+                    "source": MODIFICATIONS,
+                    "one_of": MODIFICATIONS,
+                    "required": True,
+                    "description": "What it changes: the text, meaning, scope, force, efficacy or legal system.",
+                },
+                "type": {"source": "TextualMod.type"},
+                "direction": {
+                    "source": ["ActiveModifications", "PassiveModifications"],
+                    "one_of": ["active", "passive"],
+                    "required": True,
+                    "description": "Active when the document makes the modification, passive when it undergoes it.",
+                },
+                "effectiveFrom": {
+                    "source": "TimeInterval.start",
+                    "type": "DATE",
+                    "description": "When the modification takes effect, from its period.",
+                },
+                "effectiveTo": {
+                    "source": "TimeInterval.end",
+                    "type": "DATE",
+                    "description": "When the modification ceases to have effect, if it does.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "REALIZES",
+            "from": {"node": "Expression", "count": 1},
+            "to": "Work",
+            "source": "Identification_HAS_FRBR_LEVEL_FRBRLevel",
+            "description": "The work the expression is a version of.",
+        },
+        {
+            "type": "AUTHORED_BY",
+            "from": "Work",
+            "to": "Entity",
+            "source": ["FRBRLevel_HAS_FRBR_AUTHOR_FRBRAuthor", "FRBRAuthor_LINKS_TO_Agent"],
+            "description": "A person or organisation responsible for the work.",
+            "properties": {"as": {"source": "FRBRAuthor.as", "description": "Their role, e.g. drafting legislature."}},
+        },
+        {
+            "type": "AUTHORED_BY",
+            "from": "Expression",
+            "to": "Entity",
+            "source": ["FRBRLevel_HAS_FRBR_AUTHOR_FRBRAuthor", "FRBRAuthor_LINKS_TO_Agent"],
+            "description": "A person or organisation responsible for the expression or its manifestation.",
+            "properties": {"as": {"source": "FRBRAuthor.as", "description": "The role they had, e.g. publisher."}},
+        },
+        {
+            "type": "HAS_PART",
+            "from": "Expression",
+            "to": "Provision",
+            "source": [
+                "Act_HAS_BODY_Body", "Body_HAS_HIERARCHY_Hierarchy", "Act_HAS_PREAMBLE_Preamble",
+                "Preamble_HAS_RECITALS_Recitals", "Recitals_HAS_RECITAL_Recital",
+            ],
+            "description": "A top-level provision of the document: a recital of its preamble, or a part of its body.",
+        },
+        {
+            "type": "HAS_PART",
+            "from": "Provision",
+            "to": {"node": "Provision", "max_count": 1},
+            "source": "Hierarchy_HAS_HIERARCHY_Hierarchy",
+            "description": "A provision nested in the provision, e.g. an article of a chapter.",
+        },
+        {
+            "type": "MENTIONS",
+            "from": "Provision",
+            "to": "Entity",
+            "source": ["Content_HAS_INLINE_ELEMENT_InlineElement", "ContentElement_REFERS_TO_RefItem"],
+            "description": "An entity the provision's text refers to, e.g. a person or a defined term.",
+            "properties": {
+                "element": {
+                    "source": "InlineElement",
+                    "description": "The inline element that marks the mention, e.g. person, term or def.",
+                },
+            },
+        },
+        {
+            "type": "CITES",
+            "from": "Provision",
+            "to": "Expression",
+            "source": "Ref.href",
+            "description": "Another document the provision's text refers to.",
+        },
+        {
+            "type": "CITES",
+            "from": "Expression",
+            "to": "Expression",
+            "source": "References_HAS_DOC_REF_DocRef",
+            "description": "Another document the document refers to, as its references section records.",
+        },
+        {
+            "type": "HAS_EVENT",
+            "from": "Expression",
+            "to": "Event",
+            "source": ["Meta_HAS_LIFECYCLE_Lifecycle", "Lifecycle_HAS_EVENT_REF_EventRef"],
+            "description": "An event in the document's lifecycle.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "Event",
+            "to": "Entity",
+            "source": "EventRef_REFERS_TO_RefItem",
+            "description": "The event, as an entity of the references section, e.g. the assent of the President.",
+        },
+        {
+            "type": "HAS_MODIFICATION",
+            "from": "Expression",
+            "to": "Modification",
+            "source": [
+                "Analysis_HAS_ACTIVE_MODIFICATIONS_ActiveModifications",
+                "ActiveModifications_HAS_MODIFICATION_Modification",
+                "Analysis_HAS_PASSIVE_MODIFICATIONS_PassiveModifications",
+                "PassiveModifications_HAS_MODIFICATION_Modification",
+            ],
+            "description": "A modification the document makes, or undergoes; its direction says which.",
+        },
+        {
+            "type": "SOURCE",
+            "from": "Modification",
+            "to": "Provision",
+            "source": ["Modification_HAS_SOURCE_Source", "Source.href"],
+            "description": "The provision that makes the modification.",
+            "properties": {"pos": {"source": "Source.pos"}},
+        },
+        {
+            "type": "DESTINATION",
+            "from": "Modification",
+            "to": "Provision",
+            "source": ["Modification_HAS_DESTINATION_Destination", "Destination.href"],
+            "description": "The provision the modification changes.",
+            "properties": {"pos": {"source": "Destination.pos"}},
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "Modification",
+            "to": "Entity",
+            "source": "Modification_REFERS_TO_RefItem",
+            "description": "An entity the modification concerns, e.g. the concept it changes.",
+        },
+    ],
+}
+
+
 def main():
     model = build(read_schema(sys.argv[1] if len(sys.argv) > 1 else None))
     out = Path(__file__).parent
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

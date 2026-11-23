@@ -1,0 +1,2023 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2.1",
+  "id": "stix-2.1-simplified",
+  "name": "STIX 2.1, simplified",
+  "description": "A simplified view of STIX 2.1, the OASIS language for exchanging cyber threat intelligence, as a property graph. Threat actors run campaigns, which use attack patterns, malware and tools, and infrastructure, and target organisations, places and vulnerabilities. Indicators detect them, based on observables such as files, domains and addresses; sightings record where an indicator was seen; and courses of action mitigate them. Intrusion sets are threat actors and tools are malware, told apart by a kind; the 18 cyber-observable object types are one Observable node; and STIX's relationship objects are plain relationships. Derived from the full STIX 2.1 ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "ThreatActor": {
+      "labels": {
+        "identifier": "ThreatActor"
+      },
+      "description": "An adversary: a threat actor, the people or organisation behind malicious activity, or an intrusion set, a cluster of activity and resources believed to come from one actor.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "pattern": "^(threat-actor|intrusion-set)--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.id"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the adversary is a threat actor or an intrusion set: its STIX type.",
+          "one_of": [
+            "threat-actor",
+            "intrusion-set"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor",
+                "IntrusionSet"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "A name used to identify this Threat Actor or Threat Actor group. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.name"
+              ]
+            }
+          }
+        },
+        "aliases": {
+          "type": "LIST<STRING>",
+          "name": "aliases",
+          "description": "A list of other names that this Threat Actor is believed to use.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.aliases"
+              ]
+            }
+          }
+        },
+        "types": {
+          "type": "LIST<STRING>",
+          "name": "types",
+          "description": "What kind of actor it is, e.g. crime-syndicate, nation-state or hacktivist.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.threat_actor_types"
+              ]
+            }
+          }
+        },
+        "sophistication": {
+          "type": "STRING",
+          "name": "sophistication",
+          "description": "The skill, specific knowledge, special training, or expertise a Threat Actor must have to perform the attack. Open vocabulary threat-actor-sophistication-ov: none, minimal, intermediate, advanced, expert, innovator, strategic.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.sophistication"
+              ]
+            }
+          }
+        },
+        "primary_motivation": {
+          "type": "STRING",
+          "name": "primary_motivation",
+          "description": "The primary reason, motivation, or purpose behind this Threat Actor. Open vocabulary attack-motivation-ov: accidental, coercion, dominance, ideology, notoriety, organizational-gain, personal-gain, personal-satisfaction, revenge, unpredictable.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.primary_motivation",
+                "IntrusionSet.primary_motivation"
+              ]
+            }
+          }
+        },
+        "first_seen": {
+          "type": "ZONED DATETIME",
+          "name": "first_seen",
+          "description": "The time that this Threat Actor was first seen.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.first_seen",
+                "IntrusionSet.first_seen"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about the Threat Actor.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ThreatActor.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_ThreatActor": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_ThreatActor_key"
+        },
+        "exists_ThreatActor_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_ThreatActor_exists"
+        },
+        "exists_ThreatActor_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_ThreatActor_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "ThreatActor",
+            "IntrusionSet"
+          ],
+          "area": "Threats"
+        }
+      }
+    },
+    "Campaign": {
+      "labels": {
+        "identifier": "Campaign"
+      },
+      "description": "A Campaign is a grouping of adversary behavior that describes a set of malicious activities or attacks that occur over a period of time against a specific set of targets.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+          "pattern": "^campaign--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name used to identify the Campaign. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.name"
+              ]
+            }
+          }
+        },
+        "objective": {
+          "type": "STRING",
+          "name": "objective",
+          "description": "This field defines the Campaign’s primary goal, objective, desired outcome, or intended effect.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.objective"
+              ]
+            }
+          }
+        },
+        "first_seen": {
+          "type": "ZONED DATETIME",
+          "name": "first_seen",
+          "description": "The time that this Campaign was first seen.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.first_seen"
+              ]
+            }
+          }
+        },
+        "last_seen": {
+          "type": "ZONED DATETIME",
+          "name": "last_seen",
+          "description": "The time that this Campaign was last seen.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.last_seen"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about the Campaign, potentially including its purpose and its key characteristics.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_pcpvfz4ik6d6",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Campaign.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Campaign": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Campaign_key"
+        },
+        "exists_Campaign_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Campaign_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign"
+          ],
+          "area": "Threats"
+        }
+      }
+    },
+    "AttackPattern": {
+      "labels": {
+        "identifier": "AttackPattern"
+      },
+      "description": "Attack Patterns are a type of TTP that describe ways that adversaries attempt to compromise targets.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy",
+          "pattern": "^attack-pattern--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AttackPattern.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name used to identify the Attack Pattern. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AttackPattern.name"
+              ]
+            }
+          }
+        },
+        "external_id": {
+          "type": "STRING",
+          "name": "external_id",
+          "description": "The identifier of the pattern in an external catalogue, e.g. ATT&CK's T1566.001.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_xzbicbtscatx",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AttackPattern.external_references"
+              ]
+            }
+          }
+        },
+        "kill_chain_phases": {
+          "type": "LIST<STRING>",
+          "name": "kill_chain_phases",
+          "description": "The phases of the kill chain the pattern belongs to, e.g. initial-access.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AttackPattern.kill_chain_phases"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about the Attack Pattern, potentially including its purpose and its key characteristics.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_axjijf603msy",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AttackPattern.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_AttackPattern": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_AttackPattern_key"
+        },
+        "exists_AttackPattern_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_AttackPattern_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "AttackPattern"
+          ],
+          "area": "Threats"
+        }
+      }
+    },
+    "Malware": {
+      "labels": {
+        "identifier": "Malware"
+      },
+      "description": "Malicious code, or a legitimate tool an attacker uses, e.g. a remote access trojan or Rclone. A malware family groups its instances.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "pattern": "^(malware|tool)--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.id"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether it is malware or a tool: its STIX type.",
+          "one_of": [
+            "malware",
+            "tool"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware",
+                "Tool"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name used to identify the Malware.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.name",
+                "Tool.name"
+              ]
+            }
+          }
+        },
+        "types": {
+          "type": "LIST<STRING>",
+          "name": "types",
+          "description": "What it does, e.g. dropper, remote-access-trojan, or for a tool, exfiltration.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.malware_types",
+                "Tool.tool_types"
+              ]
+            }
+          }
+        },
+        "is_family": {
+          "type": "BOOLEAN",
+          "name": "is_family",
+          "description": "Whether the object represents a malware family (if true) or a malware instance (if false). Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.is_family"
+              ]
+            }
+          }
+        },
+        "capabilities": {
+          "type": "LIST<STRING>",
+          "name": "capabilities",
+          "description": "Specifies any capabilities identified for the malware instance or family. Open vocabulary malware-capabilities-ov: accesses-remote-machines, anti-debugging, anti-disassembly, anti-emulation, anti-memory-forensics, anti-sandbox, anti-vm, captures-input-peripherals, captures-output-peripherals, captures-system-state-data, cleans-traces-of-infection, commits-fraud, communicates-with-c2, compromises-data-availability, compromises-data-integrity, compromises-system-availability, controls-local-machine, degrades-security-software, degrades-system-updates, determines-c2-server, emails-spam, escalates-privileges, evades-av, exfiltrates-data, fingerprints-host, hides-artifacts, hides-executing-code, infects-files, infects-remote-machines, installs-other-components, persists-after-system-reboot, prevents-artifact-access, prevents-artifact-deletion, probes-network-environment, self-modifies, steals-authentication-credentials, violates-system-operational-integrity.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.capabilities"
+              ]
+            }
+          }
+        },
+        "first_seen": {
+          "type": "ZONED DATETIME",
+          "name": "first_seen",
+          "description": "The time that the malware instance or family was first seen.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.first_seen"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "Provides more context and details about the Malware object.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Malware.description",
+                "Tool.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Malware": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Malware_key"
+        },
+        "exists_Malware_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Malware_exists"
+        },
+        "exists_Malware_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Malware_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware",
+            "Tool"
+          ],
+          "area": "Threats"
+        }
+      }
+    },
+    "Infrastructure": {
+      "labels": {
+        "identifier": "Infrastructure"
+      },
+      "description": "Infrastructure objects describe systems, software services, and associated physical or virtual resources.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9",
+          "pattern": "^infrastructure--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Infrastructure.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name used to identify the Infrastructure. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Infrastructure.name"
+              ]
+            }
+          }
+        },
+        "types": {
+          "type": "LIST<STRING>",
+          "name": "types",
+          "description": "What the infrastructure is for, e.g. command-and-control or phishing.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Infrastructure.infrastructure_types"
+              ]
+            }
+          }
+        },
+        "first_seen": {
+          "type": "ZONED DATETIME",
+          "name": "first_seen",
+          "description": "The time that this infrastructure was first seen performing malicious activities.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Infrastructure.first_seen"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about this Infrastructure potentially including its purpose and its key characteristics.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_jo3k1o6lr9",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Infrastructure.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Infrastructure": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Infrastructure_key"
+        },
+        "exists_Infrastructure_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Infrastructure_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Infrastructure"
+          ],
+          "area": "Threats"
+        }
+      }
+    },
+    "Identity": {
+      "labels": {
+        "identifier": "Identity"
+      },
+      "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, or groups.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wh296fiwpklp",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wh296fiwpklp",
+          "pattern": "^identity--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Identity.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of this Identity. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wh296fiwpklp",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Identity.name"
+              ]
+            }
+          }
+        },
+        "identity_class": {
+          "type": "STRING",
+          "name": "identity_class",
+          "description": "The type of entity that this Identity describes, e.g., an individual or organization. Open vocabulary identity-class-ov: individual, group, system, organization, class, unknown.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wh296fiwpklp",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Identity.identity_class"
+              ]
+            }
+          }
+        },
+        "sectors": {
+          "type": "LIST<STRING>",
+          "name": "sectors",
+          "description": "The list of sectors that this Identity belongs to. Open vocabulary industry-sector-ov: agriculture, aerospace, automotive, chemical, commercial, communications, construction, defense, education, energy, entertainment, financial-services, government, emergency-services, government-local, government-national, government-public-services, government-regional, healthcare, hospitality-leisure, infrastructure, dams, nuclear, water, insurance, manufacturing, mining, non-profit, pharmaceuticals, retail, technology, telecommunications, transportation, utilities.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wh296fiwpklp",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Identity.sectors"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about the Identity.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wh296fiwpklp",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Identity.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Identity": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Identity_key"
+        },
+        "exists_Identity_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Identity_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Identity"
+          ],
+          "area": "Targets"
+        }
+      }
+    },
+    "Location": {
+      "labels": {
+        "identifier": "Location"
+      },
+      "description": "A Location represents a geographic location. The location may be described as any, some or all of the following: region (e.g., North America), civic address (e.g. New York, US), latitude and longitude.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_th8nitr8jb4k",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_th8nitr8jb4k",
+          "pattern": "^location--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Location.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "A name used to identify the Location.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_th8nitr8jb4k",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Location.name"
+              ]
+            }
+          }
+        },
+        "region": {
+          "type": "STRING",
+          "name": "region",
+          "description": "The region that this Location describes. Open vocabulary region-ov: africa, eastern-africa, middle-africa, northern-africa, southern-africa, western-africa, americas, latin-america-caribbean, south-america, caribbean, central-america, northern-america, asia, central-asia, eastern-asia, southern-asia, south-eastern-asia, western-asia, europe, eastern-europe, northern-europe, southern-europe, western-europe, oceania, australia-new-zealand, melanesia, micronesia, polynesia, antarctica.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_th8nitr8jb4k",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Location.region"
+              ]
+            }
+          }
+        },
+        "country": {
+          "type": "STRING",
+          "name": "country",
+          "description": "The country that this Location describes.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_th8nitr8jb4k",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Location.country"
+              ]
+            }
+          }
+        },
+        "city": {
+          "type": "STRING",
+          "name": "city",
+          "description": "The city that this Location describes.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_th8nitr8jb4k",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Location.city"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Location": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Location_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Location"
+          ],
+          "area": "Targets"
+        }
+      }
+    },
+    "Vulnerability": {
+      "labels": {
+        "identifier": "Vulnerability"
+      },
+      "description": "A Vulnerability is a mistake in software that can be directly used by a hacker to gain access to a system or network.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q5ytzmajn6re",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q5ytzmajn6re",
+          "pattern": "^vulnerability--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Vulnerability.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the vulnerability, usually its CVE identifier, e.g. CVE-2017-11882.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q5ytzmajn6re",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Vulnerability.name"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about the Vulnerability.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q5ytzmajn6re",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Vulnerability.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Vulnerability": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Vulnerability_key"
+        },
+        "exists_Vulnerability_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Vulnerability_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Vulnerability"
+          ],
+          "area": "Targets"
+        }
+      }
+    },
+    "Indicator": {
+      "labels": {
+        "identifier": "Indicator"
+      },
+      "description": "Indicators contain a pattern that can be used to detect suspicious or malicious cyber activity.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "pattern": "^indicator--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name used to identify the Indicator.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.name"
+              ]
+            }
+          }
+        },
+        "types": {
+          "type": "LIST<STRING>",
+          "name": "types",
+          "description": "What the indicator points to, e.g. malicious-activity or attribution.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.indicator_types"
+              ]
+            }
+          }
+        },
+        "pattern": {
+          "type": "STRING",
+          "name": "pattern",
+          "description": "The detection pattern for this indicator. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.pattern"
+              ]
+            }
+          }
+        },
+        "pattern_type": {
+          "type": "STRING",
+          "name": "pattern_type",
+          "description": "The type of pattern used in this indicator. Required. Open vocabulary indicator-pattern-ov: stix, pcre, sigma, snort, suricata, yara.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.pattern_type"
+              ]
+            }
+          }
+        },
+        "valid_from": {
+          "type": "ZONED DATETIME",
+          "name": "valid_from",
+          "description": "The time from which this indicator should be considered valuable intelligence. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.valid_from"
+              ]
+            }
+          }
+        },
+        "valid_until": {
+          "type": "ZONED DATETIME",
+          "name": "valid_until",
+          "description": "The time at which this indicator should no longer be considered valuable intelligence.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.valid_until"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides the recipient with context about this Indicator potentially including its purpose and its key characteristics.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_muftrcpnf89v",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Indicator.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Indicator": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Indicator_key"
+        },
+        "exists_Indicator_pattern": {
+          "type": "EXISTS",
+          "properties": [
+            "pattern"
+          ],
+          "name": "pattern_Indicator_exists"
+        },
+        "exists_Indicator_pattern_type": {
+          "type": "EXISTS",
+          "properties": [
+            "pattern_type"
+          ],
+          "name": "pattern_type_Indicator_exists"
+        },
+        "exists_Indicator_valid_from": {
+          "type": "EXISTS",
+          "properties": [
+            "valid_from"
+          ],
+          "name": "valid_from_Indicator_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Indicator"
+          ],
+          "area": "Detection and response"
+        }
+      }
+    },
+    "Sighting": {
+      "labels": {
+        "identifier": "Sighting"
+      },
+      "description": "A Sighting denotes the belief that something in CTI (e.g., an indicator, malware, tool, threat actor, etc.) was seen.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+          "pattern": "^sighting--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Sighting.id"
+              ]
+            }
+          }
+        },
+        "first_seen": {
+          "type": "ZONED DATETIME",
+          "name": "first_seen",
+          "description": "The beginning of the time window during which the SDO referenced by the sighting_of_ref property was sighted.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Sighting.first_seen"
+              ]
+            }
+          }
+        },
+        "last_seen": {
+          "type": "ZONED DATETIME",
+          "name": "last_seen",
+          "description": "The end of the time window during which the SDO referenced by the sighting_of_ref property was sighted.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Sighting.last_seen"
+              ]
+            }
+          }
+        },
+        "count": {
+          "type": "INTEGER",
+          "name": "count",
+          "description": "This is an integer between 0 and 999,999,999 inclusive and represents the number of times the object was sighted. At least 0. At most 999999999.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Sighting.count"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about the Sighting.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Sighting.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Sighting": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Sighting_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Sighting"
+          ],
+          "area": "Detection and response"
+        }
+      }
+    },
+    "Observable": {
+      "labels": {
+        "identifier": "Observable"
+      },
+      "description": "Something observed on a network or host: a file, a domain name, an IP address, a URL, an email, a process, a user account. STIX's observed data, which wraps the observables seen together with when they were seen, is folded into the observables and the relationships to them.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_rosvg2qjx4h4",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the SCO, e.g. file--fb0419a8-f09c-57f8-be64-71a80417591c.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_v9ggtuvpqkfm",
+          "pattern": "^[a-z][a-z0-9-]+[a-z0-9]--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "StixCyberObservableObject.id"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The type of the observable, e.g. file, domain-name or ipv4-addr.",
+          "one_of": [
+            "artifact",
+            "autonomous-system",
+            "directory",
+            "domain-name",
+            "email-addr",
+            "email-message",
+            "file",
+            "ipv4-addr",
+            "ipv6-addr",
+            "mac-addr",
+            "mutex",
+            "network-traffic",
+            "process",
+            "software",
+            "url",
+            "user-account",
+            "windows-registry-key",
+            "x509-certificate"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Artifact",
+                "AutonomousSystem",
+                "Directory",
+                "DomainName",
+                "EmailAddr",
+                "EmailMessage",
+                "File",
+                "Ipv4Addr",
+                "Ipv6Addr",
+                "MacAddr",
+                "Mutex",
+                "NetworkTraffic",
+                "Process",
+                "Software",
+                "Url",
+                "UserAccount",
+                "WindowsRegistryKey",
+                "X509Certificate"
+              ]
+            }
+          }
+        },
+        "value": {
+          "type": "STRING",
+          "name": "value",
+          "description": "What identifies the observable to a reader: the value of an address, domain or URL, the name of a file, the path of a directory, the command line of a process, the subject of an email or the login of an account.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_prhhksbxbg87",
+          "extensions": {
+            "custom": {
+              "source": [
+                "DomainName.value",
+                "Ipv4Addr.value",
+                "Url.value",
+                "EmailAddr.value",
+                "File.name",
+                "Directory.path",
+                "Process.command_line",
+                "EmailMessage.subject",
+                "UserAccount.account_login"
+              ]
+            }
+          }
+        },
+        "sha256": {
+          "type": "STRING",
+          "name": "sha256",
+          "description": "The SHA-256 hash of a file or artifact.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_99bl2dibcztv",
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "File.hashes",
+                "Artifact.hashes"
+              ]
+            }
+          }
+        },
+        "observed_at": {
+          "type": "ZONED DATETIME",
+          "name": "observed_at",
+          "description": "When the observable was first observed, or created.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_p49j1fwoxldc",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ObservedData.first_observed",
+                "Process.created_time",
+                "EmailMessage.date"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Observable": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Observable_key"
+        },
+        "exists_Observable_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Observable_exists"
+        },
+        "exists_Observable_value": {
+          "type": "EXISTS",
+          "properties": [
+            "value"
+          ],
+          "name": "value_Observable_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "StixCyberObservableObject",
+            "ObservedData",
+            "Artifact",
+            "AutonomousSystem",
+            "Directory",
+            "DomainName",
+            "EmailAddr",
+            "EmailMessage",
+            "File",
+            "Ipv4Addr",
+            "Ipv6Addr",
+            "MacAddr",
+            "Mutex",
+            "NetworkTraffic",
+            "Process",
+            "Software",
+            "Url",
+            "UserAccount",
+            "WindowsRegistryKey",
+            "X509Certificate"
+          ],
+          "area": "Observables"
+        }
+      }
+    },
+    "CourseOfAction": {
+      "labels": {
+        "identifier": "CourseOfAction"
+      },
+      "description": "A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a925mpw39txn",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The id property universally and uniquely identifies this object. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a925mpw39txn",
+          "pattern": "^course-of-action--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CourseOfAction.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name used to identify the Course of Action. Required.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a925mpw39txn",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CourseOfAction.name"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "A description that provides more details and context about this object, potentially including its purpose and its key characteristics.",
+          "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a925mpw39txn",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CourseOfAction.description"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_CourseOfAction": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_CourseOfAction_key"
+        },
+        "exists_CourseOfAction_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_CourseOfAction_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "CourseOfAction"
+          ],
+          "area": "Detection and response"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Campaign_ATTRIBUTED_TO_ThreatActor": {
+      "type": "ATTRIBUTED_TO",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "ThreatActor"
+      },
+      "description": "The adversary believed to run the campaign.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q63x7a5uhc8e",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_ATTRIBUTED_TO_ThreatActor",
+            "Campaign_ATTRIBUTED_TO_IntrusionSet"
+          ]
+        }
+      }
+    },
+    "ThreatActor_ATTRIBUTED_TO_ThreatActor": {
+      "type": "ATTRIBUTED_TO",
+      "from": {
+        "node": "ThreatActor"
+      },
+      "to": {
+        "node": "ThreatActor"
+      },
+      "description": "The threat actor believed to be behind an intrusion set.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_ld519r8v3oie",
+      "extensions": {
+        "custom": {
+          "source": [
+            "IntrusionSet_ATTRIBUTED_TO_ThreatActor"
+          ]
+        }
+      }
+    },
+    "ThreatActor_USES_AttackPattern": {
+      "type": "USES",
+      "from": {
+        "node": "ThreatActor"
+      },
+      "to": {
+        "node": "AttackPattern"
+      },
+      "description": "A technique the adversary uses.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_rddgtiv420uc",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ThreatActor_USES_AttackPattern",
+            "IntrusionSet_USES_AttackPattern"
+          ]
+        }
+      }
+    },
+    "ThreatActor_USES_Malware": {
+      "type": "USES",
+      "from": {
+        "node": "ThreatActor"
+      },
+      "to": {
+        "node": "Malware"
+      },
+      "description": "Malware or a tool the adversary uses.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_rddgtiv420uc",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ThreatActor_USES_Malware",
+            "ThreatActor_USES_Tool",
+            "IntrusionSet_USES_Malware",
+            "IntrusionSet_USES_Tool"
+          ]
+        }
+      }
+    },
+    "ThreatActor_USES_Infrastructure": {
+      "type": "USES",
+      "from": {
+        "node": "ThreatActor"
+      },
+      "to": {
+        "node": "Infrastructure"
+      },
+      "description": "Infrastructure the adversary uses or owns.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_rddgtiv420uc",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ThreatActor_USES_Infrastructure",
+            "ThreatActor_OWNS_Infrastructure",
+            "IntrusionSet_USES_Infrastructure",
+            "IntrusionSet_OWNS_Infrastructure"
+          ]
+        }
+      }
+    },
+    "Campaign_USES_AttackPattern": {
+      "type": "USES",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "AttackPattern"
+      },
+      "description": "A technique used in the campaign.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q63x7a5uhc8e",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_USES_AttackPattern"
+          ]
+        }
+      }
+    },
+    "Campaign_USES_Malware": {
+      "type": "USES",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "Malware"
+      },
+      "description": "Malware or a tool used in the campaign.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q63x7a5uhc8e",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_USES_Malware",
+            "Campaign_USES_Tool"
+          ]
+        }
+      }
+    },
+    "Malware_USES_AttackPattern": {
+      "type": "USES",
+      "from": {
+        "node": "Malware"
+      },
+      "to": {
+        "node": "AttackPattern"
+      },
+      "description": "A technique the malware carries out.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wete2ohmtz4y",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_USES_AttackPattern"
+          ]
+        }
+      }
+    },
+    "Malware_USES_Infrastructure": {
+      "type": "USES",
+      "from": {
+        "node": "Malware"
+      },
+      "to": {
+        "node": "Infrastructure"
+      },
+      "description": "Infrastructure the malware uses, e.g. the command and control server it beacons to.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wete2ohmtz4y",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_USES_Infrastructure",
+            "Malware_BEACONS_TO_Infrastructure"
+          ]
+        }
+      }
+    },
+    "Malware_DROPS_Malware": {
+      "type": "DROPS",
+      "from": {
+        "node": "Malware"
+      },
+      "to": {
+        "node": "Malware"
+      },
+      "description": "Malware or a tool that this one installs on the victim's system.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wete2ohmtz4y",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_DROPS_Malware",
+            "Malware_DROPS_Tool",
+            "Tool_DROPS_Malware"
+          ]
+        }
+      }
+    },
+    "AttackPattern_DELIVERS_Malware": {
+      "type": "DELIVERS",
+      "from": {
+        "node": "AttackPattern"
+      },
+      "to": {
+        "node": "Malware"
+      },
+      "description": "Malware the technique delivers, e.g. a phishing attachment.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_e33ahkddw0q1",
+      "extensions": {
+        "custom": {
+          "source": [
+            "AttackPattern_DELIVERS_Malware"
+          ]
+        }
+      }
+    },
+    "Campaign_TARGETS_Identity": {
+      "type": "TARGETS",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "Identity"
+      },
+      "description": "An organisation, sector or person the campaign targets.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q63x7a5uhc8e",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_TARGETS_Identity"
+          ]
+        }
+      }
+    },
+    "Campaign_TARGETS_Location": {
+      "type": "TARGETS",
+      "from": {
+        "node": "Campaign"
+      },
+      "to": {
+        "node": "Location"
+      },
+      "description": "A country or region the campaign targets.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_q63x7a5uhc8e",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Campaign_TARGETS_Location"
+          ]
+        }
+      }
+    },
+    "ThreatActor_TARGETS_Identity": {
+      "type": "TARGETS",
+      "from": {
+        "node": "ThreatActor"
+      },
+      "to": {
+        "node": "Identity"
+      },
+      "description": "An organisation, sector or person the adversary targets.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_rddgtiv420uc",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ThreatActor_TARGETS_Identity",
+            "IntrusionSet_TARGETS_Identity"
+          ]
+        }
+      }
+    },
+    "Malware_EXPLOITS_Vulnerability": {
+      "type": "EXPLOITS",
+      "from": {
+        "node": "Malware"
+      },
+      "to": {
+        "node": "Vulnerability"
+      },
+      "description": "A vulnerability the malware exploits.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wete2ohmtz4y",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_EXPLOITS_Vulnerability"
+          ]
+        }
+      }
+    },
+    "ThreatActor_LOCATED_AT_Location": {
+      "type": "LOCATED_AT",
+      "from": {
+        "node": "ThreatActor"
+      },
+      "to": {
+        "node": "Location"
+      },
+      "description": "Where the threat actor is based.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_rddgtiv420uc",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ThreatActor_LOCATED_AT_Location"
+          ]
+        }
+      }
+    },
+    "Identity_LOCATED_AT_Location": {
+      "type": "LOCATED_AT",
+      "from": {
+        "node": "Identity"
+      },
+      "to": {
+        "node": "Location"
+      },
+      "description": "Where the organisation or person is.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_l0fpkltzfsa0",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Identity_LOCATED_AT_Location"
+          ]
+        }
+      }
+    },
+    "Indicator_INDICATES_ThreatActor": {
+      "type": "INDICATES",
+      "from": {
+        "node": "Indicator"
+      },
+      "to": {
+        "node": "ThreatActor"
+      },
+      "description": "Matching the indicator points to activity by the adversary.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_oaq5jdro8yfr",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Indicator_INDICATES_ThreatActor",
+            "Indicator_INDICATES_IntrusionSet"
+          ]
+        }
+      }
+    },
+    "Indicator_INDICATES_Campaign": {
+      "type": "INDICATES",
+      "from": {
+        "node": "Indicator"
+      },
+      "to": {
+        "node": "Campaign"
+      },
+      "description": "Matching the indicator points to the campaign.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_oaq5jdro8yfr",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Indicator_INDICATES_Campaign"
+          ]
+        }
+      }
+    },
+    "Indicator_INDICATES_Malware": {
+      "type": "INDICATES",
+      "from": {
+        "node": "Indicator"
+      },
+      "to": {
+        "node": "Malware"
+      },
+      "description": "Matching the indicator points to the malware or tool.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_oaq5jdro8yfr",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Indicator_INDICATES_Malware",
+            "Indicator_INDICATES_Tool"
+          ]
+        }
+      }
+    },
+    "Indicator_INDICATES_Infrastructure": {
+      "type": "INDICATES",
+      "from": {
+        "node": "Indicator"
+      },
+      "to": {
+        "node": "Infrastructure"
+      },
+      "description": "Matching the indicator points to the infrastructure.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_oaq5jdro8yfr",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Indicator_INDICATES_Infrastructure"
+          ]
+        }
+      }
+    },
+    "Indicator_BASED_ON_Observable": {
+      "type": "BASED_ON",
+      "from": {
+        "node": "Indicator"
+      },
+      "to": {
+        "node": "Observable"
+      },
+      "description": "An observable the indicator's pattern was derived from.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_oaq5jdro8yfr",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Indicator_BASED_ON_ObservedData",
+            "ObservedData_OBJECT_REFS_StixCyberObservableObject"
+          ]
+        }
+      }
+    },
+    "Sighting_SIGHTING_OF_Indicator": {
+      "type": "SIGHTING_OF",
+      "from": {
+        "node": "Sighting",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Indicator"
+      },
+      "description": "The indicator that was seen. STIX lets a sighting be of any domain object; it is most often an indicator.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Sighting_SIGHTING_OF_REF_StixDomainObject"
+          ]
+        }
+      }
+    },
+    "Sighting_SEEN_BY_Identity": {
+      "type": "SEEN_BY",
+      "from": {
+        "node": "Sighting"
+      },
+      "to": {
+        "node": "Identity"
+      },
+      "description": "The organisation where the sighting was made.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Sighting_WHERE_SIGHTED_REFS_Identity"
+          ]
+        }
+      }
+    },
+    "Sighting_OBSERVED_Observable": {
+      "type": "OBSERVED",
+      "from": {
+        "node": "Sighting"
+      },
+      "to": {
+        "node": "Observable"
+      },
+      "description": "An observable seen as part of the sighting.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_a795guqsap3r",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Sighting_OBSERVED_DATA_REFS_ObservedData",
+            "ObservedData_OBJECT_REFS_StixCyberObservableObject"
+          ]
+        }
+      }
+    },
+    "Malware_HAS_SAMPLE_Observable": {
+      "type": "HAS_SAMPLE",
+      "from": {
+        "node": "Malware"
+      },
+      "to": {
+        "node": "Observable"
+      },
+      "description": "A file or artifact that is a sample of the malware.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_s5l7katgbp09",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_SAMPLE_REFS_File",
+            "Malware_SAMPLE_REFS_Artifact"
+          ]
+        }
+      }
+    },
+    "Malware_COMMUNICATES_WITH_Observable": {
+      "type": "COMMUNICATES_WITH",
+      "from": {
+        "node": "Malware"
+      },
+      "to": {
+        "node": "Observable"
+      },
+      "description": "A domain, address or URL the malware contacts.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_wete2ohmtz4y",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Malware_COMMUNICATES_WITH_DomainName",
+            "Malware_COMMUNICATES_WITH_Ipv4Addr",
+            "Malware_COMMUNICATES_WITH_Ipv6Addr",
+            "Malware_COMMUNICATES_WITH_Url"
+          ]
+        }
+      }
+    },
+    "Infrastructure_CONSISTS_OF_Observable": {
+      "type": "CONSISTS_OF",
+      "from": {
+        "node": "Infrastructure"
+      },
+      "to": {
+        "node": "Observable"
+      },
+      "description": "A domain, address or other observable that is part of the infrastructure.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_6isd2yowt7d5",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Infrastructure_CONSISTS_OF_StixCyberObservableObject",
+            "Infrastructure_COMMUNICATES_WITH_Ipv4Addr"
+          ]
+        }
+      }
+    },
+    "Observable_REFERS_TO_Observable": {
+      "type": "REFERS_TO",
+      "from": {
+        "node": "Observable"
+      },
+      "to": {
+        "node": "Observable"
+      },
+      "description": "One observable refers to another, e.g. a domain resolves to an address, or a process runs a file.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_prhhksbxbg87",
+      "properties": {
+        "via": {
+          "type": "STRING",
+          "name": "via",
+          "description": "The STIX reference property it comes from, e.g. resolves_to_refs, from_ref, to_refs, body_raw_ref, parent_directory_ref, image_ref, parent_ref, opened_connection_refs, creator_user_ref, src_ref, dst_ref or belongs_to_ref.",
+          "extensions": {
+            "custom": {}
+          }
+        }
+      },
+      "constraints": {
+        "exists_Observable_REFERS_TO_Observable_via": {
+          "type": "EXISTS",
+          "properties": [
+            "via"
+          ],
+          "name": "via_Observable_REFERS_TO_Observable_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "DomainName_RESOLVES_TO_REFS_Ipv4Addr",
+            "EmailMessage_FROM_REF_EmailAddr",
+            "EmailMessage_TO_REFS_EmailAddr",
+            "EmailMessage_BODY_RAW_REF_File",
+            "File_PARENT_DIRECTORY_REF_Directory",
+            "Process_IMAGE_REF_File",
+            "Process_PARENT_REF_Process",
+            "Process_OPENED_CONNECTION_REFS_NetworkTraffic",
+            "Process_CREATOR_USER_REF_UserAccount",
+            "NetworkTraffic_SRC_REF_Ipv4Addr",
+            "NetworkTraffic_DST_REF_Ipv4Addr",
+            "EmailAddr_BELONGS_TO_REF_UserAccount"
+          ]
+        }
+      }
+    },
+    "CourseOfAction_MITIGATES_AttackPattern": {
+      "type": "MITIGATES",
+      "from": {
+        "node": "CourseOfAction"
+      },
+      "to": {
+        "node": "AttackPattern"
+      },
+      "description": "The course of action prevents or responds to the technique.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_bokr6guil91f",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CourseOfAction_MITIGATES_AttackPattern"
+          ]
+        }
+      }
+    },
+    "CourseOfAction_MITIGATES_Malware": {
+      "type": "MITIGATES",
+      "from": {
+        "node": "CourseOfAction"
+      },
+      "to": {
+        "node": "Malware"
+      },
+      "description": "The course of action prevents or responds to the malware or tool.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_bokr6guil91f",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CourseOfAction_MITIGATES_Malware",
+            "CourseOfAction_MITIGATES_Tool"
+          ]
+        }
+      }
+    },
+    "CourseOfAction_MITIGATES_Vulnerability": {
+      "type": "MITIGATES",
+      "from": {
+        "node": "CourseOfAction"
+      },
+      "to": {
+        "node": "Vulnerability"
+      },
+      "description": "The course of action remediates the vulnerability.",
+      "reference": "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_bokr6guil91f",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CourseOfAction_MITIGATES_Vulnerability"
+          ]
+        }
+      }
+    }
+  }
+}

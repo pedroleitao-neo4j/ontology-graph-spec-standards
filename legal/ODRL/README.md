@@ -20,6 +20,7 @@ wherever content, data and services are shared, and its JSON-LD context lets the
 | [`sample.json`](sample.json) | Sample data: a music licence offer and agreement |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
 | [`../../cypher.py`](../../cypher.py) | Generates `model.cypher` (shared by every standard) from `model.json` and `sample.json`, checking the data against the model |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 
 ## Source
 

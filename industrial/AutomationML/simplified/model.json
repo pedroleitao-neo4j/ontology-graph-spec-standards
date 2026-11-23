@@ -1,0 +1,1207 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2.1",
+  "id": "automationml-2.1-simplified",
+  "name": "AutomationML Edition 2.1 (CAEX 3.0), simplified",
+  "description": "A simplified view of AutomationML Edition 2.1 (IEC 62714) and its CAEX 3.0 format, as a property graph. A CAEX file holds instance hierarchies of plant Elements — a work cell, the robot in it, the robot's gripper — each with Attributes and Interfaces. Internal links join interfaces, e.g. the ports parts pass through or the signals a controller sends. Each element plays a role, a RoleClass such as Robot or PLC, and may be an instance of a reusable SystemUnitClass, which supports roles in turn; each interface is an instance of an InterfaceClass. The AutomationML role and interface classes are nodes rather than labels, the libraries they come from a property, internal links relationships, and an interface's direction, MIME type and file properties of the interface. Derived from the full AutomationML ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "File": {
+      "labels": {
+        "identifier": "File"
+      },
+      "description": "A CAEX file, as an engineering tool exports it: the unit AutomationML data is exchanged in.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the file.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXFile.id"
+              ]
+            }
+          }
+        },
+        "fileName": {
+          "type": "STRING",
+          "name": "fileName",
+          "description": "Describes the name of the CAEX file. Multiplicity 1..1.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXFile.fileName"
+              ]
+            }
+          }
+        },
+        "schemaVersion": {
+          "type": "STRING",
+          "name": "schemaVersion",
+          "description": "Describes the version of the schema. Each CAEX document must specify which CAEX version it requires. The version number of a CAEX document must fit to the version number specified in the CAEX schema file. Multiplicity 1..1.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+          "one_of": [
+            "3.0"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXFile.schemaVersion"
+              ]
+            }
+          }
+        },
+        "version": {
+          "type": "STRING",
+          "name": "version",
+          "description": "The version of the file's content.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L708",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXBasicObject.version"
+              ]
+            }
+          }
+        },
+        "originTool": {
+          "type": "STRING",
+          "name": "originTool",
+          "description": "The engineering tool that wrote the file.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L242",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SourceDocumentInformation.originName"
+              ]
+            }
+          }
+        },
+        "originVendor": {
+          "type": "STRING",
+          "name": "originVendor",
+          "description": "The vendor of the tool that wrote the file.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L242",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SourceDocumentInformation.originVendor"
+              ]
+            }
+          }
+        },
+        "lastRevised": {
+          "type": "ZONED DATETIME",
+          "name": "lastRevised",
+          "description": "When the file was last revised.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L178",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Revision.revisionDate"
+              ]
+            }
+          }
+        },
+        "lastRevisedBy": {
+          "type": "STRING",
+          "name": "lastRevisedBy",
+          "description": "Who last revised the file.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L178",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Revision.authorName"
+              ]
+            }
+          }
+        },
+        "externalReferences": {
+          "type": "LIST<STRING>",
+          "name": "externalReferences",
+          "description": "The paths of the other CAEX files whose libraries the file uses, e.g. the AutomationML standard libraries.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L21",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ExternalReference.path",
+                "CAEXFile_HAS_EXTERNAL_REFERENCE_ExternalReference"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_File": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_File_key"
+        },
+        "exists_File_fileName": {
+          "type": "EXISTS",
+          "properties": [
+            "fileName"
+          ],
+          "name": "fileName_File_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "CAEXFile",
+            "SourceDocumentInformation",
+            "Revision",
+            "ExternalReference"
+          ],
+          "area": "Instances"
+        }
+      }
+    },
+    "InstanceHierarchy": {
+      "labels": {
+        "identifier": "InstanceHierarchy"
+      },
+      "description": "A tree of the plant elements of a project, e.g. one cell or one production line.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L42",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the hierarchy.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InstanceHierarchy.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the hierarchy.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_InstanceHierarchy": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_InstanceHierarchy_key"
+        },
+        "exists_InstanceHierarchy_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_InstanceHierarchy_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "InstanceHierarchy"
+          ],
+          "area": "Instances"
+        }
+      }
+    },
+    "Element": {
+      "labels": {
+        "identifier": "Element"
+      },
+      "description": "A plant element: a piece of equipment, a device or a structure such as a work cell, in the instance hierarchy. Its role says what kind of thing it is.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L346",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the element, typically a UUID.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InternalElement.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the element, e.g. WeldingRobot1.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "What the element is.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L708",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXBasicObject.description"
+              ]
+            }
+          }
+        },
+        "sourceId": {
+          "type": "STRING",
+          "name": "sourceId",
+          "description": "The identifier of the element in the tool that created it.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L219",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SourceObjectInformation.originId"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Element": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Element_key"
+        },
+        "exists_Element_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Element_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalElement",
+            "AutomationMLBaseRole",
+            "Resource",
+            "SourceObjectInformation"
+          ],
+          "area": "Instances"
+        }
+      }
+    },
+    "Attribute": {
+      "labels": {
+        "identifier": "Attribute"
+      },
+      "description": "A property of an element, class or interface, e.g. a cycle time of 6.5 s; it may hold attributes of its own.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the attribute.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Attribute.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the attribute, e.g. CycleTime.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "value": {
+          "type": "STRING",
+          "name": "value",
+          "description": "Element describing the value of an attribute.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Attribute.value"
+              ]
+            }
+          }
+        },
+        "defaultValue": {
+          "type": "STRING",
+          "name": "defaultValue",
+          "description": "A predefined default value for an attribute.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Attribute.defaultValue"
+              ]
+            }
+          }
+        },
+        "unit": {
+          "type": "STRING",
+          "name": "unit",
+          "description": "Describes the unit of the attribute.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Attribute.unit"
+              ]
+            }
+          }
+        },
+        "dataType": {
+          "type": "STRING",
+          "name": "dataType",
+          "description": "Describes the data type of the attribute using XML notation.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Attribute.attributeDataType"
+              ]
+            }
+          }
+        },
+        "semantic": {
+          "type": "STRING",
+          "name": "semantic",
+          "description": "The IRI or path of the definition the attribute corresponds to, e.g. in a dictionary such as ECLASS.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L624",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RefSemantic.correspondingAttributePath"
+              ]
+            }
+          }
+        },
+        "nominalValue": {
+          "type": "STRING",
+          "name": "nominalValue",
+          "description": "The value the attribute is required to have, if a constraint sets one.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L410",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint.nominalRequiredValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Attribute": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Attribute_key"
+        },
+        "exists_Attribute_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Attribute_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Attribute",
+            "RefSemantic",
+            "Constraint"
+          ],
+          "area": "Instances"
+        }
+      }
+    },
+    "Interface": {
+      "labels": {
+        "identifier": "Interface"
+      },
+      "description": "A connection point of an element or class: a port, a signal, or a link to an external file such as its geometry.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L584",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the interface.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ExternalInterface.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the interface, e.g. ToolFlange.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The AutomationML interface class the interface is, if it is one, e.g. Port.",
+          "one_of": [
+            "Port",
+            "SignalInterface",
+            "COLLADAInterface",
+            "PLCopenXMLInterface",
+            "ExternalDataReference",
+            "PPRConnector",
+            "Order",
+            "CommunicationInterface",
+            "ExternalDataConnector"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Port",
+                "SignalInterface",
+                "COLLADAInterface",
+                "PLCopenXMLInterface",
+                "ExternalDataReference",
+                "PPRConnector",
+                "Order",
+                "CommunicationInterface",
+                "ExternalDataConnector"
+              ]
+            }
+          }
+        },
+        "direction": {
+          "type": "STRING",
+          "name": "direction",
+          "description": "Whether the interface is an input, an output or both.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "one_of": [
+            "In",
+            "Out",
+            "InOut"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Direction.value"
+              ]
+            }
+          }
+        },
+        "mimeType": {
+          "type": "STRING",
+          "name": "mimeType",
+          "description": "The MIME type of the external file the interface refers to.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "extensions": {
+            "custom": {
+              "source": [
+                "MIMEType.value"
+              ]
+            }
+          }
+        },
+        "refURI": {
+          "type": "STRING",
+          "name": "refURI",
+          "description": "The URI of the external file the interface refers to, e.g. a COLLADA geometry.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+          "extensions": {
+            "custom": {
+              "source": [
+                "refURI.value"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Interface": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_Interface_key"
+        },
+        "exists_Interface_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Interface_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "ExternalInterface",
+            "AutomationMLBaseInterface",
+            "Port",
+            "SignalInterface",
+            "COLLADAInterface",
+            "Direction",
+            "MIMEType",
+            "refURI"
+          ],
+          "area": "Instances"
+        }
+      }
+    },
+    "SystemUnitClass": {
+      "labels": {
+        "identifier": "SystemUnitClass"
+      },
+      "description": "A reusable type of plant element, e.g. a vendor's welding robot, that elements are instances of.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L389",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The path of the class, e.g. CellSUCL/WeldingRobot.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SystemUnitClass.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "Describes the name of the CAEX object. Multiplicity 1..1.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "What the class is.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L708",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXBasicObject.description"
+              ]
+            }
+          }
+        },
+        "library": {
+          "type": "STRING",
+          "name": "library",
+          "description": "The name of the system unit class library the class is in.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SystemUnitClassLib"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_SystemUnitClass": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_SystemUnitClass_key"
+        },
+        "exists_SystemUnitClass_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_SystemUnitClass_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "SystemUnitClass",
+            "SystemUnitClassLib"
+          ],
+          "area": "Classes"
+        }
+      }
+    },
+    "RoleClass": {
+      "labels": {
+        "identifier": "RoleClass"
+      },
+      "description": "A role a plant element plays, e.g. Robot, BeltConveyor or PLC, from AutomationML's standard role class libraries or a user-defined one.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L568",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The path of the role class, e.g. AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Robot.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RoleClass.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "Describes the name of the CAEX object. Multiplicity 1..1.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "library": {
+          "type": "STRING",
+          "name": "library",
+          "description": "The name of the role class library the class is in.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RoleClassLib"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_RoleClass": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_RoleClass_key"
+        },
+        "exists_RoleClass_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_RoleClass_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "RoleClass",
+            "RoleClassLib",
+            "AutomationMLBaseRole",
+            "Robot",
+            "PLC",
+            "BeltConveyor",
+            "WorkCell"
+          ],
+          "area": "Classes"
+        }
+      }
+    },
+    "InterfaceClass": {
+      "labels": {
+        "identifier": "InterfaceClass"
+      },
+      "description": "A type of interface, e.g. AutomationML's Port, or a user-defined one.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L670",
+      "properties": {
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The path of the interface class.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InterfaceClass.id"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "Describes the name of the CAEX object. Multiplicity 1..1.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "library": {
+          "type": "STRING",
+          "name": "library",
+          "description": "The name of the interface class library the class is in.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InterfaceClassLib"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_InterfaceClass": {
+          "type": "KEY",
+          "properties": [
+            "id"
+          ],
+          "name": "id_InterfaceClass_key"
+        },
+        "exists_InterfaceClass_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_InterfaceClass_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "InterfaceClass",
+            "InterfaceClassLib",
+            "AutomationMLBaseInterface"
+          ],
+          "area": "Classes"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "File_HAS_HIERARCHY_InstanceHierarchy": {
+      "type": "HAS_HIERARCHY",
+      "from": {
+        "node": "File"
+      },
+      "to": {
+        "node": "InstanceHierarchy"
+      },
+      "description": "An instance hierarchy of the file.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CAEXFile_HAS_INSTANCE_HIERARCHY_InstanceHierarchy"
+          ]
+        }
+      }
+    },
+    "InstanceHierarchy_HAS_ELEMENT_Element": {
+      "type": "HAS_ELEMENT",
+      "from": {
+        "node": "InstanceHierarchy"
+      },
+      "to": {
+        "node": "Element"
+      },
+      "description": "A top-level element of the hierarchy.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L42",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InstanceHierarchy_HAS_INTERNAL_ELEMENT_InternalElement"
+          ]
+        }
+      }
+    },
+    "Element_HAS_PART_Element": {
+      "type": "HAS_PART",
+      "from": {
+        "node": "Element"
+      },
+      "to": {
+        "node": "Element"
+      },
+      "description": "An element contained in the element, e.g. the robot in a cell.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L346",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalElement_HAS_INTERNAL_ELEMENT_InternalElement"
+          ]
+        }
+      }
+    },
+    "Element_HAS_ATTRIBUTE_Attribute": {
+      "type": "HAS_ATTRIBUTE",
+      "from": {
+        "node": "Element"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "An attribute of the element.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L346",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalElement_HAS_ATTRIBUTE_Attribute"
+          ]
+        }
+      }
+    },
+    "Element_HAS_INTERFACE_Interface": {
+      "type": "HAS_INTERFACE",
+      "from": {
+        "node": "Element"
+      },
+      "to": {
+        "node": "Interface"
+      },
+      "description": "An interface of the element.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L346",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalElement_HAS_EXTERNAL_INTERFACE_ExternalInterface"
+          ]
+        }
+      }
+    },
+    "Interface_LINKED_TO_Interface": {
+      "type": "LINKED_TO",
+      "from": {
+        "node": "Interface"
+      },
+      "to": {
+        "node": "Interface"
+      },
+      "description": "An internal link between two interfaces, from its side A to its side B.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L517",
+      "properties": {
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The name of the link.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CAEXObject.name"
+              ]
+            }
+          }
+        },
+        "id": {
+          "type": "STRING",
+          "name": "id",
+          "description": "The identifier of the link.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L686",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InternalLink.id"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalLink",
+            "InternalLink_PARTNER_SIDE_A_ExternalInterface",
+            "InternalLink_PARTNER_SIDE_B_ExternalInterface",
+            "InternalElement_HAS_INTERNAL_LINK_InternalLink"
+          ]
+        }
+      }
+    },
+    "Element_HAS_ROLE_RoleClass": {
+      "type": "HAS_ROLE",
+      "from": {
+        "node": "Element"
+      },
+      "to": {
+        "node": "RoleClass"
+      },
+      "description": "A role the element plays, from its role requirements.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L346",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalElement_HAS_ROLE_REQUIREMENTS_RoleRequirements",
+            "RoleRequirements_BASE_ROLE_CLASS_RoleClass"
+          ]
+        }
+      }
+    },
+    "Element_INSTANCE_OF_SystemUnitClass": {
+      "type": "INSTANCE_OF",
+      "from": {
+        "node": "Element"
+      },
+      "to": {
+        "node": "SystemUnitClass"
+      },
+      "description": "The system unit class the element is an instance of.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L346",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InternalElement_BASE_SYSTEM_UNIT_SystemUnitClass"
+          ]
+        }
+      }
+    },
+    "Interface_INSTANCE_OF_InterfaceClass": {
+      "type": "INSTANCE_OF",
+      "from": {
+        "node": "Interface"
+      },
+      "to": {
+        "node": "InterfaceClass"
+      },
+      "description": "The interface class the interface is an instance of.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L584",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ExternalInterface_BASE_CLASS_InterfaceClass"
+          ]
+        }
+      }
+    },
+    "SystemUnitClass_HAS_ATTRIBUTE_Attribute": {
+      "type": "HAS_ATTRIBUTE",
+      "from": {
+        "node": "SystemUnitClass"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "An attribute every instance of the class has, with its default value.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L389",
+      "extensions": {
+        "custom": {
+          "source": [
+            "SystemUnitClass_HAS_ATTRIBUTE_Attribute"
+          ]
+        }
+      }
+    },
+    "SystemUnitClass_HAS_INTERFACE_Interface": {
+      "type": "HAS_INTERFACE",
+      "from": {
+        "node": "SystemUnitClass"
+      },
+      "to": {
+        "node": "Interface"
+      },
+      "description": "An interface every instance of the class has.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L389",
+      "extensions": {
+        "custom": {
+          "source": [
+            "SystemUnitClass_HAS_EXTERNAL_INTERFACE_ExternalInterface"
+          ]
+        }
+      }
+    },
+    "SystemUnitClass_SUPPORTS_ROLE_RoleClass": {
+      "type": "SUPPORTS_ROLE",
+      "from": {
+        "node": "SystemUnitClass"
+      },
+      "to": {
+        "node": "RoleClass"
+      },
+      "description": "A role the class can play.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L389",
+      "properties": {
+        "attributeMapping": {
+          "type": "LIST<STRING>",
+          "name": "attributeMapping",
+          "description": "Which attribute of the class stands for which attribute of the role, each as class=role, e.g. GrippingForce=ToolForce.",
+          "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L299",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AttributeNameMapping.systemUnitAttributeName",
+                "AttributeNameMapping.roleAttributeName"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "SystemUnitClass_HAS_SUPPORTED_ROLE_CLASS_SupportedRoleClass",
+            "SupportedRoleClass_ROLE_CLASS_RoleClass",
+            "SupportedRoleClass_HAS_MAPPING_OBJECT_MappingObject"
+          ]
+        }
+      }
+    },
+    "Attribute_HAS_ATTRIBUTE_Attribute": {
+      "type": "HAS_ATTRIBUTE",
+      "from": {
+        "node": "Attribute"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "An attribute nested in the attribute, e.g. the tolerance of a cycle time.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L607",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Attribute_HAS_ATTRIBUTE_Attribute"
+          ]
+        }
+      }
+    },
+    "RoleClass_SPECIALISES_RoleClass": {
+      "type": "SPECIALISES",
+      "from": {
+        "node": "RoleClass"
+      },
+      "to": {
+        "node": "RoleClass"
+      },
+      "description": "The role class this one derives from, e.g. Robot from DiscManufacturingEquipment.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L568",
+      "extensions": {
+        "custom": {
+          "source": [
+            "RoleClass_BASE_CLASS_RoleClass"
+          ]
+        }
+      }
+    },
+    "InterfaceClass_SPECIALISES_InterfaceClass": {
+      "type": "SPECIALISES",
+      "from": {
+        "node": "InterfaceClass"
+      },
+      "to": {
+        "node": "InterfaceClass"
+      },
+      "description": "The interface class this one derives from.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L670",
+      "extensions": {
+        "custom": {
+          "source": [
+            "InterfaceClass_BASE_CLASS_InterfaceClass"
+          ]
+        }
+      }
+    },
+    "File_DEFINES_SystemUnitClass": {
+      "type": "DEFINES",
+      "from": {
+        "node": "File"
+      },
+      "to": {
+        "node": "SystemUnitClass"
+      },
+      "description": "A system unit class in one of the file's libraries.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CAEXFile_HAS_SYSTEM_UNIT_CLASS_LIB_SystemUnitClassLib",
+            "SystemUnitClassLib_HAS_SYSTEM_UNIT_CLASS_SystemUnitClass"
+          ]
+        }
+      }
+    },
+    "File_DEFINES_RoleClass": {
+      "type": "DEFINES",
+      "from": {
+        "node": "File"
+      },
+      "to": {
+        "node": "RoleClass"
+      },
+      "description": "A role class in one of the file's libraries.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CAEXFile_HAS_ROLE_CLASS_LIB_RoleClassLib",
+            "RoleClassLib_HAS_ROLE_CLASS_RoleClass"
+          ]
+        }
+      }
+    },
+    "File_DEFINES_InterfaceClass": {
+      "type": "DEFINES",
+      "from": {
+        "node": "File"
+      },
+      "to": {
+        "node": "InterfaceClass"
+      },
+      "description": "An interface class in one of the file's libraries.",
+      "reference": "https://github.com/AutomationML/AMLEngine2.1/blob/098106acd50ca74c10a12d2cbecdae047c1f9b4b/Samples/WikiSnippets/src/CAEX_ClassModel_V.3.0.xsd#L3",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CAEXFile_HAS_INTERFACE_CLASS_LIB_InterfaceClassLib",
+            "InterfaceClassLib_HAS_INTERFACE_CLASS_InterfaceClass"
+          ]
+        }
+      }
+    }
+  }
+}

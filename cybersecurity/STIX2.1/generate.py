@@ -760,6 +760,494 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: who attacks (threat actors and their
+# campaigns), with what (attack patterns, malware and tools, infrastructure), against whom (identities, locations,
+# vulnerabilities), how it is detected (indicators, sightings, observables) and what to do about it (courses of
+# action). Intrusion sets fold into threat actors and tools into malware, with a kind; the cyber-observable objects
+# are one Observable node; the open vocabularies of types are lists on each node.
+UUID = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"
+OBSERVABLES = [
+    "Artifact", "AutonomousSystem", "Directory", "DomainName", "EmailAddr", "EmailMessage", "File", "Ipv4Addr",
+    "Ipv6Addr", "MacAddr", "Mutex", "NetworkTraffic", "Process", "Software", "Url", "UserAccount",
+    "WindowsRegistryKey", "X509Certificate",
+]
+SIMPLIFIED = {
+    "name": "STIX 2.1, simplified",
+    "description": (
+        "A simplified view of STIX 2.1, the OASIS language for exchanging cyber threat intelligence, as a property "
+        "graph. Threat actors run campaigns, which use attack patterns, malware and tools, and infrastructure, and "
+        "target organisations, places and vulnerabilities. Indicators detect them, based on observables such as "
+        "files, domains and addresses; sightings record where an indicator was seen; and courses of action "
+        "mitigate them. Intrusion sets are threat actors and tools are malware, told apart by a kind; the 18 "
+        "cyber-observable object types are one Observable node; and STIX's relationship objects are plain "
+        "relationships. Derived from the full STIX 2.1 ontology in the folder above, which every node, property and "
+        "relationship cites."
+    ),
+    "nodes": {
+        "ThreatActor": {
+            "source": ["ThreatActor", "IntrusionSet"],
+            "description": (
+                "An adversary: a threat actor, the people or organisation behind malicious activity, or an "
+                "intrusion set, a cluster of activity and resources believed to come from one actor."
+            ),
+            "area": "Threats",
+            "properties": {
+                "id": {"source": "ThreatActor.id", "key": True, "pattern": f"^(threat-actor|intrusion-set)--{UUID}$"},
+                "kind": {
+                    "source": ["ThreatActor", "IntrusionSet"],
+                    "one_of": ["threat-actor", "intrusion-set"],
+                    "required": True,
+                    "description": "Whether the adversary is a threat actor or an intrusion set: its STIX type.",
+                },
+                "name": {"source": "ThreatActor.name", "required": True},
+                "aliases": {"source": "ThreatActor.aliases"},
+                "types": {
+                    "source": "ThreatActor.threat_actor_types",
+                    "description": "What kind of actor it is, e.g. crime-syndicate, nation-state or hacktivist.",
+                },
+                "sophistication": {"source": "ThreatActor.sophistication"},
+                "primary_motivation": {"source": ["ThreatActor.primary_motivation", "IntrusionSet.primary_motivation"]},
+                "first_seen": {"source": ["ThreatActor.first_seen", "IntrusionSet.first_seen"]},
+                "description": {"source": "ThreatActor.description"},
+            },
+        },
+        "Campaign": {
+            "source": "Campaign",
+            "area": "Threats",
+            "properties": {
+                "id": {"source": "Campaign.id", "key": True},
+                "name": {"source": "Campaign.name", "required": True},
+                "objective": {"source": "Campaign.objective"},
+                "first_seen": {"source": "Campaign.first_seen"},
+                "last_seen": {"source": "Campaign.last_seen"},
+                "description": {"source": "Campaign.description"},
+            },
+        },
+        "AttackPattern": {
+            "source": "AttackPattern",
+            "area": "Threats",
+            "properties": {
+                "id": {"source": "AttackPattern.id", "key": True},
+                "name": {"source": "AttackPattern.name", "required": True},
+                "external_id": {
+                    "source": "AttackPattern.external_references",
+                    "description": "The identifier of the pattern in an external catalogue, e.g. ATT&CK's T1566.001.",
+                },
+                "kill_chain_phases": {
+                    "source": "AttackPattern.kill_chain_phases",
+                    "type": "LIST<STRING>",
+                    "description": "The phases of the kill chain the pattern belongs to, e.g. initial-access.",
+                },
+                "description": {"source": "AttackPattern.description"},
+            },
+        },
+        "Malware": {
+            "source": ["Malware", "Tool"],
+            "description": (
+                "Malicious code, or a legitimate tool an attacker uses, e.g. a remote access trojan or Rclone. A "
+                "malware family groups its instances."
+            ),
+            "area": "Threats",
+            "properties": {
+                "id": {"source": "Malware.id", "key": True, "pattern": f"^(malware|tool)--{UUID}$"},
+                "kind": {
+                    "source": ["Malware", "Tool"],
+                    "one_of": ["malware", "tool"],
+                    "required": True,
+                    "description": "Whether it is malware or a tool: its STIX type.",
+                },
+                "name": {"source": ["Malware.name", "Tool.name"], "required": True},
+                "types": {
+                    "source": ["Malware.malware_types", "Tool.tool_types"],
+                    "description": "What it does, e.g. dropper, remote-access-trojan, or for a tool, exfiltration.",
+                },
+                "is_family": {"source": "Malware.is_family"},
+                "capabilities": {"source": "Malware.capabilities"},
+                "first_seen": {"source": "Malware.first_seen"},
+                "description": {"source": ["Malware.description", "Tool.description"]},
+            },
+        },
+        "Infrastructure": {
+            "source": "Infrastructure",
+            "area": "Threats",
+            "properties": {
+                "id": {"source": "Infrastructure.id", "key": True},
+                "name": {"source": "Infrastructure.name", "required": True},
+                "types": {
+                    "source": "Infrastructure.infrastructure_types",
+                    "description": "What the infrastructure is for, e.g. command-and-control or phishing.",
+                },
+                "first_seen": {"source": "Infrastructure.first_seen"},
+                "description": {"source": "Infrastructure.description"},
+            },
+        },
+        "Identity": {
+            "source": "Identity",
+            "area": "Targets",
+            "properties": {
+                "id": {"source": "Identity.id", "key": True},
+                "name": {"source": "Identity.name", "required": True},
+                "identity_class": {"source": "Identity.identity_class"},
+                "sectors": {"source": "Identity.sectors"},
+                "description": {"source": "Identity.description"},
+            },
+        },
+        "Location": {
+            "source": "Location",
+            "area": "Targets",
+            "properties": {
+                "id": {"source": "Location.id", "key": True},
+                "name": {"source": "Location.name"},
+                "region": {"source": "Location.region"},
+                "country": {"source": "Location.country"},
+                "city": {"source": "Location.city"},
+            },
+        },
+        "Vulnerability": {
+            "source": "Vulnerability",
+            "area": "Targets",
+            "properties": {
+                "id": {"source": "Vulnerability.id", "key": True},
+                "name": {
+                    "source": "Vulnerability.name",
+                    "required": True,
+                    "description": "The name of the vulnerability, usually its CVE identifier, e.g. CVE-2017-11882.",
+                },
+                "description": {"source": "Vulnerability.description"},
+            },
+        },
+        "Indicator": {
+            "source": "Indicator",
+            "area": "Detection and response",
+            "properties": {
+                "id": {"source": "Indicator.id", "key": True},
+                "name": {"source": "Indicator.name"},
+                "types": {"source": "Indicator.indicator_types", "description": "What the indicator points to, e.g. malicious-activity or attribution."},
+                "pattern": {"source": "Indicator.pattern", "required": True},
+                "pattern_type": {"source": "Indicator.pattern_type", "required": True},
+                "valid_from": {"source": "Indicator.valid_from", "required": True},
+                "valid_until": {"source": "Indicator.valid_until"},
+                "description": {"source": "Indicator.description"},
+            },
+        },
+        "Sighting": {
+            "source": "Sighting",
+            "area": "Detection and response",
+            "properties": {
+                "id": {"source": "Sighting.id", "key": True},
+                "first_seen": {"source": "Sighting.first_seen"},
+                "last_seen": {"source": "Sighting.last_seen"},
+                "count": {"source": "Sighting.count"},
+                "description": {"source": "Sighting.description"},
+            },
+        },
+        "Observable": {
+            "source": ["StixCyberObservableObject", "ObservedData", *OBSERVABLES],
+            "description": (
+                "Something observed on a network or host: a file, a domain name, an IP address, a URL, an email, a "
+                "process, a user account. STIX's observed data, which wraps the observables seen together with "
+                "when they were seen, is folded into the observables and the relationships to them."
+            ),
+            "area": "Observables",
+            "properties": {
+                "id": {"source": "StixCyberObservableObject.id", "key": True},
+                "kind": {
+                    "source": OBSERVABLES,
+                    "one_of": [
+                        "artifact", "autonomous-system", "directory", "domain-name", "email-addr", "email-message",
+                        "file", "ipv4-addr", "ipv6-addr", "mac-addr", "mutex", "network-traffic", "process",
+                        "software", "url", "user-account", "windows-registry-key", "x509-certificate",
+                    ],
+                    "required": True,
+                    "description": "The type of the observable, e.g. file, domain-name or ipv4-addr.",
+                },
+                "value": {
+                    "source": [
+                        "DomainName.value", "Ipv4Addr.value", "Url.value", "EmailAddr.value", "File.name",
+                        "Directory.path", "Process.command_line", "EmailMessage.subject", "UserAccount.account_login",
+                    ],
+                    "required": True,
+                    "description": (
+                        "What identifies the observable to a reader: the value of an address, domain or URL, the "
+                        "name of a file, the path of a directory, the command line of a process, the subject of an "
+                        "email or the login of an account."
+                    ),
+                },
+                "sha256": {
+                    "source": ["File.hashes", "Artifact.hashes"],
+                    "pattern": "^[0-9a-fA-F]{64}$",
+                    "description": "The SHA-256 hash of a file or artifact.",
+                },
+                "observed_at": {
+                    "source": ["ObservedData.first_observed", "Process.created_time", "EmailMessage.date"],
+                    "type": "ZONED DATETIME",
+                    "description": "When the observable was first observed, or created.",
+                },
+            },
+        },
+        "CourseOfAction": {
+            "source": "CourseOfAction",
+            "area": "Detection and response",
+            "properties": {
+                "id": {"source": "CourseOfAction.id", "key": True},
+                "name": {"source": "CourseOfAction.name", "required": True},
+                "description": {"source": "CourseOfAction.description"},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "ATTRIBUTED_TO",
+            "from": "Campaign",
+            "to": "ThreatActor",
+            "source": ["Campaign_ATTRIBUTED_TO_ThreatActor", "Campaign_ATTRIBUTED_TO_IntrusionSet"],
+            "description": "The adversary believed to run the campaign.",
+        },
+        {
+            "type": "ATTRIBUTED_TO",
+            "from": "ThreatActor",
+            "to": "ThreatActor",
+            "source": "IntrusionSet_ATTRIBUTED_TO_ThreatActor",
+            "description": "The threat actor believed to be behind an intrusion set.",
+        },
+        {
+            "type": "USES",
+            "from": "ThreatActor",
+            "to": "AttackPattern",
+            "source": ["ThreatActor_USES_AttackPattern", "IntrusionSet_USES_AttackPattern"],
+            "description": "A technique the adversary uses.",
+        },
+        {
+            "type": "USES",
+            "from": "ThreatActor",
+            "to": "Malware",
+            "source": [
+                "ThreatActor_USES_Malware", "ThreatActor_USES_Tool", "IntrusionSet_USES_Malware", "IntrusionSet_USES_Tool",
+            ],
+            "description": "Malware or a tool the adversary uses.",
+        },
+        {
+            "type": "USES",
+            "from": "ThreatActor",
+            "to": "Infrastructure",
+            "source": [
+                "ThreatActor_USES_Infrastructure", "ThreatActor_OWNS_Infrastructure",
+                "IntrusionSet_USES_Infrastructure", "IntrusionSet_OWNS_Infrastructure",
+            ],
+            "description": "Infrastructure the adversary uses or owns.",
+        },
+        {
+            "type": "USES",
+            "from": "Campaign",
+            "to": "AttackPattern",
+            "source": "Campaign_USES_AttackPattern",
+            "description": "A technique used in the campaign.",
+        },
+        {
+            "type": "USES",
+            "from": "Campaign",
+            "to": "Malware",
+            "source": ["Campaign_USES_Malware", "Campaign_USES_Tool"],
+            "description": "Malware or a tool used in the campaign.",
+        },
+        {
+            "type": "USES",
+            "from": "Malware",
+            "to": "AttackPattern",
+            "source": "Malware_USES_AttackPattern",
+            "description": "A technique the malware carries out.",
+        },
+        {
+            "type": "USES",
+            "from": "Malware",
+            "to": "Infrastructure",
+            "source": ["Malware_USES_Infrastructure", "Malware_BEACONS_TO_Infrastructure"],
+            "description": "Infrastructure the malware uses, e.g. the command and control server it beacons to.",
+        },
+        {
+            "type": "DROPS",
+            "from": "Malware",
+            "to": "Malware",
+            "source": ["Malware_DROPS_Malware", "Malware_DROPS_Tool", "Tool_DROPS_Malware"],
+            "description": "Malware or a tool that this one installs on the victim's system.",
+        },
+        {
+            "type": "DELIVERS",
+            "from": "AttackPattern",
+            "to": "Malware",
+            "source": "AttackPattern_DELIVERS_Malware",
+            "description": "Malware the technique delivers, e.g. a phishing attachment.",
+        },
+        {
+            "type": "TARGETS",
+            "from": "Campaign",
+            "to": "Identity",
+            "source": "Campaign_TARGETS_Identity",
+            "description": "An organisation, sector or person the campaign targets.",
+        },
+        {
+            "type": "TARGETS",
+            "from": "Campaign",
+            "to": "Location",
+            "source": "Campaign_TARGETS_Location",
+            "description": "A country or region the campaign targets.",
+        },
+        {
+            "type": "TARGETS",
+            "from": "ThreatActor",
+            "to": "Identity",
+            "source": ["ThreatActor_TARGETS_Identity", "IntrusionSet_TARGETS_Identity"],
+            "description": "An organisation, sector or person the adversary targets.",
+        },
+        {
+            "type": "EXPLOITS",
+            "from": "Malware",
+            "to": "Vulnerability",
+            "source": "Malware_EXPLOITS_Vulnerability",
+            "description": "A vulnerability the malware exploits.",
+        },
+        {
+            "type": "LOCATED_AT",
+            "from": "ThreatActor",
+            "to": "Location",
+            "source": "ThreatActor_LOCATED_AT_Location",
+            "description": "Where the threat actor is based.",
+        },
+        {
+            "type": "LOCATED_AT",
+            "from": "Identity",
+            "to": "Location",
+            "source": "Identity_LOCATED_AT_Location",
+            "description": "Where the organisation or person is.",
+        },
+        {
+            "type": "INDICATES",
+            "from": "Indicator",
+            "to": "ThreatActor",
+            "source": ["Indicator_INDICATES_ThreatActor", "Indicator_INDICATES_IntrusionSet"],
+            "description": "Matching the indicator points to activity by the adversary.",
+        },
+        {
+            "type": "INDICATES",
+            "from": "Indicator",
+            "to": "Campaign",
+            "source": "Indicator_INDICATES_Campaign",
+            "description": "Matching the indicator points to the campaign.",
+        },
+        {
+            "type": "INDICATES",
+            "from": "Indicator",
+            "to": "Malware",
+            "source": ["Indicator_INDICATES_Malware", "Indicator_INDICATES_Tool"],
+            "description": "Matching the indicator points to the malware or tool.",
+        },
+        {
+            "type": "INDICATES",
+            "from": "Indicator",
+            "to": "Infrastructure",
+            "source": "Indicator_INDICATES_Infrastructure",
+            "description": "Matching the indicator points to the infrastructure.",
+        },
+        {
+            "type": "BASED_ON",
+            "from": "Indicator",
+            "to": "Observable",
+            "source": ["Indicator_BASED_ON_ObservedData", "ObservedData_OBJECT_REFS_StixCyberObservableObject"],
+            "description": "An observable the indicator's pattern was derived from.",
+        },
+        {
+            "type": "SIGHTING_OF",
+            "from": {"node": "Sighting", "max_count": 1},
+            "to": "Indicator",
+            "source": "Sighting_SIGHTING_OF_REF_StixDomainObject",
+            "description": "The indicator that was seen. STIX lets a sighting be of any domain object; it is most often an indicator.",
+        },
+        {
+            "type": "SEEN_BY",
+            "from": "Sighting",
+            "to": "Identity",
+            "source": "Sighting_WHERE_SIGHTED_REFS_Identity",
+            "description": "The organisation where the sighting was made.",
+        },
+        {
+            "type": "OBSERVED",
+            "from": "Sighting",
+            "to": "Observable",
+            "source": ["Sighting_OBSERVED_DATA_REFS_ObservedData", "ObservedData_OBJECT_REFS_StixCyberObservableObject"],
+            "description": "An observable seen as part of the sighting.",
+        },
+        {
+            "type": "HAS_SAMPLE",
+            "from": "Malware",
+            "to": "Observable",
+            "source": ["Malware_SAMPLE_REFS_File", "Malware_SAMPLE_REFS_Artifact"],
+            "description": "A file or artifact that is a sample of the malware.",
+        },
+        {
+            "type": "COMMUNICATES_WITH",
+            "from": "Malware",
+            "to": "Observable",
+            "source": [
+                "Malware_COMMUNICATES_WITH_DomainName", "Malware_COMMUNICATES_WITH_Ipv4Addr",
+                "Malware_COMMUNICATES_WITH_Ipv6Addr", "Malware_COMMUNICATES_WITH_Url",
+            ],
+            "description": "A domain, address or URL the malware contacts.",
+        },
+        {
+            "type": "CONSISTS_OF",
+            "from": "Infrastructure",
+            "to": "Observable",
+            "source": ["Infrastructure_CONSISTS_OF_StixCyberObservableObject", "Infrastructure_COMMUNICATES_WITH_Ipv4Addr"],
+            "description": "A domain, address or other observable that is part of the infrastructure.",
+        },
+        {
+            "type": "REFERS_TO",
+            "from": "Observable",
+            "to": "Observable",
+            "source": [
+                "DomainName_RESOLVES_TO_REFS_Ipv4Addr", "EmailMessage_FROM_REF_EmailAddr", "EmailMessage_TO_REFS_EmailAddr",
+                "EmailMessage_BODY_RAW_REF_File", "File_PARENT_DIRECTORY_REF_Directory", "Process_IMAGE_REF_File",
+                "Process_PARENT_REF_Process", "Process_OPENED_CONNECTION_REFS_NetworkTraffic",
+                "Process_CREATOR_USER_REF_UserAccount", "NetworkTraffic_SRC_REF_Ipv4Addr",
+                "NetworkTraffic_DST_REF_Ipv4Addr", "EmailAddr_BELONGS_TO_REF_UserAccount",
+            ],
+            "description": "One observable refers to another, e.g. a domain resolves to an address, or a process runs a file.",
+            "properties": {
+                "via": {
+                    "required": True,
+                    "description": (
+                        "The STIX reference property it comes from, e.g. resolves_to_refs, from_ref, to_refs, "
+                        "body_raw_ref, parent_directory_ref, image_ref, parent_ref, opened_connection_refs, "
+                        "creator_user_ref, src_ref, dst_ref or belongs_to_ref."
+                    ),
+                },
+            },
+        },
+        {
+            "type": "MITIGATES",
+            "from": "CourseOfAction",
+            "to": "AttackPattern",
+            "source": "CourseOfAction_MITIGATES_AttackPattern",
+            "description": "The course of action prevents or responds to the technique.",
+        },
+        {
+            "type": "MITIGATES",
+            "from": "CourseOfAction",
+            "to": "Malware",
+            "source": ["CourseOfAction_MITIGATES_Malware", "CourseOfAction_MITIGATES_Tool"],
+            "description": "The course of action prevents or responds to the malware or tool.",
+        },
+        {
+            "type": "MITIGATES",
+            "from": "CourseOfAction",
+            "to": "Vulnerability",
+            "source": "CourseOfAction_MITIGATES_Vulnerability",
+            "description": "The course of action remediates the vulnerability.",
+        },
+    ],
+}
+
+
 def main():
     args = [Path(arg) for arg in sys.argv[1:4]]
     schemas = args[0] if len(args) > 0 else download(SCHEMAS_URL, "cti-stix2-json-schemas.zip")
@@ -770,6 +1258,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

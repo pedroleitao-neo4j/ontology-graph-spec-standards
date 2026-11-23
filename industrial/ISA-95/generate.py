@@ -659,6 +659,473 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: the resources of a plant, the process
+# segments that use them, and the exchange in which the ERP schedules operations and the MES reports what it did. The
+# classes of the four resource kinds are one ResourceClass, the many property objects one ResourceProperty, and the
+# specification, requirement and actual objects that say which resource a segment needs or used are relationships
+# carrying the use and quantity.
+USES = ("equipmentUse", "materialUse", "personnelUse")
+
+
+def specified(*holders):
+    """The use, quantity and unit a relationship to a resource carries, citing the objects that hold them, e.g.
+    OpMaterialRequirement, whose use is its materialUse."""
+    uses = [f"{h}.{next(u for u in USES if u[:-3].lower() in h.lower())}" for h in holders]
+    return {
+        "use": {"source": uses, "type": "STRING", "description": "What the resource is used for, e.g. Primary or Consumed."},
+        "quantity": {
+            "source": [f"{h}.quantity" for h in holders],
+            "type": "FLOAT",
+            "description": "How much of the resource, in the unit given.",
+        },
+        "unit": {
+            "source": [f"{h}.quantityUnitOfMeasure" for h in holders],
+            "type": "STRING",
+            "description": "The unit of the quantity, e.g. kg, or EA for a count.",
+        },
+    }
+
+
+SIMPLIFIED = {
+    "name": "ISA-95 (B2MML V0700), simplified",
+    "description": (
+        "A simplified view of ISA-95, Enterprise-Control System Integration (IEC 62264), as B2MML V0700 implements "
+        "it, as a property graph. The resources of a plant — the equipment hierarchy, people, materials and their "
+        "lots, grouped into classes and described by properties — and the process segments that use them; then the "
+        "exchange between business and manufacturing systems: the ERP sends an operations schedule of requests, "
+        "each broken into segment requirements naming the resources they need, and the MES answers with operations "
+        "responses whose segment responses say what was actually used and when. Specification, requirement and "
+        "actual objects become relationships carrying the use and quantity. Derived from the full ISA-95 ontology "
+        "in the folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "Equipment": {
+            "source": ["Equipment"],
+            "description": (
+                "A piece of the role-based equipment hierarchy: an enterprise, site, area, production line, work "
+                "cell or unit, down to a single machine."
+            ),
+            "area": "Resources",
+            "properties": {
+                "id": {"source": "Equipment.id", "key": True, "description": "The identifier of the equipment."},
+                "name": {"source": "Equipment.description", "type": "STRING", "description": "What the equipment is."},
+                "level": {"source": "Equipment.equipmentLevel", "required": True},
+            },
+        },
+        "Person": {
+            "source": ["Person"],
+            "area": "Resources",
+            "properties": {
+                "id": {"source": "Person.id", "key": True, "description": "The identifier of the person."},
+                "name": {"source": "Person.personName", "description": "The person's name."},
+            },
+        },
+        "Material": {
+            "source": ["MaterialDefinition"],
+            "description": "A kind of material, e.g. a grade of slurry or a part number: what lots are lots of.",
+            "area": "Resources",
+            "properties": {
+                "id": {"source": "MaterialDefinition.id", "key": True, "description": "The identifier of the material."},
+                "name": {
+                    "source": "MaterialDefinition.description",
+                    "type": "STRING",
+                    "description": "What the material is.",
+                },
+            },
+        },
+        "MaterialLot": {
+            "source": ["MaterialLot", "MaterialSubLot"],
+            "description": "An amount of a material, identified and tracked as a whole, e.g. a batch of slurry.",
+            "area": "Resources",
+            "properties": {
+                "id": {"source": "MaterialLot.id", "key": True, "description": "The identifier of the lot."},
+                "status": {"source": "MaterialLot.status"},
+                "disposition": {"source": "MaterialLot.disposition"},
+                "quantity": {
+                    "source": "MaterialLot.quantity",
+                    "type": "FLOAT",
+                    "description": "How much material the lot holds, in the unit given.",
+                },
+                "unit": {
+                    "source": "MaterialLot.quantityUnitOfMeasure",
+                    "type": "STRING",
+                    "description": "The unit of the quantity, e.g. kg.",
+                },
+            },
+        },
+        "ResourceClass": {
+            "source": ["EquipmentClass", "PersonnelClass", "MaterialClass", "PhysicalAssetClass"],
+            "description": (
+                "A class of resources with the same capabilities or use, e.g. slot die coaters, coating line "
+                "operators or electrode slurries. Requirements can name a class rather than a particular resource."
+            ),
+            "area": "Resources",
+            "properties": {
+                "id": {"source": "EquipmentClass.id", "key": True, "description": "The identifier of the class."},
+                "name": {"source": "EquipmentClass.description", "type": "STRING", "description": "What the class is."},
+                "resourceType": {
+                    "source": ["EquipmentClass", "PersonnelClass", "MaterialClass", "PhysicalAssetClass"],
+                    "one_of": ["Equipment", "Personnel", "Material", "PhysicalAsset"],
+                    "required": True,
+                    "description": "The kind of resource the class groups.",
+                },
+            },
+        },
+        "ResourceProperty": {
+            "source": [
+                "EquipmentProperty", "EquipmentClassProperty", "PersonProperty", "PersonnelClassProperty",
+                "MaterialDefinitionProperty", "MaterialClassProperty", "MaterialLotProperty",
+            ],
+            "description": (
+                "A named value describing a resource or a class of them, e.g. a coater's maximum web speed or a "
+                "slurry's viscosity."
+            ),
+            "area": "Resources",
+            "properties": {
+                "id": {"source": "EquipmentProperty.id", "key": True, "description": "The identifier of the property."},
+                "name": {
+                    "source": "EquipmentProperty.valueKey",
+                    "type": "STRING",
+                    "required": True,
+                    "description": "What the value is of, e.g. MaxWebSpeed.",
+                },
+                "value": {"source": "EquipmentProperty.value", "type": "STRING", "description": "The value."},
+                "dataType": {
+                    "source": "EquipmentProperty.valueDataType",
+                    "type": "STRING",
+                    "description": "The type of the value, e.g. Numeric.",
+                },
+                "unit": {
+                    "source": "EquipmentProperty.valueUnitOfMeasure",
+                    "type": "STRING",
+                    "description": "The unit of the value, e.g. m/min.",
+                },
+            },
+        },
+        "ProcessSegment": {
+            "source": ["ProcessSegment"],
+            "description": (
+                "A step of production, at the level of detail the business plans at, e.g. coating or drying, with "
+                "the equipment and material it needs."
+            ),
+            "area": "Definitions",
+            "properties": {
+                "id": {"source": "ProcessSegment.id", "key": True, "description": "The identifier of the segment."},
+                "name": {"source": "ProcessSegment.description", "type": "STRING", "description": "What the step does."},
+                "operationsType": {"source": "ProcessSegment.operationsType"},
+            },
+        },
+        "OperationsDefinition": {
+            "source": ["OperationsDefinition", "OperationsSegment"],
+            "description": (
+                "How a product is made, or a maintenance, quality or inventory job done: the process segments it "
+                "runs through. Its operations segments are folded in."
+            ),
+            "area": "Definitions",
+            "properties": {
+                "id": {"source": "OperationsDefinition.id", "key": True, "description": "The identifier of the definition."},
+                "name": {
+                    "source": "OperationsDefinition.description",
+                    "type": "STRING",
+                    "description": "What the definition makes or does.",
+                },
+                "operationsType": {"source": "OperationsDefinition.operationsType"},
+                "duration": {"source": "OperationsSegment.duration", "description": "How long a run takes."},
+            },
+        },
+        "OperationsSchedule": {
+            "source": ["OperationsSchedule"],
+            "description": "What the business system asks manufacturing to do over a period: a set of requests.",
+            "area": "Operations",
+            "properties": {
+                "id": {"source": "OperationsSchedule.id", "key": True, "description": "The identifier of the schedule."},
+                "name": {
+                    "source": "OperationsSchedule.description",
+                    "type": "STRING",
+                    "description": "What the schedule covers.",
+                },
+                "state": {"source": "OperationsSchedule.scheduleState"},
+                "publishedDate": {"source": "OperationsSchedule.publishedDate"},
+                "startTime": {"source": "OperationsSchedule.startTime"},
+                "endTime": {"source": "OperationsSchedule.endTime"},
+            },
+        },
+        "OperationsRequest": {
+            "source": ["OperationsRequest"],
+            "description": "A request to make something, or do a job, in a period: an order to manufacturing.",
+            "area": "Operations",
+            "properties": {
+                "id": {"source": "OperationsRequest.id", "key": True, "description": "The identifier of the request."},
+                "name": {
+                    "source": "OperationsRequest.description",
+                    "type": "STRING",
+                    "description": "What is requested.",
+                },
+                "state": {"source": "OperationsRequest.requestState"},
+                "priority": {"source": "OperationsRequest.priority"},
+                "startTime": {"source": "OperationsRequest.startTime"},
+                "endTime": {"source": "OperationsRequest.endTime"},
+            },
+        },
+        "SegmentRequirement": {
+            "source": ["OpSegmentRequirement", "OpEquipmentRequirement", "OpMaterialRequirement", "OpPersonnelRequirement"],
+            "description": "A process segment a request needs run, when, and with which resources.",
+            "area": "Operations",
+            "properties": {
+                "id": {"source": "OpSegmentRequirement.id", "key": True, "description": "The identifier of the requirement."},
+                "state": {"source": "OpSegmentRequirement.segmentState"},
+                "earliestStartTime": {"source": "OpSegmentRequirement.earliestStartTime"},
+                "latestEndTime": {"source": "OpSegmentRequirement.latestEndTime"},
+                "duration": {"source": "OpSegmentRequirement.duration"},
+            },
+        },
+        "OperationsResponse": {
+            "source": ["OperationsResponse", "OperationsPerformance"],
+            "description": (
+                "What manufacturing reports back for a request: whether it was done, and the segments it ran. The "
+                "operations performance that groups the responses to a schedule is folded in."
+            ),
+            "area": "Operations",
+            "properties": {
+                "id": {"source": "OperationsResponse.id", "key": True, "description": "The identifier of the response."},
+                "state": {"source": "OperationsResponse.responseState"},
+                "startTime": {"source": "OperationsResponse.startTime"},
+                "endTime": {"source": "OperationsResponse.endTime"},
+            },
+        },
+        "SegmentResponse": {
+            "source": ["OpSegmentResponse", "OpEquipmentActual", "OpMaterialActual", "OpPersonnelActual"],
+            "description": "A process segment as it actually ran: when, and with which resources.",
+            "area": "Operations",
+            "properties": {
+                "id": {"source": "OpSegmentResponse.id", "key": True, "description": "The identifier of the response."},
+                "state": {"source": "OpSegmentResponse.segmentState"},
+                "actualStartTime": {"source": "OpSegmentResponse.actualStartTime"},
+                "actualEndTime": {"source": "OpSegmentResponse.actualEndTime"},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "CONTAINS",
+            "from": "Equipment",
+            "to": {"node": "Equipment", "max_count": 1},
+            "source": "Equipment_HAS_EQUIPMENT_CHILD_Equipment",
+            "description": "The equipment one level down the hierarchy, e.g. the areas of a site or the units of a line.",
+        },
+        {
+            "type": "IN_CLASS",
+            "from": "Equipment",
+            "to": "ResourceClass",
+            "source": "Equipment_HAS_EQUIPMENT_CLASS_EquipmentClass",
+            "description": "An equipment class the equipment belongs to.",
+        },
+        {
+            "type": "IN_CLASS",
+            "from": "Person",
+            "to": "ResourceClass",
+            "source": "Person_HAS_PERSONNEL_CLASS_PersonnelClass",
+            "description": "A personnel class the person belongs to, e.g. a role or qualification.",
+        },
+        {
+            "type": "IN_CLASS",
+            "from": "Material",
+            "to": "ResourceClass",
+            "source": "MaterialDefinition_HAS_MATERIAL_CLASS_MaterialClass",
+            "description": "A material class the material belongs to.",
+        },
+        {
+            "type": "HAS_PROPERTY",
+            "from": "Equipment",
+            "to": {"node": "ResourceProperty", "max_count": 1},
+            "source": "Equipment_HAS_EQUIPMENT_PROPERTY_EquipmentProperty",
+            "description": "A property of the equipment.",
+        },
+        {
+            "type": "HAS_PROPERTY",
+            "from": "Material",
+            "to": {"node": "ResourceProperty", "max_count": 1},
+            "source": "MaterialDefinition_HAS_MATERIAL_DEFINITION_PROPERTY_MaterialDefinitionProperty",
+            "description": "A property of the material.",
+        },
+        {
+            "type": "HAS_PROPERTY",
+            "from": "ResourceClass",
+            "to": {"node": "ResourceProperty", "max_count": 1},
+            "source": "EquipmentClass_HAS_EQUIPMENT_CLASS_PROPERTY_EquipmentClassProperty",
+            "description": "A property every member of the class has.",
+        },
+        {
+            "type": "OF_MATERIAL",
+            "from": {"node": "MaterialLot", "max_count": 1},
+            "to": "Material",
+            "source": "MaterialLot_HAS_MATERIAL_DEFINITION_MaterialDefinition",
+            "description": "The material the lot is a lot of.",
+        },
+        {
+            "type": "NEEDS",
+            "from": "ProcessSegment",
+            "to": "Equipment",
+            "source": [
+                "ProcessSegment_HAS_EQUIPMENT_SEGMENT_SPECIFICATION_EquipmentSegmentSpecification",
+                "EquipmentSegmentSpecification_HAS_EQUIPMENT_Equipment",
+            ],
+            "description": "Equipment the segment runs on.",
+            "properties": specified("EquipmentSegmentSpecification"),
+        },
+        {
+            "type": "NEEDS",
+            "from": "ProcessSegment",
+            "to": "Material",
+            "source": [
+                "ProcessSegment_HAS_MATERIAL_SEGMENT_SPECIFICATION_MaterialSegmentSpecification",
+                "MaterialSegmentSpecification_HAS_MATERIAL_DEFINITION_MaterialDefinition",
+            ],
+            "description": "Material the segment consumes or produces.",
+            "properties": specified("MaterialSegmentSpecification"),
+        },
+        {
+            "type": "FOLLOWS",
+            "from": "ProcessSegment",
+            "to": "ProcessSegment",
+            "source": [
+                "ProcessSegment_HAS_SEGMENT_DEPENDENCY_SegmentDependency",
+                "SegmentDependency_HAS_PROCESS_SEGMENT_ProcessSegment",
+            ],
+            "description": "A segment this one depends on, e.g. drying can start only once coating has ended.",
+            "properties": {
+                "dependency": {
+                    "source": "SegmentDependency.dependency",
+                    "description": "How the two depend on each other, e.g. AfterEnd or AfterStart.",
+                },
+            },
+        },
+        {
+            "type": "INCLUDES",
+            "from": "OperationsDefinition",
+            "to": "ProcessSegment",
+            "source": [
+                "OperationsDefinition_HAS_OPERATIONS_SEGMENT_OperationsSegment",
+                "OperationsSegment_HAS_PROCESS_SEGMENT_ProcessSegment",
+            ],
+            "description": "A process segment the definition runs through.",
+        },
+        {
+            "type": "HAS_REQUEST",
+            "from": {"node": "OperationsSchedule", "min_count": 1},
+            "to": {"node": "OperationsRequest", "max_count": 1},
+            "source": "OperationsSchedule_HAS_OPERATIONS_REQUEST_OperationsRequest",
+            "description": "A request the schedule is made of.",
+        },
+        {
+            "type": "FOR_DEFINITION",
+            "from": {"node": "OperationsRequest", "max_count": 1},
+            "to": "OperationsDefinition",
+            "source": "OperationsRequest_HAS_OPERATIONS_DEFINITION_OperationsDefinition",
+            "description": "How the request is to be carried out.",
+        },
+        {
+            "type": "HAS_SEGMENT",
+            "from": {"node": "OperationsRequest", "min_count": 1},
+            "to": {"node": "SegmentRequirement", "max_count": 1},
+            "source": "OperationsRequest_HAS_SEGMENT_REQUIREMENT_OpSegmentRequirement",
+            "description": "A segment the request needs run.",
+        },
+        {
+            "type": "FOR_SEGMENT",
+            "from": {"node": "SegmentRequirement", "count": 1},
+            "to": "ProcessSegment",
+            "source": "OpSegmentRequirement_HAS_PROCESS_SEGMENT_ProcessSegment",
+            "description": "The process segment to run.",
+        },
+        {
+            "type": "REQUIRES",
+            "from": "SegmentRequirement",
+            "to": "Equipment",
+            "source": ["OpSegmentRequirement_HAS_EQUIPMENT_REQUIREMENT_OpEquipmentRequirement", "OpEquipmentRequirement_HAS_EQUIPMENT_Equipment"],
+            "description": "Equipment the segment is to run on.",
+            "properties": specified("OpEquipmentRequirement"),
+        },
+        {
+            "type": "REQUIRES",
+            "from": "SegmentRequirement",
+            "to": "Person",
+            "source": ["OpSegmentRequirement_HAS_PERSONNEL_REQUIREMENT_OpPersonnelRequirement", "OpPersonnelRequirement_HAS_PERSON_Person"],
+            "description": "A person the segment needs.",
+            "properties": specified("OpPersonnelRequirement"),
+        },
+        {
+            "type": "REQUIRES",
+            "from": "SegmentRequirement",
+            "to": "Material",
+            "source": [
+                "OpSegmentRequirement_HAS_MATERIAL_REQUIREMENT_OpMaterialRequirement",
+                "OpMaterialRequirement_HAS_MATERIAL_DEFINITION_MaterialDefinition",
+            ],
+            "description": "Material the segment needs.",
+            "properties": specified("OpMaterialRequirement"),
+        },
+        {
+            "type": "REQUIRES",
+            "from": "SegmentRequirement",
+            "to": "ResourceClass",
+            "source": [
+                "OpEquipmentRequirement_HAS_EQUIPMENT_CLASS_EquipmentClass",
+                "OpPersonnelRequirement_HAS_PERSONNEL_CLASS_PersonnelClass",
+                "OpMaterialRequirement_HAS_MATERIAL_CLASS_MaterialClass",
+            ],
+            "description": "Any resource of a class, where the request doesn't name a particular one.",
+            "properties": specified("OpEquipmentRequirement", "OpPersonnelRequirement", "OpMaterialRequirement"),
+        },
+        {
+            "type": "RESPONDS_TO",
+            "from": "OperationsResponse",
+            "to": "OperationsRequest",
+            "source": "OperationsResponse_HAS_OPERATIONS_REQUEST_OperationsRequest",
+            "description": "The request the response reports on.",
+        },
+        {
+            "type": "HAS_SEGMENT",
+            "from": {"node": "OperationsResponse", "min_count": 1},
+            "to": {"node": "SegmentResponse", "max_count": 1},
+            "source": "OperationsResponse_HAS_SEGMENT_RESPONSE_OpSegmentResponse",
+            "description": "A segment that ran.",
+        },
+        {
+            "type": "FULFILS",
+            "from": "SegmentResponse",
+            "to": "SegmentRequirement",
+            "source": "OpSegmentResponse_HAS_SEGMENT_REQUIREMENT_OpSegmentRequirement",
+            "description": "The requirement the segment ran to meet.",
+        },
+        {
+            "type": "USED",
+            "from": "SegmentResponse",
+            "to": "Equipment",
+            "source": ["OpSegmentResponse_HAS_EQUIPMENT_ACTUAL_OpEquipmentActual", "OpEquipmentActual_HAS_EQUIPMENT_Equipment"],
+            "description": "Equipment the segment actually ran on.",
+            "properties": specified("OpEquipmentActual"),
+        },
+        {
+            "type": "USED",
+            "from": "SegmentResponse",
+            "to": "Person",
+            "source": ["OpSegmentResponse_HAS_PERSONNEL_ACTUAL_OpPersonnelActual", "OpPersonnelActual_HAS_PERSON_Person"],
+            "description": "A person who worked on the segment.",
+            "properties": specified("OpPersonnelActual"),
+        },
+        {
+            "type": "USED",
+            "from": "SegmentResponse",
+            "to": "MaterialLot",
+            "source": ["OpSegmentResponse_HAS_MATERIAL_ACTUAL_OpMaterialActual", "OpMaterialActual_HAS_MATERIAL_LOT_MaterialLot"],
+            "description": "A lot of material the segment actually consumed or produced.",
+            "properties": specified("OpMaterialActual"),
+        },
+    ],
+}
+
+
 def main():
     if len(sys.argv) > 1:
         source = Path(sys.argv[1])
@@ -671,6 +1138,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

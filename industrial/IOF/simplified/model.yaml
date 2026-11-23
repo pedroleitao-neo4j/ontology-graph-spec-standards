@@ -1,0 +1,1147 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "202603"
+"id": "iof-202603-simplified"
+"name": "IOF Core, Supply Chain, Maintenance, Certification and Production Planning, simplified"
+"description": "A simplified view of the Industrial Ontologies Foundry's Core, Supply Chain, Maintenance, Certification and Production Planning ontologies, as a property graph. Organizations and the people who work for them own facilities and equipment; items are made, shipped, certified, used and repaired in processes; plans and specifications prescribe the processes and the items; and documents such as purchase orders, advance shipment notices, work orders and certificates record them. The roles organizations and people play, the kinds of each thing, a facility's capabilities and an item's state are properties, and times and identifiers are values rather than nodes of their own. Derived from the full IOF ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Organization":
+    "labels":
+      "identifier": "Organization"
+    "description": "A company or other body, e.g. a manufacturer, a customer, a carrier or a certifying body, with the roles it plays in the supply chain."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/Organization"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the organization."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Organization.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the organization is called."
+        "extensions":
+          "custom": {}
+      "identifier":
+        "type": "STRING"
+        "name": "identifier"
+        "description": "An identifier of the organization, e.g. its LEI."
+        "extensions":
+          "custom":
+            "source":
+              - "OrganizationIdentifier"
+              - "Entity.hasTextValue"
+      "roles":
+        "type": "LIST<STRING>"
+        "name": "roles"
+        "description": "The roles the organization plays, e.g. Manufacturer and Supplier."
+        "one_of":
+          - "Manufacturer"
+          - "Supplier"
+          - "Customer"
+          - "Buyer"
+          - "Consignor"
+          - "Consignee"
+          - "Carrier"
+          - "Distributor"
+          - "Retailer"
+          - "Wholesaler"
+          - "FreightForwarder"
+          - "CertifyingBody"
+        "extensions":
+          "custom":
+            "source":
+              - "ManufacturerRole"
+              - "SupplierRole"
+              - "CustomerRole"
+              - "BuyerRole"
+              - "ConsignorRole"
+              - "ConsigneeRole"
+              - "TransportationServiceProviderRole"
+              - "CertifyingBodyRole"
+    "constraints":
+      "key_Organization":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Organization_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Organization"
+          - "BusinessOrganization"
+          - "Manufacturer"
+          - "Supplier"
+          - "Customer"
+          - "Buyer"
+          - "Consignor"
+          - "Consignee"
+          - "Carrier"
+          - "CertifyingBody"
+          - "OrganizationIdentifier"
+          - "AgentRole"
+        "area": "Agents and places"
+  "Person":
+    "labels":
+      "identifier": "Person"
+    "description": "Organism that is the member of the species of homo sapiens."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/Person"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the person."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Person.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The person's name."
+        "extensions":
+          "custom": {}
+      "roles":
+        "type": "LIST<STRING>"
+        "name": "roles"
+        "description": "The roles the person plays at work, e.g. Operator."
+        "one_of":
+          - "Operator"
+          - "MaintenanceTechnician"
+          - "AttestingAgent"
+        "extensions":
+          "custom":
+            "source":
+              - "OperatorRole"
+              - "AttestingAgentRole"
+              - "QualifiedMaintenancePerson"
+    "constraints":
+      "key_Person":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Person_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Person"
+          - "Operator"
+          - "QualifiedMaintenancePerson"
+          - "AttestingAgent"
+        "area": "Agents and places"
+  "Facility":
+    "labels":
+      "identifier": "Facility"
+    "description": "A building or plant built for a purpose, e.g. a factory or a warehouse."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/Facility"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the facility."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Facility.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the facility is called."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of facility."
+        "one_of":
+          - "Factory"
+          - "StorageFacility"
+          - "DistributionCenter"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "Factory"
+              - "StorageFacility"
+              - "DistributionCenter"
+      "capabilities":
+        "type": "LIST<STRING>"
+        "name": "capabilities"
+        "description": "What the facility can do, e.g. make products to order."
+        "one_of":
+          - "MakeToOrder"
+          - "MakeToStock"
+          - "Storage"
+        "extensions":
+          "custom":
+            "source":
+              - "Factory_HAS_CAPABILITY_ProductionCapability"
+              - "MakeToOrderProductionCapability"
+              - "MakeToStockProductionCapability"
+              - "StorageCapability"
+    "constraints":
+      "key_Facility":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Facility_key"
+      "exists_Facility_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Facility_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Facility"
+          - "Factory"
+          - "StorageFacility"
+          - "DistributionCenter"
+          - "ProductionCapability"
+        "area": "Agents and places"
+  "Location":
+    "labels":
+      "identifier": "Location"
+    "description": "A place goods are made, stored, shipped from or delivered to, e.g. a site or a dock."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/GeospatialSite"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the location."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "GeospatialSite.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the location is called."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of location."
+        "one_of":
+          - "Site"
+          - "ShipFrom"
+          - "ShipTo"
+        "extensions":
+          "custom":
+            "source":
+              - "GeospatialSite"
+              - "ShipFromLocation"
+              - "ShipToLocation"
+      "gln":
+        "type": "STRING"
+        "name": "gln"
+        "description": "The location's GS1 Global Location Number."
+        "extensions":
+          "custom":
+            "source":
+              - "GlobalLocationNumber"
+              - "Entity.hasTextValue"
+    "constraints":
+      "key_Location":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Location_key"
+      "exists_Location_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Location_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "GeospatialSite"
+          - "ShipFromLocation"
+          - "ShipToLocation"
+          - "GlobalLocationNumber"
+        "area": "Agents and places"
+  "Equipment":
+    "labels":
+      "identifier": "Equipment"
+    "description": "A machine, tool or vehicle used to make or move things, e.g. a press or a truck."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/ProductionMachine"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the equipment."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "ProductionMachine.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the equipment is."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of equipment."
+        "one_of":
+          - "ProductionMachine"
+          - "Machine"
+          - "ProductionTool"
+          - "Tool"
+          - "TransportEquipment"
+        "extensions":
+          "custom":
+            "source":
+              - "ProductionMachine"
+              - "Machine"
+              - "ProductionTool"
+              - "Tool"
+              - "PieceOfTransportEquipment"
+    "constraints":
+      "key_Equipment":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Equipment_key"
+      "exists_Equipment_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Equipment_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ProductionMachine"
+          - "Machine"
+          - "ProductionTool"
+          - "Tool"
+          - "PieceOfTransportEquipment"
+          - "EquipmentRole"
+        "area": "Things"
+  "Item":
+    "labels":
+      "identifier": "Item"
+    "description": "A material thing that is made, supplied, used or maintained: a product, a component, raw material, or a piece of equipment in service."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/MaterialProduct"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the item."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialProduct.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the item is."
+        "extensions":
+          "custom": {}
+      "kinds":
+        "type": "LIST<STRING>"
+        "name": "kinds"
+        "description": "What the item is, e.g. both a MaterialProduct and a PieceOfEquipment."
+        "one_of":
+          - "MaterialProduct"
+          - "MaterialComponent"
+          - "RawMaterial"
+          - "Consumable"
+          - "Assembly"
+          - "PieceOfEquipment"
+          - "MaintainableMaterialItem"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialProduct"
+              - "MaterialComponent"
+              - "RawMaterial"
+              - "Consumable"
+              - "Assembly"
+              - "PieceOfEquipment"
+              - "MaintainableMaterialItem"
+      "state":
+        "type": "STRING"
+        "name": "state"
+        "description": "The item's current state in service, if it is in service."
+        "one_of":
+          - "Operating"
+          - "Degraded"
+          - "Failed"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialEntity_HAS_MATERIAL_STATE_MaterialState"
+              - "OperatingState"
+              - "DegradedState"
+              - "FailedState"
+    "constraints":
+      "key_Item":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Item_key"
+      "exists_Item_kinds":
+        "type": "EXISTS"
+        "properties":
+          - "kinds"
+        "name": "kinds_Item_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialProduct"
+          - "MaterialComponent"
+          - "RawMaterial"
+          - "Consumable"
+          - "Assembly"
+          - "PieceOfEquipment"
+          - "MaintainableMaterialItem"
+          - "MaterialProductRole"
+          - "MaterialComponentRole"
+          - "MaterialState"
+        "area": "Things"
+  "Shipment":
+    "labels":
+      "identifier": "Shipment"
+    "description": "Goods sent together from a consignor to a consignee."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/Shipment"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the shipment."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Shipment.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the shipment is."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Shipment":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Shipment_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Shipment"
+          - "ShipmentRole"
+          - "Lot"
+        "area": "Things"
+  "Specification":
+    "labels":
+      "identifier": "Specification"
+    "description": "A plan, order or requirement: what is to be done or made, e.g. a production plan, a production order, a process plan, a shipment plan, a maintenance strategy, or a standard to meet."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/PlanSpecification"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the specification."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "PlanSpecification.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the specification is."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of specification."
+        "one_of":
+          - "ProductionPlan"
+          - "ProcessPlan"
+          - "ProductionOrder"
+          - "ProductSpecification"
+          - "ShipmentPlan"
+          - "MaintenanceStrategy"
+          - "Plan"
+          - "Requirement"
+          - "Qualification"
+        "extensions":
+          "custom":
+            "source":
+              - "ProductionPlan"
+              - "ProcessPlan"
+              - "ProductionOrder"
+              - "MaterialProductSpecification"
+              - "ShipmentPlanSpecification"
+              - "MaintenanceStrategy"
+              - "PlanSpecification"
+              - "RequirementSpecification"
+              - "QualificationSpecification"
+    "constraints":
+      "key_Specification":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Specification_key"
+      "exists_Specification_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Specification_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PlanSpecification"
+          - "ProductionPlan"
+          - "ProcessPlan"
+          - "ProductionOrder"
+          - "MaterialProductSpecification"
+          - "ShipmentPlanSpecification"
+          - "MaintenanceStrategy"
+          - "RequirementSpecification"
+          - "QualificationSpecification"
+          - "ActionSpecification"
+          - "ObjectiveSpecification"
+        "area": "Plans and documents"
+  "Document":
+    "labels":
+      "identifier": "Document"
+    "description": "A business record: a purchase order, an advance shipment notice, a bill of lading, a maintenance work order or a certificate."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/PurchaseOrder"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the document."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder.uri"
+      "number":
+        "type": "STRING"
+        "name": "number"
+        "description": "The number the document is known by, e.g. a purchase order number."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of document."
+        "one_of":
+          - "PurchaseOrder"
+          - "AdvanceShipmentNotice"
+          - "BillOfLading"
+          - "PackingList"
+          - "WorkOrder"
+          - "Certificate"
+        "extensions":
+          "custom":
+            "source":
+              - "PurchaseOrder"
+              - "AdvanceShipmentNotice"
+              - "BillOfLading"
+              - "PackingList"
+              - "MaintenanceWorkOrderRecord"
+              - "Certificate"
+    "constraints":
+      "key_Document":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Document_key"
+      "exists_Document_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Document_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PurchaseOrder"
+          - "AdvanceShipmentNotice"
+          - "BillOfLading"
+          - "PackingList"
+          - "MaintenanceWorkOrderRecord"
+          - "Certificate"
+          - "SupplyRelationship"
+        "area": "Plans and documents"
+  "Process":
+    "labels":
+      "identifier": "Process"
+    "description": "Something done: producing a product, an operation or step on the shop floor, preparing, transporting or receiving a shipment, a repair, an inspection or a certification."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/PlannedProcess"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the process."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "PlannedProcess.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the process does."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of process."
+        "one_of":
+          - "Production"
+          - "ManufacturingOperation"
+          - "ProcessStep"
+          - "Manufacturing"
+          - "Assembly"
+          - "ShipmentPreparation"
+          - "Transport"
+          - "Receiving"
+          - "Storage"
+          - "Maintenance"
+          - "Attesting"
+          - "Measurement"
+          - "CertificateGranting"
+        "extensions":
+          "custom":
+            "source":
+              - "ProductProductionProcess"
+              - "ManufacturingOperation"
+              - "ProcessStep"
+              - "ManufacturingProcess"
+              - "AssemblyProcess"
+              - "ShipmentPreparationProcess"
+              - "TransportProcess"
+              - "ReceivingProcess"
+              - "StorageProcess"
+              - "MaintenanceActivity"
+              - "AttestingProcess"
+              - "MeasurementProcess"
+              - "CertificateGrantingProcess"
+      "startTime":
+        "type": "ZONED DATETIME"
+        "name": "startTime"
+        "description": "When the process started, e.g. when a transport departed."
+        "extensions":
+          "custom":
+            "source":
+              - "DepartureProcess"
+              - "TemporalInstantValueExpression.hasDateTimeInstantValue"
+      "endTime":
+        "type": "ZONED DATETIME"
+        "name": "endTime"
+        "description": "When the process ended, e.g. when a transport arrived."
+        "extensions":
+          "custom":
+            "source":
+              - "ArrivalProcess"
+              - "TemporalInstantValueExpression.hasDateTimeInstantValue"
+    "constraints":
+      "key_Process":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Process_key"
+      "exists_Process_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Process_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "PlannedProcess"
+          - "ProductProductionProcess"
+          - "ManufacturingOperation"
+          - "ProcessStep"
+          - "ManufacturingProcess"
+          - "AssemblyProcess"
+          - "ShipmentPreparationProcess"
+          - "TransportProcess"
+          - "DepartureProcess"
+          - "ArrivalProcess"
+          - "ReceivingProcess"
+          - "StorageProcess"
+          - "MaintenanceActivity"
+          - "AttestingProcess"
+          - "MeasurementProcess"
+          - "CertificateGrantingProcess"
+          - "TemporalInstant"
+          - "TemporalInterval"
+        "area": "Processes and events"
+  "FailureEvent":
+    "labels":
+      "identifier": "FailureEvent"
+    "description": "The moment an item stops performing its required function, putting it in a failed state."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/FailureEvent"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the failure."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "FailureEvent.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What happened."
+        "extensions":
+          "custom": {}
+      "failureMode":
+        "type": "STRING"
+        "name": "failureMode"
+        "description": "The code of the failure mode, e.g. a bearing failure."
+        "extensions":
+          "custom":
+            "source":
+              - "FailureModeCode"
+              - "FailureModeCode_DESCRIBES_UndesirableDisposition"
+    "constraints":
+      "key_FailureEvent":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_FailureEvent_key"
+    "extensions":
+      "custom":
+        "source":
+          - "FailureEvent"
+          - "FailedState"
+          - "DispositionToFail"
+          - "FailureProcess"
+        "area": "Processes and events"
+"relationships":
+  "Person_WORKS_FOR_Organization":
+    "type": "WORKS_FOR"
+    "from":
+      "node": "Person"
+    "to":
+      "node": "Organization"
+    "description": "The organization the person is a member of and acts for."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000115"
+    "extensions":
+      "custom":
+        "source":
+          - "Organization_HAS_MEMBER_PART_AT_SOME_TIME_Person"
+          - "MaterialEntity_ACTS_ON_BEHALF_OF_AT_SOME_TIME_GroupOfAgents"
+  "Organization_OWNS_Facility":
+    "type": "OWNS"
+    "from":
+      "node": "Organization"
+    "to":
+      "node": "Facility"
+    "description": "A facility the organization owns."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/owns"
+    "extensions":
+      "custom":
+        "source":
+          - "BusinessOrganization_OWNS_IndependentContinuant"
+  "Organization_OWNS_Equipment":
+    "type": "OWNS"
+    "from":
+      "node": "Organization"
+    "to":
+      "node": "Equipment"
+    "description": "Equipment the organization owns."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/owns"
+    "extensions":
+      "custom":
+        "source":
+          - "BusinessOrganization_OWNS_IndependentContinuant"
+  "Facility_LOCATED_AT_Location":
+    "type": "LOCATED_AT"
+    "from":
+      "node": "Facility"
+    "to":
+      "node": "Location"
+    "description": "The site the facility stands on."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000082"
+    "extensions":
+      "custom":
+        "source":
+          - "Facility_LOCATED_IN_AT_ALL_TIMES_Site"
+  "Location_PART_OF_Location":
+    "type": "PART_OF"
+    "from":
+      "node": "Location"
+    "to":
+      "node": "Location"
+    "description": "The larger location this one is part of, e.g. the site of a dock."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000178"
+    "extensions":
+      "custom":
+        "source":
+          - "Site_HAS_CONTINUANT_PART_AT_SOME_TIME_Site"
+  "Item_COMPONENT_OF_Item":
+    "type": "COMPONENT_OF"
+    "from":
+      "node": "Item"
+    "to":
+      "node": "Item"
+    "description": "The item this one is a component of, e.g. the pump of a bearing."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/componentPartOfAtAllTimes"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialEntity_COMPONENT_PART_OF_AT_ALL_TIMES_MaterialEntity"
+  "Shipment_CONTAINS_Item":
+    "type": "CONTAINS"
+    "from":
+      "node": "Shipment"
+    "to":
+      "node": "Item"
+    "description": "An item the shipment carries."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000178"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialEntity_HAS_CONTINUANT_PART_AT_SOME_TIME_MaterialEntity"
+  "Specification_PART_OF_Specification":
+    "type": "PART_OF"
+    "from":
+      "node": "Specification"
+    "to":
+      "node": "Specification"
+    "description": "The larger plan this one is part of, e.g. the production plan of a production order."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000110"
+    "extensions":
+      "custom":
+        "source":
+          - "Continuant_HAS_CONTINUANT_PART_AT_ALL_TIMES_Continuant"
+          - "ProductionOrder_HAS_CONTINUANT_PART_AT_ALL_TIMES_MaterialProductSpecification"
+  "Specification_PRESCRIBES_Process":
+    "type": "PRESCRIBES"
+    "from":
+      "node": "Specification"
+    "to":
+      "node": "Process"
+    "description": "A process the plan says how to carry out."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/prescribes"
+    "extensions":
+      "custom":
+        "source":
+          - "PlanSpecification_PRESCRIBES_PlannedProcess"
+          - "MaintenanceStrategy_PRESCRIBES_MaintenanceProcess"
+          - "PlanSpecification_PRESCRIBES_AttestingProcess"
+          - "PlanSpecification_PRESCRIBES_CertificateGrantingProcess"
+  "Specification_PRESCRIBES_Item":
+    "type": "PRESCRIBES"
+    "from":
+      "node": "Specification"
+    "to":
+      "node": "Item"
+    "description": "An item made to the specification."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/prescribes"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialProductSpecification_PRESCRIBES_MaterialProduct"
+  "Process_PART_OF_Process":
+    "type": "PART_OF"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Process"
+    "description": "The larger process this one is part of, e.g. the production of an assembly operation."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000117"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_HAS_OCCURRENT_PART_Process"
+  "Process_PRECEDES_Process":
+    "type": "PRECEDES"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Process"
+    "description": "A process that follows this one, e.g. granting a certificate after attesting."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000063"
+    "extensions":
+      "custom":
+        "source":
+          - "Occurrent_PRECEDES_Occurrent"
+  "Process_PERFORMED_BY_Person":
+    "type": "PERFORMED_BY"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Person"
+    "description": "A person who carries out the process."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000057"
+    "extensions":
+      "custom":
+        "source":
+          - "ManufacturingProcess_HAS_PARTICIPANT_AT_SOME_TIME_Agent"
+          - "MaintenanceActivity_HAS_PARTICIPANT_AT_SOME_TIME_QualifiedMaintenancePerson"
+  "Process_PERFORMED_BY_Organization":
+    "type": "PERFORMED_BY"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Organization"
+    "description": "An organization that carries out the process."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000057"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant"
+          - "ShipmentPreparationProcess_HAS_PARTICIPANT_AT_SOME_TIME_Consignor"
+  "Process_USES_Equipment":
+    "type": "USES"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Equipment"
+    "description": "Equipment the process runs on, e.g. a press or a truck."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000057"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant"
+          - "TransportProcess_HAS_PARTICIPANT_AT_SOME_TIME_PieceOfTransportEquipment"
+  "Process_HAS_INPUT_Item":
+    "type": "HAS_INPUT"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Item"
+    "description": "An item that goes into the process, e.g. a component assembled or a part fitted."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/hasInput"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_HAS_INPUT_Continuant"
+          - "MaintenanceProcess_HAS_INPUT_MaintainableMaterialItem"
+  "Process_HAS_OUTPUT_Item":
+    "type": "HAS_OUTPUT"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Item"
+    "description": "An item the process makes."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/hasOutput"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_HAS_OUTPUT_Continuant"
+          - "ProductProductionProcess_HAS_SPECIFIED_OUTPUT_MaterialProduct"
+  "Process_HAS_OUTPUT_Document":
+    "type": "HAS_OUTPUT"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Document"
+    "description": "A document the process issues, e.g. an advance shipment notice or a certificate."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/hasOutput"
+    "extensions":
+      "custom":
+        "source":
+          - "ShipmentPreparationProcess_HAS_OUTPUT_AdvanceShipmentNotice"
+          - "CertificateGrantingProcess_HAS_SPECIFIED_OUTPUT_Certificate"
+  "Process_INVOLVES_Item":
+    "type": "INVOLVES"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Item"
+    "description": "An item the process acts on without consuming or making it, e.g. a pump under test."
+    "reference": "http://purl.obolibrary.org/obo/BFO_0000057"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant"
+  "Process_HANDLES_Shipment":
+    "type": "HANDLES"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Shipment"
+    "description": "The shipment the process prepares, moves or receives."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/hasSpecifiedOutput"
+    "extensions":
+      "custom":
+        "source":
+          - "ShipmentPreparationProcess_HAS_SPECIFIED_OUTPUT_Shipment"
+          - "MaterialLocationChangeProcess_HAS_PARTICIPANT_AT_SOME_TIME_MaterialEntity"
+  "Process_STARTS_AT_Location":
+    "type": "STARTS_AT"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Location"
+    "description": "Where the process starts, e.g. where a transport sets off."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/startsAt"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_STARTS_AT_Site"
+  "Process_ENDS_AT_Location":
+    "type": "ENDS_AT"
+    "from":
+      "node": "Process"
+    "to":
+      "node": "Location"
+    "description": "Where the process ends, e.g. where a transport delivers."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/endsAt"
+    "extensions":
+      "custom":
+        "source":
+          - "Process_ENDS_AT_Site"
+  "Document_ABOUT_Item":
+    "type": "ABOUT"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Item"
+    "description": "The item the document is about, e.g. the pump ordered or certified."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/isAbout"
+    "extensions":
+      "custom":
+        "source":
+          - "InformationContentEntity_IS_ABOUT_Entity"
+  "Document_ABOUT_Shipment":
+    "type": "ABOUT"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Shipment"
+    "description": "The shipment the document announces or describes."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/isAbout"
+    "extensions":
+      "custom":
+        "source":
+          - "AdvanceShipmentNotice_IS_ABOUT_Shipment"
+          - "DescriptiveInformationContentEntity_DESCRIBES_Entity"
+  "Document_ABOUT_Process":
+    "type": "ABOUT"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Process"
+    "description": "The process the document records, e.g. the repair of a work order."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/describes"
+    "extensions":
+      "custom":
+        "source":
+          - "MaintenanceWorkOrderRecord_DESCRIBES_MaintenanceProcess"
+  "Document_NAMES_Organization":
+    "type": "NAMES"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Organization"
+    "description": "An organization the document names, in a role: e.g. the customer and supplier of an order."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/prescribes"
+    "properties":
+      "role":
+        "type": "STRING"
+        "name": "role"
+        "description": "The role the organization has in the document."
+        "one_of":
+          - "Customer"
+          - "Supplier"
+          - "Consignee"
+          - "Consignor"
+          - "Carrier"
+        "extensions":
+          "custom":
+            "source":
+              - "CustomerRole"
+              - "SupplierRole"
+              - "ConsigneeRole"
+              - "ConsignorRole"
+    "constraints":
+      "exists_Document_NAMES_Organization_role":
+        "type": "EXISTS"
+        "properties":
+          - "role"
+        "name": "role_Document_NAMES_Organization_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Agreement_PRESCRIBES_SupplyRelationship"
+          - "SupplyRelationship_DEPENDS_ON_BUYER_Customer"
+          - "SupplyRelationship_DEPENDS_ON_SUPPLIER_Supplier"
+          - "AdvanceShipmentNotice_IS_ABOUT_Consignee"
+  "Document_GRANTED_BY_Organization":
+    "type": "GRANTED_BY"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Organization"
+    "description": "The certifying body that granted the certificate."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/certificateGrantedBy"
+    "extensions":
+      "custom":
+        "source":
+          - "Certificate_CERTIFICATE_GRANTED_BY_CertifyingBody"
+  "Document_SATISFIES_Specification":
+    "type": "SATISFIES"
+    "from":
+      "node": "Document"
+    "to":
+      "node": "Specification"
+    "description": "The requirement, e.g. a standard, the certificate attests is met."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/satisfiesRequirement"
+    "extensions":
+      "custom":
+        "source":
+          - "Certificate_SATISFIES_REQUIREMENT_RequirementSpecification"
+  "Person_SATISFIES_Specification":
+    "type": "SATISFIES"
+    "from":
+      "node": "Person"
+    "to":
+      "node": "Specification"
+    "description": "A qualification the person holds."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/satisfiesRequirement"
+    "extensions":
+      "custom":
+        "source":
+          - "QualifiedMaintenancePerson_SATISFIES_REQUIREMENT_QualificationSpecification"
+  "FailureEvent_AFFECTS_Item":
+    "type": "AFFECTS"
+    "from":
+      "node": "FailureEvent"
+    "to":
+      "node": "Item"
+    "description": "The item that failed."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/initiates"
+    "extensions":
+      "custom":
+        "source":
+          - "FailureEvent_INITIATES_FailedState"
+          - "MaterialEntity_HAS_MATERIAL_STATE_MaterialState"
+  "FailureEvent_ORIGINATES_IN_Item":
+    "type": "ORIGINATES_IN"
+    "from":
+      "node": "FailureEvent"
+    "to":
+      "node": "Item"
+    "description": "The item, often a component, whose disposition to fail the failure realised."
+    "reference": "https://spec.industrialontologies.org/ontology/construct/DispositionToFail"
+    "extensions":
+      "custom":
+        "source":
+          - "DispositionToFail"
+          - "SpecificallyDependentContinuant_INHERES_IN_IndependentContinuant"

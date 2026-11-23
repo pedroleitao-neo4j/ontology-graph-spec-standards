@@ -481,12 +481,344 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: the grid as substations and voltage
+# levels holding equipment, joined through terminals to buses, with the power flow results and the limits on them.
+# The equipment classes are a kind rather than labels; connectivity nodes, transformer ends, tap changers, generating
+# units, state variables and locations are folded into the properties of the nodes they describe.
+SIMPLIFIED = {
+    "name": "IEC CIM (CGMES 3.0), simplified",
+    "description": (
+        "A simplified view of the IEC Common Information Model as profiled by CGMES 3.0 (IEC 61970-600), as a property "
+        "graph: the bus-branch view of a transmission grid that a power flow works on. Substations, in regions, hold "
+        "VoltageLevels; Equipment — lines, transformers, generators, loads, switches and busbars, told apart by their "
+        "kind — sits in a voltage level, a substation or a line, and connects through its Terminals to Buses. The "
+        "power flow solution is on the buses (voltage and angle) and the terminals (active and reactive power), and "
+        "Limits on equipment are monitored at a terminal. Connectivity nodes, transformer ends, tap changers, "
+        "generating units, state variables and locations are folded into properties of the nodes they describe. "
+        "Derived from the full CGMES 3.0 ontology in the folder above, which every node, property and relationship "
+        "cites."
+    ),
+    "nodes": {
+        "Region": {
+            "source": ["GeographicalRegion", "SubGeographicalRegion"],
+            "description": "A geographical region of the grid, e.g. the control area of a transmission system operator, or a part of one.",
+            "area": "Network",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name", "required": True},
+                "kind": {
+                    "source": ["GeographicalRegion", "SubGeographicalRegion"],
+                    "one_of": ["GeographicalRegion", "SubGeographicalRegion"],
+                    "required": True,
+                    "description": "Whether the region is a geographical region or a subregion of one.",
+                },
+            },
+        },
+        "Substation": {
+            "source": ["Substation", "Location", "PositionPoint"],
+            "description": "A substation: a site where equipment is switched and transformed, holding voltage levels.",
+            "area": "Network",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name", "required": True},
+                "shortName": {"source": "IdentifiedObject.shortName"},
+                "description": {"source": "IdentifiedObject.description"},
+                "address": {"source": "Location.mainAddress", "description": "The address of the substation."},
+                "latitude": {
+                    "source": "PositionPoint.yPosition",
+                    "type": "FLOAT",
+                    "description": "The latitude of the substation, in WGS 84 degrees.",
+                },
+                "longitude": {
+                    "source": "PositionPoint.xPosition",
+                    "type": "FLOAT",
+                    "description": "The longitude of the substation, in WGS 84 degrees.",
+                },
+            },
+        },
+        "VoltageLevel": {
+            "source": ["VoltageLevel", "BaseVoltage"],
+            "area": "Network",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name", "required": True},
+                "nominalVoltage": {
+                    "source": "BaseVoltage.nominalVoltage",
+                    "required": True,
+                    "description": "The nominal voltage of the level, in kV, from its base voltage.",
+                },
+                "lowVoltageLimit": {"source": "VoltageLevel.lowVoltageLimit"},
+                "highVoltageLimit": {"source": "VoltageLevel.highVoltageLimit"},
+            },
+        },
+        "Line": {
+            "source": ["Line"],
+            "description": "A transmission line between substations, holding the line segments that make it up.",
+            "area": "Network",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name", "required": True},
+                "eic": {"source": "IdentifiedObject.energyIdentCodeEic", "description": "The line's Energy Identification Code."},
+            },
+        },
+        "Equipment": {
+            "source": [
+                "Equipment", "ConductingEquipment", "ACLineSegment", "PowerTransformer", "PowerTransformerEnd",
+                "SynchronousMachine", "GeneratingUnit", "EnergyConsumer", "Switch", "BusbarSection", "TapChanger",
+                "TapChangerControl",
+            ],
+            "description": (
+                "A piece of the grid's conducting equipment: a line segment, transformer, generator, load, switch, "
+                "busbar or compensator, told apart by its kind. A generator carries its generating unit's data, and a "
+                "transformer its windings' rating and its tap changer's position and target voltage."
+            ),
+            "area": "Equipment",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name", "required": True},
+                "kind": {
+                    "source": [
+                        "ACLineSegment", "PowerTransformer", "SynchronousMachine", "AsynchronousMachine", "ConformLoad",
+                        "NonConformLoad", "EnergyConsumer", "Breaker", "Disconnector", "LoadBreakSwitch",
+                        "BusbarSection", "LinearShuntCompensator", "NonlinearShuntCompensator",
+                        "StaticVarCompensator", "SeriesCompensator", "ExternalNetworkInjection",
+                        "EquivalentInjection", "PowerElectronicsConnection",
+                    ],
+                    "one_of": [
+                        "ACLineSegment", "PowerTransformer", "SynchronousMachine", "AsynchronousMachine", "ConformLoad",
+                        "NonConformLoad", "EnergyConsumer", "Breaker", "Disconnector", "LoadBreakSwitch",
+                        "BusbarSection", "LinearShuntCompensator", "NonlinearShuntCompensator",
+                        "StaticVarCompensator", "SeriesCompensator", "ExternalNetworkInjection",
+                        "EquivalentInjection", "PowerElectronicsConnection",
+                    ],
+                    "required": True,
+                    "description": "The CIM class of the equipment, e.g. ACLineSegment or SynchronousMachine.",
+                },
+                "nominalVoltage": {
+                    "source": ["BaseVoltage.nominalVoltage", "ConductingEquipment_HAS_BASE_VOLTAGE_BaseVoltage"],
+                    "description": "The nominal voltage of the equipment, in kV, from its base voltage; a transformer has one per terminal instead.",
+                },
+                "inService": {"source": "Equipment.inService"},
+                "open": {"source": "Switch.open", "description": "Whether a switch is open."},
+                "normalOpen": {"source": "Switch.normalOpen", "description": "Whether a switch is normally open."},
+                "ratedCurrent": {"source": "Switch.ratedCurrent", "description": "The rated current of a switch, in A."},
+                "length": {"source": "Conductor.length", "description": "The length of a line segment, in km."},
+                "r": {"source": "ACLineSegment.r", "description": "The positive sequence series resistance of a line segment, in ohms."},
+                "x": {"source": "ACLineSegment.x", "description": "The positive sequence series reactance of a line segment, in ohms."},
+                "ratedS": {
+                    "source": ["RotatingMachine.ratedS", "PowerTransformerEnd.ratedS"],
+                    "description": "The rated apparent power of a machine or transformer, in MVA.",
+                },
+                "ratedU": {"source": "RotatingMachine.ratedU", "description": "The rated voltage of a machine, in kV."},
+                "p": {
+                    "source": ["RotatingMachine.p", "EnergyConsumer.p"],
+                    "description": "The active power set point of a machine or load, in MW, as a load sees it: negative for generation.",
+                },
+                "q": {
+                    "source": ["RotatingMachine.q", "EnergyConsumer.q"],
+                    "description": "The reactive power set point of a machine or load, in Mvar, as a load sees it.",
+                },
+                "generationType": {
+                    "source": [
+                        "RotatingMachine_HAS_GENERATING_UNIT_GeneratingUnit", "ThermalGeneratingUnit",
+                        "HydroGeneratingUnit", "NuclearGeneratingUnit", "WindGeneratingUnit", "SolarGeneratingUnit",
+                    ],
+                    "one_of": ["thermal", "hydro", "nuclear", "wind", "solar", "other"],
+                    "description": "What a generator's generating unit runs on.",
+                },
+                "maxP": {"source": "GeneratingUnit.maxOperatingP", "description": "The most active power a generator's unit can produce, in MW."},
+                "minP": {"source": "GeneratingUnit.minOperatingP", "description": "The least active power a generator's unit can run at, in MW."},
+                "tapStep": {
+                    "source": ["TapChanger.step", "TapChanger_HAS_TAP_CHANGER_CONTROL_TapChangerControl"],
+                    "description": "The position of a transformer's tap changer.",
+                },
+                "targetVoltage": {
+                    "source": "RegulatingControl.targetValue",
+                    "description": "The voltage, in kV, a transformer's tap changer regulates to, at the terminal it regulates.",
+                },
+            },
+        },
+        "Terminal": {
+            "source": ["Terminal", "ACDCTerminal", "SvPowerFlow", "TransformerEnd"],
+            "description": "A point where equipment connects to the network: a line segment or transformer has two, a load or generator one.",
+            "area": "Topology and results",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name"},
+                "sequenceNumber": {"source": "ACDCTerminal.sequenceNumber", "required": True},
+                "connected": {"source": "ACDCTerminal.connected"},
+                "phases": {"source": "Terminal.phases"},
+                "ratedU": {
+                    "source": ["PowerTransformerEnd.ratedU", "TransformerEnd_HAS_TERMINAL_Terminal"],
+                    "description": "For a transformer's terminal, the rated voltage of the winding behind it, in kV.",
+                },
+                "p": {
+                    "source": "SvPowerFlow.p",
+                    "description": "The active power flowing into the equipment at the terminal, in MW, from the power flow.",
+                },
+                "q": {
+                    "source": "SvPowerFlow.q",
+                    "description": "The reactive power flowing into the equipment at the terminal, in Mvar, from the power flow.",
+                },
+            },
+        },
+        "Bus": {
+            "source": ["TopologicalNode", "ConnectivityNode", "SvVoltage", "TopologicalIsland", "BaseVoltage"],
+            "description": (
+                "A bus: the electrical node that terminals joined by closed switches make up, as the topology processor "
+                "computes it. The power flow solves its voltage."
+            ),
+            "area": "Topology and results",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name", "required": True},
+                "nominalVoltage": {"source": "BaseVoltage.nominalVoltage", "description": "The nominal voltage of the bus, in kV."},
+                "v": {"source": "SvVoltage.v", "description": "The voltage at the bus, in kV, from the power flow."},
+                "angle": {"source": "SvVoltage.angle", "description": "The voltage angle at the bus, in degrees, from the power flow."},
+                "island": {
+                    "source": ["TopologicalIsland", "TopologicalIsland_HAS_TOPOLOGICAL_NODES_TopologicalNode"],
+                    "description": "The name of the electrically connected island the bus is in.",
+                },
+            },
+        },
+        "Limit": {
+            "source": [
+                "OperationalLimit", "CurrentLimit", "ActivePowerLimit", "ApparentPowerLimit", "VoltageLimit",
+                "OperationalLimitSet", "OperationalLimitType",
+            ],
+            "description": "An operational limit on equipment, e.g. the current a line may carry permanently, or for 20 minutes.",
+            "area": "Topology and results",
+            "properties": {
+                "mRID": {"source": "IdentifiedObject.mRID", "key": True},
+                "name": {"source": "IdentifiedObject.name"},
+                "quantity": {
+                    "source": ["CurrentLimit", "ActivePowerLimit", "ApparentPowerLimit", "VoltageLimit"],
+                    "one_of": ["current", "activePower", "apparentPower", "voltage"],
+                    "required": True,
+                    "description": "What the limit is on: current in A, active power in MW, apparent power in MVA, or voltage in kV.",
+                },
+                "value": {"source": "CurrentLimit.value", "required": True},
+                "kind": {
+                    "source": "OperationalLimitType.kind",
+                    "description": "The kind of limit, e.g. patl, permanently admissible, or tatl, temporarily admissible.",
+                },
+                "acceptableDuration": {
+                    "source": "OperationalLimitType.acceptableDuration",
+                    "description": "How long the limit may be reached, in seconds, for a temporary limit.",
+                },
+                "direction": {"source": "OperationalLimitType.direction"},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "PART_OF",
+            "from": "Region",
+            "to": "Region",
+            "source": "SubGeographicalRegion_HAS_REGION_GeographicalRegion",
+            "description": "The region a subregion is part of.",
+        },
+        {
+            "type": "IN_REGION",
+            "from": {"node": "Substation", "count": 1},
+            "to": "Region",
+            "source": "Substation_HAS_REGION_SubGeographicalRegion",
+            "description": "The region the substation is in.",
+        },
+        {
+            "type": "IN_REGION",
+            "from": {"node": "Line", "max_count": 1},
+            "to": "Region",
+            "source": "Line_HAS_REGION_SubGeographicalRegion",
+            "description": "The region the line is in.",
+        },
+        {
+            "type": "IN_SUBSTATION",
+            "from": {"node": "VoltageLevel", "count": 1},
+            "to": "Substation",
+            "source": "VoltageLevel_HAS_SUBSTATION_Substation",
+            "description": "The substation the voltage level is in.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Equipment",
+            "to": "VoltageLevel",
+            "source": "Equipment_HAS_EQUIPMENT_CONTAINER_EquipmentContainer",
+            "description": "The voltage level the equipment is in, e.g. a breaker, busbar, generator or load.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Equipment",
+            "to": "Substation",
+            "source": "Equipment_HAS_EQUIPMENT_CONTAINER_EquipmentContainer",
+            "description": "The substation the equipment is in, e.g. a transformer between its voltage levels.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Equipment",
+            "to": "Line",
+            "source": "Equipment_HAS_EQUIPMENT_CONTAINER_EquipmentContainer",
+            "description": "The line a line segment is part of.",
+        },
+        {
+            "type": "OF_EQUIPMENT",
+            "from": {"node": "Terminal", "count": 1},
+            "to": "Equipment",
+            "source": "Terminal_HAS_CONDUCTING_EQUIPMENT_ConductingEquipment",
+            "description": "The equipment the terminal belongs to.",
+        },
+        {
+            "type": "CONNECTED_TO",
+            "from": {"node": "Terminal", "max_count": 1},
+            "to": "Bus",
+            "source": [
+                "Terminal_HAS_TOPOLOGICAL_NODE_TopologicalNode", "Terminal_HAS_CONNECTIVITY_NODE_ConnectivityNode",
+                "ConnectivityNode_HAS_TOPOLOGICAL_NODE_TopologicalNode",
+            ],
+            "description": "The bus the terminal connects to.",
+        },
+        {
+            "type": "IN_VOLTAGE_LEVEL",
+            "from": {"node": "Bus", "count": 1},
+            "to": "VoltageLevel",
+            "source": "TopologicalNode_HAS_CONNECTIVITY_NODE_CONTAINER_ConnectivityNodeContainer",
+            "description": "The voltage level the bus is in.",
+        },
+        {
+            "type": "LIMITS",
+            "from": {"node": "Limit", "count": 1},
+            "to": "Equipment",
+            "source": ["OperationalLimit_HAS_OPERATIONAL_LIMIT_SET_OperationalLimitSet", "OperationalLimitSet_HAS_EQUIPMENT_Equipment"],
+            "description": "The equipment the limit applies to.",
+        },
+        {
+            "type": "MONITORED_AT",
+            "from": {"node": "Limit", "max_count": 1},
+            "to": "Terminal",
+            "source": "OperationalLimitSet_HAS_TERMINAL_ACDCTerminal",
+            "description": "The terminal where the limit is checked, e.g. one end of a line.",
+        },
+        {
+            "type": "REGULATES_AT",
+            "from": "Equipment",
+            "to": "Terminal",
+            "source": "RegulatingControl_HAS_TERMINAL_Terminal",
+            "description": "The terminal whose voltage the equipment regulates, e.g. by a transformer's tap changer.",
+        },
+    ],
+}
+
+
 def main():
     model = build(find_files(Path(sys.argv[1]) if len(sys.argv) > 1 else None))
     out = Path(__file__).parent
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

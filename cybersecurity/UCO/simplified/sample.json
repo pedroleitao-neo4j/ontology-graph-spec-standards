@@ -1,0 +1,558 @@
+{
+  "scenario": "The same investigation as the full model's sample, in the simplified model: a digital forensics lab acquires the laptop and phone of an engineer suspected of leaking a company's gearbox designs. FTK Imager, behind a write blocker, images the laptop's disk, and UFED extracts the phone; Autopsy then finds a ZIP archive of the designs, the email that sent it to a personal address, a file-sharing upload page and an SMS about it. The properties of each observable's facets are on the observable, its hashes on the file, and its containment and attachment relationships are plain relationships. The disk partition is left out, so the files are stored on the disk; the work email address is the identifier of the work account; and the Outlook application is the email's application property. The evidence bundle is left out.",
+  "nodes": {
+    "examiner": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:person-3e26dba4-ce25-5e8d-97b1-870a4725af36",
+        "kind": "Person",
+        "name": "Sam Okafor",
+        "givenName": "Sam",
+        "familyName": "Okafor"
+      }
+    },
+    "suspect": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:person-57826760-6984-5d97-bacd-0059e0aa086b",
+        "kind": "Person",
+        "name": "Jordan Pike",
+        "givenName": "Jordan",
+        "familyName": "Pike"
+      }
+    },
+    "lab": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-12178428-7c44-5819-abaf-799de9f0ff57",
+        "kind": "Organization",
+        "name": "Northgate Digital Forensics Ltd"
+      }
+    },
+    "employer": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-9d69d962-f7e9-533a-9d8b-7a3b2e25fc3e",
+        "kind": "Organization",
+        "name": "Halden Precision Engineering Ltd"
+      }
+    },
+    "vendor_exterro": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-46f7254e-5584-5ca7-995a-0ef270e20f92",
+        "kind": "Organization",
+        "name": "Exterro"
+      }
+    },
+    "vendor_cellebrite": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-7bdb0258-9d22-5922-a288-4a7344c9a03f",
+        "kind": "Organization",
+        "name": "Cellebrite"
+      }
+    },
+    "vendor_basis": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-7337c511-87a2-5a36-8efa-fb2c7a3d2657",
+        "kind": "Organization",
+        "name": "Basis Technology"
+      }
+    },
+    "vendor_dell": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-4fbdf9bd-31ca-5183-933e-9b3b07e4bc46",
+        "kind": "Organization",
+        "name": "Dell"
+      }
+    },
+    "vendor_samsung": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-c6cc00f9-723e-5454-ab01-a3afc4ea12c4",
+        "kind": "Organization",
+        "name": "Samsung"
+      }
+    },
+    "vendor_opentext": {
+      "node": "Identity",
+      "properties": {
+        "uri": "kb:organization-df39ab37-b616-52a5-8575-1b111ccf512c",
+        "kind": "Organization",
+        "name": "OpenText"
+      }
+    },
+    "lab_site": {
+      "node": "Location",
+      "properties": {
+        "uri": "kb:location-8e07827e-c897-581a-926f-3fb0a565be1b",
+        "name": "Northgate Digital Forensics laboratory",
+        "street": "14 Example Road",
+        "locality": "Leeds",
+        "postalCode": "LS1 4AA",
+        "country": "United Kingdom"
+      }
+    },
+    "ftk": {
+      "node": "Tool",
+      "properties": {
+        "uri": "kb:tool-ccf186eb-7943-561a-9f7e-2050fda8c085",
+        "name": "FTK Imager",
+        "version": "4.7.1",
+        "toolType": "Acquisition"
+      }
+    },
+    "ufed": {
+      "node": "Tool",
+      "properties": {
+        "uri": "kb:tool-a5212ec0-2e81-5129-b745-e2d8bb7ce26d",
+        "name": "UFED 4PC",
+        "version": "7.69",
+        "toolType": "Acquisition"
+      }
+    },
+    "autopsy": {
+      "node": "Tool",
+      "properties": {
+        "uri": "kb:analytictool-004d52bb-a66b-5bed-8e1d-82d6da200d1a",
+        "name": "Autopsy",
+        "version": "4.21.0",
+        "toolType": "Analysis"
+      }
+    },
+    "blocker": {
+      "node": "Device",
+      "properties": {
+        "uri": "kb:writeblocker-05f9355b-0be5-591e-95dd-7c0d70209e51",
+        "kind": "WriteBlocker",
+        "name": "Tableau T35u forensic bridge",
+        "model": "T35u",
+        "serialNumber": "000ECC10TEST0001"
+      }
+    },
+    "laptop": {
+      "node": "Device",
+      "properties": {
+        "uri": "kb:laptop-960ad60a-baa3-5684-9c86-a2820ba8757d",
+        "kind": "Laptop",
+        "name": "Company laptop HPE-LT-0427",
+        "model": "Latitude 7440",
+        "serialNumber": "7XK2Q93"
+      }
+    },
+    "disk": {
+      "node": "Device",
+      "properties": {
+        "uri": "kb:disk-a5505a3e-c27b-54c1-8986-9e4a67106704",
+        "kind": "Disk",
+        "name": "Internal NVMe SSD",
+        "model": "PM9A1 MZVL2512HCJQ",
+        "serialNumber": "S64KNX0T512345",
+        "sizeInBytes": 512110190592
+      }
+    },
+    "phone": {
+      "node": "Device",
+      "properties": {
+        "uri": "kb:androidphone-58d02acb-951f-500a-b46d-e6a1e64155d4",
+        "kind": "AndroidPhone",
+        "name": "Suspect's Galaxy S23",
+        "model": "SM-S911B",
+        "serialNumber": "R5CW30ABCDE",
+        "imei": "356789104567893",
+        "sizeInBytes": 256000000000
+      }
+    },
+    "sim": {
+      "node": "Device",
+      "properties": {
+        "uri": "kb:simcard-902c6de1-6490-58a5-bebf-848d505b1b05",
+        "kind": "SIMCard",
+        "name": "Phone SIM",
+        "iccid": "8944110068345678901"
+      }
+    },
+    "image": {
+      "node": "File",
+      "properties": {
+        "uri": "kb:image-98e051fe-0363-515c-ba30-0bfc31126d97",
+        "kind": "Image",
+        "name": "HPE-LT-0427 disk image",
+        "fileName": "HPE-LT-0427.E01",
+        "filePath": "E:\\Evidence\\NDF-2026-0112\\HPE-LT-0427.E01",
+        "extension": "E01",
+        "sizeInBytes": 96412983296,
+        "mimeType": "application/octet-stream",
+        "md5": "e965891443daadc200acf4291036c423",
+        "sha256": "8be69a37923f62c256c0a1733dfd06102cecd4f29e69af80c61c613fa1c67215",
+        "createdTime": "2026-03-10T11:42:07Z"
+      }
+    },
+    "zip": {
+      "node": "File",
+      "properties": {
+        "uri": "kb:archivefile-93520b40-f036-5b92-bed7-f315a7deab4f",
+        "kind": "ArchiveFile",
+        "name": "Q3-gearbox-designs.zip",
+        "fileName": "Q3-gearbox-designs.zip",
+        "filePath": "C:\\Users\\jpike\\Documents\\Q3-gearbox-designs.zip",
+        "extension": "zip",
+        "sizeInBytes": 48211347,
+        "mimeType": "application/zip",
+        "md5": "237eb09db959a5caebf0d70663c66762",
+        "sha256": "817e9a56cbac2807083e85dcfa18568be4325ab4358b990f3cb38f2fd0854a0f",
+        "createdTime": "2026-02-27T17:58:31Z",
+        "modifiedTime": "2026-02-27T17:58:44Z"
+      }
+    },
+    "cad": {
+      "node": "File",
+      "properties": {
+        "uri": "kb:file-19168b3e-ee0c-52e4-a91a-4ca73206e709",
+        "kind": "File",
+        "name": "GBX-400-housing.step",
+        "fileName": "GBX-400-housing.step",
+        "filePath": "C:\\Users\\jpike\\Documents\\Designs\\GBX-400-housing.step",
+        "extension": "step",
+        "sizeInBytes": 21733904,
+        "mimeType": "model/step",
+        "sha256": "7c40db39a124b85a2d09e5ca978a6d598a474be4e91f06146bfafd98ba463e5c",
+        "createdTime": "2025-11-04T09:12:55Z"
+      }
+    },
+    "phone_extraction": {
+      "node": "File",
+      "properties": {
+        "uri": "kb:file-dd6ec488-9a27-545b-9154-098d4f412611",
+        "kind": "File",
+        "name": "UFED extraction of the phone",
+        "fileName": "Galaxy-S23-FFS.zip",
+        "extension": "zip",
+        "sizeInBytes": 61872941056,
+        "sha256": "13da63104bbc5e693d99999e7613c10ef6178120170825f93769b438d92c939b",
+        "createdTime": "2026-03-11T15:20:00Z"
+      }
+    },
+    "email": {
+      "node": "Message",
+      "properties": {
+        "uri": "kb:emailmessage-3633b2ca-e16b-58f8-b691-e9c540443ac5",
+        "kind": "EmailMessage",
+        "name": "Email with the design archive",
+        "subject": "holiday photos",
+        "sentTime": "2026-02-27T18:04:12Z",
+        "messageID": "<20260227180412.4F2A1@halden.example.com>",
+        "application": "Microsoft Outlook 16.0"
+      }
+    },
+    "sms": {
+      "node": "Message",
+      "properties": {
+        "uri": "kb:smsmessage-95f9add4-fe63-5a8d-924f-5383c0a66017",
+        "kind": "SMSMessage",
+        "name": "SMS about the files",
+        "text": "Sent the gearbox files to the other address. Delete this.",
+        "sentTime": "2026-02-27T18:09:40Z"
+      }
+    },
+    "work_account": {
+      "node": "Account",
+      "properties": {
+        "uri": "kb:emailaccount-5142e795-8aa1-58d1-9bb9-9fcfca100f43",
+        "kind": "EmailAccount",
+        "name": "Jordan Pike's work mailbox",
+        "identifier": "jordan.pike@halden.example.com",
+        "displayName": "Jordan Pike",
+        "isActive": true
+      }
+    },
+    "personal_address": {
+      "node": "Account",
+      "properties": {
+        "uri": "kb:emailaddress-d000bc7a-5907-5afc-992e-71b1eeb3db95",
+        "kind": "EmailAddress",
+        "name": "jp.workshop@mail.example.net",
+        "identifier": "jp.workshop@mail.example.net"
+      }
+    },
+    "phone_number": {
+      "node": "Account",
+      "properties": {
+        "uri": "kb:phoneaccount-e1dc41d4-5f6e-58cb-8d15-945c5ad8542c",
+        "kind": "PhoneAccount",
+        "name": "+44 7700 900123",
+        "identifier": "+447700900123"
+      }
+    },
+    "contact_number": {
+      "node": "Account",
+      "properties": {
+        "uri": "kb:phoneaccount-8fb05b19-07b1-5739-9a9c-8201c5d8fa19",
+        "kind": "PhoneAccount",
+        "name": "+44 7700 900456",
+        "identifier": "+447700900456"
+      }
+    },
+    "url": {
+      "node": "Observable",
+      "properties": {
+        "uri": "kb:url-08251b13-e85f-5fd1-9069-e3fc6e317955",
+        "kind": "URL",
+        "name": "Upload page",
+        "value": "https://files.example.org/upload?folder=gbx",
+        "host": "files.example.org"
+      }
+    },
+    "acquire_disk": {
+      "node": "Action",
+      "properties": {
+        "uri": "kb:action-043823a3-6b4b-51c1-8cb7-a05ebbc4ee6c",
+        "kind": "Action",
+        "name": "Acquire the laptop disk",
+        "status": "Success",
+        "startTime": "2026-03-10T09:15:00Z",
+        "endTime": "2026-03-10T11:42:07Z"
+      }
+    },
+    "acquire_phone": {
+      "node": "Action",
+      "properties": {
+        "uri": "kb:action-dabcd695-5c21-56eb-9dc0-670f4e06b8d5",
+        "kind": "Action",
+        "name": "Extract the phone",
+        "status": "Success",
+        "startTime": "2026-03-11T13:02:00Z",
+        "endTime": "2026-03-11T15:20:00Z"
+      }
+    },
+    "analyse": {
+      "node": "Action",
+      "properties": {
+        "uri": "kb:analysis-8f470420-0883-56c8-90a1-df782f827ccf",
+        "kind": "Analysis",
+        "name": "Analyse the laptop image",
+        "status": "Success",
+        "startTime": "2026-03-12T08:30:00Z",
+        "endTime": "2026-03-13T16:45:00Z"
+      }
+    },
+    "finding": {
+      "node": "Annotation",
+      "properties": {
+        "uri": "kb:annotation-e05f6a78-e9d7-5c4e-ae50-129b75040083",
+        "name": "Exfiltration finding",
+        "statement": "The archive holding the GBX-400 design was emailed to a personal address four minutes after it was created."
+      }
+    }
+  },
+  "relationships": [
+    [
+      "ftk",
+      "MADE_BY",
+      "vendor_exterro"
+    ],
+    [
+      "ufed",
+      "MADE_BY",
+      "vendor_cellebrite"
+    ],
+    [
+      "autopsy",
+      "MADE_BY",
+      "vendor_basis"
+    ],
+    [
+      "blocker",
+      "MADE_BY",
+      "vendor_opentext"
+    ],
+    [
+      "laptop",
+      "MADE_BY",
+      "vendor_dell"
+    ],
+    [
+      "disk",
+      "MADE_BY",
+      "vendor_samsung"
+    ],
+    [
+      "phone",
+      "MADE_BY",
+      "vendor_samsung"
+    ],
+    [
+      "disk",
+      "CONTAINED_IN",
+      "laptop"
+    ],
+    [
+      "sim",
+      "CONTAINED_IN",
+      "phone"
+    ],
+    [
+      "zip",
+      "CONTAINED_IN",
+      "disk"
+    ],
+    [
+      "cad",
+      "CONTAINED_IN",
+      "disk"
+    ],
+    [
+      "cad",
+      "CONTAINED_IN",
+      "zip"
+    ],
+    [
+      "sms",
+      "CONTAINED_IN",
+      "phone"
+    ],
+    [
+      "zip",
+      "ATTACHED_TO",
+      "email"
+    ],
+    [
+      "email",
+      "SENT_FROM",
+      "work_account"
+    ],
+    [
+      "email",
+      "SENT_TO",
+      "personal_address"
+    ],
+    [
+      "sms",
+      "SENT_FROM",
+      "phone_number"
+    ],
+    [
+      "sms",
+      "SENT_TO",
+      "contact_number"
+    ],
+    [
+      "work_account",
+      "OWNED_BY",
+      "suspect"
+    ],
+    [
+      "work_account",
+      "ISSUED_BY",
+      "employer"
+    ],
+    [
+      "acquire_disk",
+      "PERFORMED_BY",
+      "examiner"
+    ],
+    [
+      "acquire_disk",
+      "USED",
+      "ftk"
+    ],
+    [
+      "acquire_disk",
+      "USED",
+      "blocker"
+    ],
+    [
+      "acquire_disk",
+      "ACTED_ON",
+      "disk"
+    ],
+    [
+      "acquire_disk",
+      "RESULTED_IN",
+      "image"
+    ],
+    [
+      "acquire_disk",
+      "AT",
+      "lab_site"
+    ],
+    [
+      "acquire_phone",
+      "PERFORMED_BY",
+      "examiner"
+    ],
+    [
+      "acquire_phone",
+      "USED",
+      "ufed"
+    ],
+    [
+      "acquire_phone",
+      "ACTED_ON",
+      "phone"
+    ],
+    [
+      "acquire_phone",
+      "RESULTED_IN",
+      "phone_extraction"
+    ],
+    [
+      "acquire_phone",
+      "AT",
+      "lab_site"
+    ],
+    [
+      "analyse",
+      "PERFORMED_BY",
+      "examiner"
+    ],
+    [
+      "analyse",
+      "USED",
+      "autopsy"
+    ],
+    [
+      "analyse",
+      "ACTED_ON",
+      "image"
+    ],
+    [
+      "analyse",
+      "RESULTED_IN",
+      "zip"
+    ],
+    [
+      "analyse",
+      "RESULTED_IN",
+      "cad"
+    ],
+    [
+      "analyse",
+      "RESULTED_IN",
+      "email"
+    ],
+    [
+      "analyse",
+      "RESULTED_IN",
+      "url"
+    ],
+    [
+      "finding",
+      "ABOUT",
+      "zip"
+    ],
+    [
+      "finding",
+      "ABOUT",
+      "email"
+    ],
+    [
+      "finding",
+      "CREATED_BY",
+      "examiner"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "scenario": "The same day of production as the full model's sample, in the simplified model. At the Halden plant of Nordcell, a fictional battery cell manufacturer, the ERP sends the MES a schedule for coating line 1: one request for a batch of A12 anode electrode, run as two process segments, coating and drying, each needing equipment, and coating also an operator and 300 kg of slurry. The MES reports back what actually ran and when, on which machines, by whom, and the 296 kg of slurry drawn from lot LOT-2026-11-07A.",
+  "nodes": {
+    "nordcell": {"node": "Equipment", "properties": {"id": "NORDCELL", "name": "Nordcell, a fictional battery cell manufacturer", "level": "Enterprise"}},
+    "halden": {"node": "Equipment", "properties": {"id": "HALDEN", "name": "The Halden cell plant", "level": "Site"}},
+    "coating": {"node": "Equipment", "properties": {"id": "HALDEN-COAT", "name": "Coating area", "level": "Area"}},
+    "line1": {"node": "Equipment", "properties": {"id": "HALDEN-COAT-L1", "name": "Coating line 1", "level": "ProductionLine"}},
+    "coater101": {"node": "Equipment", "properties": {"id": "C-101", "name": "Slot die coater", "level": "WorkUnit"}},
+    "dryer102": {"node": "Equipment", "properties": {"id": "D-102", "name": "Conveyor dryer", "level": "WorkUnit"}},
+
+    "coaters": {"node": "ResourceClass", "properties": {"id": "COATERS", "name": "Slot die coaters", "resourceType": "Equipment"}},
+    "operators": {"node": "ResourceClass", "properties": {"id": "COATING-OPERATORS", "name": "Coating line operators", "resourceType": "Personnel"}},
+    "slurries": {"node": "ResourceClass", "properties": {"id": "SLURRY", "name": "Electrode slurries", "resourceType": "Material"}},
+
+    "coatersMaxWidth": {"node": "ResourceProperty", "properties": {"id": "COATERS-MAX-WIDTH", "name": "MaxWebWidth", "value": "1600", "dataType": "Numeric", "unit": "mm"}},
+    "c101Speed": {"node": "ResourceProperty", "properties": {"id": "C-101-SPEED", "name": "MaxWebSpeed", "value": "120", "dataType": "Numeric", "unit": "m/min"}},
+    "slurryViscosity": {"node": "ResourceProperty", "properties": {"id": "SLR-A12-VISC", "name": "Viscosity", "value": "4200", "dataType": "Numeric", "unit": "mPa.s"}},
+
+    "magnus": {"node": "Person", "properties": {"id": "P-2041", "name": "Magnus Dahl"}},
+    "slurry": {"node": "Material", "properties": {"id": "SLR-A12", "name": "Anode slurry, grade A12"}},
+    "slurryLot": {"node": "MaterialLot", "properties": {"id": "LOT-2026-11-07A", "status": "Available", "disposition": "UnRestricted", "quantity": 500, "unit": "kg"}},
+
+    "psCoat": {"node": "ProcessSegment", "properties": {"id": "PS-COAT-CAL", "name": "Coat the current collector foil and calender it", "operationsType": "Production"}},
+    "psDry": {"node": "ProcessSegment", "properties": {"id": "PS-DRY", "name": "Dry the coated electrode", "operationsType": "Production"}},
+    "definition": {"node": "OperationsDefinition", "properties": {"id": "OPD-COAT-001", "name": "Coating operations, standard run", "operationsType": "Production", "duration": "PT4H0M0S"}},
+
+    "schedule": {"node": "OperationsSchedule", "properties": {"id": "SCH-2026-11-10", "name": "Coating line 1, 10 November 2026", "state": "Released", "publishedDate": "2026-11-09T16:20:00Z", "startTime": "2026-11-10T06:00:00Z", "endTime": "2026-11-10T14:00:00Z"}},
+    "request": {"node": "OperationsRequest", "properties": {"id": "REQ-2026-11-10-A", "name": "One batch of A12 electrode", "state": "Released", "priority": 1, "startTime": "2026-11-10T06:00:00Z", "endTime": "2026-11-10T14:00:00Z"}},
+    "srCoat": {"node": "SegmentRequirement", "properties": {"id": "SR-2026-11-10-1", "state": "Completed", "earliestStartTime": "2026-11-10T06:00:00Z", "latestEndTime": "2026-11-10T09:00:00Z", "duration": "PT2H15M0S"}},
+    "srDry": {"node": "SegmentRequirement", "properties": {"id": "SR-2026-11-10-2", "state": "Completed", "earliestStartTime": "2026-11-10T08:30:00Z", "latestEndTime": "2026-11-10T12:00:00Z", "duration": "PT2H10M0S"}},
+
+    "response": {"node": "OperationsResponse", "properties": {"id": "RESP-2026-11-10-A", "state": "Completed", "startTime": "2026-11-10T06:00:00Z", "endTime": "2026-11-10T14:00:00Z"}},
+    "sresCoat": {"node": "SegmentResponse", "properties": {"id": "SRES-2026-11-10-1", "state": "Completed", "actualStartTime": "2026-11-10T06:05:00Z", "actualEndTime": "2026-11-10T08:20:00Z"}},
+    "sresDry": {"node": "SegmentResponse", "properties": {"id": "SRES-2026-11-10-2", "state": "Completed", "actualStartTime": "2026-11-10T08:25:00Z", "actualEndTime": "2026-11-10T10:35:00Z"}}
+  },
+  "relationships": [
+    ["nordcell", "CONTAINS", "halden"],
+    ["halden", "CONTAINS", "coating"],
+    ["coating", "CONTAINS", "line1"],
+    ["line1", "CONTAINS", "coater101"],
+    ["line1", "CONTAINS", "dryer102"],
+    ["coater101", "IN_CLASS", "coaters"],
+    ["magnus", "IN_CLASS", "operators"],
+    ["slurry", "IN_CLASS", "slurries"],
+    ["coaters", "HAS_PROPERTY", "coatersMaxWidth"],
+    ["coater101", "HAS_PROPERTY", "c101Speed"],
+    ["slurry", "HAS_PROPERTY", "slurryViscosity"],
+    ["slurryLot", "OF_MATERIAL", "slurry"],
+
+    ["psCoat", "NEEDS", "coater101", {"use": "Primary", "quantity": 1, "unit": "EA"}],
+    ["psCoat", "NEEDS", "slurry", {"use": "Consumed", "quantity": 300, "unit": "kg"}],
+    ["psDry", "FOLLOWS", "psCoat", {"dependency": "AfterEnd"}],
+    ["definition", "INCLUDES", "psCoat"],
+    ["definition", "INCLUDES", "psDry"],
+
+    ["schedule", "HAS_REQUEST", "request"],
+    ["request", "FOR_DEFINITION", "definition"],
+    ["request", "HAS_SEGMENT", "srCoat"],
+    ["request", "HAS_SEGMENT", "srDry"],
+    ["srCoat", "FOR_SEGMENT", "psCoat"],
+    ["srDry", "FOR_SEGMENT", "psDry"],
+    ["srCoat", "REQUIRES", "coater101", {"use": "Primary", "quantity": 1, "unit": "EA"}],
+    ["srCoat", "REQUIRES", "slurry", {"use": "Consumed", "quantity": 300, "unit": "kg"}],
+    ["srCoat", "REQUIRES", "operators", {"use": "Coating operator", "quantity": 1, "unit": "EA"}],
+    ["srCoat", "REQUIRES", "magnus", {"use": "Coating operator", "quantity": 1, "unit": "EA"}],
+    ["srDry", "REQUIRES", "dryer102", {"use": "Primary", "quantity": 1, "unit": "EA"}],
+
+    ["response", "RESPONDS_TO", "request"],
+    ["response", "HAS_SEGMENT", "sresCoat"],
+    ["response", "HAS_SEGMENT", "sresDry"],
+    ["sresCoat", "FULFILS", "srCoat"],
+    ["sresDry", "FULFILS", "srDry"],
+    ["sresCoat", "USED", "coater101", {"use": "Primary", "quantity": 1, "unit": "EA"}],
+    ["sresCoat", "USED", "slurryLot", {"use": "Consumed", "quantity": 296, "unit": "kg"}],
+    ["sresCoat", "USED", "magnus", {"use": "Coating operator", "quantity": 1, "unit": "EA"}],
+    ["sresDry", "USED", "dryer102", {"use": "Primary", "quantity": 1, "unit": "EA"}]
+  ]
+}

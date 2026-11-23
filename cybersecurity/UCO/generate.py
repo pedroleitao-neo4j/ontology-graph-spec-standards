@@ -653,12 +653,291 @@ META = {
 }
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: the actions of an investigation, who
+# performed them with which tools, and the devices, files, messages, accounts and other observables they acted on and
+# produced. Each observable's facets become properties of the observable itself, its class a kind; hashes are
+# properties of the file; and UCO's relationship objects, e.g. Contained_Within, are relationships.
+DEVICES = ["Device", "Computer", "Laptop", "MobileDevice", "MobilePhone", "SmartPhone", "AndroidPhone", "Tablet",
+           "Server", "StorageMedium", "Disk", "WriteBlocker", "SIMCard"]
+FILES = ["FileSystemObject", "File", "ArchiveFile", "Image", "WindowsPEBinaryFile", "Directory"]
+ACCOUNTS = ["Account", "DigitalAccount", "EmailAccount", "PhoneAccount", "UserAccount", "ApplicationAccount",
+            "DigitalAddress", "EmailAddress"]
+OTHER_OBSERVABLES = ["ObservableObject", "URL", "DomainName", "IPAddress", "IPv4Address", "Application", "Software",
+                     "Process", "NetworkConnection"]
+SIMPLIFIED = {
+    "name": "UCO 1.5.0, simplified",
+    "description": (
+        "A simplified view of UCO 1.5.0, the Unified Cyber Ontology, as a property graph. An Action, such as the "
+        "acquisition or analysis of evidence, is performed by an Identity with Tools and Devices, acts on devices "
+        "and files, produces files, messages and other observables, and happens at a Location. Devices contain "
+        "devices, files and messages; messages are sent between accounts; accounts belong to people and "
+        "organisations; and annotations record findings about them. Each observable's facets are properties of the "
+        "observable itself and its UCO class is a kind, hashes are properties of the file, and UCO's relationship "
+        "objects are relationships. Derived from the full UCO 1.5.0 ontology in the folder above, which every node, "
+        "property and relationship cites."
+    ),
+    "nodes": {
+        "Action": {
+            "source": ["Action", "Analysis"],
+            "description": "Something done, e.g. acquiring a disk image or analysing it, by a performer with instruments.",
+            "area": "Actions",
+            "properties": {
+                "uri": {"source": "Action.uri", "key": True, "description": "The IRI of the action."},
+                "kind": {
+                    "source": ["Action", "Analysis"],
+                    "one_of": ["Action", "Analysis"],
+                    "description": "Whether the action is an analysis, or another action.",
+                },
+                "name": {"source": "UcoObject.name", "description": "What the action is called."},
+                "status": {"source": "Action.actionStatus", "description": "How the action ended, e.g. Success or Fail."},
+                "startTime": {"source": "Action.startTime"},
+                "endTime": {"source": "Action.endTime"},
+            },
+        },
+        "Tool": {
+            "source": ["Tool", "AnalyticTool", "ConfiguredTool"],
+            "description": "Software used to perform an action, e.g. a forensic imager or an analysis suite.",
+            "area": "Actions",
+            "properties": {
+                "uri": {"source": "Tool.uri", "key": True, "description": "The IRI of the tool."},
+                "name": {"source": "UcoObject.name", "required": True, "description": "What the tool is called."},
+                "version": {"source": "Tool.version"},
+                "toolType": {"source": "Tool.toolType"},
+            },
+        },
+        "Identity": {
+            "source": ["Identity", "Person", "Organization"],
+            "description": "A person or organisation: an examiner, a suspect, a laboratory, a manufacturer.",
+            "area": "People and places",
+            "properties": {
+                "uri": {"source": "Identity.uri", "key": True, "description": "The IRI of the identity."},
+                "kind": {
+                    "source": ["Person", "Organization"],
+                    "one_of": ["Person", "Organization"],
+                    "required": True,
+                    "description": "Whether the identity is a person or an organisation.",
+                },
+                "name": {"source": "UcoObject.name", "required": True, "description": "The name of the person or organisation."},
+                "givenName": {"source": "SimpleNameFacet.givenName", "type": "STRING", "description": "A person's given name."},
+                "familyName": {"source": "SimpleNameFacet.familyName", "type": "STRING", "description": "A person's family name."},
+            },
+        },
+        "Location": {
+            "source": ["Location", "SimpleAddressFacet"],
+            "area": "People and places",
+            "properties": {
+                "uri": {"source": "Location.uri", "key": True, "description": "The IRI of the location."},
+                "name": {"source": "UcoObject.name", "description": "What the location is called."},
+                "street": {"source": "SimpleAddressFacet.street"},
+                "locality": {"source": "SimpleAddressFacet.locality"},
+                "postalCode": {"source": "SimpleAddressFacet.postalCode"},
+                "country": {"source": "SimpleAddressFacet.country"},
+            },
+        },
+        "Device": {
+            "source": [*DEVICES, "DeviceFacet", "MobileDeviceFacet", "SIMCardFacet", "DiskFacet"],
+            "description": "A piece of hardware: a computer, a phone, a disk, a SIM card, a write blocker.",
+            "area": "Observables",
+            "properties": {
+                "uri": {"source": "Device.uri", "key": True, "description": "The IRI of the device."},
+                "kind": {
+                    "source": DEVICES,
+                    "required": True,
+                    "description": "The UCO class of the device, e.g. Laptop, AndroidPhone, Disk, SIMCard or WriteBlocker.",
+                },
+                "name": {"source": "UcoObject.name", "description": "What the device is called."},
+                "model": {"source": "DeviceFacet.model"},
+                "serialNumber": {"source": "DeviceFacet.serialNumber"},
+                "imei": {"source": "MobileDeviceFacet.IMEI", "type": "STRING", "description": "The IMEI of a phone."},
+                "iccid": {"source": "SIMCardFacet.ICCID", "description": "The ICCID of a SIM card."},
+                "sizeInBytes": {
+                    "source": ["DiskFacet.diskSize", "MobileDeviceFacet.storageCapacityInBytes"],
+                    "description": "The capacity of a disk or of a device's storage, in bytes.",
+                },
+            },
+        },
+        "File": {
+            "source": [*FILES, "FileFacet", "ContentDataFacet", "Hash"],
+            "description": "A file, archive, directory or disk image, with its content's size, type and hashes.",
+            "area": "Observables",
+            "properties": {
+                "uri": {"source": "File.uri", "key": True, "description": "The IRI of the file."},
+                "kind": {
+                    "source": FILES,
+                    "required": True,
+                    "description": "The UCO class of the file, e.g. File, ArchiveFile, Directory or Image.",
+                },
+                "name": {"source": "UcoObject.name", "description": "What the file is called in the investigation."},
+                "fileName": {"source": "FileFacet.fileName", "type": "STRING"},
+                "filePath": {"source": "FileFacet.filePath", "type": "STRING"},
+                "extension": {"source": "FileFacet.extension"},
+                "sizeInBytes": {"source": "FileFacet.sizeInBytes"},
+                "mimeType": {"source": "ContentDataFacet.mimeType", "type": "STRING"},
+                "md5": {
+                    "source": ["ContentDataFacet_HASH_Hash", "Hash.hashValue"],
+                    "description": "The MD5 hash of the file's content.",
+                },
+                "sha256": {
+                    "source": ["ContentDataFacet_HASH_Hash", "Hash.hashValue"],
+                    "description": "The SHA-256 hash of the file's content.",
+                },
+                "createdTime": {"source": "FileFacet.observableCreatedTime"},
+                "modifiedTime": {"source": "FileFacet.modifiedTime"},
+            },
+        },
+        "Message": {
+            "source": ["Message", "EmailMessage", "SMSMessage", "MessageFacet", "EmailMessageFacet"],
+            "description": "An email, SMS or other message.",
+            "area": "Observables",
+            "properties": {
+                "uri": {"source": "Message.uri", "key": True, "description": "The IRI of the message."},
+                "kind": {
+                    "source": ["Message", "EmailMessage", "SMSMessage"],
+                    "one_of": ["Message", "EmailMessage", "SMSMessage"],
+                    "required": True,
+                    "description": "The UCO class of the message: EmailMessage, SMSMessage, or Message for another kind.",
+                },
+                "name": {"source": "UcoObject.name", "description": "What the message is called in the investigation."},
+                "subject": {"source": "EmailMessageFacet.subject"},
+                "text": {
+                    "source": ["MessageFacet.messageText", "EmailMessageFacet.body"],
+                    "description": "The text of the message, or the body of an email.",
+                },
+                "sentTime": {"source": ["MessageFacet.sentTime", "EmailMessageFacet.sentTime"]},
+                "messageID": {"source": ["MessageFacet.messageID", "EmailMessageFacet.messageID"]},
+                "application": {
+                    "source": ["EmailMessageFacet.xMailer", "MessageFacet_APPLICATION_ObservableObject"],
+                    "description": "The application the message was sent with, e.g. Microsoft Outlook 16.0.",
+                },
+            },
+        },
+        "Account": {
+            "source": [*ACCOUNTS, "AccountFacet", "PhoneAccountFacet", "EmailAddressFacet"],
+            "description": (
+                "An account, or an address messages are sent from and to: an email account or address, a phone "
+                "number, a user account."
+            ),
+            "area": "Observables",
+            "properties": {
+                "uri": {"source": "Account.uri", "key": True, "description": "The IRI of the account."},
+                "kind": {
+                    "source": ACCOUNTS,
+                    "required": True,
+                    "description": "The UCO class of the account, e.g. EmailAccount, EmailAddress or PhoneAccount.",
+                },
+                "name": {"source": "UcoObject.name", "description": "What the account is called."},
+                "identifier": {
+                    "source": ["AccountFacet.accountIdentifier", "PhoneAccountFacet.phoneNumber", "EmailAccountFacet_EMAIL_ADDRESS_ObservableObject"],
+                    "required": True,
+                    "description": "What identifies the account: its login, email address or phone number.",
+                },
+                "displayName": {"source": "DigitalAddressFacet.displayName"},
+                "isActive": {"source": "AccountFacet.isActive"},
+            },
+        },
+        "Observable": {
+            "source": OTHER_OBSERVABLES,
+            "description": "Any other observable: a URL, a domain name, an IP address, an application, a process.",
+            "area": "Observables",
+            "properties": {
+                "uri": {"source": "ObservableObject.uri", "key": True, "description": "The IRI of the observable."},
+                "kind": {
+                    "source": OTHER_OBSERVABLES,
+                    "required": True,
+                    "description": "The UCO class of the observable, e.g. URL, DomainName or Application.",
+                },
+                "name": {"source": "UcoObject.name", "description": "What the observable is called."},
+                "value": {
+                    "source": ["URLFacet.fullValue", "DomainNameFacet.value", "ApplicationFacet.applicationIdentifier"],
+                    "required": True,
+                    "description": "What identifies it: the full URL, the domain name, the address, the application.",
+                },
+                "host": {
+                    "source": "URLFacet_HOST_ObservableObject",
+                    "description": "The domain name of a URL's host.",
+                },
+            },
+        },
+        "Annotation": {
+            "source": ["Annotation", "Assertion"],
+            "description": "A statement about objects, e.g. an examiner's finding.",
+            "area": "Actions",
+            "properties": {
+                "uri": {"source": "Annotation.uri", "key": True, "description": "The IRI of the annotation."},
+                "name": {"source": "UcoObject.name", "description": "What the annotation is called."},
+                "statement": {"source": "Assertion.statement", "type": "STRING", "required": True},
+            },
+        },
+    },
+    "relationships": [
+        {"type": "PERFORMED_BY", "from": {"node": "Action", "max_count": 1}, "to": "Identity", "source": "Action_PERFORMER_UcoObject",
+         "description": "The person or organisation that performed the action."},
+        {"type": "USED", "from": "Action", "to": "Tool", "source": "Action_INSTRUMENT_UcoObject",
+         "description": "A tool the action was performed with."},
+        {"type": "USED", "from": "Action", "to": "Device", "source": "Action_INSTRUMENT_UcoObject",
+         "description": "A device the action was performed with, e.g. a write blocker."},
+        {"type": "ACTED_ON", "from": "Action", "to": "Device", "source": "Action_OBJECT_UcoObject",
+         "description": "A device the action was performed on, e.g. the disk that was imaged."},
+        {"type": "ACTED_ON", "from": "Action", "to": "File", "source": "Action_OBJECT_UcoObject",
+         "description": "A file the action was performed on, e.g. the image that was analysed."},
+        {"type": "RESULTED_IN", "from": "Action", "to": "File", "source": "Action_RESULT_UcoObject",
+         "description": "A file the action produced or found."},
+        {"type": "RESULTED_IN", "from": "Action", "to": "Message", "source": "Action_RESULT_UcoObject",
+         "description": "A message the action found."},
+        {"type": "RESULTED_IN", "from": "Action", "to": "Observable", "source": "Action_RESULT_UcoObject",
+         "description": "Another observable the action found."},
+        {"type": "AT", "from": "Action", "to": "Location", "source": "Action_LOCATION_Location",
+         "description": "Where the action was performed."},
+        {"type": "MADE_BY", "from": {"node": "Tool", "max_count": 1}, "to": "Identity", "source": "Tool_CREATOR_Identity",
+         "description": "The organisation that makes the tool."},
+        {"type": "MADE_BY", "from": {"node": "Device", "max_count": 1}, "to": "Identity", "source": "DeviceFacet_MANUFACTURER_Identity",
+         "description": "The manufacturer of the device."},
+        {"type": "CONTAINED_IN", "from": "Device", "to": "Device",
+         "source": ["ObservableRelationship", "ObservableRelationship_SOURCE_Observable", "ObservableRelationship_TARGET_Observable"],
+         "description": "The device is inside another, e.g. a disk in a laptop or a SIM card in a phone: UCO's Contained_Within."},
+        {"type": "CONTAINED_IN", "from": "File", "to": "Device",
+         "source": ["ObservableRelationship", "ObservableRelationship_SOURCE_Observable", "ObservableRelationship_TARGET_Observable"],
+         "description": "The file is stored on the device: UCO's Contained_Within."},
+        {"type": "CONTAINED_IN", "from": "File", "to": "File",
+         "source": ["ObservableRelationship", "ObservableRelationship_SOURCE_Observable", "ObservableRelationship_TARGET_Observable"],
+         "description": "The file is inside another, e.g. an archive or a directory: UCO's Contained_Within."},
+        {"type": "CONTAINED_IN", "from": "Message", "to": "Device",
+         "source": ["ObservableRelationship", "ObservableRelationship_SOURCE_Observable", "ObservableRelationship_TARGET_Observable"],
+         "description": "The message is stored on the device: UCO's Contained_Within."},
+        {"type": "ATTACHED_TO", "from": "File", "to": "Message",
+         "source": ["ObservableRelationship", "ObservableRelationship_SOURCE_Observable", "ObservableRelationship_TARGET_Observable"],
+         "description": "The file is an attachment of the message: UCO's Attached_To."},
+        {"type": "SENT_FROM", "from": {"node": "Message", "max_count": 1}, "to": "Account",
+         "source": ["MessageFacet_FROM_ObservableObject", "EmailMessageFacet_FROM_ObservableObject"],
+         "description": "The account or address the message was sent from."},
+        {"type": "SENT_TO", "from": "Message", "to": "Account",
+         "source": ["MessageFacet_TO_ObservableObject", "EmailMessageFacet_TO_ObservableObject", "EmailMessageFacet_CC_ObservableObject"],
+         "description": "An account or address the message was sent to."},
+        {"type": "OWNED_BY", "from": {"node": "Account", "max_count": 1}, "to": "Identity", "source": "AccountFacet_OWNER_UcoObject",
+         "description": "The person or organisation the account belongs to."},
+        {"type": "ISSUED_BY", "from": {"node": "Account", "max_count": 1}, "to": "Identity", "source": "AccountFacet_ACCOUNT_ISSUER_UcoObject",
+         "description": "The organisation that issued the account, e.g. an employer."},
+        {"type": "ABOUT", "from": "Annotation", "to": "File", "source": "Annotation_OBJECT_UcoObject",
+         "description": "A file the annotation is about."},
+        {"type": "ABOUT", "from": "Annotation", "to": "Message", "source": "Annotation_OBJECT_UcoObject",
+         "description": "A message the annotation is about."},
+        {"type": "CREATED_BY", "from": {"node": "Annotation", "max_count": 1}, "to": "Identity", "source": "UcoObject_CREATED_BY_IdentityAbstraction",
+         "description": "Who made the annotation."},
+    ],
+}
+
+
 def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else download(SOURCE_URL, "UCO-1.5.0.zip")
     onto = Ontology(read_graph(ontology_files(source, "uco") + ontology_files(source, "co")), UCO)
     model, left_out = build(onto, set(onto.classes), META)
-    write(model, Path(__file__).parent)
+    out = Path(__file__).parent
+    write(model, out)
     report(onto, left_out)
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

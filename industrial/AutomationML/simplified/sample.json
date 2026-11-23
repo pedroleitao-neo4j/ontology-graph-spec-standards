@@ -1,0 +1,102 @@
+{
+  "scenario": "The same CAEX file as the full model's sample, in the simplified model: assembly cell AC-1 of Kellerman Automation GmbH, a fictional plant builder, passed from its plant engineering tool to its control engineering tool. The cell holds a welding robot with a vacuum gripper, a belt conveyor and a PLC; their ports and signal interfaces are linked, and their attributes carry units, semantics and a nominal value. Behind the instances stand the file's system unit classes for the robot and the gripper, a user-defined gripper role and vacuum interface, and the AutomationML standard role and interface classes the elements refer to.",
+  "nodes": {
+    "file": {"node": "File", "properties": {"id": "a2f0c1d4-3b57-4e88-9a1c-6d0e5f4a3b21", "fileName": "assembly-cell.aml", "schemaVersion": "3.0", "version": "1.1", "originTool": "Kellerman PlantEngineer", "originVendor": "Kellerman Automation GmbH", "lastRevised": "2025-06-27T14:32:10+02:00", "lastRevisedBy": "L. Weber", "externalReferences": ["AutomationMLBaseRoleClassLib.aml", "AutomationMLInterfaceClassLib.aml"]}},
+
+    "dme": {"node": "RoleClass", "properties": {"id": "AutomationMLDMIRoleClassLib/DiscManufacturingEquipment", "name": "DiscManufacturingEquipment", "library": "AutomationMLDMIRoleClassLib"}},
+    "robotRole": {"node": "RoleClass", "properties": {"id": "AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Robot", "name": "Robot", "library": "AutomationMLDMIRoleClassLib"}},
+    "toolRole": {"node": "RoleClass", "properties": {"id": "AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Tool", "name": "Tool", "library": "AutomationMLDMIRoleClassLib"}},
+    "conveyorRole": {"node": "RoleClass", "properties": {"id": "AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Transport/Conveyor/BeltConveyor", "name": "BeltConveyor", "library": "AutomationMLDMIRoleClassLib"}},
+    "plcRole": {"node": "RoleClass", "properties": {"id": "AutomationMLCSRoleClassLib/ControlEquipment/Controller/PLC", "name": "PLC", "library": "AutomationMLCSRoleClassLib"}},
+    "cellRole": {"node": "RoleClass", "properties": {"id": "AutomationMLExtendedRoleClassLib/WorkCell", "name": "WorkCell", "library": "AutomationMLExtendedRoleClassLib"}},
+    "gripperRole": {"node": "RoleClass", "properties": {"id": "CellRoles/GripperTool", "name": "GripperTool", "library": "CellRoles"}},
+
+    "baseIfc": {"node": "InterfaceClass", "properties": {"id": "AutomationMLInterfaceClassLib/AutomationMLBaseInterface", "name": "AutomationMLBaseInterface", "library": "AutomationMLInterfaceClassLib"}},
+    "vacuumIfc": {"node": "InterfaceClass", "properties": {"id": "CellICL/VacuumInterface", "name": "VacuumInterface", "library": "CellICL"}},
+
+    "robotSU": {"node": "SystemUnitClass", "properties": {"id": "CellSUCL/WeldingRobot", "name": "WeldingRobot", "description": "A six-axis welding robot with a tool flange and a fieldbus interface.", "library": "CellSUCL"}},
+    "robotSUCycleTime": {"node": "Attribute", "properties": {"id": "CellSUCL/WeldingRobot/att:CycleTime", "name": "CycleTime", "defaultValue": "6.5", "unit": "s", "dataType": "xs:double", "semantic": "https://kellerman-automation.example/semantics/CycleTime"}},
+    "robotSUPort": {"node": "Interface", "properties": {"id": "CellSUCL/WeldingRobot/if:ToolFlange", "name": "ToolFlange", "kind": "Port"}},
+    "gripperSU": {"node": "SystemUnitClass", "properties": {"id": "CellSUCL/Gripper", "name": "Gripper", "description": "A vacuum gripper for flat parts.", "library": "CellSUCL"}},
+
+    "ih": {"node": "InstanceHierarchy", "properties": {"id": "AC-1", "name": "AssemblyCellAC1"}},
+    "cell": {"node": "Element", "properties": {"id": "e1b2c3d4-0001-4a5b-8c6d-7e8f9a0b1c2d", "name": "AC-1", "description": "Assembly cell AC-1: a welding robot, a part conveyor and its controller."}},
+    "cellDocLang": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0001-4a5b-8c6d-7e8f9a0b1c2d/att:DocumentLanguage", "name": "DocumentLanguage", "value": "en"}},
+    "cellPort": {"node": "Interface", "properties": {"id": "e1b2c3d4-0001-4a5b-8c6d-7e8f9a0b1c2d:CellInlet", "name": "CellInlet", "kind": "Port", "direction": "In"}},
+
+    "robot": {"node": "Element", "properties": {"id": "e1b2c3d4-0002-4a5b-8c6d-7e8f9a0b1c2d", "name": "WeldingRobot1", "description": "The welding robot of the cell, carrying a vacuum gripper on its tool flange.", "sourceId": "WE-P-77120"}},
+    "robotCycleTime": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0002-4a5b-8c6d-7e8f9a0b1c2d/att:CycleTime", "name": "CycleTime", "value": "6.5", "unit": "s", "dataType": "xs:double", "semantic": "https://kellerman-automation.example/semantics/CycleTime", "nominalValue": "6.5"}},
+    "robotCycleTolerance": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0002-4a5b-8c6d-7e8f9a0b1c2d/att:CycleTime/att:Tolerance", "name": "Tolerance", "value": "0.3", "unit": "s", "dataType": "xs:double"}},
+    "geometry": {"node": "Interface", "properties": {"id": "e1b2c3d4-0002-4a5b-8c6d-7e8f9a0b1c2d:RobotGeometry", "name": "RobotGeometry", "kind": "COLLADAInterface", "mimeType": "model/vnd.collada+xml", "refURI": "/geometry/welding-robot.dae"}},
+    "flange": {"node": "Interface", "properties": {"id": "e1b2c3d4-0002-4a5b-8c6d-7e8f9a0b1c2d:ToolFlange", "name": "ToolFlange", "kind": "Port", "direction": "Out"}},
+    "robotFieldbus": {"node": "Interface", "properties": {"id": "e1b2c3d4-0002-4a5b-8c6d-7e8f9a0b1c2d:FieldbusIn", "name": "FieldbusIn", "kind": "SignalInterface", "direction": "In"}},
+
+    "gripper": {"node": "Element", "properties": {"id": "e1b2c3d4-0003-4a5b-8c6d-7e8f9a0b1c2d", "name": "VacuumGripper1", "description": "The vacuum gripper mounted on the robot's tool flange."}},
+    "gripperForce": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0003-4a5b-8c6d-7e8f9a0b1c2d/att:GrippingForce", "name": "GrippingForce", "value": "120", "unit": "N", "dataType": "xs:double"}},
+    "vacuum": {"node": "Interface", "properties": {"id": "e1b2c3d4-0003-4a5b-8c6d-7e8f9a0b1c2d:VacuumPort", "name": "VacuumPort"}},
+
+    "conveyor": {"node": "Element", "properties": {"id": "e1b2c3d4-0004-4a5b-8c6d-7e8f9a0b1c2d", "name": "PartConveyor1", "description": "The belt conveyor that carries parts into and out of the cell."}},
+    "conveyorSpeed": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0004-4a5b-8c6d-7e8f9a0b1c2d/att:Speed", "name": "Speed", "value": "0.15", "unit": "m/s", "dataType": "xs:double"}},
+    "partInlet": {"node": "Interface", "properties": {"id": "e1b2c3d4-0004-4a5b-8c6d-7e8f9a0b1c2d:PartInlet", "name": "PartInlet", "kind": "Port", "direction": "In"}},
+    "partOutlet": {"node": "Interface", "properties": {"id": "e1b2c3d4-0004-4a5b-8c6d-7e8f9a0b1c2d:PartOutlet", "name": "PartOutlet", "kind": "Port", "direction": "Out"}},
+
+    "plc": {"node": "Element", "properties": {"id": "e1b2c3d4-0005-4a5b-8c6d-7e8f9a0b1c2d", "name": "CellController", "description": "The controller of the cell."}},
+    "plcIp": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0005-4a5b-8c6d-7e8f9a0b1c2d/att:IPAddress", "name": "IPAddress", "value": "192.0.2.10", "dataType": "xs:string"}},
+    "plcFirmware": {"node": "Attribute", "properties": {"id": "e1b2c3d4-0005-4a5b-8c6d-7e8f9a0b1c2d/att:FirmwareVersion", "name": "FirmwareVersion", "value": "4.2.1"}},
+    "fieldbusOut": {"node": "Interface", "properties": {"id": "e1b2c3d4-0005-4a5b-8c6d-7e8f9a0b1c2d:FieldbusOut", "name": "FieldbusOut", "kind": "SignalInterface", "direction": "Out"}}
+  },
+  "relationships": [
+    ["file", "DEFINES", "robotSU"],
+    ["file", "DEFINES", "gripperSU"],
+    ["file", "DEFINES", "gripperRole"],
+    ["file", "DEFINES", "vacuumIfc"],
+    ["file", "HAS_HIERARCHY", "ih"],
+
+    ["robotRole", "SPECIALISES", "dme"],
+    ["toolRole", "SPECIALISES", "dme"],
+    ["gripperRole", "SPECIALISES", "toolRole"],
+    ["vacuumIfc", "SPECIALISES", "baseIfc"],
+
+    ["robotSU", "HAS_ATTRIBUTE", "robotSUCycleTime"],
+    ["robotSU", "HAS_INTERFACE", "robotSUPort"],
+    ["robotSU", "SUPPORTS_ROLE", "robotRole"],
+    ["gripperSU", "SUPPORTS_ROLE", "gripperRole", {"attributeMapping": ["GrippingForce=ToolForce"]}],
+
+    ["ih", "HAS_ELEMENT", "cell"],
+    ["cell", "HAS_ROLE", "cellRole"],
+    ["cell", "HAS_ATTRIBUTE", "cellDocLang"],
+    ["cell", "HAS_INTERFACE", "cellPort"],
+    ["cell", "HAS_PART", "robot"],
+    ["cell", "HAS_PART", "conveyor"],
+    ["cell", "HAS_PART", "plc"],
+
+    ["robot", "INSTANCE_OF", "robotSU"],
+    ["robot", "HAS_ROLE", "robotRole"],
+    ["robot", "HAS_ATTRIBUTE", "robotCycleTime"],
+    ["robotCycleTime", "HAS_ATTRIBUTE", "robotCycleTolerance"],
+    ["robot", "HAS_INTERFACE", "geometry"],
+    ["robot", "HAS_INTERFACE", "flange"],
+    ["robot", "HAS_INTERFACE", "robotFieldbus"],
+    ["robot", "HAS_PART", "gripper"],
+
+    ["gripper", "INSTANCE_OF", "gripperSU"],
+    ["gripper", "HAS_ROLE", "gripperRole"],
+    ["gripper", "HAS_ATTRIBUTE", "gripperForce"],
+    ["gripper", "HAS_INTERFACE", "vacuum"],
+    ["vacuum", "INSTANCE_OF", "vacuumIfc"],
+
+    ["conveyor", "HAS_ROLE", "conveyorRole"],
+    ["conveyor", "HAS_ATTRIBUTE", "conveyorSpeed"],
+    ["conveyor", "HAS_INTERFACE", "partInlet"],
+    ["conveyor", "HAS_INTERFACE", "partOutlet"],
+
+    ["plc", "HAS_ROLE", "plcRole"],
+    ["plc", "HAS_ATTRIBUTE", "plcIp"],
+    ["plc", "HAS_ATTRIBUTE", "plcFirmware"],
+    ["plc", "HAS_INTERFACE", "fieldbusOut"],
+
+    ["flange", "LINKED_TO", "partOutlet", {"id": "AC-1/link:ToConveyor", "name": "ToConveyor"}],
+    ["partInlet", "LINKED_TO", "cellPort", {"id": "AC-1/link:FromConveyor", "name": "FromConveyor"}],
+    ["fieldbusOut", "LINKED_TO", "robotFieldbus", {"id": "AC-1/link:Fieldbus", "name": "Fieldbus"}]
+  ]
+}

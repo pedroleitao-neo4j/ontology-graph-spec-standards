@@ -1,0 +1,14 @@
+{
+  "source": "the full FIBO legal ontology, simplified",
+  "link": "the FIBO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Contracts", "values": ["Contracts"]},
+      {"name": "Parties", "values": ["Parties"]},
+      {"name": "Law and rights", "values": ["Law and rights"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

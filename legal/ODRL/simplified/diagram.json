@@ -1,0 +1,14 @@
+{
+  "source": "the full ODRL 2.2 ontology, simplified",
+  "link": "the ODRL term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Policies and rules", "values": ["Policies and rules"]},
+      {"name": "Assets and parties", "values": ["Assets and parties"]},
+      {"name": "Constraints", "values": ["Constraints"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

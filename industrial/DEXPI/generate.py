@@ -591,6 +591,374 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: the drawing, the plant breakdown, the
+# tagged equipment and its nozzles, the piping lines that run between them, and the instrumentation that measures and
+# controls them. Class hierarchies become a kind, and the helper objects the exchange format needs, e.g. piping nodes,
+# connections, references and systems, become relationships between the things they connect.
+SIMPLIFIED = {
+    "name": "DEXPI 2.0.1, simplified",
+    "description": (
+        "A simplified view of DEXPI 2.0.1, the P&ID data exchange standard of the process industry, as a property "
+        "graph. A Drawing shows tagged Equipment, located in the plant's breakdown, with Nozzles that piping lines "
+        "connect to. A PipingLine is divided into PipingSegments, which hold PipingComponents such as valves and "
+        "flow elements, and FLOWS_TO relationships trace the flow from nozzle to component to nozzle. Instrument "
+        "functions, grouped in loops, sense the piping, signal one another and operate valves. The hundreds of DEXPI "
+        "classes become a kind on these few nodes, and the exchange format's helper objects (piping nodes, "
+        "connections, references, measuring and actuating systems) become relationships. Derived from the full "
+        "DEXPI 2.0.1 ontology in the folder above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "Drawing": {
+            "source": ["PlantModel", "PlantMetaData", "MetaData"],
+            "description": "A P&ID, as exchanged between engineering tools: the plant model and its drawing metadata.",
+            "area": "Plant",
+            "properties": {
+                "id": {"source": "PlantModel.id", "key": True},
+                "drawingNumber": {"source": "MetaData.drawingNumber"},
+                "drawingName": {"source": "MetaData.drawingName"},
+                "sheetNumber": {"source": "MetaData.sheetNumber"},
+                "revisionNumber": {"source": "MetaData.revisionNumber"},
+                "projectName": {"source": "MetaData.projectName"},
+                "creatorName": {"source": "MetaData.creatorName"},
+                "approverName": {"source": "MetaData.approverName"},
+                "lastModified": {"source": "MetaData.lastModificationDateRepresentation"},
+            },
+        },
+        "PlantBreakdown": {
+            "source": [
+                "PlantStructureItem", "Enterprise", "Site", "IndustrialComplex", "ProcessPlant", "PlantSection",
+                "PlantArea", "PlantSystem", "PlantTrain",
+            ],
+            "description": (
+                "A level of the plant's breakdown: the enterprise, its sites and industrial complexes, the process "
+                "plant and its sections, and the areas, systems and trains equipment is located in."
+            ),
+            "area": "Plant",
+            "properties": {
+                "id": {"source": "PlantStructureItem.id", "key": True},
+                "kind": {
+                    "source": ["Enterprise", "Site", "IndustrialComplex", "ProcessPlant", "PlantSection", "PlantArea", "PlantSystem", "PlantTrain"],
+                    "one_of": ["Enterprise", "Site", "IndustrialComplex", "ProcessPlant", "PlantSection", "PlantArea", "PlantSystem", "PlantTrain"],
+                    "required": True,
+                    "description": "The level of the breakdown, by its DEXPI class.",
+                },
+                "code": {
+                    "source": ["Enterprise.enterpriseIdentificationCode", "PlantSection.plantSectionIdentificationCode"],
+                    "type": "STRING",
+                    "description": "The identification code of the item, e.g. 20 for a plant section.",
+                },
+                "name": {
+                    "source": ["Enterprise.enterpriseName", "PlantSection.plantSectionName"],
+                    "type": "STRING",
+                    "description": "The name of the item.",
+                },
+            },
+        },
+        "Equipment": {
+            "source": ["TaggedPlantItem", "ProcessEquipment", "MotorAsComponent", "Impeller"],
+            "description": (
+                "A tagged item of process equipment, e.g. a centrifugal pump or a pressure vessel, or a component of "
+                "one, e.g. its motor or impeller."
+            ),
+            "area": "Equipment and piping",
+            "properties": {
+                "id": {"source": "TaggedPlantItem.id", "key": True},
+                "kind": {
+                    "source": ["ProcessEquipment", "MotorAsComponent", "Impeller"],
+                    "required": True,
+                    "description": "The DEXPI class of the item, e.g. CentrifugalPump, PressureVessel or Impeller.",
+                },
+                "tagName": {"source": "TaggedPlantItem.tagName", "description": "The tag of a tagged item, e.g. P-2001A."},
+                "subTagName": {"source": "MotorAsComponent.subTagName", "description": "The sub-tag of a component within its equipment."},
+                "description": {"source": "ProcessEquipment.equipmentDescription", "type": "STRING"},
+            },
+        },
+        "Nozzle": {
+            "source": ["Nozzle"],
+            "area": "Equipment and piping",
+            "properties": {
+                "id": {"source": "Nozzle.id", "key": True},
+                "subTagName": {"source": "Nozzle.subTagName", "description": "The name of the nozzle on its equipment, e.g. N1, or S and D for suction and discharge."},
+                "nominalPressure": {"source": "Nozzle.nominalPressureRepresentation"},
+            },
+        },
+        "PipingLine": {
+            "source": ["PipingNetworkSystem"],
+            "description": "A piping line: a network of piping with one line number, fluid and piping class.",
+            "area": "Equipment and piping",
+            "properties": {
+                "id": {"source": "PipingNetworkSystem.id", "key": True},
+                "lineNumber": {"source": "PipingNetworkSystem.lineNumber"},
+                "fluidCode": {"source": "PipingNetworkSystem.fluidCode"},
+                "pipingClass": {"source": "PipingNetworkSystem.pipingClassCode"},
+                "nominalDiameter": {"source": "PipingNetworkSystem.nominalDiameterRepresentation"},
+            },
+        },
+        "PipingSegment": {
+            "source": ["PipingNetworkSegment"],
+            "area": "Equipment and piping",
+            "properties": {
+                "id": {"source": "PipingNetworkSegment.id", "key": True},
+                "segmentNumber": {"source": "PipingNetworkSegment.segmentNumber"},
+                "flowDirection": {"source": "PipingNetworkSegment.flowDirection"},
+                "nominalDiameter": {"source": "PipingNetworkSegment.nominalDiameterRepresentation"},
+                "operatingTemperature": {"source": "PipingNetworkSegment.operatingTemperature"},
+            },
+        },
+        "PipingComponent": {
+            "source": ["PipingComponent", "PipingNetworkSegmentItem", "PipeOffPageConnector", "PipeOffPageConnectorReferenceByNumber"],
+            "description": (
+                "An item in a piping segment: a valve, a flow element, a fitting, or an off-page connector to the "
+                "piping's continuation on another drawing."
+            ),
+            "area": "Equipment and piping",
+            "properties": {
+                "id": {"source": "PipingNetworkSegmentItem.id", "key": True},
+                "kind": {
+                    "source": ["PipingComponent", "PipeOffPageConnector"],
+                    "required": True,
+                    "description": "The DEXPI class of the item, e.g. GateValve, GlobeValve or FlowOutPipeOffPageConnector.",
+                },
+                "number": {"source": ["OperatedValve.pipingComponentNumber", "PipeOffPageConnector.pipeConnectorNumber"], "type": "STRING"},
+                "name": {"source": ["OperatedValve.pipingComponentName", "PipeOffPageConnector.pipeConnectorDescription"], "type": "STRING"},
+                "fluidCode": {"source": "PipingComponent.fluidCode"},
+                "toDrawing": {
+                    "source": "PipeOffPageConnectorReferenceByNumber.referencedDrawingNumber",
+                    "description": "For an off-page connector, the drawing the piping continues on.",
+                },
+            },
+        },
+        "InstrumentLoop": {
+            "source": ["InstrumentationLoopFunction"],
+            "area": "Instrumentation",
+            "properties": {
+                "id": {"source": "InstrumentationLoopFunction.id", "key": True},
+                "number": {"source": "InstrumentationLoopFunction.instrumentationLoopFunctionNumber"},
+            },
+        },
+        "InstrumentFunction": {
+            "source": [
+                "ProcessInstrumentationFunction", "ProcessSignalGeneratingFunction", "ActuatingFunction",
+                "Transmitter", "ControlledActuator",
+            ],
+            "description": (
+                "An instrumentation function: a process instrumentation function such as the controller FIC-2010, "
+                "the signal generating function that senses the process, or the actuating function that drives a "
+                "valve, with the device that carries it out."
+            ),
+            "area": "Instrumentation",
+            "properties": {
+                "id": {"source": "ProcessInstrumentationFunction.id", "key": True},
+                "kind": {
+                    "source": ["ProcessInstrumentationFunction", "ProcessSignalGeneratingFunction", "ActuatingFunction"],
+                    "one_of": ["ProcessInstrumentationFunction", "ProcessSignalGeneratingFunction", "ActuatingFunction"],
+                    "required": True,
+                    "description": "Whether the function controls, senses or actuates.",
+                },
+                "number": {
+                    "source": [
+                        "ProcessInstrumentationFunction.processInstrumentationFunctionNumber",
+                        "ProcessSignalGeneratingFunction.processSignalGeneratingFunctionNumber",
+                        "ActuatingFunction.actuatingFunctionNumber",
+                    ],
+                    "type": "STRING",
+                    "description": "The number of the function, e.g. F20.001.",
+                },
+                "functions": {"source": "ProcessInstrumentationFunction.processInstrumentationFunctions"},
+                "category": {"source": "ProcessInstrumentationFunction.processInstrumentationFunctionCategory"},
+                "location": {"source": "ProcessInstrumentationFunction.location"},
+                "vendor": {"source": "ProcessInstrumentationFunction.vendorCompanyName"},
+                "sensorType": {"source": "ProcessSignalGeneratingFunction.sensorType"},
+                "deviceType": {
+                    "source": ["Transmitter.deviceTypeName", "ControlledActuator.deviceTypeName"],
+                    "type": "STRING",
+                    "description": "The device that carries out the function, e.g. flow transmitter or pneumatic diaphragm actuator.",
+                },
+                "failAction": {"source": "ControlledActuator.failAction"},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "SHOWS",
+            "from": "Drawing",
+            "to": "Equipment",
+            "source": "PlantModel_HAS_TAGGED_PLANT_ITEMS_TaggedPlantItem",
+            "description": "A tagged item on the drawing.",
+        },
+        {
+            "type": "SHOWS",
+            "from": "Drawing",
+            "to": "PipingLine",
+            "source": "PlantModel_HAS_PIPING_NETWORK_SYSTEMS_PipingNetworkSystem",
+            "description": "A piping line on the drawing.",
+        },
+        {
+            "type": "SHOWS",
+            "from": "Drawing",
+            "to": "InstrumentLoop",
+            "source": "PlantModel_HAS_INSTRUMENTATION_LOOP_FUNCTIONS_InstrumentationLoopFunction",
+            "description": "An instrumentation loop on the drawing.",
+        },
+        {
+            "type": "SHOWS",
+            "from": "Drawing",
+            "to": "InstrumentFunction",
+            "source": "PlantModel_HAS_PROCESS_INSTRUMENTATION_FUNCTIONS_ProcessInstrumentationFunction",
+            "description": "An instrument function on the drawing.",
+        },
+        {
+            "type": "PART_OF",
+            "from": {"node": "PlantBreakdown", "max_count": 1},
+            "to": "PlantBreakdown",
+            "source": [
+                "Site_HAS_PARENT_STRUCTURE_Enterprise", "IndustrialComplex_HAS_PARENT_STRUCTURE_IndustrialComplexParentStructure",
+                "ProcessPlant_HAS_PARENT_STRUCTURE_ProcessPlantParentStructure",
+                "PlantSection_HAS_PARENT_STRUCTURE_PlantSectionParentStructure",
+            ],
+            "description": "The level above in the plant's breakdown, e.g. the process plant of a plant section.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Equipment",
+            "to": "PlantBreakdown",
+            "source": [
+                "TechnicalItem_HAS_PARENT_STRUCTURE_TechnicalItemParentStructure", "PlantAreaLocatedStructure_HAS_PLANT_AREA_PlantArea",
+                "PlantSystemLocatedStructure_HAS_PLANT_SYSTEM_PlantSystem", "PlantTrainLocatedStructure_HAS_PLANT_TRAIN_PlantTrain",
+            ],
+            "description": "Where the item sits in the plant's breakdown: its plant section, area, system and train.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "InstrumentFunction",
+            "to": "PlantBreakdown",
+            "source": [
+                "TechnicalItem_HAS_PARENT_STRUCTURE_TechnicalItemParentStructure", "PlantAreaLocatedStructure_HAS_PLANT_AREA_PlantArea",
+                "PlantSystemLocatedStructure_HAS_PLANT_SYSTEM_PlantSystem", "PlantTrainLocatedStructure_HAS_PLANT_TRAIN_PlantTrain",
+            ],
+            "description": "Where the function sits in the plant's breakdown.",
+        },
+        {
+            "type": "HAS_PART",
+            "from": "Equipment",
+            "to": {"node": "Equipment", "max_count": 1},
+            "source": ["ProcessEquipment_HAS_MOTORS_MotorAsComponent", "CentrifugalPump_HAS_IMPELLERS_Impeller"],
+            "description": "A component of the equipment, e.g. a pump's motor or impeller.",
+        },
+        {
+            "type": "HAS_NOZZLE",
+            "from": "Equipment",
+            "to": {"node": "Nozzle", "max_count": 1},
+            "source": "NozzleOwner_HAS_NOZZLES_Nozzle",
+            "description": "A nozzle of the equipment, where piping connects to it.",
+        },
+        {
+            "type": "HAS_SEGMENT",
+            "from": "PipingLine",
+            "to": {"node": "PipingSegment", "max_count": 1},
+            "source": "PipingNetworkSystem_HAS_SEGMENTS_PipingNetworkSegment",
+            "description": "A segment of the piping line.",
+        },
+        {
+            "type": "CONTAINS",
+            "from": "PipingSegment",
+            "to": {"node": "PipingComponent", "max_count": 1},
+            "source": "PipingNetworkSegment_HAS_ITEMS_PipingNetworkSegmentItem",
+            "description": "A component in the segment.",
+        },
+    ]
+    + [
+        {
+            "type": "FLOWS_TO",
+            "from": start,
+            "to": end,
+            "source": [
+                "PipingConnection", "Pipe", "DirectPipingConnection", "PipingNetworkSegment_HAS_CONNECTIONS_PipingConnection",
+                "PipingConnection_HAS_SOURCE_ITEM_PipingSourceItem", "PipingConnection_HAS_TARGET_ITEM_PipingTargetItem",
+            ],
+            "description": "A piping connection from one item to the next, in the direction of flow: a pipe, or a direct connection between two components.",
+            "properties": {
+                "kind": {
+                    "source": ["Pipe", "DirectPipingConnection"],
+                    "one_of": ["Pipe", "DirectPipingConnection"],
+                    "required": True,
+                    "description": "Whether the connection is a pipe or a direct connection.",
+                },
+            },
+        }
+        for start, end in (
+            ("Nozzle", "PipingComponent"), ("PipingComponent", "PipingComponent"),
+            ("PipingComponent", "Nozzle"), ("Nozzle", "Nozzle"),
+        )
+    ]
+    + [
+        {
+            "type": "IN_LOOP",
+            "from": "InstrumentFunction",
+            "to": "InstrumentLoop",
+            "source": "InstrumentationLoopFunction_HAS_PROCESS_INSTRUMENTATION_FUNCTIONS_ProcessInstrumentationFunction",
+            "description": "The instrumentation loop the function belongs to.",
+        },
+        {
+            "type": "HAS_PART",
+            "from": "InstrumentFunction",
+            "to": {"node": "InstrumentFunction", "max_count": 1},
+            "source": [
+                "ProcessInstrumentationFunction_HAS_PROCESS_SIGNAL_GENERATING_FUNCTIONS_ProcessSignalGeneratingFunction",
+                "ProcessInstrumentationFunction_HAS_ACTUATING_FUNCTIONS_ActuatingFunction",
+            ],
+            "description": "A signal generating or actuating function of a process instrumentation function.",
+        },
+        {
+            "type": "SIGNALS",
+            "from": "InstrumentFunction",
+            "to": "InstrumentFunction",
+            "source": [
+                "SignalConveyingFunction", "ProcessInstrumentationFunction_HAS_SIGNAL_CONVEYING_FUNCTIONS_SignalConveyingFunction",
+                "SignalConveyingFunction_HAS_SOURCE_SignalConveyingFunctionSource",
+                "SignalConveyingFunction_HAS_TARGET_SignalConveyingFunctionTarget",
+            ],
+            "description": "A signal from one function to another, e.g. from a sensor to its controller.",
+            "properties": {
+                "signalType": {"source": "SignalConveyingFunction.signalConveyingType"},
+                "signalPointNumber": {"source": "SignalConveyingFunction.signalPointNumber"},
+            },
+        },
+        {
+            "type": "LOCATED_ON",
+            "from": "InstrumentFunction",
+            "to": "PipingSegment",
+            "source": [
+                "ProcessSignalGeneratingFunction_HAS_SENSING_LOCATION_SensingLocation",
+                "ActuatingFunction_HAS_ACTUATING_LOCATION_PipingNetworkSegment",
+            ],
+            "description": "The piping segment a function senses or acts on.",
+        },
+        {
+            "type": "MEASURES_WITH",
+            "from": "InstrumentFunction",
+            "to": "PipingComponent",
+            "source": [
+                "MeasuringSystem", "InlineMeasuringElementReference", "ProcessSignalGeneratingFunction_HAS_SYSTEMS_MeasuringSystem",
+                "MeasuringSystem_HAS_MEASURING_ELEMENT_MeasuringElement",
+                "InlineMeasuringElementReference_HAS_INLINE_MEASURING_ELEMENT_InlineMeasuringElement",
+            ],
+            "description": "The inline measuring element, e.g. an orifice plate, a signal generating function measures with.",
+        },
+        {
+            "type": "OPERATES",
+            "from": "InstrumentFunction",
+            "to": "PipingComponent",
+            "source": [
+                "ActuatingSystem", "OperatedValveReference", "ActuatingFunction_HAS_SYSTEMS_ActuatingSystem",
+                "ActuatingSystem_HAS_OPERATED_VALVE_REFERENCE_OperatedValveReference", "OperatedValveReference_HAS_VALVE_OperatedValve",
+            ],
+            "description": "The valve an actuating function operates.",
+        },
+    ],
+}
+
+
 def main():
     if len(sys.argv) > 1:
         source = Path(sys.argv[1])
@@ -605,6 +973,10 @@ def main():
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

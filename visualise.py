@@ -24,6 +24,8 @@ How cards are coloured and arrows drawn comes from the diagram.json beside the m
       "sub": ["root", "#properties"],                      what a card prints under its name: extensions.custom
                                                            fields, a true flag printing its name, and #properties
                                                            the number of properties
+      "properties": true,                                  whether a card lists its properties and their types,
+                                                           below its key; false by default
       "lines": {                                           how arrows are drawn: by the counts at the "from" or
         "by": "from",                                      "to" end (main with count or min_count, dashed with
         "legend": {"main": "...", "dashed": "...", ...}    max_count, thin otherwise), or by "field:NAME", main
@@ -132,6 +134,7 @@ def standard_of(config, source):
         "areas": [group["name"] for group in groups],
         "area": area,
         "sub": sub,
+        "properties": config.get("properties", False),
         "style": style,
         "legend": [(name, legend[name]) for name in STYLES if name in legend],
         "source": config.get("source", source),
@@ -243,6 +246,8 @@ def card(name, node, standard):
         extras.append("also " + ", ".join(node["labels"]["implied"]))
     if keys:
         extras.append("key: " + " + ".join(keys))
+    if standard["properties"]:
+        extras += [f"{prop}: {defined['type']}" for prop, defined in node.get("properties", {}).items()]
     extras = [extra if len(extra) <= MAX_EXTRA else extra[: MAX_EXTRA - 1] + "…" for extra in extras]
     widths = [len(name) * 7.9, len(sub) * 5.9, *(len(extra) * 5.7 for extra in extras)]
     return {"sub": sub, "extras": extras, "width": max(120, 26 + max(widths)), "height": 40 + SUB_LINE - 25 + 14 * len(extras)}

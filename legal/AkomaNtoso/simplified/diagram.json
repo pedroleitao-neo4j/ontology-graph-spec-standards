@@ -1,0 +1,15 @@
+{
+  "source": "the full Akoma Ntoso 1.0 ontology, simplified",
+  "link": "the specification's page for the element it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Documents", "values": ["Documents"]},
+      {"name": "Structure", "values": ["Structure"]},
+      {"name": "References", "values": ["References"]},
+      {"name": "Lifecycle and changes", "values": ["Lifecycle and changes"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

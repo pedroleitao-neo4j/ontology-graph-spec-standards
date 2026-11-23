@@ -1,0 +1,14 @@
+{
+  "source": "the full ISA-95 (B2MML V0700) ontology, simplified",
+  "link": "the B2MML type it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Resources", "values": ["Resources"]},
+      {"name": "Definitions", "values": ["Definitions"]},
+      {"name": "Operations: schedules, requests and responses", "values": ["Operations"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

@@ -668,12 +668,323 @@ def yaml(value, indent=0):
     return "\n".join(lines)
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: a file's instance hierarchy of plant
+# elements, their attributes and interfaces, the links between interfaces, and the classes and roles behind them. The
+# role and interface classes are nodes rather than labels, the libraries are a property of their classes, internal
+# links are relationships between interfaces, and the direction, MIME type and file of an interface are its properties.
+SIMPLIFIED = {
+    "name": "AutomationML Edition 2.1 (CAEX 3.0), simplified",
+    "description": (
+        "A simplified view of AutomationML Edition 2.1 (IEC 62714) and its CAEX 3.0 format, as a property graph. A "
+        "CAEX file holds instance hierarchies of plant Elements — a work cell, the robot in it, the robot's gripper — "
+        "each with Attributes and Interfaces. Internal links join interfaces, e.g. the ports parts pass through or the "
+        "signals a controller sends. Each element plays a role, a RoleClass such as Robot or PLC, and may be an "
+        "instance of a reusable SystemUnitClass, which supports roles in turn; each interface is an instance of an "
+        "InterfaceClass. The AutomationML role and interface classes are nodes rather than labels, the libraries "
+        "they come from a property, internal links relationships, and an interface's direction, MIME type and file "
+        "properties of the interface. Derived from the full AutomationML ontology in the folder above, which every "
+        "node, property and relationship cites."
+    ),
+    "nodes": {
+        "File": {
+            "source": ["CAEXFile", "SourceDocumentInformation", "Revision", "ExternalReference"],
+            "description": "A CAEX file, as an engineering tool exports it: the unit AutomationML data is exchanged in.",
+            "area": "Instances",
+            "properties": {
+                "id": {"source": "CAEXFile.id", "key": True, "description": "The identifier of the file."},
+                "fileName": {"source": "CAEXFile.fileName", "required": True},
+                "schemaVersion": {"source": "CAEXFile.schemaVersion"},
+                "version": {"source": "CAEXBasicObject.version", "description": "The version of the file's content."},
+                "originTool": {
+                    "source": "SourceDocumentInformation.originName",
+                    "description": "The engineering tool that wrote the file.",
+                },
+                "originVendor": {
+                    "source": "SourceDocumentInformation.originVendor",
+                    "description": "The vendor of the tool that wrote the file.",
+                },
+                "lastRevised": {
+                    "source": "Revision.revisionDate",
+                    "description": "When the file was last revised.",
+                },
+                "lastRevisedBy": {
+                    "source": "Revision.authorName",
+                    "description": "Who last revised the file.",
+                },
+                "externalReferences": {
+                    "source": ["ExternalReference.path", "CAEXFile_HAS_EXTERNAL_REFERENCE_ExternalReference"],
+                    "type": "LIST<STRING>",
+                    "description": "The paths of the other CAEX files whose libraries the file uses, e.g. the AutomationML standard libraries.",
+                },
+            },
+        },
+        "InstanceHierarchy": {
+            "source": ["InstanceHierarchy"],
+            "description": "A tree of the plant elements of a project, e.g. one cell or one production line.",
+            "area": "Instances",
+            "properties": {
+                "id": {"source": "InstanceHierarchy.id", "key": True, "description": "The identifier of the hierarchy."},
+                "name": {"source": "CAEXObject.name", "required": True, "description": "The name of the hierarchy."},
+            },
+        },
+        "Element": {
+            "source": ["InternalElement", "AutomationMLBaseRole", "Resource", "SourceObjectInformation"],
+            "description": (
+                "A plant element: a piece of equipment, a device or a structure such as a work cell, in the instance "
+                "hierarchy. Its role says what kind of thing it is."
+            ),
+            "area": "Instances",
+            "properties": {
+                "id": {"source": "InternalElement.id", "key": True, "description": "The identifier of the element, typically a UUID."},
+                "name": {"source": "CAEXObject.name", "required": True, "description": "The name of the element, e.g. WeldingRobot1."},
+                "description": {"source": "CAEXBasicObject.description", "description": "What the element is."},
+                "sourceId": {
+                    "source": "SourceObjectInformation.originId",
+                    "description": "The identifier of the element in the tool that created it.",
+                },
+            },
+        },
+        "Attribute": {
+            "source": ["Attribute", "RefSemantic", "Constraint"],
+            "description": "A property of an element, class or interface, e.g. a cycle time of 6.5 s; it may hold attributes of its own.",
+            "area": "Instances",
+            "properties": {
+                "id": {"source": "Attribute.id", "key": True, "description": "The identifier of the attribute."},
+                "name": {"source": "CAEXObject.name", "required": True, "description": "The name of the attribute, e.g. CycleTime."},
+                "value": {"source": "Attribute.value"},
+                "defaultValue": {"source": "Attribute.defaultValue"},
+                "unit": {"source": "Attribute.unit"},
+                "dataType": {"source": "Attribute.attributeDataType"},
+                "semantic": {
+                    "source": "RefSemantic.correspondingAttributePath",
+                    "description": "The IRI or path of the definition the attribute corresponds to, e.g. in a dictionary such as ECLASS.",
+                },
+                "nominalValue": {
+                    "source": "Constraint.nominalRequiredValue",
+                    "type": "STRING",
+                    "description": "The value the attribute is required to have, if a constraint sets one.",
+                },
+            },
+        },
+        "Interface": {
+            "source": [
+                "ExternalInterface", "AutomationMLBaseInterface", "Port", "SignalInterface", "COLLADAInterface",
+                "Direction", "MIMEType", "refURI",
+            ],
+            "description": "A connection point of an element or class: a port, a signal, or a link to an external file such as its geometry.",
+            "area": "Instances",
+            "properties": {
+                "id": {"source": "ExternalInterface.id", "key": True, "description": "The identifier of the interface."},
+                "name": {"source": "CAEXObject.name", "required": True, "description": "The name of the interface, e.g. ToolFlange."},
+                "kind": {
+                    "source": ["Port", "SignalInterface", "COLLADAInterface", "PLCopenXMLInterface", "ExternalDataReference",
+                               "PPRConnector", "Order", "CommunicationInterface", "ExternalDataConnector"],
+                    "one_of": ["Port", "SignalInterface", "COLLADAInterface", "PLCopenXMLInterface", "ExternalDataReference",
+                               "PPRConnector", "Order", "CommunicationInterface", "ExternalDataConnector"],
+                    "description": "The AutomationML interface class the interface is, if it is one, e.g. Port.",
+                },
+                "direction": {"source": "Direction.value", "description": "Whether the interface is an input, an output or both."},
+                "mimeType": {"source": "MIMEType.value", "description": "The MIME type of the external file the interface refers to."},
+                "refURI": {"source": "refURI.value", "description": "The URI of the external file the interface refers to, e.g. a COLLADA geometry."},
+            },
+        },
+        "SystemUnitClass": {
+            "source": ["SystemUnitClass", "SystemUnitClassLib"],
+            "description": "A reusable type of plant element, e.g. a vendor's welding robot, that elements are instances of.",
+            "area": "Classes",
+            "properties": {
+                "id": {"source": "SystemUnitClass.id", "key": True, "description": "The path of the class, e.g. CellSUCL/WeldingRobot."},
+                "name": {"source": "CAEXObject.name", "required": True},
+                "description": {"source": "CAEXBasicObject.description", "description": "What the class is."},
+                "library": {"source": "SystemUnitClassLib", "description": "The name of the system unit class library the class is in."},
+            },
+        },
+        "RoleClass": {
+            "source": ["RoleClass", "RoleClassLib", "AutomationMLBaseRole", "Robot", "PLC", "BeltConveyor", "WorkCell"],
+            "description": (
+                "A role a plant element plays, e.g. Robot, BeltConveyor or PLC, from AutomationML's standard role class "
+                "libraries or a user-defined one."
+            ),
+            "area": "Classes",
+            "properties": {
+                "id": {
+                    "source": "RoleClass.id",
+                    "key": True,
+                    "description": "The path of the role class, e.g. AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Robot.",
+                },
+                "name": {"source": "CAEXObject.name", "required": True},
+                "library": {"source": "RoleClassLib", "description": "The name of the role class library the class is in."},
+            },
+        },
+        "InterfaceClass": {
+            "source": ["InterfaceClass", "InterfaceClassLib", "AutomationMLBaseInterface"],
+            "description": "A type of interface, e.g. AutomationML's Port, or a user-defined one.",
+            "area": "Classes",
+            "properties": {
+                "id": {"source": "InterfaceClass.id", "key": True, "description": "The path of the interface class."},
+                "name": {"source": "CAEXObject.name", "required": True},
+                "library": {"source": "InterfaceClassLib", "description": "The name of the interface class library the class is in."},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "HAS_HIERARCHY",
+            "from": "File",
+            "to": "InstanceHierarchy",
+            "source": "CAEXFile_HAS_INSTANCE_HIERARCHY_InstanceHierarchy",
+            "description": "An instance hierarchy of the file.",
+        },
+        {
+            "type": "HAS_ELEMENT",
+            "from": "InstanceHierarchy",
+            "to": "Element",
+            "source": "InstanceHierarchy_HAS_INTERNAL_ELEMENT_InternalElement",
+            "description": "A top-level element of the hierarchy.",
+        },
+        {
+            "type": "HAS_PART",
+            "from": "Element",
+            "to": "Element",
+            "source": "InternalElement_HAS_INTERNAL_ELEMENT_InternalElement",
+            "description": "An element contained in the element, e.g. the robot in a cell.",
+        },
+        {
+            "type": "HAS_ATTRIBUTE",
+            "from": "Element",
+            "to": "Attribute",
+            "source": "InternalElement_HAS_ATTRIBUTE_Attribute",
+            "description": "An attribute of the element.",
+        },
+        {
+            "type": "HAS_INTERFACE",
+            "from": "Element",
+            "to": "Interface",
+            "source": "InternalElement_HAS_EXTERNAL_INTERFACE_ExternalInterface",
+            "description": "An interface of the element.",
+        },
+        {
+            "type": "LINKED_TO",
+            "from": "Interface",
+            "to": "Interface",
+            "source": [
+                "InternalLink", "InternalLink_PARTNER_SIDE_A_ExternalInterface", "InternalLink_PARTNER_SIDE_B_ExternalInterface",
+                "InternalElement_HAS_INTERNAL_LINK_InternalLink",
+            ],
+            "description": "An internal link between two interfaces, from its side A to its side B.",
+            "properties": {
+                "name": {"source": "CAEXObject.name", "description": "The name of the link."},
+                "id": {"source": "InternalLink.id", "description": "The identifier of the link."},
+            },
+        },
+        {
+            "type": "HAS_ROLE",
+            "from": "Element",
+            "to": "RoleClass",
+            "source": ["InternalElement_HAS_ROLE_REQUIREMENTS_RoleRequirements", "RoleRequirements_BASE_ROLE_CLASS_RoleClass"],
+            "description": "A role the element plays, from its role requirements.",
+        },
+        {
+            "type": "INSTANCE_OF",
+            "from": "Element",
+            "to": "SystemUnitClass",
+            "source": "InternalElement_BASE_SYSTEM_UNIT_SystemUnitClass",
+            "description": "The system unit class the element is an instance of.",
+        },
+        {
+            "type": "INSTANCE_OF",
+            "from": "Interface",
+            "to": "InterfaceClass",
+            "source": "ExternalInterface_BASE_CLASS_InterfaceClass",
+            "description": "The interface class the interface is an instance of.",
+        },
+        {
+            "type": "HAS_ATTRIBUTE",
+            "from": "SystemUnitClass",
+            "to": "Attribute",
+            "source": "SystemUnitClass_HAS_ATTRIBUTE_Attribute",
+            "description": "An attribute every instance of the class has, with its default value.",
+        },
+        {
+            "type": "HAS_INTERFACE",
+            "from": "SystemUnitClass",
+            "to": "Interface",
+            "source": "SystemUnitClass_HAS_EXTERNAL_INTERFACE_ExternalInterface",
+            "description": "An interface every instance of the class has.",
+        },
+        {
+            "type": "SUPPORTS_ROLE",
+            "from": "SystemUnitClass",
+            "to": "RoleClass",
+            "source": [
+                "SystemUnitClass_HAS_SUPPORTED_ROLE_CLASS_SupportedRoleClass", "SupportedRoleClass_ROLE_CLASS_RoleClass",
+                "SupportedRoleClass_HAS_MAPPING_OBJECT_MappingObject",
+            ],
+            "description": "A role the class can play.",
+            "properties": {
+                "attributeMapping": {
+                    "source": ["AttributeNameMapping.systemUnitAttributeName", "AttributeNameMapping.roleAttributeName"],
+                    "type": "LIST<STRING>",
+                    "description": "Which attribute of the class stands for which attribute of the role, each as class=role, e.g. GrippingForce=ToolForce.",
+                },
+            },
+        },
+        {
+            "type": "HAS_ATTRIBUTE",
+            "from": "Attribute",
+            "to": "Attribute",
+            "source": "Attribute_HAS_ATTRIBUTE_Attribute",
+            "description": "An attribute nested in the attribute, e.g. the tolerance of a cycle time.",
+        },
+        {
+            "type": "SPECIALISES",
+            "from": "RoleClass",
+            "to": "RoleClass",
+            "source": "RoleClass_BASE_CLASS_RoleClass",
+            "description": "The role class this one derives from, e.g. Robot from DiscManufacturingEquipment.",
+        },
+        {
+            "type": "SPECIALISES",
+            "from": "InterfaceClass",
+            "to": "InterfaceClass",
+            "source": "InterfaceClass_BASE_CLASS_InterfaceClass",
+            "description": "The interface class this one derives from.",
+        },
+        {
+            "type": "DEFINES",
+            "from": "File",
+            "to": "SystemUnitClass",
+            "source": ["CAEXFile_HAS_SYSTEM_UNIT_CLASS_LIB_SystemUnitClassLib", "SystemUnitClassLib_HAS_SYSTEM_UNIT_CLASS_SystemUnitClass"],
+            "description": "A system unit class in one of the file's libraries.",
+        },
+        {
+            "type": "DEFINES",
+            "from": "File",
+            "to": "RoleClass",
+            "source": ["CAEXFile_HAS_ROLE_CLASS_LIB_RoleClassLib", "RoleClassLib_HAS_ROLE_CLASS_RoleClass"],
+            "description": "A role class in one of the file's libraries.",
+        },
+        {
+            "type": "DEFINES",
+            "from": "File",
+            "to": "InterfaceClass",
+            "source": ["CAEXFile_HAS_INTERFACE_CLASS_LIB_InterfaceClassLib", "InterfaceClassLib_HAS_INTERFACE_CLASS_InterfaceClass"],
+            "description": "An interface class in one of the file's libraries.",
+        },
+    ],
+}
+
+
 def main():
     model = build(*read_sources(sys.argv[1:]))
     out = Path(__file__).parent
     (out / "model.json").write_text(json.dumps(model, indent=2, ensure_ascii=False) + "\n")
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+  "source": "the full LKIF Core 1.1 ontology, simplified",
+  "link": "the LKIF Core term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Law", "values": ["Law"]},
+      {"name": "Agents and roles", "values": ["Agents and roles"]},
+      {"name": "Actions and statements", "values": ["Actions and statements"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

@@ -341,6 +341,316 @@ class Ontology(iof.Ontology):
         return parts[0].lower() + "".join(w[0].upper() + w[1:] for w in parts[1:])
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: people and organizations perform acts,
+# involving artifacts, at places, and record them in documents. The kinds of each are properties rather than labels;
+# names, identifiers, dates, coordinates and measurements are values on the nodes; and the roles, capabilities,
+# information bearers and temporal regions of the full ontology are folded into them or left out.
+SIMPLIFIED = {
+    "name": "Common Core Ontologies 2.2, simplified",
+    "description": (
+        "A simplified view of the Common Core Ontologies (CCO) 2.2 as a property graph: who did what, with what, "
+        "where and when, and what was written about it. People are members of Organizations, which are part of "
+        "others and have jurisdiction over Places; Acts are performed by people and organizations, involve "
+        "Artifacts, happen at Places, and produce Documents about them; Facilities stand at Places. Kinds are "
+        "properties rather than labels, and names, identifiers, dates, coordinates and measurements are values on "
+        "the nodes, where CCO gives each an information content entity, a bearer and a unit of its own. The roles, "
+        "capabilities and temporal regions of the full ontology are folded into properties or left out, and BFO "
+        "with them. Derived from the full CCO 2.2 ontology in the folder above, which every node, property and "
+        "relationship cites."
+    ),
+    "nodes": {
+        "Organization": {
+            "source": [
+                "Organization", "CommercialOrganization", "GovernmentOrganization", "Government", "CivilOrganization",
+                "GroupOfPersons", "Crew", "LegalName",
+            ],
+            "description": (
+                "An organization, e.g. a company or a government body, or another group of people acting together, "
+                "such as a crew."
+            ),
+            "area": "Agents",
+            "properties": {
+                "uri": {"source": "Organization.uri", "key": True, "description": "The IRI of the organization."},
+                "name": {
+                    "source": "LegalName",
+                    "required": True,
+                    "description": "What the organization is called, e.g. its legal name.",
+                },
+                "kind": {
+                    "source": [
+                        "CommercialOrganization", "GovernmentOrganization", "Government", "CivilOrganization", "Crew",
+                    ],
+                    "one_of": [
+                        "CommercialOrganization", "GovernmentOrganization", "Government", "CivilOrganization", "Crew",
+                        "Organization",
+                    ],
+                    "required": True,
+                    "description": "The kind of organization or group, by its CCO class.",
+                },
+                "capabilities": {
+                    "source": ["Organization_HAS_CAPABILITY_OrganizationCapability", "OrganizationCapability"],
+                    "type": "LIST<STRING>",
+                    "description": "What the organization is able to do, e.g. cargo shipping.",
+                },
+            },
+        },
+        "Person": {
+            "source": ["Person", "Agent", "OrganizationMember", "OccupationRole", "ProperName"],
+            "description": "A person, acting as an agent.",
+            "area": "Agents",
+            "properties": {
+                "uri": {"source": "Person.uri", "key": True, "description": "The IRI of the person."},
+                "name": {"source": "ProperName", "required": True, "description": "The person's name."},
+                "occupation": {
+                    "source": "OccupationRole",
+                    "description": "The person's occupation, e.g. master mariner.",
+                },
+                "capabilities": {
+                    "source": ["Agent_HAS_CAPABILITY_AgentCapability", "AgentCapability"],
+                    "type": "LIST<STRING>",
+                    "description": "What the person is able to do, e.g. ship handling.",
+                },
+            },
+        },
+        "Artifact": {
+            "source": [
+                "MaterialArtifact", "Vehicle", "Watercraft", "ArtifactIdentifier", "Length",
+                "RatioMeasurementInformationContentEntity", "MeasurementUnitOfLength",
+            ],
+            "description": "Something made by people for a purpose, e.g. a vehicle, a weapon, a tool or a document's paper.",
+            "area": "Artifacts and places",
+            "properties": {
+                "uri": {"source": "MaterialArtifact.uri", "key": True, "description": "The IRI of the artifact."},
+                "name": {"source": "ProperName", "required": True, "description": "What the artifact is called."},
+                "kind": {
+                    "source": ["Vehicle", "Watercraft"],
+                    "required": True,
+                    "description": "The kind of artifact, by its CCO class, e.g. Watercraft.",
+                },
+                "identifier": {
+                    "source": ["ArtifactIdentifier_DESIGNATES_MaterialArtifact", "ArtifactIdentifier"],
+                    "description": "An identifier of the artifact, e.g. a ship's IMO number or a serial number.",
+                },
+                "lengthMetres": {
+                    "source": ["Length", "RatioMeasurementInformationContentEntity", "MeasurementUnitOfLength"],
+                    "type": "FLOAT",
+                    "description": "The artifact's length, in metres.",
+                },
+            },
+        },
+        "Facility": {
+            "source": ["Facility", "TransportationFacility", "Port"],
+            "description": "A building or installation built for a purpose, e.g. a port, an airport or a hospital.",
+            "area": "Artifacts and places",
+            "properties": {
+                "uri": {"source": "Facility.uri", "key": True, "description": "The IRI of the facility."},
+                "name": {"required": True, "description": "What the facility is called."},
+                "kind": {
+                    "source": ["TransportationFacility", "Port"],
+                    "required": True,
+                    "description": "The kind of facility, by its CCO class, e.g. Port.",
+                },
+            },
+        },
+        "Place": {
+            "source": [
+                "Site", "GeospatialRegion", "GeospatialLocation", "DelimitingDomain", "PortionOfGeosphere",
+                "ThreeDimensionalSpatialRegion", "SpatialRegionIdentifier",
+            ],
+            "description": (
+                "Somewhere on Earth: a location such as a berth, a region an organization governs, or a portion of "
+                "the geosphere such as a shore."
+            ),
+            "area": "Artifacts and places",
+            "properties": {
+                "uri": {"source": "Site.uri", "key": True, "description": "The IRI of the place."},
+                "name": {"required": True, "description": "What the place is called."},
+                "kind": {
+                    "source": ["GeospatialLocation", "DelimitingDomain", "PortionOfGeosphere"],
+                    "required": True,
+                    "description": "The kind of place, by its CCO class, e.g. GeospatialLocation or DelimitingDomain.",
+                },
+                "latitude": {
+                    "source": "Entity.hasLatitudeValue",
+                    "type": "FLOAT",
+                    "description": "The latitude of the place, in decimal degrees, WGS 84.",
+                },
+                "longitude": {
+                    "source": "Entity.hasLongitudeValue",
+                    "type": "FLOAT",
+                    "description": "The longitude of the place, in decimal degrees, WGS 84.",
+                },
+            },
+        },
+        "Act": {
+            "source": [
+                "Act", "PlannedAct", "Process", "ActOfArrival", "ActOfCargoTransportation", "ActOfOwnership",
+                "ActOfEmploymentByAnOrganization", "ActOfReporting", "TemporalInterval", "Day", "DateIdentifier",
+            ],
+            "description": (
+                "Something people or organizations do, e.g. employ someone, own something, transport cargo, arrive "
+                "somewhere or report; or another process they take part in."
+            ),
+            "area": "Acts and information",
+            "properties": {
+                "uri": {"source": "Act.uri", "key": True, "description": "The IRI of the act."},
+                "name": {"required": True, "description": "What the act is called."},
+                "kind": {
+                    "source": [
+                        "ActOfArrival", "ActOfCargoTransportation", "ActOfOwnership", "ActOfEmploymentByAnOrganization",
+                        "ActOfReporting",
+                    ],
+                    "required": True,
+                    "description": "The kind of act, by its CCO class, e.g. ActOfArrival.",
+                },
+                "date": {
+                    "source": [
+                        "Process_OCCUPIES_TEMPORAL_REGION_TemporalRegion", "DateIdentifier_DESIGNATES_Day",
+                        "InformationBearingEntity.hasDateValue",
+                    ],
+                    "type": "DATE",
+                    "description": "The day the act happened, or began.",
+                },
+            },
+        },
+        "Document": {
+            "source": [
+                "InformationContentEntity", "DocumentContentEntity", "Report", "InformationBearingEntity",
+                "InformationBearingArtifact",
+            ],
+            "description": (
+                "Information written down, e.g. a report, a register entry or a log; CCO separates the content from "
+                "the paper or file that carries it."
+            ),
+            "area": "Acts and information",
+            "properties": {
+                "uri": {"source": "InformationContentEntity.uri", "key": True, "description": "The IRI of the document."},
+                "name": {"required": True, "description": "What the document is called."},
+                "kind": {
+                    "source": ["Report", "DocumentContentEntity"],
+                    "required": True,
+                    "description": "The kind of document, by its CCO class, e.g. Report.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "MEMBER_OF",
+            "from": "Person",
+            "to": "Organization",
+            "source": ["GroupOfAgents_HAS_MEMBER_PART_Agent", "Organization_HAS_AFFILIATE_OrganizationMember"],
+            "description": "An organization or group the person is a member of.",
+        },
+        {
+            "type": "PART_OF",
+            "from": "Organization",
+            "to": "Organization",
+            "source": ["GroupOfAgents_HAS_MEMBER_PART_Agent", "Continuant_HAS_CONTINUANT_PART_Continuant"],
+            "description": "The larger organization the organization is part of, e.g. the government of a port authority.",
+        },
+        {
+            "type": "HAS_JURISDICTION",
+            "from": "Organization",
+            "to": "Place",
+            "source": ["DelimitingDomain_DELIMITS_Organization", "DelimitingDomain_DELIMITS_Government"],
+            "description": "The region the organization governs or operates in.",
+        },
+        {
+            "type": "PERFORMED_BY",
+            "from": "Act",
+            "to": "Person",
+            "source": ["Process_HAS_AGENT_Agent", "ActOfCommunication_HAS_SENDER_Agent"],
+            "description": "A person who performs the act, or sends the communication.",
+        },
+        {
+            "type": "PERFORMED_BY",
+            "from": "Act",
+            "to": "Organization",
+            "source": ["Process_HAS_AGENT_Agent", "ActOfCommunication_HAS_SENDER_Agent"],
+            "description": "An organization that performs the act.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Act",
+            "to": "Person",
+            "source": "Process_HAS_PARTICIPANT_IndependentContinuant",
+            "description": "A person who takes part in the act without performing it, e.g. the person employed.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Act",
+            "to": "Organization",
+            "source": "Process_HAS_PARTICIPANT_IndependentContinuant",
+            "description": "An organization or group that takes part in the act, e.g. a crew.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Act",
+            "to": "Artifact",
+            "source": ["Process_HAS_PARTICIPANT_IndependentContinuant", "Process_HAS_OBJECT_IndependentContinuant"],
+            "description": "An artifact the act uses or acts on, e.g. the vessel owned or sailed.",
+        },
+        {
+            "type": "ADDRESSED_TO",
+            "from": "Act",
+            "to": "Organization",
+            "source": "ActOfCommunication_HAS_RECIPIENT_Agent",
+            "description": "The recipient of a communication, e.g. the authority a report is sent to.",
+        },
+        {
+            "type": "PART_OF",
+            "from": "Act",
+            "to": "Act",
+            "source": "Process_HAS_OCCURRENT_PART_Process",
+            "description": "The larger act this one is part of, e.g. the voyage an arrival ends.",
+        },
+        {
+            "type": "PRECEDES",
+            "from": "Act",
+            "to": "Act",
+            "source": "Occurrent_PRECEDES_Occurrent",
+            "description": "The act happens before the other.",
+        },
+        {
+            "type": "OCCURS_AT",
+            "from": "Act",
+            "to": "Place",
+            "source": "Process_OCCURS_AT_Site",
+            "description": "Where the act happens.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Facility",
+            "to": "Place",
+            "source": ["Facility_LOCATED_IN_PortionOfGeosphere", "IndependentContinuant_LOCATED_IN_IndependentContinuant"],
+            "description": "Where the facility stands.",
+        },
+        {
+            "type": "LOCATED_IN",
+            "from": "Place",
+            "to": "Facility",
+            "source": "IndependentContinuant_LOCATED_IN_IndependentContinuant",
+            "description": "The facility a place is within, e.g. the port of a berth.",
+        },
+        {
+            "type": "PRODUCES",
+            "from": "Act",
+            "to": "Document",
+            "source": "Process_HAS_OUTPUT_GenericallyDependentContinuant",
+            "description": "A document the act produces, e.g. the report of an act of reporting.",
+        },
+        {
+            "type": "IS_ABOUT",
+            "from": "Document",
+            "to": "Act",
+            "source": "InformationContentEntity_IS_ABOUT_Entity",
+            "description": "The act the document is about.",
+        },
+    ],
+}
+
+
 def main():
     source = Source(sys.argv[1] if len(sys.argv) > 1 else None)
     iof.AREAS = AREAS
@@ -359,6 +669,10 @@ def main():
     (out / "model.yaml").write_text(iof.yaml(model) + "\n")
     print(f"{len(modules)} modules: {', '.join(onto.modules)}")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships, {node_properties} node properties")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     if onto.deprecated:
         print(f"deprecated, not kept: {', '.join(onto.said(p) for p in onto.deprecated)}")
     individuals = {module: len(iris) for module, iris in onto.individuals.items() if iris}

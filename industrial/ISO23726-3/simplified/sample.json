@@ -1,0 +1,80 @@
+{
+  "scenario": "The same scenario as the full model's sample, in the simplified model: condensate export pump P-2001A at the fictional Nordvik gas terminal. The export system's two pump functions (duty P-2001A and standby P-2001B) are implemented by physical pumps, serial numbers 48213 and 48214, installed in process module 20. The installed pump has assembled parts, a duplex stainless steel casing and rated and measured quantities with their units on its datasheet. Its installation is followed by a mechanical seal replacement whose performance test realises the pumping function. The reference data library classes are PCA RDS class names.",
+  "nodes": {
+    "site-nordvik": {"node": "Location", "properties": {"uri": "https://data.nordvik-gas.example/asset/site-nordvik", "name": "Nordvik gas terminal"}},
+    "site-module-20": {"node": "Location", "properties": {"uri": "https://data.nordvik-gas.example/asset/site-module-20", "name": "Process module 20"}},
+
+    "system-20": {"node": "System", "properties": {"uri": "https://data.nordvik-gas.example/asset/system-20", "name": "Condensate export system 20", "function": "condensate export"}},
+    "tag-P-2001A": {"node": "FunctionalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/tag-P-2001A", "tag": "P-2001A", "function": "pump condensate", "role": "duty", "classifiedAs": "centrifugal pump"}},
+    "tag-P-2001B": {"node": "FunctionalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/tag-P-2001B", "tag": "P-2001B", "function": "pump condensate", "role": "standby", "classifiedAs": "centrifugal pump"}},
+
+    "pump-sn-48213": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213", "name": "Pump 48213", "kind": "PhysicalArtefact", "classifiedAs": "centrifugal pump", "serialNumber": "48213"}},
+    "pump-sn-48214": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48214", "name": "Pump 48214", "kind": "PhysicalArtefact", "classifiedAs": "centrifugal pump", "serialNumber": "48214"}},
+    "pump-sn-48213-casing": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213-casing", "name": "Casing", "kind": "PhysicalArtefact", "classifiedAs": "pump casing", "material": "duplex stainless steel"}},
+    "pump-sn-48213-impeller": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213-impeller", "name": "Impeller", "kind": "PhysicalArtefact", "classifiedAs": "impeller"}},
+    "pump-sn-48213-mechanical-seal": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213-mechanical-seal", "name": "Mechanical seal", "kind": "PhysicalArtefact", "classifiedAs": "mechanical seal"}},
+    "pump-sn-48213-mechanical-seal-new": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213-mechanical-seal-new", "name": "Mechanical seal, replacement", "kind": "PhysicalArtefact", "classifiedAs": "mechanical seal"}},
+    "pump-sn-48213-motor": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213-motor", "name": "Motor", "kind": "PhysicalArtefact", "classifiedAs": "electric motor"}},
+    "pump-sn-48213-discharge-nozzle": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/pump-sn-48213-discharge-nozzle", "name": "Discharge nozzle", "kind": "Feature", "classifiedAs": "nozzle"}},
+    "line-20-PL-0412": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/line-20-PL-0412", "name": "Line 20-PL-0412", "kind": "PhysicalArtefact", "classifiedAs": "piping line"}},
+    "stream-condensate": {"node": "PhysicalObject", "properties": {"uri": "https://data.nordvik-gas.example/asset/stream-condensate", "name": "Condensate", "kind": "Stream", "phase": "liquid"}},
+
+    "quantity-rated-flow-48213": {"node": "Quantity", "properties": {"uri": "https://data.nordvik-gas.example/asset/quantity-rated-flow-48213", "name": "rated flow", "value": 120.0, "unit": "m3/h"}},
+    "quantity-differential-head-48213": {"node": "Quantity", "properties": {"uri": "https://data.nordvik-gas.example/asset/quantity-differential-head-48213", "name": "differential head", "value": 18.5, "unit": "bar"}},
+    "quantity-motor-power-48213": {"node": "Quantity", "properties": {"uri": "https://data.nordvik-gas.example/asset/quantity-motor-power-48213", "name": "motor power", "value": 90.0, "unit": "kW"}},
+    "quantity-measured-flow-48213": {"node": "Quantity", "properties": {"uri": "https://data.nordvik-gas.example/asset/quantity-measured-flow-48213", "name": "measured flow", "value": 117.4, "unit": "m3/h"}},
+    "datasheet-P-2001A": {"node": "Document", "properties": {"uri": "https://data.nordvik-gas.example/asset/datasheet-P-2001A", "name": "Datasheet P-2001A"}},
+
+    "org-fjord-mechanical": {"node": "Party", "properties": {"uri": "https://data.nordvik-gas.example/asset/org-fjord-mechanical", "name": "Fjord Mechanical", "kind": "Organization"}},
+    "person-technician-1": {"node": "Party", "properties": {"uri": "https://data.nordvik-gas.example/asset/person-technician-1", "name": "Technician 1", "kind": "Person"}},
+
+    "activity-install-48213": {"node": "Activity", "properties": {"uri": "https://data.nordvik-gas.example/asset/activity-install-48213", "name": "Installation of pump 48213", "classifiedAs": "installing", "start": "2026-03-14T08:00:00Z", "end": "2026-03-16T17:30:00Z"}},
+    "activity-seal-replacement": {"node": "Activity", "properties": {"uri": "https://data.nordvik-gas.example/asset/activity-seal-replacement", "name": "Mechanical seal replacement on pump 48213", "classifiedAs": "replacing"}},
+    "activity-performance-test": {"node": "Activity", "properties": {"uri": "https://data.nordvik-gas.example/asset/activity-performance-test", "name": "Performance test of pump 48213", "classifiedAs": "testing"}}
+  },
+  "relationships": [
+    ["site-nordvik", "HAS_SUB_LOCATION", "site-module-20"],
+
+    ["system-20", "HAS_FUNCTIONAL_PART", "tag-P-2001A"],
+    ["system-20", "HAS_FUNCTIONAL_PART", "tag-P-2001B"],
+    ["pump-sn-48213", "IMPLEMENTS", "tag-P-2001A"],
+    ["pump-sn-48214", "IMPLEMENTS", "tag-P-2001B"],
+    ["pump-sn-48213", "RESIDES_IN", "site-module-20"],
+    ["pump-sn-48214", "RESIDES_IN", "site-module-20"],
+
+    ["pump-sn-48213", "HAS_PART", "pump-sn-48213-casing"],
+    ["pump-sn-48213", "HAS_PART", "pump-sn-48213-impeller"],
+    ["pump-sn-48213", "HAS_PART", "pump-sn-48213-mechanical-seal"],
+    ["pump-sn-48213", "HAS_PART", "pump-sn-48213-motor"],
+    ["pump-sn-48213-casing", "HAS_PART", "pump-sn-48213-discharge-nozzle"],
+    ["pump-sn-48213-discharge-nozzle", "CONNECTED_TO", "line-20-PL-0412"],
+    ["pump-sn-48213", "CONNECTED_TO", "line-20-PL-0412"],
+    ["line-20-PL-0412", "CONTAINS", "stream-condensate"],
+
+    ["pump-sn-48213", "HAS_QUANTITY", "quantity-rated-flow-48213"],
+    ["pump-sn-48213", "HAS_QUANTITY", "quantity-differential-head-48213"],
+    ["pump-sn-48213-motor", "HAS_QUANTITY", "quantity-motor-power-48213"],
+    ["pump-sn-48213", "HAS_QUANTITY", "quantity-measured-flow-48213"],
+    ["datasheet-P-2001A", "RECORDS", "quantity-rated-flow-48213"],
+    ["datasheet-P-2001A", "RECORDS", "quantity-differential-head-48213"],
+    ["datasheet-P-2001A", "RECORDS", "quantity-motor-power-48213"],
+
+    ["activity-install-48213", "INVOLVES", "pump-sn-48213"],
+    ["activity-install-48213", "PERFORMED_BY", "org-fjord-mechanical"],
+    ["activity-install-48213", "PERFORMED_BY", "person-technician-1"],
+    ["activity-install-48213", "TAKES_PLACE_AT", "site-module-20"],
+    ["activity-install-48213", "BEFORE", "activity-performance-test"],
+
+    ["activity-seal-replacement", "INVOLVES", "pump-sn-48213"],
+    ["activity-seal-replacement", "CONSUMES", "pump-sn-48213-mechanical-seal"],
+    ["activity-seal-replacement", "INVOLVES", "pump-sn-48213-mechanical-seal-new"],
+    ["pump-sn-48213", "HAS_PART", "pump-sn-48213-mechanical-seal-new"],
+    ["activity-seal-replacement", "PERFORMED_BY", "org-fjord-mechanical"],
+    ["activity-seal-replacement", "HAS_PART", "activity-performance-test"],
+
+    ["activity-performance-test", "INVOLVES", "pump-sn-48213"],
+    ["activity-performance-test", "PERFORMED_BY", "person-technician-1"],
+    ["activity-performance-test", "REALIZES", "tag-P-2001A"],
+    ["activity-performance-test", "MEASURES", "quantity-measured-flow-48213"]
+  ]
+}

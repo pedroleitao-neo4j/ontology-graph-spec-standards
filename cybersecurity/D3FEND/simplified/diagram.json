@@ -1,0 +1,15 @@
+{
+  "source": "the full MITRE D3FEND 1.6.0 ontology, simplified",
+  "link": "the D3FEND class it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Defensive — tactics and techniques", "values": ["Defensive"]},
+      {"name": "Offensive — tactics, techniques and weaknesses", "values": ["Offensive"]},
+      {"name": "Artifacts", "values": ["Artifacts"]},
+      {"name": "Knowledge base — mitigations, controls and references", "values": ["Knowledge base"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

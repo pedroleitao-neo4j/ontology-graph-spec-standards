@@ -1,0 +1,672 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "1.1"
+"id": "lkif-core-1.1-simplified"
+"name": "LKIF Core 1.1, simplified"
+"description": "A simplified view of LKIF Core 1.1, the core legal ontology of the Legal Knowledge Interchange Format, as a property graph. A LegalSource, such as a statute or a contract, bears Norms — obligations, permissions, prohibitions and rights — which agents hold. Agents, natural persons and legal persons alike, play Roles in the context of a legal source, perform Actions, such as acts of law, and make Statements addressed to other agents. The kinds of each are properties rather than labels, the behaviour a norm qualifies and the date an action took place are values, and the commonsense layers beneath — propositions and attitudes, processes, places, time and parthood — are left out. Derived from the full LKIF Core ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "LegalSource":
+    "labels":
+      "identifier": "LegalSource"
+    "description": "A source of law: a statute, regulation, code, contract, treaty, precedent or the like, which bears the norms that hold under it."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/norm.ttl#L406"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the legal source."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "LegalSource.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the legal source is called, e.g. the title of a statute."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of legal source, the LKIF Core subclass of LegalSource it is."
+        "one_of":
+          - "Statute"
+          - "Regulation"
+          - "Code"
+          - "Contract"
+          - "Directive"
+          - "Decree"
+          - "Treaty"
+          - "Precedent"
+          - "CustomaryLaw"
+          - "LegalDoctrine"
+          - "CodeOfConduct"
+          - "Resolution"
+          - "InternationalAgreement"
+          - "SoftLaw"
+        "extensions":
+          "custom":
+            "source":
+              - "Statute"
+              - "Regulation"
+              - "Code"
+              - "Contract"
+              - "Directive"
+              - "Decree"
+              - "Treaty"
+              - "Precedent"
+              - "CustomaryLaw"
+              - "LegalDoctrine"
+              - "CodeOfConduct"
+              - "Resolution"
+              - "InternationalAgreement"
+              - "SoftLaw"
+    "constraints":
+      "key_LegalSource":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_LegalSource_key"
+      "exists_LegalSource_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_LegalSource_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "LegalSource"
+          - "LegalDocument"
+          - "Statute"
+          - "Regulation"
+          - "Code"
+          - "Contract"
+          - "Directive"
+          - "Decree"
+          - "Treaty"
+          - "Precedent"
+          - "CustomaryLaw"
+          - "LegalDoctrine"
+          - "CodeOfConduct"
+          - "Resolution"
+          - "InternationalAgreement"
+          - "SoftLaw"
+        "area": "Law"
+  "Norm":
+    "labels":
+      "identifier": "Norm"
+    "description": "A norm: a statement that some behaviour is obliged, allowed or disallowed, or that someone has a right. In LKIF Core every obligation and prohibition is also a permission."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/norm.ttl#L430"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the norm."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Norm.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "A short statement of the norm."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the norm obliges, permits or prohibits its behaviour, or grants a right."
+        "one_of":
+          - "Obligation"
+          - "Permission"
+          - "Prohibition"
+          - "Right"
+        "extensions":
+          "custom":
+            "source":
+              - "Obligation"
+              - "Permission"
+              - "Prohibition"
+              - "Right"
+      "behaviour":
+        "type": "STRING"
+        "name": "behaviour"
+        "description": "The behaviour the norm qualifies, e.g. paying the rent."
+        "extensions":
+          "custom":
+            "source":
+              - "Norm_QUALIFIES_NormativelyQualified"
+              - "NormativelyQualified"
+              - "Obliged"
+              - "Allowed"
+              - "Disallowed"
+    "constraints":
+      "key_Norm":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Norm_key"
+      "exists_Norm_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Norm_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Norm"
+          - "Obligation"
+          - "Permission"
+          - "Prohibition"
+          - "Right"
+        "area": "Law"
+  "Agent":
+    "labels":
+      "identifier": "Agent"
+    "description": "A natural person, or an organisation such as a company, public body or legislature."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/action.ttl#L140"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the agent."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Agent.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the agent is called."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of agent, the LKIF Core subclass of Agent it is."
+        "one_of":
+          - "NaturalPerson"
+          - "LegislativeBody"
+          - "PublicBody"
+          - "Company"
+          - "LimitedCompany"
+          - "PublicLimitedCompany"
+          - "Corporation"
+          - "Foundation"
+          - "Association"
+          - "CoOperative"
+          - "Society"
+          - "Organisation"
+        "extensions":
+          "custom":
+            "source":
+              - "NaturalPerson"
+              - "LegislativeBody"
+              - "PublicBody"
+              - "Company"
+              - "LimitedCompany"
+              - "PublicLimitedCompany"
+              - "Corporation"
+              - "Foundation"
+              - "Association"
+              - "CoOperative"
+              - "Society"
+              - "Organisation"
+    "constraints":
+      "key_Agent":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Agent_key"
+      "exists_Agent_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Agent_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Agent"
+          - "Person"
+          - "NaturalPerson"
+          - "Organisation"
+          - "LegalPerson"
+          - "PublicBody"
+          - "LegislativeBody"
+          - "PrivateLegalPerson"
+          - "Company"
+          - "Corporation"
+          - "Association"
+        "area": "Agents and roles"
+  "Role":
+    "labels":
+      "identifier": "Role"
+    "description": "A role an agent plays in some context, e.g. landlord or tenant under a lease."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/role.ttl#L161"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the role."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Role.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the role is called, e.g. tenant."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of role, the LKIF Core subclass of Role it is."
+        "one_of":
+          - "LegalRole"
+          - "SocialLegalRole"
+          - "ProfessionalLegalRole"
+          - "SocialRole"
+          - "PersonRole"
+        "extensions":
+          "custom":
+            "source":
+              - "LegalRole"
+              - "SocialLegalRole"
+              - "ProfessionalLegalRole"
+              - "SocialRole"
+              - "PersonRole"
+    "constraints":
+      "key_Role":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Role_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Role"
+          - "LegalRole"
+          - "SocialLegalRole"
+          - "ProfessionalLegalRole"
+          - "SocialRole"
+          - "PersonRole"
+        "area": "Agents and roles"
+  "Action":
+    "labels":
+      "identifier": "Action"
+    "description": "Something an agent does: an act of law such as an enactment, a decision, a speech act such as giving notice, or any other action."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/action.ttl#L155"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the action."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Action.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the action was."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of action, the LKIF Core subclass of Action it is."
+        "one_of":
+          - "Action"
+          - "ActOfLaw"
+          - "Decision"
+          - "Assignment"
+          - "Delegation"
+          - "Mandate"
+          - "LegalSpeechAct"
+          - "SpeechAct"
+        "extensions":
+          "custom":
+            "source":
+              - "ActOfLaw"
+              - "Decision"
+              - "Assignment"
+              - "Delegation"
+              - "Mandate"
+              - "LegalSpeechAct"
+              - "SpeechAct"
+      "date":
+        "type": "DATE"
+        "name": "date"
+        "description": "The day the action took place."
+        "extensions":
+          "custom":
+            "source":
+              - "Process_RESOURCE_TemporalOccurrence"
+              - "Moment"
+    "constraints":
+      "key_Action":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Action_key"
+      "exists_Action_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Action_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Action"
+          - "PublicAct"
+          - "ActOfLaw"
+          - "LegalSpeechAct"
+          - "Decision"
+          - "Assignment"
+          - "Delegation"
+          - "Mandate"
+          - "SpeechAct"
+          - "Creation"
+        "area": "Actions and statements"
+  "Statement":
+    "labels":
+      "identifier": "Statement"
+    "description": "Something an agent communicates to others: a written statement such as a bill or a notice, a promise, a declaration or an assertion."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/expression.ttl#L523"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the statement."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "CommunicatedAttitude.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the statement is, e.g. a notice of disrepair."
+        "extensions":
+          "custom": {}
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of statement, the LKIF Core subclass of CommunicatedAttitude it is."
+        "one_of":
+          - "StatementInWriting"
+          - "Promise"
+          - "Declaration"
+          - "Assertion"
+        "extensions":
+          "custom":
+            "source":
+              - "StatementInWriting"
+              - "Promise"
+              - "Declaration"
+              - "Assertion"
+      "medium":
+        "type": "STRING"
+        "name": "medium"
+        "description": "What the statement was written on or delivered by, e.g. a letter."
+        "extensions":
+          "custom":
+            "source":
+              - "Document"
+              - "Medium_BEARS_Expression"
+    "constraints":
+      "key_Statement":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Statement_key"
+      "exists_Statement_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Statement_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "CommunicatedAttitude"
+          - "StatementInWriting"
+          - "Promise"
+          - "Declaration"
+          - "Assertion"
+        "area": "Actions and statements"
+  "Object":
+    "labels":
+      "identifier": "Object"
+    "description": "A physical thing actions involve, e.g. a dwelling."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L68"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the object."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "PhysicalObject.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the object is."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Object":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Object_key"
+    "extensions":
+      "custom":
+        "source":
+          - "PhysicalObject"
+          - "Artifact"
+          - "NaturalObject"
+        "area": "Actions and statements"
+"relationships":
+  "LegalSource_CONTAINS_Norm":
+    "type": "CONTAINS"
+    "from":
+      "node": "LegalSource"
+    "to":
+      "node": "Norm"
+    "description": "A norm the legal source bears."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/expression.ttl#L385"
+    "extensions":
+      "custom":
+        "source":
+          - "LegalSource_BEARS_Norm"
+          - "Statute_BEARS_Norm"
+          - "Contract_BEARS_Norm"
+          - "Regulation_BEARS_Norm"
+  "Agent_HOLDS_Norm":
+    "type": "HOLDS"
+    "from":
+      "node": "Agent"
+    "to":
+      "node": "Norm"
+    "description": "A norm the agent holds: the body that issued it, or a party it binds."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/expression.ttl#L396"
+    "extensions":
+      "custom":
+        "source":
+          - "Agent_HOLDS_MentalObject"
+  "Agent_HAS_MEMBER_Agent":
+    "type": "HAS_MEMBER"
+    "from":
+      "node": "Agent"
+    "to":
+      "node": "Agent"
+    "description": "A member of the organisation, e.g. a member of a legislature."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/mereology.ttl#L58"
+    "extensions":
+      "custom":
+        "source":
+          - "Organisation_MEMBER_Person"
+          - "Organisation_MEMBER_Organisation"
+  "Agent_PLAYS_Role":
+    "type": "PLAYS"
+    "from":
+      "node": "Agent"
+    "to":
+      "node": "Role"
+    "description": "A role the agent plays."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/role.ttl#L152"
+    "extensions":
+      "custom":
+        "source":
+          - "Agent_PLAYS_Role"
+          - "Agent_PLAYS_LegalRole"
+          - "Agent_PLAYS_SocialRole"
+  "Role_IN_CONTEXT_OF_LegalSource":
+    "type": "IN_CONTEXT_OF"
+    "from":
+      "node": "Role"
+    "to":
+      "node": "LegalSource"
+    "description": "The legal source the role exists under, e.g. the lease a tenant is tenant under."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/role.ttl#L126"
+    "extensions":
+      "custom":
+        "source":
+          - "SubjectiveEntity_CONTEXT_Thing"
+  "Action_PERFORMED_BY_Agent":
+    "type": "PERFORMED_BY"
+    "from":
+      "node": "Action"
+      "count": 1
+    "to":
+      "node": "Agent"
+    "description": "The agent that performed the action."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/action.ttl#L116"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_ACTOR_Agent"
+          - "ActOfLaw_ACTOR_LegislativeBody"
+          - "Decision_ACTOR_PublicBody"
+  "Action_REQUIRES_Norm":
+    "type": "REQUIRES"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Norm"
+    "description": "A norm the action depends on, e.g. a permission it exercises."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L118"
+    "extensions":
+      "custom":
+        "source":
+          - "Change_REQUIREMENT_Thing"
+  "Action_REQUIRES_Statement":
+    "type": "REQUIRES"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Statement"
+    "description": "A statement the action depends on, e.g. the bill an enactment passes."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L118"
+    "extensions":
+      "custom":
+        "source":
+          - "Change_REQUIREMENT_Thing"
+  "Action_RESULTS_IN_LegalSource":
+    "type": "RESULTS_IN"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "LegalSource"
+    "description": "A legal source the action creates, e.g. the statute an enactment makes."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L128"
+    "extensions":
+      "custom":
+        "source":
+          - "Change_RESULT_Thing"
+          - "Creation_CREATION_Thing"
+  "Action_RESULTS_IN_Statement":
+    "type": "RESULTS_IN"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Statement"
+    "description": "A statement the action creates, e.g. the notice a tenant gives."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L128"
+    "extensions":
+      "custom":
+        "source":
+          - "Change_RESULT_Thing"
+          - "SpeechAct_CREATION_CommunicatedAttitude"
+  "Action_RESULTS_IN_Object":
+    "type": "RESULTS_IN"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Object"
+    "description": "An object the action creates or changes."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L128"
+    "extensions":
+      "custom":
+        "source":
+          - "Change_RESULT_Thing"
+          - "Creation_RESULT_Artifact"
+  "Action_INVOLVES_Object":
+    "type": "INVOLVES"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Object"
+    "description": "An object that takes part in the action."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/process.ttl#L123"
+    "extensions":
+      "custom":
+        "source":
+          - "Change_PARTICIPANT_Thing"
+  "Agent_MAKES_Statement":
+    "type": "MAKES"
+    "from":
+      "node": "Agent"
+    "to":
+      "node": "Statement"
+    "description": "A statement the agent makes, as its author."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/expression.ttl#L259"
+    "extensions":
+      "custom":
+        "source":
+          - "Agent_UTTERS_CommunicatedAttitude"
+          - "CommunicatedAttitude_AUTHOR_Agent"
+  "Statement_ADDRESSED_TO_Agent":
+    "type": "ADDRESSED_TO"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "Agent"
+    "description": "An agent the statement is addressed to."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/expression.ttl#L287"
+    "extensions":
+      "custom":
+        "source":
+          - "CommunicatedAttitude_ADDRESSEE_Agent"
+  "Statement_STATES_LegalSource":
+    "type": "STATES"
+    "from":
+      "node": "Statement"
+    "to":
+      "node": "LegalSource"
+    "description": "The legal source whose content the statement states, declares or promises, e.g. the statute a bill proposes."
+    "reference": "https://github.com/RinkeHoekstra/lkif-core/blob/1958d940c4157678c7f5445b07b35e093e918f31/expression.ttl#L438"
+    "extensions":
+      "custom":
+        "source":
+          - "CommunicatedAttitude_STATES_Expression"
+          - "Declaration_DECLARES_Expression"
+          - "Promise_PROMISES_Expression"
+          - "PropositionalAttitude_TOWARDS_LegalExpression"

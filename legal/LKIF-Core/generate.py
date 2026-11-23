@@ -720,6 +720,297 @@ META = {
 }
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: legal sources bear norms, agents play roles
+# and perform actions, and their statements are addressed to one another. The subclass hierarchies are kinds on each
+# node, the behaviours norms qualify and the moments actions take up are values, and the commonsense layers of
+# propositions, processes, places, time and parthood are left out.
+SIMPLIFIED = {
+    "name": "LKIF Core 1.1, simplified",
+    "description": (
+        "A simplified view of LKIF Core 1.1, the core legal ontology of the Legal Knowledge Interchange Format, as a "
+        "property graph. A LegalSource, such as a statute or a contract, bears Norms — obligations, permissions, "
+        "prohibitions and rights — which agents hold. Agents, natural persons and legal persons alike, play Roles in "
+        "the context of a legal source, perform Actions, such as acts of law, and make Statements addressed to other "
+        "agents. The kinds of each are properties rather than labels, the behaviour a norm qualifies and the date an "
+        "action took place are values, and the commonsense layers beneath — propositions and attitudes, processes, "
+        "places, time and parthood — are left out. Derived from the full LKIF Core ontology in the folder above, which "
+        "every node, property and relationship cites."
+    ),
+    "nodes": {
+        "LegalSource": {
+            "source": [
+                "LegalSource", "LegalDocument", "Statute", "Regulation", "Code", "Contract", "Directive", "Decree",
+                "Treaty", "Precedent", "CustomaryLaw", "LegalDoctrine", "CodeOfConduct", "Resolution",
+                "InternationalAgreement", "SoftLaw",
+            ],
+            "description": (
+                "A source of law: a statute, regulation, code, contract, treaty, precedent or the like, which bears "
+                "the norms that hold under it."
+            ),
+            "area": "Law",
+            "properties": {
+                "uri": {"source": "LegalSource.uri", "key": True, "description": "The IRI of the legal source."},
+                "name": {"description": "What the legal source is called, e.g. the title of a statute."},
+                "kind": {
+                    "source": [
+                        "Statute", "Regulation", "Code", "Contract", "Directive", "Decree", "Treaty", "Precedent",
+                        "CustomaryLaw", "LegalDoctrine", "CodeOfConduct", "Resolution", "InternationalAgreement",
+                        "SoftLaw",
+                    ],
+                    "one_of": [
+                        "Statute", "Regulation", "Code", "Contract", "Directive", "Decree", "Treaty", "Precedent",
+                        "CustomaryLaw", "LegalDoctrine", "CodeOfConduct", "Resolution", "InternationalAgreement",
+                        "SoftLaw",
+                    ],
+                    "required": True,
+                    "description": "The kind of legal source, the LKIF Core subclass of LegalSource it is.",
+                },
+            },
+        },
+        "Norm": {
+            "source": ["Norm", "Obligation", "Permission", "Prohibition", "Right"],
+            "description": (
+                "A norm: a statement that some behaviour is obliged, allowed or disallowed, or that someone has a "
+                "right. In LKIF Core every obligation and prohibition is also a permission."
+            ),
+            "area": "Law",
+            "properties": {
+                "uri": {"source": "Norm.uri", "key": True, "description": "The IRI of the norm."},
+                "name": {"description": "A short statement of the norm."},
+                "kind": {
+                    "source": ["Obligation", "Permission", "Prohibition", "Right"],
+                    "one_of": ["Obligation", "Permission", "Prohibition", "Right"],
+                    "required": True,
+                    "description": "Whether the norm obliges, permits or prohibits its behaviour, or grants a right.",
+                },
+                "behaviour": {
+                    "source": [
+                        "Norm_QUALIFIES_NormativelyQualified", "NormativelyQualified", "Obliged", "Allowed",
+                        "Disallowed",
+                    ],
+                    "description": "The behaviour the norm qualifies, e.g. paying the rent.",
+                },
+            },
+        },
+        "Agent": {
+            "source": [
+                "Agent", "Person", "NaturalPerson", "Organisation", "LegalPerson", "PublicBody", "LegislativeBody",
+                "PrivateLegalPerson", "Company", "Corporation", "Association",
+            ],
+            "description": "A natural person, or an organisation such as a company, public body or legislature.",
+            "area": "Agents and roles",
+            "properties": {
+                "uri": {"source": "Agent.uri", "key": True, "description": "The IRI of the agent."},
+                "name": {"description": "What the agent is called."},
+                "kind": {
+                    "source": [
+                        "NaturalPerson", "LegislativeBody", "PublicBody", "Company", "LimitedCompany",
+                        "PublicLimitedCompany", "Corporation", "Foundation", "Association", "CoOperative", "Society",
+                        "Organisation",
+                    ],
+                    "one_of": [
+                        "NaturalPerson", "LegislativeBody", "PublicBody", "Company", "LimitedCompany",
+                        "PublicLimitedCompany", "Corporation", "Foundation", "Association", "CoOperative", "Society",
+                        "Organisation",
+                    ],
+                    "required": True,
+                    "description": "The kind of agent, the LKIF Core subclass of Agent it is.",
+                },
+            },
+        },
+        "Role": {
+            "source": ["Role", "LegalRole", "SocialLegalRole", "ProfessionalLegalRole", "SocialRole", "PersonRole"],
+            "description": "A role an agent plays in some context, e.g. landlord or tenant under a lease.",
+            "area": "Agents and roles",
+            "properties": {
+                "uri": {"source": "Role.uri", "key": True, "description": "The IRI of the role."},
+                "name": {"description": "What the role is called, e.g. tenant."},
+                "kind": {
+                    "source": ["LegalRole", "SocialLegalRole", "ProfessionalLegalRole", "SocialRole", "PersonRole"],
+                    "one_of": ["LegalRole", "SocialLegalRole", "ProfessionalLegalRole", "SocialRole", "PersonRole"],
+                    "description": "The kind of role, the LKIF Core subclass of Role it is.",
+                },
+            },
+        },
+        "Action": {
+            "source": [
+                "Action", "PublicAct", "ActOfLaw", "LegalSpeechAct", "Decision", "Assignment", "Delegation",
+                "Mandate", "SpeechAct", "Creation",
+            ],
+            "description": (
+                "Something an agent does: an act of law such as an enactment, a decision, a speech act such as "
+                "giving notice, or any other action."
+            ),
+            "area": "Actions and statements",
+            "properties": {
+                "uri": {"source": "Action.uri", "key": True, "description": "The IRI of the action."},
+                "name": {"description": "What the action was."},
+                "kind": {
+                    "source": [
+                        "ActOfLaw", "Decision", "Assignment", "Delegation", "Mandate", "LegalSpeechAct", "SpeechAct",
+                    ],
+                    "one_of": [
+                        "Action", "ActOfLaw", "Decision", "Assignment", "Delegation", "Mandate", "LegalSpeechAct",
+                        "SpeechAct",
+                    ],
+                    "required": True,
+                    "description": "The kind of action, the LKIF Core subclass of Action it is.",
+                },
+                "date": {
+                    "source": ["Process_RESOURCE_TemporalOccurrence", "Moment"],
+                    "type": "DATE",
+                    "description": "The day the action took place.",
+                },
+            },
+        },
+        "Statement": {
+            "source": ["CommunicatedAttitude", "StatementInWriting", "Promise", "Declaration", "Assertion"],
+            "description": (
+                "Something an agent communicates to others: a written statement such as a bill or a notice, a "
+                "promise, a declaration or an assertion."
+            ),
+            "area": "Actions and statements",
+            "properties": {
+                "uri": {"source": "CommunicatedAttitude.uri", "key": True, "description": "The IRI of the statement."},
+                "name": {"description": "What the statement is, e.g. a notice of disrepair."},
+                "kind": {
+                    "source": ["StatementInWriting", "Promise", "Declaration", "Assertion"],
+                    "one_of": ["StatementInWriting", "Promise", "Declaration", "Assertion"],
+                    "required": True,
+                    "description": "The kind of statement, the LKIF Core subclass of CommunicatedAttitude it is.",
+                },
+                "medium": {
+                    "source": ["Document", "Medium_BEARS_Expression"],
+                    "description": "What the statement was written on or delivered by, e.g. a letter.",
+                },
+            },
+        },
+        "Object": {
+            "source": ["PhysicalObject", "Artifact", "NaturalObject"],
+            "description": "A physical thing actions involve, e.g. a dwelling.",
+            "area": "Actions and statements",
+            "properties": {
+                "uri": {"source": "PhysicalObject.uri", "key": True, "description": "The IRI of the object."},
+                "name": {"description": "What the object is."},
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "CONTAINS",
+            "from": "LegalSource",
+            "to": "Norm",
+            "source": ["LegalSource_BEARS_Norm", "Statute_BEARS_Norm", "Contract_BEARS_Norm", "Regulation_BEARS_Norm"],
+            "description": "A norm the legal source bears.",
+        },
+        {
+            "type": "HOLDS",
+            "from": "Agent",
+            "to": "Norm",
+            "source": "Agent_HOLDS_MentalObject",
+            "description": "A norm the agent holds: the body that issued it, or a party it binds.",
+        },
+        {
+            "type": "HAS_MEMBER",
+            "from": "Agent",
+            "to": "Agent",
+            "source": ["Organisation_MEMBER_Person", "Organisation_MEMBER_Organisation"],
+            "description": "A member of the organisation, e.g. a member of a legislature.",
+        },
+        {
+            "type": "PLAYS",
+            "from": "Agent",
+            "to": "Role",
+            "source": ["Agent_PLAYS_Role", "Agent_PLAYS_LegalRole", "Agent_PLAYS_SocialRole"],
+            "description": "A role the agent plays.",
+        },
+        {
+            "type": "IN_CONTEXT_OF",
+            "from": "Role",
+            "to": "LegalSource",
+            "source": "SubjectiveEntity_CONTEXT_Thing",
+            "description": "The legal source the role exists under, e.g. the lease a tenant is tenant under.",
+        },
+        {
+            "type": "PERFORMED_BY",
+            "from": {"node": "Action", "count": 1},
+            "to": "Agent",
+            "source": ["Action_ACTOR_Agent", "ActOfLaw_ACTOR_LegislativeBody", "Decision_ACTOR_PublicBody"],
+            "description": "The agent that performed the action.",
+        },
+        {
+            "type": "REQUIRES",
+            "from": "Action",
+            "to": "Norm",
+            "source": "Change_REQUIREMENT_Thing",
+            "description": "A norm the action depends on, e.g. a permission it exercises.",
+        },
+        {
+            "type": "REQUIRES",
+            "from": "Action",
+            "to": "Statement",
+            "source": "Change_REQUIREMENT_Thing",
+            "description": "A statement the action depends on, e.g. the bill an enactment passes.",
+        },
+        {
+            "type": "RESULTS_IN",
+            "from": "Action",
+            "to": "LegalSource",
+            "source": ["Change_RESULT_Thing", "Creation_CREATION_Thing"],
+            "description": "A legal source the action creates, e.g. the statute an enactment makes.",
+        },
+        {
+            "type": "RESULTS_IN",
+            "from": "Action",
+            "to": "Statement",
+            "source": ["Change_RESULT_Thing", "SpeechAct_CREATION_CommunicatedAttitude"],
+            "description": "A statement the action creates, e.g. the notice a tenant gives.",
+        },
+        {
+            "type": "RESULTS_IN",
+            "from": "Action",
+            "to": "Object",
+            "source": ["Change_RESULT_Thing", "Creation_RESULT_Artifact"],
+            "description": "An object the action creates or changes.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Action",
+            "to": "Object",
+            "source": "Change_PARTICIPANT_Thing",
+            "description": "An object that takes part in the action.",
+        },
+        {
+            "type": "MAKES",
+            "from": "Agent",
+            "to": "Statement",
+            "source": ["Agent_UTTERS_CommunicatedAttitude", "CommunicatedAttitude_AUTHOR_Agent"],
+            "description": "A statement the agent makes, as its author.",
+        },
+        {
+            "type": "ADDRESSED_TO",
+            "from": "Statement",
+            "to": "Agent",
+            "source": "CommunicatedAttitude_ADDRESSEE_Agent",
+            "description": "An agent the statement is addressed to.",
+        },
+        {
+            "type": "STATES",
+            "from": "Statement",
+            "to": "LegalSource",
+            "source": [
+                "CommunicatedAttitude_STATES_Expression", "Declaration_DECLARES_Expression",
+                "Promise_PROMISES_Expression", "PropositionalAttitude_TOWARDS_LegalExpression",
+            ],
+            "description": (
+                "The legal source whose content the statement states, declares or promises, e.g. the statute a "
+                "bill proposes."
+            ),
+        },
+    ],
+}
+
+
 def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else download(SOURCE_URL, "lkif-core.zip")
     files = module_files(source)
@@ -735,6 +1026,10 @@ def main():
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(files)} modules: {', '.join(sorted(files))}")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     for construct, where in sorted(onto.dropped.items()):
         print(f"not kept, {construct}: {', '.join(sorted(set(where)))}")
 

@@ -1,0 +1,15 @@
+{
+  "source": "the full STIX 2.1 ontology, simplified",
+  "link": "the section of the STIX specification it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Threats", "values": ["Threats"]},
+      {"name": "Targets", "values": ["Targets"]},
+      {"name": "Detection and response", "values": ["Detection and response"]},
+      {"name": "Observables", "values": ["Observables"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

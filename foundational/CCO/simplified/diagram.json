@@ -1,0 +1,14 @@
+{
+  "source": "the full CCO 2.2 ontology, simplified",
+  "link": "the CCO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Agents", "values": ["Agents"]},
+      {"name": "Artifacts and places", "values": ["Artifacts and places"]},
+      {"name": "Acts and information", "values": ["Acts and information"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

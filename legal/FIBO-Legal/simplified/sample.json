@@ -1,0 +1,69 @@
+{
+  "scenario": "The same contract as the full model's sample, in the simplified model: a written bilateral master services agreement between two fictional Delaware corporations, Northwind Analytics, Inc. as the supplier and principal party and Contoso Freight Corporation as the customer and counterparty, governed by Delaware law. The contract's terms, the rights and obligations it confers, and its dates and term are recorded, with the corporations' names, file numbers and addresses, the officers who sign for them, and the Delaware General Corporation Law, which confers a stockholder's right to inspect a corporation's books and records. The corporations and the people are fictional.",
+  "nodes": {
+    "jurDelaware": {"node": "Jurisdiction", "properties": {"uri": "https://example.com/msa-2024/jurDelaware", "name": "State of Delaware", "region": "Delaware"}},
+    "dgcl": {"node": "Law", "properties": {"uri": "https://example.com/msa-2024/dgcl", "name": "Delaware General Corporation Law"}},
+    "inspectionRight": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/inspectionRight", "name": "inspect a corporation's books and records", "kind": "Right"}},
+    "inspectionObligation": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/inspectionObligation", "name": "make books and records available for inspection", "kind": "Obligation"}},
+    "liabilityNorthwind": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/liabilityNorthwind", "name": "capacity to be held liable", "kind": "Capacity"}},
+    "liabilityContoso": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/liabilityContoso", "name": "capacity to be held liable", "kind": "Capacity"}},
+
+    "northwind": {"node": "LegalEntity", "properties": {"uri": "https://example.com/msa-2024/northwind", "name": "Northwind Analytics, Inc.", "kind": "BusinessEntity", "registrationNumber": "7300001", "addressLine": "1000 N. King Street", "city": "Wilmington", "postalCode": "19801"}},
+    "contoso": {"node": "LegalEntity", "properties": {"uri": "https://example.com/msa-2024/contoso", "name": "Contoso Freight Corporation", "kind": "BusinessEntity", "registrationNumber": "7300002", "addressLine": "500 Delaware Avenue", "city": "Wilmington", "postalCode": "19801"}},
+
+    "maria": {"node": "Person", "properties": {"uri": "https://example.com/msa-2024/maria", "name": "Maria Chen", "dateOfBirth": "1979-06-14", "citizenship": "United States of America"}},
+    "mariaSignatory": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/mariaSignatory", "name": "sign on behalf of Northwind Analytics", "kind": "Capacity"}},
+    "david": {"node": "Person", "properties": {"uri": "https://example.com/msa-2024/david", "name": "David Okafor", "dateOfBirth": "1983-02-02", "citizenship": "United States of America"}},
+    "davidSignatory": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/davidSignatory", "name": "sign on behalf of Contoso Freight", "kind": "Capacity"}},
+
+    "msa": {"node": "Contract", "properties": {"uri": "https://example.com/msa-2024/msa", "name": "Master Services Agreement", "kind": "BilateralContract", "executionDate": "2024-09-30", "effectiveDate": "2024-10-01", "duration": "P3Y", "isAssignable": false}},
+    "definitions": {"node": "ContractTerm", "properties": {"uri": "https://example.com/msa-2024/definitions", "kind": "ContractualDefinition", "text": "'Services' means the freight analytics services described in Schedule A, and 'Fees' the amounts set out in Schedule B."}},
+    "serviceCommitment": {"node": "ContractTerm", "properties": {"uri": "https://example.com/msa-2024/serviceCommitment", "kind": "ContractualCommitment", "text": "The Supplier shall provide the Services to the Customer at the service levels in Schedule C."}},
+    "paymentCommitment": {"node": "ContractTerm", "properties": {"uri": "https://example.com/msa-2024/paymentCommitment", "kind": "ContractualCommitment", "text": "The Customer shall pay each undisputed invoice within thirty days of receipt."}},
+    "termination": {"node": "ContractTerm", "properties": {"uri": "https://example.com/msa-2024/termination", "kind": "TerminationProvision", "text": "Either party may terminate this Agreement on ninety days' written notice."}},
+    "conditionPrecedent": {"node": "ContractTerm", "properties": {"uri": "https://example.com/msa-2024/conditionPrecedent", "kind": "ConditionPrecedent", "text": "The Supplier's obligations begin once the Customer has delivered the data access credentials in Schedule D."}},
+
+    "serviceObligation": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/serviceObligation", "name": "provide the Services", "kind": "Obligation"}},
+    "paymentObligation": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/paymentObligation", "name": "pay the Fees", "kind": "Obligation"}},
+    "serviceRight": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/serviceRight", "name": "receive the Services", "kind": "Right"}},
+    "paymentRight": {"node": "LegalConstruct", "properties": {"uri": "https://example.com/msa-2024/paymentRight", "name": "be paid the Fees", "kind": "Right"}}
+  },
+  "relationships": [
+    ["jurDelaware", "HAS_IN_FORCE", "dgcl"],
+    ["dgcl", "CONFERS", "inspectionRight"],
+    ["dgcl", "CONFERS", "inspectionObligation"],
+    ["dgcl", "CONFERS", "liabilityNorthwind"],
+    ["dgcl", "CONFERS", "liabilityContoso"],
+    ["inspectionRight", "IMPLIES", "inspectionObligation"],
+
+    ["northwind", "ORGANIZED_IN", "jurDelaware"],
+    ["contoso", "ORGANIZED_IN", "jurDelaware"],
+    ["liabilityNorthwind", "HELD_BY", "northwind"],
+    ["liabilityContoso", "HELD_BY", "contoso"],
+    ["northwind", "HAS_MEMBER", "maria"],
+    ["contoso", "HAS_MEMBER", "david"],
+    ["mariaSignatory", "HELD_BY", "maria"],
+    ["davidSignatory", "HELD_BY", "david"],
+
+    ["msa", "HAS_PARTY", "northwind", {"role": "Principal", "roleName": "Supplier"}],
+    ["msa", "HAS_PARTY", "contoso", {"role": "Counterparty", "roleName": "Customer"}],
+    ["msa", "GOVERNED_BY", "jurDelaware"],
+    ["msa", "HAS_TERM", "definitions"],
+    ["msa", "HAS_TERM", "serviceCommitment"],
+    ["msa", "HAS_TERM", "paymentCommitment"],
+    ["msa", "HAS_TERM", "termination"],
+    ["msa", "HAS_TERM", "conditionPrecedent"],
+    ["conditionPrecedent", "CONDITION_FOR", "serviceCommitment"],
+
+    ["msa", "CONFERS", "serviceObligation"],
+    ["msa", "CONFERS", "paymentObligation"],
+    ["msa", "CONFERS", "serviceRight"],
+    ["msa", "CONFERS", "paymentRight"],
+    ["serviceRight", "IMPLIES", "serviceObligation"],
+    ["paymentRight", "IMPLIES", "paymentObligation"],
+    ["serviceObligation", "HELD_BY", "northwind"],
+    ["serviceRight", "HELD_BY", "contoso"],
+    ["paymentObligation", "HELD_BY", "contoso"],
+    ["paymentRight", "HELD_BY", "northwind"]
+  ]
+}

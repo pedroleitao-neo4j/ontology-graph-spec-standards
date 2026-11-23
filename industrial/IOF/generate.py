@@ -947,6 +947,534 @@ META = {
 }
 
 
+# The simplified ontology, which ../../simplify.py builds into simplified/: the organizations, people, facilities,
+# equipment and items of manufacturing and its supply chain, the plans and documents about them, and the processes
+# they take part in. The BFO categories, the roles and functions that inhere in things, and the temporal regions
+# and value expressions that carry times and identifiers are folded into properties.
+SIMPLIFIED = {
+    "name": "IOF Core, Supply Chain, Maintenance, Certification and Production Planning, simplified",
+    "description": (
+        "A simplified view of the Industrial Ontologies Foundry's Core, Supply Chain, Maintenance, Certification "
+        "and Production Planning ontologies, as a property graph. Organizations and the people who work for them "
+        "own facilities and equipment; items are made, shipped, certified, used and repaired in processes; plans "
+        "and specifications prescribe the processes and the items; and documents such as purchase orders, advance "
+        "shipment notices, work orders and certificates record them. The roles organizations and people play, the "
+        "kinds of each thing, a facility's capabilities and an item's state are properties, and times and "
+        "identifiers are values rather than nodes of their own. Derived from the full IOF ontology in the folder "
+        "above, which every node, property and relationship cites."
+    ),
+    "nodes": {
+        "Organization": {
+            "source": [
+                "Organization", "BusinessOrganization", "Manufacturer", "Supplier", "Customer", "Buyer",
+                "Consignor", "Consignee", "Carrier", "CertifyingBody", "OrganizationIdentifier", "AgentRole",
+            ],
+            "description": (
+                "A company or other body, e.g. a manufacturer, a customer, a carrier or a certifying body, with the "
+                "roles it plays in the supply chain."
+            ),
+            "area": "Agents and places",
+            "properties": {
+                "uri": {"source": "Organization.uri", "key": True, "description": "The IRI of the organization."},
+                "name": {"description": "What the organization is called."},
+                "identifier": {
+                    "source": ["OrganizationIdentifier", "Entity.hasTextValue"],
+                    "description": "An identifier of the organization, e.g. its LEI.",
+                },
+                "roles": {
+                    "source": [
+                        "ManufacturerRole", "SupplierRole", "CustomerRole", "BuyerRole", "ConsignorRole",
+                        "ConsigneeRole", "TransportationServiceProviderRole", "CertifyingBodyRole",
+                    ],
+                    "type": "LIST<STRING>",
+                    "one_of": [
+                        "Manufacturer", "Supplier", "Customer", "Buyer", "Consignor", "Consignee", "Carrier",
+                        "Distributor", "Retailer", "Wholesaler", "FreightForwarder", "CertifyingBody",
+                    ],
+                    "description": "The roles the organization plays, e.g. Manufacturer and Supplier.",
+                },
+            },
+        },
+        "Person": {
+            "source": ["Person", "Operator", "QualifiedMaintenancePerson", "AttestingAgent"],
+            "area": "Agents and places",
+            "properties": {
+                "uri": {"source": "Person.uri", "key": True, "description": "The IRI of the person."},
+                "name": {"description": "The person's name."},
+                "roles": {
+                    "source": ["OperatorRole", "AttestingAgentRole", "QualifiedMaintenancePerson"],
+                    "type": "LIST<STRING>",
+                    "one_of": ["Operator", "MaintenanceTechnician", "AttestingAgent"],
+                    "description": "The roles the person plays at work, e.g. Operator.",
+                },
+            },
+        },
+        "Facility": {
+            "source": ["Facility", "Factory", "StorageFacility", "DistributionCenter", "ProductionCapability"],
+            "description": "A building or plant built for a purpose, e.g. a factory or a warehouse.",
+            "area": "Agents and places",
+            "properties": {
+                "uri": {"source": "Facility.uri", "key": True, "description": "The IRI of the facility."},
+                "name": {"description": "What the facility is called."},
+                "kind": {
+                    "source": ["Factory", "StorageFacility", "DistributionCenter"],
+                    "one_of": ["Factory", "StorageFacility", "DistributionCenter", "Other"],
+                    "required": True,
+                    "description": "The kind of facility.",
+                },
+                "capabilities": {
+                    "source": [
+                        "Factory_HAS_CAPABILITY_ProductionCapability", "MakeToOrderProductionCapability",
+                        "MakeToStockProductionCapability", "StorageCapability",
+                    ],
+                    "type": "LIST<STRING>",
+                    "one_of": ["MakeToOrder", "MakeToStock", "Storage"],
+                    "description": "What the facility can do, e.g. make products to order.",
+                },
+            },
+        },
+        "Location": {
+            "source": ["GeospatialSite", "ShipFromLocation", "ShipToLocation", "GlobalLocationNumber"],
+            "description": "A place goods are made, stored, shipped from or delivered to, e.g. a site or a dock.",
+            "area": "Agents and places",
+            "properties": {
+                "uri": {"source": "GeospatialSite.uri", "key": True, "description": "The IRI of the location."},
+                "name": {"description": "What the location is called."},
+                "kind": {
+                    "source": ["GeospatialSite", "ShipFromLocation", "ShipToLocation"],
+                    "one_of": ["Site", "ShipFrom", "ShipTo"],
+                    "required": True,
+                    "description": "The kind of location.",
+                },
+                "gln": {
+                    "source": ["GlobalLocationNumber", "Entity.hasTextValue"],
+                    "description": "The location's GS1 Global Location Number.",
+                },
+            },
+        },
+        "Equipment": {
+            "source": ["ProductionMachine", "Machine", "ProductionTool", "Tool", "PieceOfTransportEquipment", "EquipmentRole"],
+            "description": "A machine, tool or vehicle used to make or move things, e.g. a press or a truck.",
+            "area": "Things",
+            "properties": {
+                "uri": {"source": "ProductionMachine.uri", "key": True, "description": "The IRI of the equipment."},
+                "name": {"description": "What the equipment is."},
+                "kind": {
+                    "source": ["ProductionMachine", "Machine", "ProductionTool", "Tool", "PieceOfTransportEquipment"],
+                    "one_of": ["ProductionMachine", "Machine", "ProductionTool", "Tool", "TransportEquipment"],
+                    "required": True,
+                    "description": "The kind of equipment.",
+                },
+            },
+        },
+        "Item": {
+            "source": [
+                "MaterialProduct", "MaterialComponent", "RawMaterial", "Consumable", "Assembly", "PieceOfEquipment",
+                "MaintainableMaterialItem", "MaterialProductRole", "MaterialComponentRole", "MaterialState",
+            ],
+            "description": (
+                "A material thing that is made, supplied, used or maintained: a product, a component, raw material, "
+                "or a piece of equipment in service."
+            ),
+            "area": "Things",
+            "properties": {
+                "uri": {"source": "MaterialProduct.uri", "key": True, "description": "The IRI of the item."},
+                "name": {"description": "What the item is."},
+                "kinds": {
+                    "source": [
+                        "MaterialProduct", "MaterialComponent", "RawMaterial", "Consumable", "Assembly",
+                        "PieceOfEquipment", "MaintainableMaterialItem",
+                    ],
+                    "type": "LIST<STRING>",
+                    "one_of": [
+                        "MaterialProduct", "MaterialComponent", "RawMaterial", "Consumable", "Assembly",
+                        "PieceOfEquipment", "MaintainableMaterialItem",
+                    ],
+                    "required": True,
+                    "description": "What the item is, e.g. both a MaterialProduct and a PieceOfEquipment.",
+                },
+                "state": {
+                    "source": ["MaterialEntity_HAS_MATERIAL_STATE_MaterialState", "OperatingState", "DegradedState", "FailedState"],
+                    "one_of": ["Operating", "Degraded", "Failed"],
+                    "description": "The item's current state in service, if it is in service.",
+                },
+            },
+        },
+        "Shipment": {
+            "source": ["Shipment", "ShipmentRole", "Lot"],
+            "description": "Goods sent together from a consignor to a consignee.",
+            "area": "Things",
+            "properties": {
+                "uri": {"source": "Shipment.uri", "key": True, "description": "The IRI of the shipment."},
+                "name": {"description": "What the shipment is."},
+            },
+        },
+        "Specification": {
+            "source": [
+                "PlanSpecification", "ProductionPlan", "ProcessPlan", "ProductionOrder", "MaterialProductSpecification",
+                "ShipmentPlanSpecification", "MaintenanceStrategy", "RequirementSpecification",
+                "QualificationSpecification", "ActionSpecification", "ObjectiveSpecification",
+            ],
+            "description": (
+                "A plan, order or requirement: what is to be done or made, e.g. a production plan, a production "
+                "order, a process plan, a shipment plan, a maintenance strategy, or a standard to meet."
+            ),
+            "area": "Plans and documents",
+            "properties": {
+                "uri": {"source": "PlanSpecification.uri", "key": True, "description": "The IRI of the specification."},
+                "name": {"description": "What the specification is."},
+                "kind": {
+                    "source": [
+                        "ProductionPlan", "ProcessPlan", "ProductionOrder", "MaterialProductSpecification",
+                        "ShipmentPlanSpecification", "MaintenanceStrategy", "PlanSpecification",
+                        "RequirementSpecification", "QualificationSpecification",
+                    ],
+                    "one_of": [
+                        "ProductionPlan", "ProcessPlan", "ProductionOrder", "ProductSpecification", "ShipmentPlan",
+                        "MaintenanceStrategy", "Plan", "Requirement", "Qualification",
+                    ],
+                    "required": True,
+                    "description": "The kind of specification.",
+                },
+            },
+        },
+        "Document": {
+            "source": [
+                "PurchaseOrder", "AdvanceShipmentNotice", "BillOfLading", "PackingList", "MaintenanceWorkOrderRecord",
+                "Certificate", "SupplyRelationship",
+            ],
+            "description": (
+                "A business record: a purchase order, an advance shipment notice, a bill of lading, a maintenance "
+                "work order or a certificate."
+            ),
+            "area": "Plans and documents",
+            "properties": {
+                "uri": {"source": "PurchaseOrder.uri", "key": True, "description": "The IRI of the document."},
+                "number": {"description": "The number the document is known by, e.g. a purchase order number."},
+                "kind": {
+                    "source": [
+                        "PurchaseOrder", "AdvanceShipmentNotice", "BillOfLading", "PackingList",
+                        "MaintenanceWorkOrderRecord", "Certificate",
+                    ],
+                    "one_of": [
+                        "PurchaseOrder", "AdvanceShipmentNotice", "BillOfLading", "PackingList", "WorkOrder", "Certificate",
+                    ],
+                    "required": True,
+                    "description": "The kind of document.",
+                },
+            },
+        },
+        "Process": {
+            "source": [
+                "PlannedProcess", "ProductProductionProcess", "ManufacturingOperation", "ProcessStep",
+                "ManufacturingProcess", "AssemblyProcess", "ShipmentPreparationProcess", "TransportProcess",
+                "DepartureProcess", "ArrivalProcess", "ReceivingProcess", "StorageProcess", "MaintenanceActivity",
+                "AttestingProcess", "MeasurementProcess", "CertificateGrantingProcess", "TemporalInstant",
+                "TemporalInterval",
+            ],
+            "description": (
+                "Something done: producing a product, an operation or step on the shop floor, preparing, "
+                "transporting or receiving a shipment, a repair, an inspection or a certification."
+            ),
+            "area": "Processes and events",
+            "properties": {
+                "uri": {"source": "PlannedProcess.uri", "key": True, "description": "The IRI of the process."},
+                "name": {"description": "What the process does."},
+                "kind": {
+                    "source": [
+                        "ProductProductionProcess", "ManufacturingOperation", "ProcessStep", "ManufacturingProcess",
+                        "AssemblyProcess", "ShipmentPreparationProcess", "TransportProcess", "ReceivingProcess",
+                        "StorageProcess", "MaintenanceActivity", "AttestingProcess", "MeasurementProcess",
+                        "CertificateGrantingProcess",
+                    ],
+                    "one_of": [
+                        "Production", "ManufacturingOperation", "ProcessStep", "Manufacturing", "Assembly",
+                        "ShipmentPreparation", "Transport", "Receiving", "Storage", "Maintenance", "Attesting",
+                        "Measurement", "CertificateGranting",
+                    ],
+                    "required": True,
+                    "description": "The kind of process.",
+                },
+                "startTime": {
+                    "source": ["DepartureProcess", "TemporalInstantValueExpression.hasDateTimeInstantValue"],
+                    "type": "ZONED DATETIME",
+                    "description": "When the process started, e.g. when a transport departed.",
+                },
+                "endTime": {
+                    "source": ["ArrivalProcess", "TemporalInstantValueExpression.hasDateTimeInstantValue"],
+                    "type": "ZONED DATETIME",
+                    "description": "When the process ended, e.g. when a transport arrived.",
+                },
+            },
+        },
+        "FailureEvent": {
+            "source": ["FailureEvent", "FailedState", "DispositionToFail", "FailureProcess"],
+            "description": "The moment an item stops performing its required function, putting it in a failed state.",
+            "area": "Processes and events",
+            "properties": {
+                "uri": {"source": "FailureEvent.uri", "key": True, "description": "The IRI of the failure."},
+                "name": {"description": "What happened."},
+                "failureMode": {
+                    "source": ["FailureModeCode", "FailureModeCode_DESCRIBES_UndesirableDisposition"],
+                    "description": "The code of the failure mode, e.g. a bearing failure.",
+                },
+            },
+        },
+    },
+    "relationships": [
+        {
+            "type": "WORKS_FOR",
+            "from": "Person",
+            "to": "Organization",
+            "source": ["Organization_HAS_MEMBER_PART_AT_SOME_TIME_Person", "MaterialEntity_ACTS_ON_BEHALF_OF_AT_SOME_TIME_GroupOfAgents"],
+            "description": "The organization the person is a member of and acts for.",
+        },
+        {
+            "type": "OWNS",
+            "from": "Organization",
+            "to": "Facility",
+            "source": "BusinessOrganization_OWNS_IndependentContinuant",
+            "description": "A facility the organization owns.",
+        },
+        {
+            "type": "OWNS",
+            "from": "Organization",
+            "to": "Equipment",
+            "source": "BusinessOrganization_OWNS_IndependentContinuant",
+            "description": "Equipment the organization owns.",
+        },
+        {
+            "type": "LOCATED_AT",
+            "from": "Facility",
+            "to": "Location",
+            "source": "Facility_LOCATED_IN_AT_ALL_TIMES_Site",
+            "description": "The site the facility stands on.",
+        },
+        {
+            "type": "PART_OF",
+            "from": "Location",
+            "to": "Location",
+            "source": "Site_HAS_CONTINUANT_PART_AT_SOME_TIME_Site",
+            "description": "The larger location this one is part of, e.g. the site of a dock.",
+        },
+        {
+            "type": "COMPONENT_OF",
+            "from": "Item",
+            "to": "Item",
+            "source": "MaterialEntity_COMPONENT_PART_OF_AT_ALL_TIMES_MaterialEntity",
+            "description": "The item this one is a component of, e.g. the pump of a bearing.",
+        },
+        {
+            "type": "CONTAINS",
+            "from": "Shipment",
+            "to": "Item",
+            "source": "MaterialEntity_HAS_CONTINUANT_PART_AT_SOME_TIME_MaterialEntity",
+            "description": "An item the shipment carries.",
+        },
+        {
+            "type": "PART_OF",
+            "from": "Specification",
+            "to": "Specification",
+            "source": [
+                "Continuant_HAS_CONTINUANT_PART_AT_ALL_TIMES_Continuant",
+                "ProductionOrder_HAS_CONTINUANT_PART_AT_ALL_TIMES_MaterialProductSpecification",
+            ],
+            "description": "The larger plan this one is part of, e.g. the production plan of a production order.",
+        },
+        {
+            "type": "PRESCRIBES",
+            "from": "Specification",
+            "to": "Process",
+            "source": [
+                "PlanSpecification_PRESCRIBES_PlannedProcess", "MaintenanceStrategy_PRESCRIBES_MaintenanceProcess",
+                "PlanSpecification_PRESCRIBES_AttestingProcess", "PlanSpecification_PRESCRIBES_CertificateGrantingProcess",
+            ],
+            "description": "A process the plan says how to carry out.",
+        },
+        {
+            "type": "PRESCRIBES",
+            "from": "Specification",
+            "to": "Item",
+            "source": "MaterialProductSpecification_PRESCRIBES_MaterialProduct",
+            "description": "An item made to the specification.",
+        },
+        {
+            "type": "PART_OF",
+            "from": "Process",
+            "to": "Process",
+            "source": "Process_HAS_OCCURRENT_PART_Process",
+            "description": "The larger process this one is part of, e.g. the production of an assembly operation.",
+        },
+        {
+            "type": "PRECEDES",
+            "from": "Process",
+            "to": "Process",
+            "source": "Occurrent_PRECEDES_Occurrent",
+            "description": "A process that follows this one, e.g. granting a certificate after attesting.",
+        },
+        {
+            "type": "PERFORMED_BY",
+            "from": "Process",
+            "to": "Person",
+            "source": [
+                "ManufacturingProcess_HAS_PARTICIPANT_AT_SOME_TIME_Agent",
+                "MaintenanceActivity_HAS_PARTICIPANT_AT_SOME_TIME_QualifiedMaintenancePerson",
+            ],
+            "description": "A person who carries out the process.",
+        },
+        {
+            "type": "PERFORMED_BY",
+            "from": "Process",
+            "to": "Organization",
+            "source": [
+                "Process_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant",
+                "ShipmentPreparationProcess_HAS_PARTICIPANT_AT_SOME_TIME_Consignor",
+            ],
+            "description": "An organization that carries out the process.",
+        },
+        {
+            "type": "USES",
+            "from": "Process",
+            "to": "Equipment",
+            "source": [
+                "Process_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant",
+                "TransportProcess_HAS_PARTICIPANT_AT_SOME_TIME_PieceOfTransportEquipment",
+            ],
+            "description": "Equipment the process runs on, e.g. a press or a truck.",
+        },
+        {
+            "type": "HAS_INPUT",
+            "from": "Process",
+            "to": "Item",
+            "source": ["Process_HAS_INPUT_Continuant", "MaintenanceProcess_HAS_INPUT_MaintainableMaterialItem"],
+            "description": "An item that goes into the process, e.g. a component assembled or a part fitted.",
+        },
+        {
+            "type": "HAS_OUTPUT",
+            "from": "Process",
+            "to": "Item",
+            "source": ["Process_HAS_OUTPUT_Continuant", "ProductProductionProcess_HAS_SPECIFIED_OUTPUT_MaterialProduct"],
+            "description": "An item the process makes.",
+        },
+        {
+            "type": "HAS_OUTPUT",
+            "from": "Process",
+            "to": "Document",
+            "source": [
+                "ShipmentPreparationProcess_HAS_OUTPUT_AdvanceShipmentNotice",
+                "CertificateGrantingProcess_HAS_SPECIFIED_OUTPUT_Certificate",
+            ],
+            "description": "A document the process issues, e.g. an advance shipment notice or a certificate.",
+        },
+        {
+            "type": "INVOLVES",
+            "from": "Process",
+            "to": "Item",
+            "source": "Process_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant",
+            "description": "An item the process acts on without consuming or making it, e.g. a pump under test.",
+        },
+        {
+            "type": "HANDLES",
+            "from": "Process",
+            "to": "Shipment",
+            "source": [
+                "ShipmentPreparationProcess_HAS_SPECIFIED_OUTPUT_Shipment",
+                "MaterialLocationChangeProcess_HAS_PARTICIPANT_AT_SOME_TIME_MaterialEntity",
+            ],
+            "description": "The shipment the process prepares, moves or receives.",
+        },
+        {
+            "type": "STARTS_AT",
+            "from": "Process",
+            "to": "Location",
+            "source": "Process_STARTS_AT_Site",
+            "description": "Where the process starts, e.g. where a transport sets off.",
+        },
+        {
+            "type": "ENDS_AT",
+            "from": "Process",
+            "to": "Location",
+            "source": "Process_ENDS_AT_Site",
+            "description": "Where the process ends, e.g. where a transport delivers.",
+        },
+        {
+            "type": "ABOUT",
+            "from": "Document",
+            "to": "Item",
+            "source": "InformationContentEntity_IS_ABOUT_Entity",
+            "description": "The item the document is about, e.g. the pump ordered or certified.",
+        },
+        {
+            "type": "ABOUT",
+            "from": "Document",
+            "to": "Shipment",
+            "source": ["AdvanceShipmentNotice_IS_ABOUT_Shipment", "DescriptiveInformationContentEntity_DESCRIBES_Entity"],
+            "description": "The shipment the document announces or describes.",
+        },
+        {
+            "type": "ABOUT",
+            "from": "Document",
+            "to": "Process",
+            "source": "MaintenanceWorkOrderRecord_DESCRIBES_MaintenanceProcess",
+            "description": "The process the document records, e.g. the repair of a work order.",
+        },
+        {
+            "type": "NAMES",
+            "from": "Document",
+            "to": "Organization",
+            "source": [
+                "Agreement_PRESCRIBES_SupplyRelationship", "SupplyRelationship_DEPENDS_ON_BUYER_Customer",
+                "SupplyRelationship_DEPENDS_ON_SUPPLIER_Supplier", "AdvanceShipmentNotice_IS_ABOUT_Consignee",
+            ],
+            "description": "An organization the document names, in a role: e.g. the customer and supplier of an order.",
+            "properties": {
+                "role": {
+                    "source": ["CustomerRole", "SupplierRole", "ConsigneeRole", "ConsignorRole"],
+                    "one_of": ["Customer", "Supplier", "Consignee", "Consignor", "Carrier"],
+                    "required": True,
+                    "description": "The role the organization has in the document.",
+                },
+            },
+        },
+        {
+            "type": "GRANTED_BY",
+            "from": "Document",
+            "to": "Organization",
+            "source": "Certificate_CERTIFICATE_GRANTED_BY_CertifyingBody",
+            "description": "The certifying body that granted the certificate.",
+        },
+        {
+            "type": "SATISFIES",
+            "from": "Document",
+            "to": "Specification",
+            "source": "Certificate_SATISFIES_REQUIREMENT_RequirementSpecification",
+            "description": "The requirement, e.g. a standard, the certificate attests is met.",
+        },
+        {
+            "type": "SATISFIES",
+            "from": "Person",
+            "to": "Specification",
+            "source": "QualifiedMaintenancePerson_SATISFIES_REQUIREMENT_QualificationSpecification",
+            "description": "A qualification the person holds.",
+        },
+        {
+            "type": "AFFECTS",
+            "from": "FailureEvent",
+            "to": "Item",
+            "source": ["FailureEvent_INITIATES_FailedState", "MaterialEntity_HAS_MATERIAL_STATE_MaterialState"],
+            "description": "The item that failed.",
+        },
+        {
+            "type": "ORIGINATES_IN",
+            "from": "FailureEvent",
+            "to": "Item",
+            "source": ["DispositionToFail", "SpecificallyDependentContinuant_INHERES_IN_IndependentContinuant"],
+            "description": "The item, often a component, whose disposition to fail the failure realised.",
+        },
+    ],
+}
+
+
 def main():
     source = Source(sys.argv[1] if len(sys.argv) > 1 else None)
     modules = closure(source)
@@ -957,6 +1485,10 @@ def main():
     (out / "model.yaml").write_text(yaml(model) + "\n")
     print(f"{len(modules)} modules: {', '.join(onto.modules)}")
     print(f"{len(model['nodes'])} nodes, {len(model['relationships'])} relationships, {node_properties} node properties")
+    sys.path.insert(0, str(out.resolve().parents[1]))  # simplify.py, shared by every standard
+    import simplify
+
+    simplify.write(model, SIMPLIFIED, out)
     if onto.deprecated:
         print(f"deprecated, not kept: {', '.join(local(p) for p in onto.deprecated)}")
     for construct, where in sorted(onto.dropped.items()):

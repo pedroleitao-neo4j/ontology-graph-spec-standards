@@ -14,6 +14,7 @@ offensive techniques of MITRE ATT&CK, ATLAS and SPARTA that use them, and maps e
 | [`diagram.json`](diagram.json) | How the diagram colours cards and draws arrows |
 | [`sample.json`](sample.json) | Sample data: phishing techniques and the defences against them |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 | [`../../cypher.py`](../../cypher.py) | Generates the Cypher script (shared by every standard) from `model.json` and `sample.json` |
 | [`../../visualise.py`](../../visualise.py) | Generates the diagram (shared by every standard) from `model.json`, checking that `model.yaml` matches it |
 

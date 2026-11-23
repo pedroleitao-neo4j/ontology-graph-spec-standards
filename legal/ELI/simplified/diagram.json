@@ -1,0 +1,14 @@
+{
+  "source": "the full ELI 1.4 ontology, simplified",
+  "link": "the ELI term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Acts", "values": ["Acts"]},
+      {"name": "Texts and files", "values": ["Texts and files"]},
+      {"name": "Agents and places", "values": ["Agents and places"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

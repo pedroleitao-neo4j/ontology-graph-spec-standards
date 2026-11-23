@@ -1,0 +1,832 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2.2",
+  "id": "odrl-2.2-simplified",
+  "name": "ODRL 2.2, simplified",
+  "description": "A simplified view of ODRL 2.2, the W3C Open Digital Rights Language, as a property graph. A Policy holds Rules — permissions, prohibitions and duties — and each Rule lets, forbids or obliges a Party to perform an action on an Asset, limited by Constraints. The kinds of policy and rule are properties rather than labels; ODRL's actions, operators and left operands are values on the rules and constraints rather than nodes; and the many party functions of ODRL are one INVOLVES relationship naming the function. Derived from the full ODRL 2.2 ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Policy": {
+      "labels": {
+        "identifier": "Policy"
+      },
+      "description": "A policy: a group of rules over assets. An Offer is proposed by an assigner, an Agreement is granted to an assignee, and a Set states rules without saying to whom they apply.",
+      "reference": "http://www.w3.org/ns/odrl/2/Policy",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the policy.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Policy.uri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of policy, the ODRL subclass of Policy it is, e.g. Offer or Agreement.",
+          "one_of": [
+            "Set",
+            "Offer",
+            "Agreement",
+            "Request",
+            "Ticket",
+            "Assertion",
+            "Privacy"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Set",
+                "Offer",
+                "Agreement",
+                "Request",
+                "Ticket",
+                "Assertion",
+                "Privacy"
+              ]
+            }
+          }
+        },
+        "profile": {
+          "type": "STRING",
+          "name": "profile",
+          "description": "The IRI of the ODRL profile the policy conforms to, if it uses one.",
+          "reference": "http://www.w3.org/ns/odrl/2/profile",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Policy.profile"
+              ]
+            }
+          }
+        },
+        "conflict": {
+          "type": "STRING",
+          "name": "conflict",
+          "description": "How conflicts between a permission and a prohibition are resolved: perm, the permission wins; prohibit, the prohibition wins; invalid, the policy is void.",
+          "one_of": [
+            "perm",
+            "prohibit",
+            "invalid"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Policy_CONFLICT_ConflictTerm",
+                "ConflictTerm"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Policy": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Policy_key"
+        },
+        "exists_Policy_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Policy_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Policy",
+            "Set",
+            "Offer",
+            "Agreement",
+            "Request",
+            "Ticket",
+            "Assertion",
+            "Privacy"
+          ],
+          "area": "Policies and rules"
+        }
+      }
+    },
+    "Rule": {
+      "labels": {
+        "identifier": "Rule"
+      },
+      "description": "A rule of a policy: a permission to perform an action, a prohibition from performing it, or a duty to perform it. Duties are also the conditions of a permission, the consequence of failing another duty, and the remedy of breaking a prohibition.",
+      "reference": "http://www.w3.org/ns/odrl/2/Rule",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the rule.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Rule.uri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the rule permits, prohibits or obliges its action.",
+          "one_of": [
+            "Permission",
+            "Prohibition",
+            "Duty"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Permission",
+                "Prohibition",
+                "Duty"
+              ]
+            }
+          }
+        },
+        "action": {
+          "type": "STRING",
+          "name": "action",
+          "description": "The action the rule is about, by its ODRL name, e.g. play, stream, distribute, compensate or attribute.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Rule_ACTION_Action",
+                "Action"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Rule": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Rule_key"
+        },
+        "exists_Rule_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Rule_exists"
+        },
+        "exists_Rule_action": {
+          "type": "EXISTS",
+          "properties": [
+            "action"
+          ],
+          "name": "action_Rule_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Rule",
+            "Permission",
+            "Prohibition",
+            "Duty"
+          ],
+          "area": "Policies and rules"
+        }
+      }
+    },
+    "Asset": {
+      "labels": {
+        "identifier": "Asset"
+      },
+      "description": "A resource, or a collection of them, that rules are about: a work, a data set, a service.",
+      "reference": "http://www.w3.org/ns/odrl/2/Asset",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the asset.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the asset is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "identifier": {
+          "type": "STRING",
+          "name": "identifier",
+          "description": "An identifier of the asset other than its IRI, e.g. an ISRC or UPC.",
+          "reference": "http://www.w3.org/ns/odrl/2/uid",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.uid"
+              ]
+            }
+          }
+        },
+        "isCollection": {
+          "type": "BOOLEAN",
+          "name": "isCollection",
+          "description": "Whether the asset is a collection of other assets, its parts.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AssetCollection"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Asset": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Asset_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Asset",
+            "AssetCollection"
+          ],
+          "area": "Assets and parties"
+        }
+      }
+    },
+    "Party": {
+      "labels": {
+        "identifier": "Party"
+      },
+      "description": "A person, organisation or group that rules are granted to, imposed on or involve.",
+      "reference": "http://www.w3.org/ns/odrl/2/Party",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the party.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Party.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the party is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "identifier": {
+          "type": "STRING",
+          "name": "identifier",
+          "description": "An identifier of the party other than its IRI, e.g. an LEI.",
+          "reference": "http://www.w3.org/ns/odrl/2/uid",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Party.uid"
+              ]
+            }
+          }
+        },
+        "isCollection": {
+          "type": "BOOLEAN",
+          "name": "isCollection",
+          "description": "Whether the party is a group of other parties, its members.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PartyCollection"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Party": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Party_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Party",
+            "PartyCollection"
+          ],
+          "area": "Assets and parties"
+        }
+      }
+    },
+    "Constraint": {
+      "labels": {
+        "identifier": "Constraint"
+      },
+      "description": "A condition limiting a rule, comparing a left operand to a value, e.g. spatial eq the EU. A logical constraint combines other constraints instead, with or, and, xone or andSequence as its operator.",
+      "reference": "http://www.w3.org/ns/odrl/2/Constraint",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the constraint.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint.uri"
+              ]
+            }
+          }
+        },
+        "leftOperand": {
+          "type": "STRING",
+          "name": "leftOperand",
+          "description": "What is compared, by its ODRL name, e.g. dateTime, spatial or payAmount.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint_LEFT_OPERAND_LeftOperand",
+                "LeftOperand"
+              ]
+            }
+          }
+        },
+        "operator": {
+          "type": "STRING",
+          "name": "operator",
+          "description": "How the left operand is compared with the value, e.g. eq or lteq; or, for a logical constraint, how its operands combine: or, and, xone or andSequence.",
+          "one_of": [
+            "eq",
+            "gt",
+            "gteq",
+            "lt",
+            "lteq",
+            "neq",
+            "hasPart",
+            "isA",
+            "isAllOf",
+            "isAnyOf",
+            "isNoneOf",
+            "isPartOf",
+            "or",
+            "and",
+            "xone",
+            "andSequence"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint_OPERATOR_Operator",
+                "Operator",
+                "LogicalConstraint"
+              ]
+            }
+          }
+        },
+        "rightOperand": {
+          "type": "STRING",
+          "name": "rightOperand",
+          "description": "The value compared with, e.g. 2027-12-31 or the IRI of a place.",
+          "reference": "http://www.w3.org/ns/odrl/2/rightOperand",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint.rightOperand"
+              ]
+            }
+          }
+        },
+        "dataType": {
+          "type": "STRING",
+          "name": "dataType",
+          "description": "The datatype of the value, e.g. xsd:date, if it isn't a string.",
+          "reference": "http://www.w3.org/ns/odrl/2/dataType",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint.dataType"
+              ]
+            }
+          }
+        },
+        "unit": {
+          "type": "STRING",
+          "name": "unit",
+          "description": "The unit of the value, e.g. the IRI of a currency.",
+          "reference": "http://www.w3.org/ns/odrl/2/unit",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Constraint.unit"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Constraint": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Constraint_key"
+        },
+        "exists_Constraint_operator": {
+          "type": "EXISTS",
+          "properties": [
+            "operator"
+          ],
+          "name": "operator_Constraint_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Constraint",
+            "LogicalConstraint",
+            "LeftOperand",
+            "Operator",
+            "RightOperand"
+          ],
+          "area": "Constraints"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Policy_HAS_RULE_Rule": {
+      "type": "HAS_RULE",
+      "from": {
+        "node": "Policy"
+      },
+      "to": {
+        "node": "Rule"
+      },
+      "description": "A permission, prohibition or duty of the policy; the rule's kind says which.",
+      "reference": "http://www.w3.org/ns/odrl/2/permission",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Policy_PERMISSION_Permission",
+            "Policy_PROHIBITION_Prohibition",
+            "Policy_OBLIGATION_Duty"
+          ]
+        }
+      }
+    },
+    "Policy_INHERITS_FROM_Policy": {
+      "type": "INHERITS_FROM",
+      "from": {
+        "node": "Policy"
+      },
+      "to": {
+        "node": "Policy"
+      },
+      "description": "The policy includes the rules of the policy it inherits from.",
+      "reference": "http://www.w3.org/ns/odrl/2/inheritFrom",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Policy_INHERIT_FROM_Policy"
+          ]
+        }
+      }
+    },
+    "Asset_HAS_POLICY_Policy": {
+      "type": "HAS_POLICY",
+      "from": {
+        "node": "Asset"
+      },
+      "to": {
+        "node": "Policy"
+      },
+      "description": "A policy that applies to the asset.",
+      "reference": "http://www.w3.org/ns/odrl/2/hasPolicy",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Asset_HAS_POLICY_Policy"
+          ]
+        }
+      }
+    },
+    "Rule_REQUIRES_Rule": {
+      "type": "REQUIRES",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Rule"
+      },
+      "description": "A duty that must be fulfilled for the permission to be exercised.",
+      "reference": "http://www.w3.org/ns/odrl/2/duty",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Permission_DUTY_Duty"
+          ]
+        }
+      }
+    },
+    "Rule_CONSEQUENCE_Rule": {
+      "type": "CONSEQUENCE",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Rule"
+      },
+      "description": "A duty that applies if the duty is not fulfilled.",
+      "reference": "http://www.w3.org/ns/odrl/2/consequence",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Duty_CONSEQUENCE_Duty"
+          ]
+        }
+      }
+    },
+    "Rule_REMEDY_Rule": {
+      "type": "REMEDY",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Rule"
+      },
+      "description": "A duty that applies if the prohibition is broken.",
+      "reference": "http://www.w3.org/ns/odrl/2/remedy",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Prohibition_REMEDY_Duty"
+          ]
+        }
+      }
+    },
+    "Rule_TARGETS_Asset": {
+      "type": "TARGETS",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Asset"
+      },
+      "description": "The asset the rule's action is performed on.",
+      "reference": "http://www.w3.org/ns/odrl/2/target",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Rule_TARGET_Asset",
+            "Policy_TARGET_Asset"
+          ]
+        }
+      }
+    },
+    "Policy_ASSIGNER_Party": {
+      "type": "ASSIGNER",
+      "from": {
+        "node": "Policy"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party that issues the policy, e.g. the rights holder making an offer.",
+      "reference": "http://www.w3.org/ns/odrl/2/assigner",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Policy_ASSIGNER_Party"
+          ]
+        }
+      }
+    },
+    "Policy_ASSIGNEE_Party": {
+      "type": "ASSIGNEE",
+      "from": {
+        "node": "Policy"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party the policy is granted to.",
+      "reference": "http://www.w3.org/ns/odrl/2/assignee",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Policy_ASSIGNEE_Party"
+          ]
+        }
+      }
+    },
+    "Rule_ASSIGNER_Party": {
+      "type": "ASSIGNER",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party that issues the rule.",
+      "reference": "http://www.w3.org/ns/odrl/2/assigner",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Rule_ASSIGNER_Party"
+          ]
+        }
+      }
+    },
+    "Rule_ASSIGNEE_Party": {
+      "type": "ASSIGNEE",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party the rule is granted to, or imposed on.",
+      "reference": "http://www.w3.org/ns/odrl/2/assignee",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Rule_ASSIGNEE_Party"
+          ]
+        }
+      }
+    },
+    "Rule_INVOLVES_Party": {
+      "type": "INVOLVES",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "Another part a party plays in a duty, e.g. the party paid, or the party to be credited.",
+      "reference": "http://www.w3.org/ns/odrl/2/attributedParty",
+      "properties": {
+        "function": {
+          "type": "STRING",
+          "name": "function",
+          "description": "The function of the party, by its ODRL name, e.g. compensatedParty.",
+          "one_of": [
+            "attributedParty",
+            "attributingParty",
+            "compensatedParty",
+            "compensatingParty",
+            "consentedParty",
+            "consentingParty",
+            "contractedParty",
+            "contractingParty",
+            "informedParty",
+            "informingParty",
+            "trackedParty",
+            "trackingParty"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Rule_FUNCTION_Party"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "exists_Rule_INVOLVES_Party_function": {
+          "type": "EXISTS",
+          "properties": [
+            "function"
+          ],
+          "name": "function_Rule_INVOLVES_Party_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Rule_ATTRIBUTED_PARTY_Party",
+            "Rule_ATTRIBUTING_PARTY_Party",
+            "Rule_COMPENSATED_PARTY_Party",
+            "Rule_COMPENSATING_PARTY_Party",
+            "Rule_CONSENTED_PARTY_Party",
+            "Rule_CONSENTING_PARTY_Party",
+            "Rule_CONTRACTED_PARTY_Party",
+            "Rule_CONTRACTING_PARTY_Party",
+            "Rule_INFORMED_PARTY_Party",
+            "Rule_INFORMING_PARTY_Party",
+            "Rule_TRACKED_PARTY_Party",
+            "Rule_TRACKING_PARTY_Party"
+          ]
+        }
+      }
+    },
+    "Rule_CONSTRAINED_BY_Constraint": {
+      "type": "CONSTRAINED_BY",
+      "from": {
+        "node": "Rule"
+      },
+      "to": {
+        "node": "Constraint"
+      },
+      "description": "A condition that must hold for the rule to apply.",
+      "reference": "http://www.w3.org/ns/odrl/2/constraint",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Rule_CONSTRAINT_Constraint",
+            "Rule_CONSTRAINT_LogicalConstraint"
+          ]
+        }
+      }
+    },
+    "Constraint_HAS_OPERAND_Constraint": {
+      "type": "HAS_OPERAND",
+      "from": {
+        "node": "Constraint"
+      },
+      "to": {
+        "node": "Constraint"
+      },
+      "description": "A constraint a logical constraint combines.",
+      "reference": "http://www.w3.org/ns/odrl/2/operand",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LogicalConstraint.operand",
+            "LogicalConstraint.or",
+            "LogicalConstraint.and"
+          ]
+        }
+      }
+    },
+    "Asset_PART_OF_Asset": {
+      "type": "PART_OF",
+      "from": {
+        "node": "Asset"
+      },
+      "to": {
+        "node": "Asset"
+      },
+      "description": "The collection the asset belongs to, e.g. the album of a track.",
+      "reference": "http://www.w3.org/ns/odrl/2/partOf",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Asset_PART_OF_AssetCollection"
+          ]
+        }
+      }
+    },
+    "Party_MEMBER_OF_Party": {
+      "type": "MEMBER_OF",
+      "from": {
+        "node": "Party"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The group the party belongs to.",
+      "reference": "http://www.w3.org/ns/odrl/2/partOf",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Party_PART_OF_PartyCollection"
+          ]
+        }
+      }
+    }
+  }
+}

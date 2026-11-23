@@ -1,0 +1,14 @@
+{
+  "source": "the full UCO 1.5.0 ontology, simplified",
+  "link": "the UCO class it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Actions", "values": ["Actions"]},
+      {"name": "People and places", "values": ["People and places"]},
+      {"name": "Observables", "values": ["Observables"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

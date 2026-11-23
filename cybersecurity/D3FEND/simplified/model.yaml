@@ -1,0 +1,1026 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "1.6.0"
+"id": "d3fend-1.6.0-simplified"
+"name": "MITRE D3FEND 1.6.0, simplified"
+"description": "A simplified view of MITRE D3FEND 1.6.0 as a property graph. Defensive techniques enable defensive tactics, such as Detect or Isolate, and act on digital and physical artifacts: they analyse, filter, block or harden them. Offensive techniques, from ATT&CK, ATLAS and SPARTA, enable offensive tactics and act on the same artifacts, which is how D3FEND joins an attack to its defences. Weaknesses affect artifacts, ATT&CK mitigations and external controls such as NIST SP 800-53 map to defensive techniques, and references document them. The artifact classes are one Artifact node with a kind, and the verbs between techniques and artifacts, and between artifacts, are the action of one relationship. Derived from the full D3FEND ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "DefensiveTactic":
+    "labels":
+      "identifier": "DefensiveTactic"
+    "description": "A defensive tactic: what a defender aims to do, e.g. Harden, Detect, Isolate or Evict."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#DefensiveTactic"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the D3FEND class the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#AML.T0000`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the class: its rdfs:label in D3FEND, e.g. `Search Open Technical Databases - ATLAS`. D3FEND gives 4 of them more than one; the first is kept."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.name"
+    "constraints":
+      "key_DefensiveTactic":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_DefensiveTactic_key"
+      "exists_DefensiveTactic_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_DefensiveTactic_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "DefensiveTactic"
+        "area": "Defensive"
+  "DefensiveTechnique":
+    "labels":
+      "identifier": "DefensiveTechnique"
+    "description": "A defensive technique: a countermeasure, e.g. URL Analysis or Executable Allowlisting. Techniques form a hierarchy, from broad ones such as File Analysis to specific ones such as Dynamic Analysis."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#DefensiveTechnique"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the D3FEND class the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#AML.T0000`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the class: its rdfs:label in D3FEND, e.g. `Search Open Technical Databases - ATLAS`. D3FEND gives 4 of them more than one; the first is kept."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.name"
+      "d3fendId":
+        "type": "STRING"
+        "name": "d3fendId"
+        "description": "The D3FEND identifier of a defensive technique or tactic, e.g. `D3-FH` for File Hashing."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#d3fend-id"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.d3fendId"
+      "definition":
+        "type": "STRING"
+        "name": "definition"
+        "description": "The definition of the class in D3FEND. D3FEND gives 1 of them more than one; the first is kept."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#definition"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.definition"
+    "constraints":
+      "key_DefensiveTechnique":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_DefensiveTechnique_key"
+      "exists_DefensiveTechnique_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_DefensiveTechnique_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "DefensiveTechnique"
+          - "AnalyticTechnique"
+        "area": "Defensive"
+  "OffensiveTactic":
+    "labels":
+      "identifier": "OffensiveTactic"
+    "description": "An offensive tactic: an adversary's objective, from ATT&CK, ATLAS or SPARTA."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#OffensiveTactic"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the D3FEND class the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#AML.T0000`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the class: its rdfs:label in D3FEND, e.g. `Search Open Technical Databases - ATLAS`. D3FEND gives 4 of them more than one; the first is kept."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.name"
+      "attackId":
+        "type": "STRING"
+        "name": "attackId"
+        "description": "The ATT&CK, ATLAS or SPARTA identifier of the class, e.g. `T1003`."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#attack-id"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.attackId"
+      "framework":
+        "type": "STRING"
+        "name": "framework"
+        "description": "The threat model the node comes from, by the D3FEND class it falls under, e.g. ATT&CK Enterprise for a class under ATTACKEnterpriseThing."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#ExternalThreatModelThing"
+        "one_of":
+          - "ATLAS"
+          - "ATT&CK Enterprise"
+          - "ATT&CK ICS"
+          - "ATT&CK Mobile"
+          - "SPARTA"
+        "extensions":
+          "custom":
+            "source":
+              - "OffensiveTactic.framework"
+    "constraints":
+      "key_OffensiveTactic":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_OffensiveTactic_key"
+      "exists_OffensiveTactic_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_OffensiveTactic_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "OffensiveTactic"
+        "area": "Offensive"
+  "OffensiveTechnique":
+    "labels":
+      "identifier": "OffensiveTechnique"
+    "description": "An offensive technique, as D3FEND imports it from ATT&CK Enterprise, ICS or Mobile, ATLAS or SPARTA, e.g. Spearphishing Link."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#OffensiveTechnique"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the D3FEND class the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#AML.T0000`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the class: its rdfs:label in D3FEND, e.g. `Search Open Technical Databases - ATLAS`. D3FEND gives 4 of them more than one; the first is kept."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.name"
+      "attackId":
+        "type": "STRING"
+        "name": "attackId"
+        "description": "The ATT&CK, ATLAS or SPARTA identifier of the class, e.g. `T1003`."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#attack-id"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.attackId"
+      "framework":
+        "type": "STRING"
+        "name": "framework"
+        "description": "The threat model the technique comes from, e.g. ATT&CK Enterprise."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#ExternalThreatModelThing"
+        "one_of":
+          - "ATLAS"
+          - "ATT&CK Enterprise"
+          - "ATT&CK ICS"
+          - "ATT&CK Mobile"
+          - "SPARTA"
+        "extensions":
+          "custom":
+            "source":
+              - "OffensiveTechnique.framework"
+              - "ATTACKICSTechnique.framework"
+              - "ATTACKMobileTechnique.framework"
+              - "ATLASTechnique.framework"
+              - "SPARTATechnique.framework"
+    "constraints":
+      "key_OffensiveTechnique":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_OffensiveTechnique_key"
+      "exists_OffensiveTechnique_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_OffensiveTechnique_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "OffensiveTechnique"
+          - "ATTACKICSTechnique"
+          - "ATTACKMobileTechnique"
+          - "ATLASTechnique"
+          - "SPARTATechnique"
+        "area": "Offensive"
+  "Weakness":
+    "labels":
+      "identifier": "Weakness"
+    "description": "A weakness, from MITRE CWE, that an artifact may have, e.g. CWE-79."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#Weakness"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the D3FEND class the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#AML.T0000`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the class: its rdfs:label in D3FEND, e.g. `Search Open Technical Databases - ATLAS`. D3FEND gives 4 of them more than one; the first is kept."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.name"
+      "cweId":
+        "type": "STRING"
+        "name": "cweId"
+        "description": "The CWE identifier of the weakness, e.g. `CWE-79`."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#cwe-id"
+        "extensions":
+          "custom":
+            "source":
+              - "Weakness.cweId"
+    "constraints":
+      "key_Weakness":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Weakness_key"
+      "exists_Weakness_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Weakness_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Weakness"
+        "area": "Offensive"
+  "Artifact":
+    "labels":
+      "identifier": "Artifact"
+    "description": "An artifact: a thing techniques act on, digital such as an email, a URL, a process or network traffic, or physical such as a sensor's hardware. Artifacts form a hierarchy, e.g. an Email is a Document File, which is a File."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#Artifact"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the D3FEND class the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#AML.T0000`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the class: its rdfs:label in D3FEND, e.g. `Search Open Technical Databases - ATLAS`. D3FEND gives 4 of them more than one; the first is kept."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.name"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The broad kind of artifact: File, Software, Process, NetworkTraffic or NetworkNode for the digital artifacts D3FEND groups so, else DigitalArtifact or PhysicalArtifact."
+        "one_of":
+          - "File"
+          - "Software"
+          - "Process"
+          - "NetworkTraffic"
+          - "NetworkNode"
+          - "DigitalArtifact"
+          - "PhysicalArtifact"
+        "extensions":
+          "custom":
+            "source":
+              - "File"
+              - "Software"
+              - "Process"
+              - "NetworkTraffic"
+              - "NetworkNode"
+              - "DigitalArtifact"
+              - "PhysicalArtifact"
+      "definition":
+        "type": "STRING"
+        "name": "definition"
+        "description": "The definition of the class in D3FEND. D3FEND gives 1 of them more than one; the first is kept."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#definition"
+        "extensions":
+          "custom":
+            "source":
+              - "D3FENDClass.definition"
+    "constraints":
+      "key_Artifact":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Artifact_key"
+      "exists_Artifact_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Artifact_exists"
+      "exists_Artifact_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Artifact_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Artifact"
+          - "DigitalArtifact"
+          - "PhysicalArtifact"
+          - "File"
+          - "Software"
+          - "Process"
+          - "NetworkTraffic"
+          - "NetworkNode"
+        "area": "Artifacts"
+  "Mitigation":
+    "labels":
+      "identifier": "Mitigation"
+    "description": "An ATT&CK Enterprise mitigation, which D3FEND relates to the defensive techniques that realise it."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#ATTACKEnterpriseMitigation"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the individual the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#M1013`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "ATTACKEnterpriseMitigation.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the ATTACKEnterpriseMitigation: its rdfs:label in D3FEND, e.g. `Application Developer Guidance`."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "ATTACKEnterpriseMitigation.name"
+      "attackId":
+        "type": "STRING"
+        "name": "attackId"
+        "description": "The ATT&CK ID of the mitigation, e.g. M1021: the local name of its IRI."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "key_Mitigation":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Mitigation_key"
+      "exists_Mitigation_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Mitigation_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ATTACKEnterpriseMitigation"
+        "area": "Knowledge base"
+  "Control":
+    "labels":
+      "identifier": "Control"
+    "description": "A security control from an external catalogue, e.g. NIST SP 800-53 SI-3(10), mapped to D3FEND."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#ExternalControl"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the individual the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#CCI-000015_v2022-04-05`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "ExternalControl.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the control: its rdfs:label in D3FEND, e.g. `CCI-000015`."
+        "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+        "extensions":
+          "custom":
+            "source":
+              - "ExternalControl.name"
+      "controlName":
+        "type": "STRING"
+        "name": "controlName"
+        "description": "The name of the control or control enhancement, e.g. `Account Management | Automated System Account Management`."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#control-name"
+        "extensions":
+          "custom":
+            "source":
+              - "ExternalControl.controlName"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The D3FEND class the ExternalControl is an individual of, e.g. `CCIControl`."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#ExternalControl"
+        "one_of":
+          - "CCIControl"
+          - "NISTControl"
+        "extensions":
+          "custom":
+            "source":
+              - "ExternalControl.kind"
+      "catalog":
+        "type": "STRING"
+        "name": "catalog"
+        "description": "The catalogue the control belongs to, by name, e.g. NIST SP 800-53 R5."
+        "extensions":
+          "custom":
+            "source":
+              - "ControlCatalog_HAS_MEMBER_ExternalControl"
+              - "ControlCatalog.name"
+    "constraints":
+      "key_Control":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Control_key"
+      "exists_Control_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Control_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ExternalControl"
+          - "ControlCatalog"
+        "area": "Knowledge base"
+  "Reference":
+    "labels":
+      "identifier": "Reference"
+    "description": "A work that documents a defensive technique: a patent, paper, article or specification."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#TechniqueReference"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the individual the node stands for, e.g. `http://d3fend.mitre.org/ontologies/d3fend.owl#Reference-ARadiationHardenedSARADCWithDelayBasedDualFeedbackFlipFlopsForSensorReadoutSystems`. Unique within the knowledge base."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "TechniqueReference.uri"
+      "title":
+        "type": "STRING"
+        "name": "title"
+        "description": "The title of the referenced work."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#kb-reference-title"
+        "extensions":
+          "custom":
+            "source":
+              - "TechniqueReference.title"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The D3FEND class the TechniqueReference is an individual of, e.g. `AcademicPaperReference`."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#TechniqueReference"
+        "one_of":
+          - "AcademicPaperReference"
+          - "BookReference"
+          - "ExternalKnowledgeBase"
+          - "GuidelineReference"
+          - "InternetArticleReference"
+          - "PatentReference"
+          - "SourceCodeReference"
+          - "SpecificationReference"
+          - "TechniqueReference"
+          - "UserManualReference"
+        "extensions":
+          "custom":
+            "source":
+              - "TechniqueReference.kind"
+      "organization":
+        "type": "STRING"
+        "name": "organization"
+        "description": "The organization that created or owns the referenced work."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#kb-organization"
+        "extensions":
+          "custom":
+            "source":
+              - "TechniqueReference.organization"
+      "authors":
+        "type": "STRING"
+        "name": "authors"
+        "description": "The authors of the referenced work."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#kb-author"
+        "extensions":
+          "custom":
+            "source":
+              - "TechniqueReference.authors"
+      "link":
+        "type": "STRING"
+        "name": "link"
+        "description": "The link to the reference."
+        "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#has-link"
+        "extensions":
+          "custom":
+            "source":
+              - "TechniqueReference.link"
+    "constraints":
+      "key_Reference":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Reference_key"
+    "extensions":
+      "custom":
+        "source":
+          - "TechniqueReference"
+        "area": "Knowledge base"
+"relationships":
+  "DefensiveTechnique_ENABLES_DefensiveTactic":
+    "type": "ENABLES"
+    "from":
+      "node": "DefensiveTechnique"
+    "to":
+      "node": "DefensiveTactic"
+    "description": "The tactic the defensive technique serves."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#enables"
+    "extensions":
+      "custom":
+        "source":
+          - "DefensiveTechnique_ENABLES_DefensiveTactic"
+  "OffensiveTechnique_ENABLES_OffensiveTactic":
+    "type": "ENABLES"
+    "from":
+      "node": "OffensiveTechnique"
+    "to":
+      "node": "OffensiveTactic"
+    "description": "The tactic the offensive technique serves."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#enables"
+    "extensions":
+      "custom":
+        "source":
+          - "OffensiveTechnique_ENABLES_OffensiveTactic"
+          - "ATTACKICSTechnique_ENABLES_OffensiveTactic"
+          - "ATTACKMobileTechnique_ENABLES_OffensiveTactic"
+          - "ATLASTechnique_ENABLES_OffensiveTactic"
+          - "SPARTATechnique_ENABLES_OffensiveTactic"
+  "DefensiveTechnique_SUBTECHNIQUE_OF_DefensiveTechnique":
+    "type": "SUBTECHNIQUE_OF"
+    "from":
+      "node": "DefensiveTechnique"
+    "to":
+      "node": "DefensiveTechnique"
+    "description": "The broader defensive technique this one is a kind of."
+    "reference": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    "extensions":
+      "custom":
+        "source":
+          - "D3FENDClass_SUBCLASS_OF_D3FENDClass"
+  "OffensiveTechnique_SUBTECHNIQUE_OF_OffensiveTechnique":
+    "type": "SUBTECHNIQUE_OF"
+    "from":
+      "node": "OffensiveTechnique"
+    "to":
+      "node": "OffensiveTechnique"
+    "description": "The parent technique of a sub-technique, e.g. Phishing of Spearphishing Link."
+    "reference": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    "extensions":
+      "custom":
+        "source":
+          - "D3FENDClass_SUBCLASS_OF_D3FENDClass"
+  "Artifact_SUBTYPE_OF_Artifact":
+    "type": "SUBTYPE_OF"
+    "from":
+      "node": "Artifact"
+    "to":
+      "node": "Artifact"
+    "description": "The broader artifact this one is a kind of, e.g. File of Executable File."
+    "reference": "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+    "extensions":
+      "custom":
+        "source":
+          - "D3FENDClass_SUBCLASS_OF_D3FENDClass"
+  "DefensiveTechnique_ACTS_ON_Artifact":
+    "type": "ACTS_ON"
+    "from":
+      "node": "DefensiveTechnique"
+    "to":
+      "node": "Artifact"
+    "description": "An artifact the defensive technique acts on; the action says how, e.g. analyzes or blocks."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#analyzes"
+    "properties":
+      "action":
+        "type": "STRING"
+        "name": "action"
+        "description": "What the technique does to the artifact, by the D3FEND property in lower case, e.g. analyzes, filters, blocks, hardens, isolates or may-access."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "exists_DefensiveTechnique_ACTS_ON_Artifact_action":
+        "type": "EXISTS"
+        "properties":
+          - "action"
+        "name": "action_DefensiveTechnique_ACTS_ON_Artifact_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "DefensiveTechnique_ANALYZES_DigitalArtifact"
+          - "DefensiveTechnique_ANALYZES_PhysicalArtifact"
+          - "DefensiveTechnique_AUTHENTICATES_DigitalArtifact"
+          - "DefensiveTechnique_BLOCKS_DigitalArtifact"
+          - "DefensiveTechnique_CONFIGURES_DigitalArtifact"
+          - "DefensiveTechnique_CREATES_DigitalArtifact"
+          - "DefensiveTechnique_DELETES_DigitalArtifact"
+          - "DefensiveTechnique_DETECTS_DigitalArtifact"
+          - "DefensiveTechnique_DISABLES_DigitalArtifact"
+          - "DefensiveTechnique_ENCRYPTS_DigitalArtifact"
+          - "DefensiveTechnique_ENFORCES_DigitalArtifact"
+          - "DefensiveTechnique_ERASES_DigitalArtifact"
+          - "DefensiveTechnique_ERASES_PhysicalArtifact"
+          - "DefensiveTechnique_EVALUATES_DigitalArtifact"
+          - "DefensiveTechnique_EVALUATES_PhysicalArtifact"
+          - "DefensiveTechnique_FILTERS_DigitalArtifact"
+          - "DefensiveTechnique_FILTERS_PhysicalArtifact"
+          - "DefensiveTechnique_HARDENS_DigitalArtifact"
+          - "DefensiveTechnique_HARDENS_PhysicalArtifact"
+          - "DefensiveTechnique_INVENTORIES_DigitalArtifact"
+          - "DefensiveTechnique_INVENTORIES_PhysicalArtifact"
+          - "DefensiveTechnique_ISOLATES_DigitalArtifact"
+          - "DefensiveTechnique_ISOLATES_PhysicalArtifact"
+          - "DefensiveTechnique_LIMITS_DigitalArtifact"
+          - "DefensiveTechnique_MANAGES_DigitalArtifact"
+          - "DefensiveTechnique_MAPS_DigitalArtifact"
+          - "DefensiveTechnique_MAY_ACCESS_DigitalArtifact"
+          - "DefensiveTechnique_MAY_CONTAIN_DigitalArtifact"
+          - "DefensiveTechnique_MAY_QUERY_DigitalArtifact"
+          - "DefensiveTechnique_MEDIATES_ACCESS_TO_PhysicalArtifact"
+          - "DefensiveTechnique_MODIFIES_DigitalArtifact"
+          - "DefensiveTechnique_MODIFIES_PhysicalArtifact"
+          - "DefensiveTechnique_MONITORS_DigitalArtifact"
+          - "DefensiveTechnique_MONITORS_PhysicalArtifact"
+          - "DefensiveTechnique_NEUTRALIZES_DigitalArtifact"
+          - "DefensiveTechnique_OBFUSCATES_DigitalArtifact"
+          - "DefensiveTechnique_QUARANTINES_DigitalArtifact"
+          - "DefensiveTechnique_QUERIES_DigitalArtifact"
+          - "DefensiveTechnique_READS_DigitalArtifact"
+          - "DefensiveTechnique_REGENERATES_DigitalArtifact"
+          - "DefensiveTechnique_RESTORES_DigitalArtifact"
+          - "DefensiveTechnique_RESTRICTS_DigitalArtifact"
+          - "DefensiveTechnique_SPOOFS_DigitalArtifact"
+          - "DefensiveTechnique_STRENGTHENS_DigitalArtifact"
+          - "DefensiveTechnique_SUSPENDS_DigitalArtifact"
+          - "DefensiveTechnique_TERMINATES_DigitalArtifact"
+          - "DefensiveTechnique_UPDATES_DigitalArtifact"
+          - "DefensiveTechnique_USES_DigitalArtifact"
+          - "DefensiveTechnique_USES_PhysicalArtifact"
+          - "DefensiveTechnique_USE_LIMITS_DigitalArtifact"
+          - "DefensiveTechnique_VALIDATES_DigitalArtifact"
+          - "DefensiveTechnique_VERIFIES_DigitalArtifact"
+  "OffensiveTechnique_ACTS_ON_Artifact":
+    "type": "ACTS_ON"
+    "from":
+      "node": "OffensiveTechnique"
+    "to":
+      "node": "Artifact"
+    "description": "An artifact the offensive technique acts on; the action says how, e.g. produces or executes."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#abuses"
+    "properties":
+      "action":
+        "type": "STRING"
+        "name": "action"
+        "description": "What the technique does to the artifact, by the D3FEND property in lower case, e.g. produces, accesses, executes, modifies or may-create."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "exists_OffensiveTechnique_ACTS_ON_Artifact_action":
+        "type": "EXISTS"
+        "properties":
+          - "action"
+        "name": "action_OffensiveTechnique_ACTS_ON_Artifact_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "OffensiveTechnique_ABUSES_DigitalArtifact"
+          - "SPARTATechnique_ABUSES_DigitalArtifact"
+          - "ATTACKICSTechnique_ACCESSES_DigitalArtifact"
+          - "OffensiveTechnique_ACCESSES_DigitalArtifact"
+          - "OffensiveTechnique_ACCESSES_PhysicalArtifact"
+          - "SPARTATechnique_ACCESSES_DigitalArtifact"
+          - "OffensiveTechnique_ADDS_DigitalArtifact"
+          - "ATTACKICSTechnique_BLOCKS_DigitalArtifact"
+          - "OffensiveTechnique_CONNECTS_DigitalArtifact"
+          - "OffensiveTechnique_CONNECTS_PhysicalArtifact"
+          - "OffensiveTechnique_COPIES_DigitalArtifact"
+          - "ATTACKICSTechnique_CREATES_DigitalArtifact"
+          - "OffensiveTechnique_CREATES_DigitalArtifact"
+          - "OffensiveTechnique_DELETES_DigitalArtifact"
+          - "ATTACKICSTechnique_DETECTS_DigitalArtifact"
+          - "ATTACKICSTechnique_DISABLES_DigitalArtifact"
+          - "OffensiveTechnique_DISABLES_DigitalArtifact"
+          - "OffensiveTechnique_ENCRYPTS_DigitalArtifact"
+          - "OffensiveTechnique_ENUMERATES_DigitalArtifact"
+          - "ATTACKICSTechnique_EXECUTES_DigitalArtifact"
+          - "OffensiveTechnique_EXECUTES_DigitalArtifact"
+          - "OffensiveTechnique_EXECUTES_PhysicalArtifact"
+          - "OffensiveTechnique_FORGES_DigitalArtifact"
+          - "OffensiveTechnique_HIDES_DigitalArtifact"
+          - "ATTACKICSTechnique_IMPAIRS_DigitalArtifact"
+          - "SPARTATechnique_IMPAIRS_DigitalArtifact"
+          - "SPARTATechnique_IMPAIRS_PhysicalArtifact"
+          - "OffensiveTechnique_INJECTS_DigitalArtifact"
+          - "OffensiveTechnique_INSTALLS_DigitalArtifact"
+          - "OffensiveTechnique_INTERPRETS_DigitalArtifact"
+          - "ATTACKICSTechnique_INVOKES_DigitalArtifact"
+          - "OffensiveTechnique_INVOKES_DigitalArtifact"
+          - "SPARTATechnique_INVOKES_DigitalArtifact"
+          - "SPARTATechnique_JAMS_DigitalArtifact"
+          - "ATTACKICSTechnique_LOADS_DigitalArtifact"
+          - "OffensiveTechnique_LOADS_DigitalArtifact"
+          - "ATTACKICSTechnique_MAY_ACCESS_DigitalArtifact"
+          - "ATTACKICSTechnique_MAY_ACCESS_PhysicalArtifact"
+          - "OffensiveTechnique_MAY_ACCESS_DigitalArtifact"
+          - "OffensiveTechnique_MAY_ACCESS_PhysicalArtifact"
+          - "ATTACKICSTechnique_MAY_ADD_DigitalArtifact"
+          - "OffensiveTechnique_MAY_ADD_DigitalArtifact"
+          - "SPARTATechnique_MAY_ADD_DigitalArtifact"
+          - "ATTACKICSTechnique_MAY_BE_ASSOCIATED_WITH_DigitalArtifact"
+          - "SPARTATechnique_MAY_CORRUPT_DigitalArtifact"
+          - "SPARTATechnique_MAY_CORRUPT_PhysicalArtifact"
+          - "OffensiveTechnique_MAY_CREATE_DigitalArtifact"
+          - "SPARTATechnique_MAY_CREATE_DigitalArtifact"
+          - "ATTACKICSTechnique_MAY_EVALUATE_DigitalArtifact"
+          - "OffensiveTechnique_MAY_EXECUTE_DigitalArtifact"
+          - "ATTACKICSTechnique_MAY_INVOKE_DigitalArtifact"
+          - "OffensiveTechnique_MAY_INVOKE_DigitalArtifact"
+          - "ATTACKICSTechnique_MAY_MODIFY_DigitalArtifact"
+          - "OffensiveTechnique_MAY_MODIFY_DigitalArtifact"
+          - "SPARTATechnique_MAY_MODIFY_DigitalArtifact"
+          - "SPARTATechnique_MAY_MODIFY_PhysicalArtifact"
+          - "ATTACKICSTechnique_MAY_PRODUCE_DigitalArtifact"
+          - "OffensiveTechnique_MAY_PRODUCE_DigitalArtifact"
+          - "SPARTATechnique_MAY_PRODUCE_DigitalArtifact"
+          - "OffensiveTechnique_MAY_RUN_DigitalArtifact"
+          - "OffensiveTechnique_MAY_TRANSFER_DigitalArtifact"
+          - "ATTACKICSTechnique_MODIFIES_DigitalArtifact"
+          - "OffensiveTechnique_MODIFIES_DigitalArtifact"
+          - "OffensiveTechnique_MODIFIES_PhysicalArtifact"
+          - "SPARTATechnique_MODIFIES_DigitalArtifact"
+          - "SPARTATechnique_MODIFIES_PhysicalArtifact"
+          - "ATTACKICSTechnique_MONITORS_DigitalArtifact"
+          - "OffensiveTechnique_OBFUSCATES_DigitalArtifact"
+          - "ATTACKICSTechnique_PRODUCES_DigitalArtifact"
+          - "OffensiveTechnique_PRODUCES_DigitalArtifact"
+          - "SPARTATechnique_PRODUCES_DigitalArtifact"
+          - "OffensiveTechnique_QUERIES_DigitalArtifact"
+          - "ATTACKICSTechnique_READS_DigitalArtifact"
+          - "OffensiveTechnique_READS_DigitalArtifact"
+          - "OffensiveTechnique_RUNS_DigitalArtifact"
+          - "SPARTATechnique_SPOOFS_DigitalArtifact"
+          - "SPARTATechnique_SPOOFS_PhysicalArtifact"
+          - "OffensiveTechnique_UNMOUNTS_DigitalArtifact"
+          - "ATTACKICSTechnique_USES_DigitalArtifact"
+          - "ATTACKICSTechnique_USES_PhysicalArtifact"
+          - "OffensiveTechnique_USES_DigitalArtifact"
+          - "SPARTATechnique_USES_DigitalArtifact"
+  "Artifact_RELATES_TO_Artifact":
+    "type": "RELATES_TO"
+    "from":
+      "node": "Artifact"
+    "to":
+      "node": "Artifact"
+    "description": "How one artifact relates to another; the relation says how, e.g. may-contain or attached-to."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#accesses"
+    "properties":
+      "relation":
+        "type": "STRING"
+        "name": "relation"
+        "description": "The relation, by the D3FEND property in lower case, e.g. contains, may-contain, attached-to, executes or communicates-with."
+        "extensions":
+          "custom": {}
+    "constraints":
+      "exists_Artifact_RELATES_TO_Artifact_relation":
+        "type": "EXISTS"
+        "properties":
+          - "relation"
+        "name": "relation_Artifact_RELATES_TO_Artifact_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "DigitalArtifact_ACCESSES_DigitalArtifact"
+          - "DigitalArtifact_ACCESSES_PhysicalArtifact"
+          - "PhysicalArtifact_ACCESSES_DigitalArtifact"
+          - "PhysicalArtifact_ACCESSES_PhysicalArtifact"
+          - "DigitalArtifact_ADDRESSES_DigitalArtifact"
+          - "DigitalArtifact_ATTACHED_TO_DigitalArtifact"
+          - "DigitalArtifact_AUTHENTICATES_DigitalArtifact"
+          - "DigitalArtifact_AUTHORIZES_DigitalArtifact"
+          - "DigitalArtifact_CARRIES_DigitalArtifact"
+          - "DigitalArtifact_CARRIES_PhysicalArtifact"
+          - "PhysicalArtifact_CARRIES_DigitalArtifact"
+          - "DigitalArtifact_COMMUNICATES_WITH_DigitalArtifact"
+          - "DigitalArtifact_COMMUNICATES_WITH_PhysicalArtifact"
+          - "PhysicalArtifact_COMMUNICATES_WITH_DigitalArtifact"
+          - "PhysicalArtifact_COMMUNICATES_WITH_PhysicalArtifact"
+          - "DigitalArtifact_CONFIGURES_DigitalArtifact"
+          - "DigitalArtifact_CONNECTED_TO_DigitalArtifact"
+          - "DigitalArtifact_CONNECTS_DigitalArtifact"
+          - "DigitalArtifact_CONTAINS_DigitalArtifact"
+          - "DigitalArtifact_CONTAINS_PhysicalArtifact"
+          - "PhysicalArtifact_CONTAINS_DigitalArtifact"
+          - "PhysicalArtifact_CONTAINS_PhysicalArtifact"
+          - "DigitalArtifact_CONTROLS_DigitalArtifact"
+          - "DigitalArtifact_CONTROLS_PhysicalArtifact"
+          - "DigitalArtifact_COPIES_DigitalArtifact"
+          - "DigitalArtifact_COPIES_PhysicalArtifact"
+          - "DigitalArtifact_COPY_OF_DigitalArtifact"
+          - "DigitalArtifact_CREATES_DigitalArtifact"
+          - "PhysicalArtifact_CREATES_DigitalArtifact"
+          - "DigitalArtifact_DELETES_DigitalArtifact"
+          - "DigitalArtifact_DEPENDS_ON_DigitalArtifact"
+          - "DigitalArtifact_DERIVED_FROM_DigitalArtifact"
+          - "DigitalArtifact_DRIVES_DigitalArtifact"
+          - "DigitalArtifact_DRIVES_PhysicalArtifact"
+          - "DigitalArtifact_ENUMERATES_DigitalArtifact"
+          - "DigitalArtifact_EXECUTES_DigitalArtifact"
+          - "DigitalArtifact_EXTENDS_DigitalArtifact"
+          - "DigitalArtifact_FILTERS_DigitalArtifact"
+          - "DigitalArtifact_FORGES_DigitalArtifact"
+          - "DigitalArtifact_HAS_OPERATING_MODE_DigitalArtifact"
+          - "PhysicalArtifact_HAS_OPERATING_MODE_DigitalArtifact"
+          - "DigitalArtifact_HAS_PARTICIPANT_DigitalArtifact"
+          - "DigitalArtifact_HAS_RECIPIENT_DigitalArtifact"
+          - "DigitalArtifact_HAS_SENDER_DigitalArtifact"
+          - "DigitalArtifact_IDENTIFIES_Artifact"
+          - "DigitalArtifact_IDENTIFIES_DigitalArtifact"
+          - "DigitalArtifact_IDENTIFIES_PhysicalArtifact"
+          - "DigitalArtifact_IMPLEMENTED_BY_DigitalArtifact"
+          - "DigitalArtifact_INSTRUCTED_BY_DigitalArtifact"
+          - "DigitalArtifact_INSTRUCTS_DigitalArtifact"
+          - "DigitalArtifact_INTERPRETS_DigitalArtifact"
+          - "DigitalArtifact_INVOKES_DigitalArtifact"
+          - "DigitalArtifact_LOADS_DigitalArtifact"
+          - "DigitalArtifact_MANAGES_DigitalArtifact"
+          - "PhysicalArtifact_MANAGES_DigitalArtifact"
+          - "DigitalArtifact_MAY_CONTAIN_DigitalArtifact"
+          - "DigitalArtifact_MAY_CONTAIN_PhysicalArtifact"
+          - "PhysicalArtifact_MAY_CONTAIN_DigitalArtifact"
+          - "PhysicalArtifact_MAY_CONTAIN_PhysicalArtifact"
+          - "DigitalArtifact_MAY_CREATE_DigitalArtifact"
+          - "DigitalArtifact_MAY_EXECUTE_DigitalArtifact"
+          - "DigitalArtifact_MAY_INTERPRET_DigitalArtifact"
+          - "DigitalArtifact_MAY_PRODUCE_DigitalArtifact"
+          - "DigitalArtifact_MAY_RUN_DigitalArtifact"
+          - "DigitalArtifact_MEDIATES_ACCESS_TO_DigitalArtifact"
+          - "DigitalArtifact_MODIFIES_DigitalArtifact"
+          - "DigitalArtifact_MODIFIES_PhysicalArtifact"
+          - "PhysicalArtifact_MODIFIES_DigitalArtifact"
+          - "PhysicalArtifact_MODIFIES_PhysicalArtifact"
+          - "DigitalArtifact_MONITORS_DigitalArtifact"
+          - "DigitalArtifact_MONITORS_PhysicalArtifact"
+          - "DigitalArtifact_OPERATES_DigitalArtifact"
+          - "DigitalArtifact_OPERATES_PhysicalArtifact"
+          - "PhysicalArtifact_OPERATES_PhysicalArtifact"
+          - "DigitalArtifact_POWERED_BY_DigitalArtifact"
+          - "DigitalArtifact_POWERED_BY_PhysicalArtifact"
+          - "DigitalArtifact_PROCESS_IMAGE_PATH_DigitalArtifact"
+          - "DigitalArtifact_PROCESS_USER_DigitalArtifact"
+          - "DigitalArtifact_PRODUCES_DigitalArtifact"
+          - "PhysicalArtifact_PRODUCES_PhysicalArtifact"
+          - "DigitalArtifact_QUERIES_DigitalArtifact"
+          - "DigitalArtifact_READS_DigitalArtifact"
+          - "DigitalArtifact_RECEIVES_PhysicalArtifact"
+          - "PhysicalArtifact_RECEIVES_PhysicalArtifact"
+          - "DigitalArtifact_RECORDS_DigitalArtifact"
+          - "DigitalArtifact_RESTRICTS_DigitalArtifact"
+          - "PhysicalArtifact_RESTRICTS_DigitalArtifact"
+          - "DigitalArtifact_RESUMES_DigitalArtifact"
+          - "DigitalArtifact_RUNS_DigitalArtifact"
+          - "DigitalArtifact_SIGNED_BY_DigitalArtifact"
+          - "DigitalArtifact_SUMMARIZES_DigitalArtifact"
+          - "DigitalArtifact_SUSPENDS_DigitalArtifact"
+          - "DigitalArtifact_TERMINATES_DigitalArtifact"
+          - "DigitalArtifact_TRANSMITS_PhysicalArtifact"
+          - "PhysicalArtifact_TRANSMITS_PhysicalArtifact"
+          - "DigitalArtifact_UNLOADS_DigitalArtifact"
+          - "DigitalArtifact_USES_DigitalArtifact"
+          - "PhysicalArtifact_USES_DigitalArtifact"
+          - "PhysicalArtifact_USES_PhysicalArtifact"
+          - "DigitalArtifact_WRITES_DigitalArtifact"
+          - "PhysicalArtifact_WRITES_DigitalArtifact"
+  "Weakness_AFFECTS_Artifact":
+    "type": "AFFECTS"
+    "from":
+      "node": "Weakness"
+    "to":
+      "node": "Artifact"
+    "description": "An artifact that has, or may have, the weakness."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#weakness-of"
+    "extensions":
+      "custom":
+        "source":
+          - "Weakness_WEAKNESS_OF_DigitalArtifact"
+          - "Weakness_MAY_BE_WEAKNESS_OF_DigitalArtifact"
+  "DefensiveTechnique_RESTRICTS_OffensiveTechnique":
+    "type": "RESTRICTS"
+    "from":
+      "node": "DefensiveTechnique"
+    "to":
+      "node": "OffensiveTechnique"
+    "description": "An offensive technique the defensive technique restricts directly."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#restricts"
+    "extensions":
+      "custom":
+        "source":
+          - "DefensiveTechnique_RESTRICTS_OffensiveTechnique"
+  "Mitigation_MAPS_TO_DefensiveTechnique":
+    "type": "MAPS_TO"
+    "from":
+      "node": "Mitigation"
+    "to":
+      "node": "DefensiveTechnique"
+    "description": "A defensive technique D3FEND relates the mitigation to."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#related"
+    "extensions":
+      "custom":
+        "source":
+          - "ATTACKEnterpriseMitigation_RELATED_DefensiveTechnique"
+  "Control_MAPS_TO_DefensiveTechnique":
+    "type": "MAPS_TO"
+    "from":
+      "node": "Control"
+    "to":
+      "node": "DefensiveTechnique"
+    "description": "A defensive technique the control maps to; the match says how closely."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#exactly"
+    "properties":
+      "match":
+        "type": "STRING"
+        "name": "match"
+        "description": "How the control matches the technique: exactly, broader, narrower or related."
+        "one_of":
+          - "exactly"
+          - "broader"
+          - "narrower"
+          - "related"
+        "extensions":
+          "custom": {}
+    "constraints":
+      "exists_Control_MAPS_TO_DefensiveTechnique_match":
+        "type": "EXISTS"
+        "properties":
+          - "match"
+        "name": "match_Control_MAPS_TO_DefensiveTechnique_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ExternalControl_EXACTLY_DefensiveTechnique"
+          - "ExternalControl_BROADER_DefensiveTechnique"
+          - "ExternalControl_NARROWER_DefensiveTechnique"
+          - "ExternalControl_RELATED_DefensiveTechnique"
+  "DefensiveTechnique_DOCUMENTED_BY_Reference":
+    "type": "DOCUMENTED_BY"
+    "from":
+      "node": "DefensiveTechnique"
+    "to":
+      "node": "Reference"
+    "description": "A reference from the technique's knowledge base article."
+    "reference": "http://d3fend.mitre.org/ontologies/d3fend.owl#kb-reference"
+    "extensions":
+      "custom":
+        "source":
+          - "DefensiveTechnique_KB_REFERENCE_TechniqueReference"

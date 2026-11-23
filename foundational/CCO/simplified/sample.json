@@ -1,0 +1,59 @@
+{
+  "scenario": "The same scenario as the full model's sample, in the simplified model: the arrival of a fictional container vessel, the Saltmarsh Trader, at a berth of a fictional port, Eastmere, on 2 October 2026. Larkspur Shipping, a commercial organization, owns the vessel and employs its master, who sails it on a cargo voyage with a deckhand as its crew. The Eastmere port authority, part of the council's government, has jurisdiction over the Eastmere district, and a port officer is one of its members. The vessel arrives at the berth, whose coordinates are recorded in WGS 84, and the master reports the arrival to the port authority. The people, organizations, vessel and places are fictional.",
+  "nodes": {
+    "larkspur": {"node": "Organization", "properties": {"uri": "https://example.com/saltmarsh-trader/larkspur", "name": "Larkspur Shipping Ltd", "kind": "CommercialOrganization", "capabilities": ["cargo shipping"]}},
+    "eastmereCouncil": {"node": "Organization", "properties": {"uri": "https://example.com/saltmarsh-trader/eastmereCouncil", "name": "Eastmere Council", "kind": "Government"}},
+    "portAuthority": {"node": "Organization", "properties": {"uri": "https://example.com/saltmarsh-trader/portAuthority", "name": "Eastmere Port Authority", "kind": "GovernmentOrganization", "capabilities": ["port management"]}},
+    "crew": {"node": "Organization", "properties": {"uri": "https://example.com/saltmarsh-trader/crew", "name": "Crew of the Saltmarsh Trader", "kind": "Crew"}},
+
+    "mara": {"node": "Person", "properties": {"uri": "https://example.com/saltmarsh-trader/mara", "name": "Mara Quinn", "occupation": "Master mariner", "capabilities": ["ship handling"]}},
+    "tomas": {"node": "Person", "properties": {"uri": "https://example.com/saltmarsh-trader/tomas", "name": "Tomás Reyes", "occupation": "Deckhand", "capabilities": ["mooring"]}},
+    "ewan": {"node": "Person", "properties": {"uri": "https://example.com/saltmarsh-trader/ewan", "name": "Ewan Fraser", "occupation": "Port officer", "capabilities": ["vessel inspection"]}},
+
+    "vessel": {"node": "Artifact", "properties": {"uri": "https://example.com/saltmarsh-trader/vessel", "name": "Saltmarsh Trader", "kind": "Watercraft", "identifier": "IMO 9512345", "lengthMetres": 228.5}},
+
+    "port": {"node": "Facility", "properties": {"uri": "https://example.com/saltmarsh-trader/port", "name": "Port of Eastmere", "kind": "Port"}},
+    "eastmereShore": {"node": "Place", "properties": {"uri": "https://example.com/saltmarsh-trader/eastmereShore", "name": "Eastmere shore", "kind": "PortionOfGeosphere"}},
+    "eastmereDistrict": {"node": "Place", "properties": {"uri": "https://example.com/saltmarsh-trader/eastmereDistrict", "name": "Eastmere district", "kind": "DelimitingDomain"}},
+    "berth": {"node": "Place", "properties": {"uri": "https://example.com/saltmarsh-trader/berth", "name": "Berth 4", "kind": "GeospatialLocation", "latitude": 50.8975, "longitude": -1.4021}},
+
+    "employment": {"node": "Act", "properties": {"uri": "https://example.com/saltmarsh-trader/employment", "name": "Employment of the master", "kind": "ActOfEmploymentByAnOrganization"}},
+    "ownership": {"node": "Act", "properties": {"uri": "https://example.com/saltmarsh-trader/ownership", "name": "Ownership of the Saltmarsh Trader", "kind": "ActOfOwnership"}},
+    "voyage": {"node": "Act", "properties": {"uri": "https://example.com/saltmarsh-trader/voyage", "name": "Cargo voyage to Eastmere", "kind": "ActOfCargoTransportation"}},
+    "arrival": {"node": "Act", "properties": {"uri": "https://example.com/saltmarsh-trader/arrival", "name": "Arrival at berth 4", "kind": "ActOfArrival", "date": "2026-10-02"}},
+    "reporting": {"node": "Act", "properties": {"uri": "https://example.com/saltmarsh-trader/reporting", "name": "Reporting the arrival", "kind": "ActOfReporting", "date": "2026-10-02"}},
+
+    "report": {"node": "Document", "properties": {"uri": "https://example.com/saltmarsh-trader/report", "name": "Arrival report, Saltmarsh Trader", "kind": "Report"}}
+  },
+  "relationships": [
+    ["mara", "MEMBER_OF", "larkspur"],
+    ["tomas", "MEMBER_OF", "larkspur"],
+    ["ewan", "MEMBER_OF", "portAuthority"],
+    ["mara", "MEMBER_OF", "crew"],
+    ["tomas", "MEMBER_OF", "crew"],
+    ["portAuthority", "PART_OF", "eastmereCouncil"],
+    ["eastmereCouncil", "HAS_JURISDICTION", "eastmereDistrict"],
+
+    ["employment", "PERFORMED_BY", "larkspur"],
+    ["employment", "INVOLVES", "mara"],
+    ["ownership", "PERFORMED_BY", "larkspur"],
+    ["ownership", "INVOLVES", "vessel"],
+
+    ["voyage", "PERFORMED_BY", "larkspur"],
+    ["voyage", "INVOLVES", "vessel"],
+    ["voyage", "INVOLVES", "crew"],
+    ["arrival", "PART_OF", "voyage"],
+    ["arrival", "PERFORMED_BY", "mara"],
+    ["arrival", "INVOLVES", "vessel"],
+    ["arrival", "OCCURS_AT", "berth"],
+
+    ["port", "LOCATED_IN", "eastmereShore"],
+    ["berth", "LOCATED_IN", "port"],
+
+    ["arrival", "PRECEDES", "reporting"],
+    ["reporting", "PERFORMED_BY", "mara"],
+    ["reporting", "ADDRESSED_TO", "portAuthority"],
+    ["reporting", "PRODUCES", "report"],
+    ["report", "IS_ABOUT", "arrival"]
+  ]
+}

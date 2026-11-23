@@ -23,6 +23,7 @@ LKIF Core is a library of OWL modules covering the concepts legal knowledge is b
 | [`sample.json`](sample.json) | Sample data: a fictional residential tenancy and the statute governing it |
 | [`model.cypher`](model.cypher) | A Cypher script creating the model's constraints and loading the sample data |
 | [`../../cypher.py`](../../cypher.py) | Generates `model.cypher` (shared by every standard) from `model.json` and `sample.json`, checking the data against the model |
+| [`simplified/`](simplified) | A simplified ontology of the standard's base entities, as a property graph, with its own diagram, sample data and Cypher script |
 
 ## Source
 

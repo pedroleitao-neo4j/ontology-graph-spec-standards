@@ -1,0 +1,1193 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "1.5.0"
+"id": "uco-1.5.0-simplified"
+"name": "UCO 1.5.0, simplified"
+"description": "A simplified view of UCO 1.5.0, the Unified Cyber Ontology, as a property graph. An Action, such as the acquisition or analysis of evidence, is performed by an Identity with Tools and Devices, acts on devices and files, produces files, messages and other observables, and happens at a Location. Devices contain devices, files and messages; messages are sent between accounts; accounts belong to people and organisations; and annotations record findings about them. Each observable's facets are properties of the observable itself and its UCO class is a kind, hashes are properties of the file, and UCO's relationship objects are relationships. Derived from the full UCO 1.5.0 ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Action":
+    "labels":
+      "identifier": "Action"
+    "description": "Something done, e.g. acquiring a disk image or analysing it, by a performer with instruments."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/Action"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the action."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Action.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the action is an analysis, or another action."
+        "one_of":
+          - "Action"
+          - "Analysis"
+        "extensions":
+          "custom":
+            "source":
+              - "Action"
+              - "Analysis"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the action is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "status":
+        "type": "STRING"
+        "name": "status"
+        "description": "How the action ended, e.g. Success or Fail."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/action/actionStatus"
+        "extensions":
+          "custom":
+            "source":
+              - "Action.actionStatus"
+      "startTime":
+        "type": "ZONED DATETIME"
+        "name": "startTime"
+        "description": "The time at which performance of the action began."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/action/startTime"
+        "extensions":
+          "custom":
+            "source":
+              - "Action.startTime"
+      "endTime":
+        "type": "ZONED DATETIME"
+        "name": "endTime"
+        "description": "The time at which performance of the action ended."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/action/endTime"
+        "extensions":
+          "custom":
+            "source":
+              - "Action.endTime"
+    "constraints":
+      "key_Action":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Action_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Action"
+          - "Analysis"
+        "area": "Actions"
+  "Tool":
+    "labels":
+      "identifier": "Tool"
+    "description": "Software used to perform an action, e.g. a forensic imager or an analysis suite."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/tool/Tool"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the tool."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Tool.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the tool is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "version":
+        "type": "STRING"
+        "name": "version"
+        "description": "An appropriate version descriptor of a particular tool."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/tool/version"
+        "extensions":
+          "custom":
+            "source":
+              - "Tool.version"
+      "toolType":
+        "type": "STRING"
+        "name": "toolType"
+        "description": "The type of tool."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/tool/toolType"
+        "extensions":
+          "custom":
+            "source":
+              - "Tool.toolType"
+    "constraints":
+      "key_Tool":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Tool_key"
+      "exists_Tool_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Tool_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Tool"
+          - "AnalyticTool"
+          - "ConfiguredTool"
+        "area": "Actions"
+  "Identity":
+    "labels":
+      "identifier": "Identity"
+    "description": "A person or organisation: an examiner, a suspect, a laboratory, a manufacturer."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/identity/Identity"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the identity."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Identity.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the identity is a person or an organisation."
+        "one_of":
+          - "Person"
+          - "Organization"
+        "extensions":
+          "custom":
+            "source":
+              - "Person"
+              - "Organization"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the person or organisation."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "givenName":
+        "type": "STRING"
+        "name": "givenName"
+        "description": "A person's given name."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/identity/givenName"
+        "extensions":
+          "custom":
+            "source":
+              - "SimpleNameFacet.givenName"
+      "familyName":
+        "type": "STRING"
+        "name": "familyName"
+        "description": "A person's family name."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/identity/familyName"
+        "extensions":
+          "custom":
+            "source":
+              - "SimpleNameFacet.familyName"
+    "constraints":
+      "key_Identity":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Identity_key"
+      "exists_Identity_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Identity_exists"
+      "exists_Identity_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Identity_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Identity"
+          - "Person"
+          - "Organization"
+        "area": "People and places"
+  "Location":
+    "labels":
+      "identifier": "Location"
+    "description": "A location is a geospatial place, site, or position."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/location/Location"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the location."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Location.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the location is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "street":
+        "type": "STRING"
+        "name": "street"
+        "description": "The name of the street."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/location/street"
+        "extensions":
+          "custom":
+            "source":
+              - "SimpleAddressFacet.street"
+      "locality":
+        "type": "STRING"
+        "name": "locality"
+        "description": "The name of the geolocation locality (e.g., city)."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/location/locality"
+        "extensions":
+          "custom":
+            "source":
+              - "SimpleAddressFacet.locality"
+      "postalCode":
+        "type": "STRING"
+        "name": "postalCode"
+        "description": "The zip-code."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/location/postalCode"
+        "extensions":
+          "custom":
+            "source":
+              - "SimpleAddressFacet.postalCode"
+      "country":
+        "type": "STRING"
+        "name": "country"
+        "description": "The name of the geolocation country."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/location/country"
+        "extensions":
+          "custom":
+            "source":
+              - "SimpleAddressFacet.country"
+    "constraints":
+      "key_Location":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Location_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Location"
+          - "SimpleAddressFacet"
+        "area": "People and places"
+  "Device":
+    "labels":
+      "identifier": "Device"
+    "description": "A piece of hardware: a computer, a phone, a disk, a SIM card, a write blocker."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/Device"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the device."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Device.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The UCO class of the device, e.g. Laptop, AndroidPhone, Disk, SIMCard or WriteBlocker."
+        "extensions":
+          "custom":
+            "source":
+              - "Device"
+              - "Computer"
+              - "Laptop"
+              - "MobileDevice"
+              - "MobilePhone"
+              - "SmartPhone"
+              - "AndroidPhone"
+              - "Tablet"
+              - "Server"
+              - "StorageMedium"
+              - "Disk"
+              - "WriteBlocker"
+              - "SIMCard"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the device is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "model":
+        "type": "STRING"
+        "name": "model"
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/model"
+        "extensions":
+          "custom":
+            "source":
+              - "DeviceFacet.model"
+      "serialNumber":
+        "type": "STRING"
+        "name": "serialNumber"
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/serialNumber"
+        "extensions":
+          "custom":
+            "source":
+              - "DeviceFacet.serialNumber"
+      "imei":
+        "type": "STRING"
+        "name": "imei"
+        "description": "The IMEI of a phone."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/IMEI"
+        "extensions":
+          "custom":
+            "source":
+              - "MobileDeviceFacet.IMEI"
+      "iccid":
+        "type": "STRING"
+        "name": "iccid"
+        "description": "The ICCID of a SIM card."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ICCID"
+        "extensions":
+          "custom":
+            "source":
+              - "SIMCardFacet.ICCID"
+      "sizeInBytes":
+        "type": "INTEGER"
+        "name": "sizeInBytes"
+        "description": "The capacity of a disk or of a device's storage, in bytes."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/diskSize"
+        "extensions":
+          "custom":
+            "source":
+              - "DiskFacet.diskSize"
+              - "MobileDeviceFacet.storageCapacityInBytes"
+    "constraints":
+      "key_Device":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Device_key"
+      "exists_Device_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Device_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Device"
+          - "Computer"
+          - "Laptop"
+          - "MobileDevice"
+          - "MobilePhone"
+          - "SmartPhone"
+          - "AndroidPhone"
+          - "Tablet"
+          - "Server"
+          - "StorageMedium"
+          - "Disk"
+          - "WriteBlocker"
+          - "SIMCard"
+          - "DeviceFacet"
+          - "MobileDeviceFacet"
+          - "SIMCardFacet"
+          - "DiskFacet"
+        "area": "Observables"
+  "File":
+    "labels":
+      "identifier": "File"
+    "description": "A file, archive, directory or disk image, with its content's size, type and hashes."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/FileSystemObject"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the file."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "File.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The UCO class of the file, e.g. File, ArchiveFile, Directory or Image."
+        "extensions":
+          "custom":
+            "source":
+              - "FileSystemObject"
+              - "File"
+              - "ArchiveFile"
+              - "Image"
+              - "WindowsPEBinaryFile"
+              - "Directory"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the file is called in the investigation."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "fileName":
+        "type": "STRING"
+        "name": "fileName"
+        "description": "Specifies the name associated with a file in a file system."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/fileName"
+        "extensions":
+          "custom":
+            "source":
+              - "FileFacet.fileName"
+      "filePath":
+        "type": "STRING"
+        "name": "filePath"
+        "description": "Specifies the file path for the location of a file within a filesystem."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/filePath"
+        "extensions":
+          "custom":
+            "source":
+              - "FileFacet.filePath"
+      "extension":
+        "type": "STRING"
+        "name": "extension"
+        "description": "The file name extension: everything after the last dot. Not present if the file has no dot in its name."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/extension"
+        "extensions":
+          "custom":
+            "source":
+              - "FileFacet.extension"
+      "sizeInBytes":
+        "type": "INTEGER"
+        "name": "sizeInBytes"
+        "description": "The size of the data in bytes."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/sizeInBytes"
+        "extensions":
+          "custom":
+            "source":
+              - "FileFacet.sizeInBytes"
+      "mimeType":
+        "type": "STRING"
+        "name": "mimeType"
+        "description": "MIME type of the data. For example 'text/html' or 'audio/mp3'."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/mimeType"
+        "extensions":
+          "custom":
+            "source":
+              - "ContentDataFacet.mimeType"
+      "md5":
+        "type": "STRING"
+        "name": "md5"
+        "description": "The MD5 hash of the file's content."
+        "extensions":
+          "custom":
+            "source":
+              - "ContentDataFacet_HASH_Hash"
+              - "Hash.hashValue"
+      "sha256":
+        "type": "STRING"
+        "name": "sha256"
+        "description": "The SHA-256 hash of the file's content."
+        "extensions":
+          "custom":
+            "source":
+              - "ContentDataFacet_HASH_Hash"
+              - "Hash.hashValue"
+      "createdTime":
+        "type": "ZONED DATETIME"
+        "name": "createdTime"
+        "description": "The date and time at which the observable object being characterized was created. This time pertains to an intrinsic characteristic of the observable object, and would be consistent across independent characterizations or observations of the observable object."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/observableCreatedTime"
+        "extensions":
+          "custom":
+            "source":
+              - "FileFacet.observableCreatedTime"
+      "modifiedTime":
+        "type": "ZONED DATETIME"
+        "name": "modifiedTime"
+        "description": "The date and time at which the Object was last modified."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/modifiedTime"
+        "extensions":
+          "custom":
+            "source":
+              - "FileFacet.modifiedTime"
+    "constraints":
+      "key_File":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_File_key"
+      "exists_File_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_File_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "FileSystemObject"
+          - "File"
+          - "ArchiveFile"
+          - "Image"
+          - "WindowsPEBinaryFile"
+          - "Directory"
+          - "FileFacet"
+          - "ContentDataFacet"
+          - "Hash"
+        "area": "Observables"
+  "Message":
+    "labels":
+      "identifier": "Message"
+    "description": "An email, SMS or other message."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/Message"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the message."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Message.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The UCO class of the message: EmailMessage, SMSMessage, or Message for another kind."
+        "one_of":
+          - "Message"
+          - "EmailMessage"
+          - "SMSMessage"
+        "extensions":
+          "custom":
+            "source":
+              - "Message"
+              - "EmailMessage"
+              - "SMSMessage"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the message is called in the investigation."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "subject":
+        "type": "STRING"
+        "name": "subject"
+        "description": "The subject of the email."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/subject"
+        "extensions":
+          "custom":
+            "source":
+              - "EmailMessageFacet.subject"
+      "text":
+        "type": "STRING"
+        "name": "text"
+        "description": "The text of the message, or the body of an email."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/messageText"
+        "extensions":
+          "custom":
+            "source":
+              - "MessageFacet.messageText"
+              - "EmailMessageFacet.body"
+      "sentTime":
+        "type": "ZONED DATETIME"
+        "name": "sentTime"
+        "description": "The date and time at which the message sent."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/sentTime"
+        "extensions":
+          "custom":
+            "source":
+              - "MessageFacet.sentTime"
+              - "EmailMessageFacet.sentTime"
+      "messageID":
+        "type": "STRING"
+        "name": "messageID"
+        "description": "An unique identifier for the message."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/messageID"
+        "extensions":
+          "custom":
+            "source":
+              - "MessageFacet.messageID"
+              - "EmailMessageFacet.messageID"
+      "application":
+        "type": "STRING"
+        "name": "application"
+        "description": "The application the message was sent with, e.g. Microsoft Outlook 16.0."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/xMailer"
+        "extensions":
+          "custom":
+            "source":
+              - "EmailMessageFacet.xMailer"
+              - "MessageFacet_APPLICATION_ObservableObject"
+    "constraints":
+      "key_Message":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Message_key"
+      "exists_Message_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Message_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Message"
+          - "EmailMessage"
+          - "SMSMessage"
+          - "MessageFacet"
+          - "EmailMessageFacet"
+        "area": "Observables"
+  "Account":
+    "labels":
+      "identifier": "Account"
+    "description": "An account, or an address messages are sent from and to: an email account or address, a phone number, a user account."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/Account"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the account."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Account.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The UCO class of the account, e.g. EmailAccount, EmailAddress or PhoneAccount."
+        "extensions":
+          "custom":
+            "source":
+              - "Account"
+              - "DigitalAccount"
+              - "EmailAccount"
+              - "PhoneAccount"
+              - "UserAccount"
+              - "ApplicationAccount"
+              - "DigitalAddress"
+              - "EmailAddress"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the account is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "identifier":
+        "type": "STRING"
+        "name": "identifier"
+        "description": "What identifies the account: its login, email address or phone number."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/accountIdentifier"
+        "extensions":
+          "custom":
+            "source":
+              - "AccountFacet.accountIdentifier"
+              - "PhoneAccountFacet.phoneNumber"
+              - "EmailAccountFacet_EMAIL_ADDRESS_ObservableObject"
+      "displayName":
+        "type": "STRING"
+        "name": "displayName"
+        "description": "Display name specifies the name to display for some entity within a user interface."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/displayName"
+        "extensions":
+          "custom":
+            "source":
+              - "DigitalAddressFacet.displayName"
+      "isActive":
+        "type": "BOOLEAN"
+        "name": "isActive"
+        "description": "Indicates whether the network connection is still active."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/isActive"
+        "extensions":
+          "custom":
+            "source":
+              - "AccountFacet.isActive"
+    "constraints":
+      "key_Account":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Account_key"
+      "exists_Account_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Account_exists"
+      "exists_Account_identifier":
+        "type": "EXISTS"
+        "properties":
+          - "identifier"
+        "name": "identifier_Account_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Account"
+          - "DigitalAccount"
+          - "EmailAccount"
+          - "PhoneAccount"
+          - "UserAccount"
+          - "ApplicationAccount"
+          - "DigitalAddress"
+          - "EmailAddress"
+          - "AccountFacet"
+          - "PhoneAccountFacet"
+          - "EmailAddressFacet"
+        "area": "Observables"
+  "Observable":
+    "labels":
+      "identifier": "Observable"
+    "description": "Any other observable: a URL, a domain name, an IP address, an application, a process."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ObservableObject"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the observable."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "ObservableObject.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The UCO class of the observable, e.g. URL, DomainName or Application."
+        "extensions":
+          "custom":
+            "source":
+              - "ObservableObject"
+              - "URL"
+              - "DomainName"
+              - "IPAddress"
+              - "IPv4Address"
+              - "Application"
+              - "Software"
+              - "Process"
+              - "NetworkConnection"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the observable is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "value":
+        "type": "STRING"
+        "name": "value"
+        "description": "What identifies it: the full URL, the domain name, the address, the application."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/observable/fullValue"
+        "extensions":
+          "custom":
+            "source":
+              - "URLFacet.fullValue"
+              - "DomainNameFacet.value"
+              - "ApplicationFacet.applicationIdentifier"
+      "host":
+        "type": "STRING"
+        "name": "host"
+        "description": "The domain name of a URL's host."
+        "extensions":
+          "custom":
+            "source":
+              - "URLFacet_HOST_ObservableObject"
+    "constraints":
+      "key_Observable":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Observable_key"
+      "exists_Observable_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Observable_exists"
+      "exists_Observable_value":
+        "type": "EXISTS"
+        "properties":
+          - "value"
+        "name": "value_Observable_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "ObservableObject"
+          - "URL"
+          - "DomainName"
+          - "IPAddress"
+          - "IPv4Address"
+          - "Application"
+          - "Software"
+          - "Process"
+          - "NetworkConnection"
+        "area": "Observables"
+  "Annotation":
+    "labels":
+      "identifier": "Annotation"
+    "description": "A statement about objects, e.g. an examiner's finding."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/core/Annotation"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the annotation."
+        "reference": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        "extensions":
+          "custom":
+            "source":
+              - "Annotation.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the annotation is called."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/name"
+        "extensions":
+          "custom":
+            "source":
+              - "UcoObject.name"
+      "statement":
+        "type": "STRING"
+        "name": "statement"
+        "description": "A textual statement of an assertion."
+        "reference": "https://ontology.unifiedcyberontology.org/uco/core/statement"
+        "extensions":
+          "custom":
+            "source":
+              - "Assertion.statement"
+    "constraints":
+      "key_Annotation":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Annotation_key"
+      "exists_Annotation_statement":
+        "type": "EXISTS"
+        "properties":
+          - "statement"
+        "name": "statement_Annotation_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Annotation"
+          - "Assertion"
+        "area": "Actions"
+"relationships":
+  "Action_PERFORMED_BY_Identity":
+    "type": "PERFORMED_BY"
+    "from":
+      "node": "Action"
+      "max_count": 1
+    "to":
+      "node": "Identity"
+    "description": "The person or organisation that performed the action."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/performer"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_PERFORMER_UcoObject"
+  "Action_USED_Tool":
+    "type": "USED"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Tool"
+    "description": "A tool the action was performed with."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/instrument"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_INSTRUMENT_UcoObject"
+  "Action_USED_Device":
+    "type": "USED"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Device"
+    "description": "A device the action was performed with, e.g. a write blocker."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/instrument"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_INSTRUMENT_UcoObject"
+  "Action_ACTED_ON_Device":
+    "type": "ACTED_ON"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Device"
+    "description": "A device the action was performed on, e.g. the disk that was imaged."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/object"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_OBJECT_UcoObject"
+  "Action_ACTED_ON_File":
+    "type": "ACTED_ON"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "File"
+    "description": "A file the action was performed on, e.g. the image that was analysed."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/object"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_OBJECT_UcoObject"
+  "Action_RESULTED_IN_File":
+    "type": "RESULTED_IN"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "File"
+    "description": "A file the action produced or found."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/result"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_RESULT_UcoObject"
+  "Action_RESULTED_IN_Message":
+    "type": "RESULTED_IN"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Message"
+    "description": "A message the action found."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/result"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_RESULT_UcoObject"
+  "Action_RESULTED_IN_Observable":
+    "type": "RESULTED_IN"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Observable"
+    "description": "Another observable the action found."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/result"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_RESULT_UcoObject"
+  "Action_AT_Location":
+    "type": "AT"
+    "from":
+      "node": "Action"
+    "to":
+      "node": "Location"
+    "description": "Where the action was performed."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/action/location"
+    "extensions":
+      "custom":
+        "source":
+          - "Action_LOCATION_Location"
+  "Tool_MADE_BY_Identity":
+    "type": "MADE_BY"
+    "from":
+      "node": "Tool"
+      "max_count": 1
+    "to":
+      "node": "Identity"
+    "description": "The organisation that makes the tool."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/tool/creator"
+    "extensions":
+      "custom":
+        "source":
+          - "Tool_CREATOR_Identity"
+  "Device_MADE_BY_Identity":
+    "type": "MADE_BY"
+    "from":
+      "node": "Device"
+      "max_count": 1
+    "to":
+      "node": "Identity"
+    "description": "The manufacturer of the device."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/manufacturer"
+    "extensions":
+      "custom":
+        "source":
+          - "DeviceFacet_MANUFACTURER_Identity"
+  "Device_CONTAINED_IN_Device":
+    "type": "CONTAINED_IN"
+    "from":
+      "node": "Device"
+    "to":
+      "node": "Device"
+    "description": "The device is inside another, e.g. a disk in a laptop or a SIM card in a phone: UCO's Contained_Within."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ObservableRelationship"
+    "extensions":
+      "custom":
+        "source":
+          - "ObservableRelationship"
+          - "ObservableRelationship_SOURCE_Observable"
+          - "ObservableRelationship_TARGET_Observable"
+  "File_CONTAINED_IN_Device":
+    "type": "CONTAINED_IN"
+    "from":
+      "node": "File"
+    "to":
+      "node": "Device"
+    "description": "The file is stored on the device: UCO's Contained_Within."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ObservableRelationship"
+    "extensions":
+      "custom":
+        "source":
+          - "ObservableRelationship"
+          - "ObservableRelationship_SOURCE_Observable"
+          - "ObservableRelationship_TARGET_Observable"
+  "File_CONTAINED_IN_File":
+    "type": "CONTAINED_IN"
+    "from":
+      "node": "File"
+    "to":
+      "node": "File"
+    "description": "The file is inside another, e.g. an archive or a directory: UCO's Contained_Within."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ObservableRelationship"
+    "extensions":
+      "custom":
+        "source":
+          - "ObservableRelationship"
+          - "ObservableRelationship_SOURCE_Observable"
+          - "ObservableRelationship_TARGET_Observable"
+  "Message_CONTAINED_IN_Device":
+    "type": "CONTAINED_IN"
+    "from":
+      "node": "Message"
+    "to":
+      "node": "Device"
+    "description": "The message is stored on the device: UCO's Contained_Within."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ObservableRelationship"
+    "extensions":
+      "custom":
+        "source":
+          - "ObservableRelationship"
+          - "ObservableRelationship_SOURCE_Observable"
+          - "ObservableRelationship_TARGET_Observable"
+  "File_ATTACHED_TO_Message":
+    "type": "ATTACHED_TO"
+    "from":
+      "node": "File"
+    "to":
+      "node": "Message"
+    "description": "The file is an attachment of the message: UCO's Attached_To."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/ObservableRelationship"
+    "extensions":
+      "custom":
+        "source":
+          - "ObservableRelationship"
+          - "ObservableRelationship_SOURCE_Observable"
+          - "ObservableRelationship_TARGET_Observable"
+  "Message_SENT_FROM_Account":
+    "type": "SENT_FROM"
+    "from":
+      "node": "Message"
+      "max_count": 1
+    "to":
+      "node": "Account"
+    "description": "The account or address the message was sent from."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/from"
+    "extensions":
+      "custom":
+        "source":
+          - "MessageFacet_FROM_ObservableObject"
+          - "EmailMessageFacet_FROM_ObservableObject"
+  "Message_SENT_TO_Account":
+    "type": "SENT_TO"
+    "from":
+      "node": "Message"
+    "to":
+      "node": "Account"
+    "description": "An account or address the message was sent to."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/to"
+    "extensions":
+      "custom":
+        "source":
+          - "MessageFacet_TO_ObservableObject"
+          - "EmailMessageFacet_TO_ObservableObject"
+          - "EmailMessageFacet_CC_ObservableObject"
+  "Account_OWNED_BY_Identity":
+    "type": "OWNED_BY"
+    "from":
+      "node": "Account"
+      "max_count": 1
+    "to":
+      "node": "Identity"
+    "description": "The person or organisation the account belongs to."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/owner"
+    "extensions":
+      "custom":
+        "source":
+          - "AccountFacet_OWNER_UcoObject"
+  "Account_ISSUED_BY_Identity":
+    "type": "ISSUED_BY"
+    "from":
+      "node": "Account"
+      "max_count": 1
+    "to":
+      "node": "Identity"
+    "description": "The organisation that issued the account, e.g. an employer."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/observable/accountIssuer"
+    "extensions":
+      "custom":
+        "source":
+          - "AccountFacet_ACCOUNT_ISSUER_UcoObject"
+  "Annotation_ABOUT_File":
+    "type": "ABOUT"
+    "from":
+      "node": "Annotation"
+    "to":
+      "node": "File"
+    "description": "A file the annotation is about."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/core/object"
+    "extensions":
+      "custom":
+        "source":
+          - "Annotation_OBJECT_UcoObject"
+  "Annotation_ABOUT_Message":
+    "type": "ABOUT"
+    "from":
+      "node": "Annotation"
+    "to":
+      "node": "Message"
+    "description": "A message the annotation is about."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/core/object"
+    "extensions":
+      "custom":
+        "source":
+          - "Annotation_OBJECT_UcoObject"
+  "Annotation_CREATED_BY_Identity":
+    "type": "CREATED_BY"
+    "from":
+      "node": "Annotation"
+      "max_count": 1
+    "to":
+      "node": "Identity"
+    "description": "Who made the annotation."
+    "reference": "https://ontology.unifiedcyberontology.org/uco/core/createdBy"
+    "extensions":
+      "custom":
+        "source":
+          - "UcoObject_CREATED_BY_IdentityAbstraction"

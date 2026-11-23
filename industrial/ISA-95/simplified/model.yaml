@@ -1,0 +1,1549 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "7.00.00"
+"id": "isa-95-b2mml-7.00.00-simplified"
+"name": "ISA-95 (B2MML V0700), simplified"
+"description": "A simplified view of ISA-95, Enterprise-Control System Integration (IEC 62264), as B2MML V0700 implements it, as a property graph. The resources of a plant — the equipment hierarchy, people, materials and their lots, grouped into classes and described by properties — and the process segments that use them; then the exchange between business and manufacturing systems: the ERP sends an operations schedule of requests, each broken into segment requirements naming the resources they need, and the MES answers with operations responses whose segment responses say what was actually used and when. Specification, requirement and actual objects become relationships carrying the use and quantity. Derived from the full ISA-95 ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Equipment":
+    "labels":
+      "identifier": "Equipment"
+    "description": "A piece of the role-based equipment hierarchy: an enterprise, site, area, production line, work cell or unit, down to a single machine."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L140"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the equipment."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L142"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the equipment is."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L145"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.description"
+      "level":
+        "type": "STRING"
+        "name": "level"
+        "description": "The equipment level of the Equipment. Defines the role based equipment hierarchy level as defined in ISA 95. Defined values are: - Enterprise - Site - Area - WorkCenter - WorkUnit - ProcessCell - Unit - ProductionLine - WorkCell - ProductionUnit - StorageZone - StorageUnit - EquipmentModule - Control Module."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L155"
+        "one_of":
+          - "Enterprise"
+          - "Site"
+          - "Area"
+          - "ProcessCell"
+          - "Unit"
+          - "ProductionLine"
+          - "WorkCell"
+          - "ProductionUnit"
+          - "StorageZone"
+          - "StorageUnit"
+          - "WorkCenter"
+          - "WorkUnit"
+          - "EquipmentModule"
+          - "ControlModule"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "Equipment.equipmentLevel"
+    "constraints":
+      "key_Equipment":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_Equipment_key"
+      "exists_Equipment_level":
+        "type": "EXISTS"
+        "properties":
+          - "level"
+        "name": "level_Equipment_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Equipment"
+        "area": "Resources"
+  "Person":
+    "labels":
+      "identifier": "Person"
+    "description": "A representation of a specifically identified individual is a person. A person may be a member of zero or more personnel classes. Exchanged in B2MML as PersonType, declared in B2MML-Personnel.xsd."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Personnel.xsd#L138"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the person."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Personnel.xsd#L140"
+        "extensions":
+          "custom":
+            "source":
+              - "Person.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The person's name."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Personnel.xsd#L153"
+        "extensions":
+          "custom":
+            "source":
+              - "Person.personName"
+    "constraints":
+      "key_Person":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_Person_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Person"
+        "area": "Resources"
+  "Material":
+    "labels":
+      "identifier": "Material"
+    "description": "A kind of material, e.g. a grade of slurry or a part number: what lots are lots of."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L193"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the material."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L195"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialDefinition.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the material is."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L198"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialDefinition.description"
+    "constraints":
+      "key_Material":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_Material_key"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialDefinition"
+        "area": "Resources"
+  "MaterialLot":
+    "labels":
+      "identifier": "MaterialLot"
+    "description": "An amount of a material, identified and tracked as a whole, e.g. a batch of slurry."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L248"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the lot."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L250"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialLot.id"
+      "status":
+        "type": "STRING"
+        "name": "status"
+        "description": "The status of the MaterialLot."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L267"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialLot.status"
+      "disposition":
+        "type": "STRING"
+        "name": "disposition"
+        "description": "The disposition of the MaterialLot. Defines Planning and logistics disposition of a material lot or assembly of material lots. Defined values for the disposition of a material lot are - Planned: a material lot that does not yet physically exist, is assigned to an operations request (segment requirement) or work request (Part 4 object) or job order (Part 4 object); - In process: the material lot is in the process of being worked on; - Restricted: a material lot is not permitted for normal use due to a restriction condition. EXAMPLE 5 A material lot can be awaiting a quality decision or a material lot can be physically inaccessible. - Unrestricted: material lot is permitted for normal use without restriction; and - Closed: material lot has been reconciled as completely consumed, sold or disposed of."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L269"
+        "one_of":
+          - "Planned"
+          - "In-Process"
+          - "Restricted"
+          - "UnRestricted"
+          - "Closed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialLot.disposition"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much material the lot holds, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L277"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialLot.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L277"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialLot.quantityUnitOfMeasure"
+    "constraints":
+      "key_MaterialLot":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_MaterialLot_key"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialLot"
+          - "MaterialSubLot"
+        "area": "Resources"
+  "ResourceClass":
+    "labels":
+      "identifier": "ResourceClass"
+    "description": "A class of resources with the same capabilities or use, e.g. slot die coaters, coating line operators or electrode slurries. Requirements can name a class rather than a particular resource."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L193"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the class."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L195"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentClass.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the class is."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L198"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentClass.description"
+      "resourceType":
+        "type": "STRING"
+        "name": "resourceType"
+        "description": "The kind of resource the class groups."
+        "one_of":
+          - "Equipment"
+          - "Personnel"
+          - "Material"
+          - "PhysicalAsset"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentClass"
+              - "PersonnelClass"
+              - "MaterialClass"
+              - "PhysicalAssetClass"
+    "constraints":
+      "key_ResourceClass":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_ResourceClass_key"
+      "exists_ResourceClass_resourceType":
+        "type": "EXISTS"
+        "properties":
+          - "resourceType"
+        "name": "resourceType_ResourceClass_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "EquipmentClass"
+          - "PersonnelClass"
+          - "MaterialClass"
+          - "PhysicalAssetClass"
+        "area": "Resources"
+  "ResourceProperty":
+    "labels":
+      "identifier": "ResourceProperty"
+    "description": "A named value describing a resource or a class of them, e.g. a coater's maximum web speed or a slurry's viscosity."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L177"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the property."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L179"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the value is of, e.g. MaxWebSpeed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L182"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.valueKey"
+      "value":
+        "type": "STRING"
+        "name": "value"
+        "description": "The value."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L182"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.value"
+      "dataType":
+        "type": "STRING"
+        "name": "dataType"
+        "description": "The type of the value, e.g. Numeric."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L182"
+        "one_of":
+          - "Amount"
+          - "BinaryObject"
+          - "Code"
+          - "DateTime"
+          - "Identifier"
+          - "Indicator"
+          - "Measure"
+          - "Numeric"
+          - "Quantity"
+          - "Text"
+          - "string"
+          - "byte"
+          - "unsignedByte"
+          - "binary"
+          - "integer"
+          - "positiveInteger"
+          - "negativeInteger"
+          - "nonNegativeInteger"
+          - "nonPositiveInteger"
+          - "int"
+          - "unsignedInt"
+          - "long"
+          - "unsignedLong"
+          - "short"
+          - "unsignedShort"
+          - "decimal"
+          - "float"
+          - "double"
+          - "boolean"
+          - "time"
+          - "timeInstant"
+          - "timePeriod"
+          - "duration"
+          - "date"
+          - "dateTime"
+          - "month"
+          - "year"
+          - "century"
+          - "recurringDay"
+          - "recurringDate"
+          - "recurringDuration"
+          - "Name"
+          - "QName"
+          - "NCName"
+          - "uriReference"
+          - "language"
+          - "ID"
+          - "IDREF"
+          - "IDREFS"
+          - "ENTITY"
+          - "ENTITIES"
+          - "NOTATION"
+          - "NMTOKEN"
+          - "NMTOKENS"
+          - "Enumeration"
+          - "SVG"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.valueDataType"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the value, e.g. m/min."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L182"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentProperty.valueUnitOfMeasure"
+    "constraints":
+      "key_ResourceProperty":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_ResourceProperty_key"
+      "exists_ResourceProperty_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_ResourceProperty_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "EquipmentProperty"
+          - "EquipmentClassProperty"
+          - "PersonProperty"
+          - "PersonnelClassProperty"
+          - "MaterialDefinitionProperty"
+          - "MaterialClassProperty"
+          - "MaterialLotProperty"
+        "area": "Resources"
+  "ProcessSegment":
+    "labels":
+      "identifier": "ProcessSegment"
+    "description": "A step of production, at the level of detail the business plans at, e.g. coating or drying, with the equipment and material it needs."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L114"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the segment."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L116"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessSegment.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the step does."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L117"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessSegment.description"
+      "operationsType":
+        "type": "STRING"
+        "name": "operationsType"
+        "description": "The operations type of the ProcessSegment. Describes the category of the activity. Defined values are - Production, Maintenance, Quality, Inventory, or Mixed. - Mixed” can be used when the activity covers several categories."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L127"
+        "one_of":
+          - "Production"
+          - "Maintenance"
+          - "Quality"
+          - "Inventory"
+          - "Mixed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "ProcessSegment.operationsType"
+    "constraints":
+      "key_ProcessSegment":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_ProcessSegment_key"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessSegment"
+        "area": "Definitions"
+  "OperationsDefinition":
+    "labels":
+      "identifier": "OperationsDefinition"
+    "description": "How a product is made, or a maintenance, quality or inventory job done: the process segments it runs through. Its operations segments are folded in."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsDefinition.xsd#L112"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the definition."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsDefinition.xsd#L114"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsDefinition.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the definition makes or does."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsDefinition.xsd#L115"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsDefinition.description"
+      "operationsType":
+        "type": "STRING"
+        "name": "operationsType"
+        "description": "The operations type of the OperationsDefinition. Describes the category of the activity. Defined values are - Production, Maintenance, Quality, Inventory, or Mixed. - Mixed” can be used when the activity covers several categories."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsDefinition.xsd#L127"
+        "one_of":
+          - "Production"
+          - "Maintenance"
+          - "Quality"
+          - "Inventory"
+          - "Mixed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsDefinition.operationsType"
+      "duration":
+        "type": "DURATION"
+        "name": "duration"
+        "description": "How long a run takes."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsDefinition.xsd#L223"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSegment.duration"
+    "constraints":
+      "key_OperationsDefinition":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_OperationsDefinition_key"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsDefinition"
+          - "OperationsSegment"
+        "area": "Definitions"
+  "OperationsSchedule":
+    "labels":
+      "identifier": "OperationsSchedule"
+    "description": "What the business system asks manufacturing to do over a period: a set of requests."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L77"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the schedule."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L79"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSchedule.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the schedule covers."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L80"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSchedule.description"
+      "state":
+        "type": "STRING"
+        "name": "state"
+        "description": "The schedule state of the OperationsSchedule. Indicates the state of an operations or work request. Defined values are - Forecast - Released - Cancelled - Waiting - Ready - Running - Completed - Aborted - Held - Suspended - Closed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L94"
+        "one_of":
+          - "Forecast"
+          - "Released"
+          - "Waiting"
+          - "Cancelled"
+          - "Ready"
+          - "Running"
+          - "Completed"
+          - "Aborted"
+          - "Held"
+          - "Suspended"
+          - "Closed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSchedule.scheduleState"
+      "publishedDate":
+        "type": "ZONED DATETIME"
+        "name": "publishedDate"
+        "description": "The published date of the OperationsSchedule."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L84"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSchedule.publishedDate"
+      "startTime":
+        "type": "ZONED DATETIME"
+        "name": "startTime"
+        "description": "The start time of the OperationsSchedule."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L86"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSchedule.startTime"
+      "endTime":
+        "type": "ZONED DATETIME"
+        "name": "endTime"
+        "description": "The end time of the OperationsSchedule."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L88"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsSchedule.endTime"
+    "constraints":
+      "key_OperationsSchedule":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_OperationsSchedule_key"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsSchedule"
+        "area": "Operations"
+  "OperationsRequest":
+    "labels":
+      "identifier": "OperationsRequest"
+    "description": "A request to make something, or do a job, in a period: an order to manufacturing."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L102"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the request."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L104"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsRequest.id"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What is requested."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L105"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsRequest.description"
+      "state":
+        "type": "STRING"
+        "name": "state"
+        "description": "The request state of the OperationsRequest. Indicates the state of an operations or work request. Defined values are - Forecast - Released - Cancelled - Waiting - Ready - Running - Completed - Aborted - Held - Suspended - Closed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L119"
+        "one_of":
+          - "Forecast"
+          - "Released"
+          - "Waiting"
+          - "Cancelled"
+          - "Ready"
+          - "Running"
+          - "Completed"
+          - "Aborted"
+          - "Held"
+          - "Suspended"
+          - "Closed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsRequest.requestState"
+      "priority":
+        "type": "FLOAT"
+        "name": "priority"
+        "description": "The priority of the OperationsRequest."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L117"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsRequest.priority"
+      "startTime":
+        "type": "ZONED DATETIME"
+        "name": "startTime"
+        "description": "The start time of the OperationsRequest."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L109"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsRequest.startTime"
+      "endTime":
+        "type": "ZONED DATETIME"
+        "name": "endTime"
+        "description": "The end time of the OperationsRequest."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L111"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsRequest.endTime"
+    "constraints":
+      "key_OperationsRequest":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_OperationsRequest_key"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsRequest"
+        "area": "Operations"
+  "SegmentRequirement":
+    "labels":
+      "identifier": "SegmentRequirement"
+    "description": "A process segment a request needs run, when, and with which resources."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L136"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the requirement."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L138"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentRequirement.id"
+      "state":
+        "type": "STRING"
+        "name": "state"
+        "description": "The segment state of the OpSegmentRequirement. Indicates the state of an operations or work request. Defined values are - Forecast - Released - Cancelled - Waiting - Ready - Running - Completed - Aborted - Held - Suspended - Closed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L156"
+        "one_of":
+          - "Forecast"
+          - "Released"
+          - "Waiting"
+          - "Cancelled"
+          - "Ready"
+          - "Running"
+          - "Completed"
+          - "Aborted"
+          - "Held"
+          - "Suspended"
+          - "Closed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentRequirement.segmentState"
+      "earliestStartTime":
+        "type": "ZONED DATETIME"
+        "name": "earliestStartTime"
+        "description": "The earliest start time of the OpSegmentRequirement."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L143"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentRequirement.earliestStartTime"
+      "latestEndTime":
+        "type": "ZONED DATETIME"
+        "name": "latestEndTime"
+        "description": "The latest end time of the OpSegmentRequirement."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L145"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentRequirement.latestEndTime"
+      "duration":
+        "type": "DURATION"
+        "name": "duration"
+        "description": "The duration of the OpSegmentRequirement."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L152"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentRequirement.duration"
+    "constraints":
+      "key_SegmentRequirement":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_SegmentRequirement_key"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentRequirement"
+          - "OpEquipmentRequirement"
+          - "OpMaterialRequirement"
+          - "OpPersonnelRequirement"
+        "area": "Operations"
+  "OperationsResponse":
+    "labels":
+      "identifier": "OperationsResponse"
+    "description": "What manufacturing reports back for a request: whether it was done, and the segments it ran. The operations performance that groups the responses to a schedule is folded in."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L103"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the response."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L105"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsResponse.id"
+      "state":
+        "type": "STRING"
+        "name": "state"
+        "description": "The response state of the OperationsResponse. Defines the states to a operations response. Defined values are - Ready - Running - Completed - Aborted - Holding - Paused - Closed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L126"
+        "one_of":
+          - "Waiting"
+          - "Ready"
+          - "Running"
+          - "Completed"
+          - "Aborted"
+          - "Held"
+          - "Suspended"
+          - "Closed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsResponse.responseState"
+      "startTime":
+        "type": "ZONED DATETIME"
+        "name": "startTime"
+        "description": "The start time of the OperationsResponse."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L110"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsResponse.startTime"
+      "endTime":
+        "type": "ZONED DATETIME"
+        "name": "endTime"
+        "description": "The end time of the OperationsResponse."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L112"
+        "extensions":
+          "custom":
+            "source":
+              - "OperationsResponse.endTime"
+    "constraints":
+      "key_OperationsResponse":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_OperationsResponse_key"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsResponse"
+          - "OperationsPerformance"
+        "area": "Operations"
+  "SegmentResponse":
+    "labels":
+      "identifier": "SegmentResponse"
+    "description": "A process segment as it actually ran: when, and with which resources."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L58"
+    "properties":
+      "id":
+        "type": "STRING"
+        "name": "id"
+        "description": "The identifier of the response."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L60"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentResponse.id"
+      "state":
+        "type": "STRING"
+        "name": "state"
+        "description": "The segment state of the OpSegmentResponse. Defines the states to a operations response. Defined values are - Ready - Running - Completed - Aborted - Holding - Paused - Closed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L89"
+        "one_of":
+          - "Waiting"
+          - "Ready"
+          - "Running"
+          - "Completed"
+          - "Aborted"
+          - "Held"
+          - "Suspended"
+          - "Closed"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentResponse.segmentState"
+      "actualStartTime":
+        "type": "ZONED DATETIME"
+        "name": "actualStartTime"
+        "description": "The actual start time of the OpSegmentResponse."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L67"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentResponse.actualStartTime"
+      "actualEndTime":
+        "type": "ZONED DATETIME"
+        "name": "actualEndTime"
+        "description": "The actual end time of the OpSegmentResponse."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L69"
+        "extensions":
+          "custom":
+            "source":
+              - "OpSegmentResponse.actualEndTime"
+    "constraints":
+      "key_SegmentResponse":
+        "type": "KEY"
+        "properties":
+          - "id"
+        "name": "id_SegmentResponse_key"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentResponse"
+          - "OpEquipmentActual"
+          - "OpMaterialActual"
+          - "OpPersonnelActual"
+        "area": "Operations"
+"relationships":
+  "Equipment_CONTAINS_Equipment":
+    "type": "CONTAINS"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "Equipment"
+      "max_count": 1
+    "description": "The equipment one level down the hierarchy, e.g. the areas of a site or the units of a line."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L167"
+    "extensions":
+      "custom":
+        "source":
+          - "Equipment_HAS_EQUIPMENT_CHILD_Equipment"
+  "Equipment_IN_CLASS_ResourceClass":
+    "type": "IN_CLASS"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "ResourceClass"
+    "description": "An equipment class the equipment belongs to."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L169"
+    "extensions":
+      "custom":
+        "source":
+          - "Equipment_HAS_EQUIPMENT_CLASS_EquipmentClass"
+  "Person_IN_CLASS_ResourceClass":
+    "type": "IN_CLASS"
+    "from":
+      "node": "Person"
+    "to":
+      "node": "ResourceClass"
+    "description": "A personnel class the person belongs to, e.g. a role or qualification."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Personnel.xsd#L161"
+    "extensions":
+      "custom":
+        "source":
+          - "Person_HAS_PERSONNEL_CLASS_PersonnelClass"
+  "Material_IN_CLASS_ResourceClass":
+    "type": "IN_CLASS"
+    "from":
+      "node": "Material"
+    "to":
+      "node": "ResourceClass"
+    "description": "A material class the material belongs to."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L212"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialDefinition_HAS_MATERIAL_CLASS_MaterialClass"
+  "Equipment_HAS_PROPERTY_ResourceProperty":
+    "type": "HAS_PROPERTY"
+    "from":
+      "node": "Equipment"
+    "to":
+      "node": "ResourceProperty"
+      "max_count": 1
+    "description": "A property of the equipment."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L165"
+    "extensions":
+      "custom":
+        "source":
+          - "Equipment_HAS_EQUIPMENT_PROPERTY_EquipmentProperty"
+  "Material_HAS_PROPERTY_ResourceProperty":
+    "type": "HAS_PROPERTY"
+    "from":
+      "node": "Material"
+    "to":
+      "node": "ResourceProperty"
+      "max_count": 1
+    "description": "A property of the material."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L210"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialDefinition_HAS_MATERIAL_DEFINITION_PROPERTY_MaterialDefinitionProperty"
+  "ResourceClass_HAS_PROPERTY_ResourceProperty":
+    "type": "HAS_PROPERTY"
+    "from":
+      "node": "ResourceClass"
+    "to":
+      "node": "ResourceProperty"
+      "max_count": 1
+    "description": "A property every member of the class has."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Equipment.xsd#L210"
+    "extensions":
+      "custom":
+        "source":
+          - "EquipmentClass_HAS_EQUIPMENT_CLASS_PROPERTY_EquipmentClassProperty"
+  "MaterialLot_OF_MATERIAL_Material":
+    "type": "OF_MATERIAL"
+    "from":
+      "node": "MaterialLot"
+      "max_count": 1
+    "to":
+      "node": "Material"
+    "description": "The material the lot is a lot of."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Material.xsd#L265"
+    "extensions":
+      "custom":
+        "source":
+          - "MaterialLot_HAS_MATERIAL_DEFINITION_MaterialDefinition"
+  "ProcessSegment_NEEDS_Equipment":
+    "type": "NEEDS"
+    "from":
+      "node": "ProcessSegment"
+    "to":
+      "node": "Equipment"
+    "description": "Equipment the segment runs on."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L133"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L220"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentSegmentSpecification.equipmentUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L226"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentSegmentSpecification.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L226"
+        "extensions":
+          "custom":
+            "source":
+              - "EquipmentSegmentSpecification.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessSegment_HAS_EQUIPMENT_SEGMENT_SPECIFICATION_EquipmentSegmentSpecification"
+          - "EquipmentSegmentSpecification_HAS_EQUIPMENT_Equipment"
+  "ProcessSegment_NEEDS_Material":
+    "type": "NEEDS"
+    "from":
+      "node": "ProcessSegment"
+    "to":
+      "node": "Material"
+    "description": "Material the segment consumes or produces."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L139"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L327"
+        "one_of":
+          - "Consumable"
+          - "Consumed"
+          - "Produced"
+          - "By-product Produced"
+          - "Co-product Produced"
+          - "Yield Produced"
+          - "Material Consumed"
+          - "Material Produced"
+          - "Destructive Sample"
+          - "Returned Sample"
+          - "Retained Sample"
+          - "Inventoried"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialSegmentSpecification.materialUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L334"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialSegmentSpecification.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L334"
+        "extensions":
+          "custom":
+            "source":
+              - "MaterialSegmentSpecification.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessSegment_HAS_MATERIAL_SEGMENT_SPECIFICATION_MaterialSegmentSpecification"
+          - "MaterialSegmentSpecification_HAS_MATERIAL_DEFINITION_MaterialDefinition"
+  "ProcessSegment_FOLLOWS_ProcessSegment":
+    "type": "FOLLOWS"
+    "from":
+      "node": "ProcessSegment"
+    "to":
+      "node": "ProcessSegment"
+    "description": "A segment this one depends on, e.g. drying can start only once coating has ended."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-ProcessSegment.xsd#L144"
+    "properties":
+      "dependency":
+        "type": "STRING"
+        "name": "dependency"
+        "description": "How the two depend on each other, e.g. AfterEnd or AfterStart."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L1691"
+        "one_of":
+          - "NotFollow"
+          - "PossibleParallel"
+          - "NotInParallel"
+          - "AtStart"
+          - "AfterStart"
+          - "AfterEnd"
+          - "NoLaterAfterStart"
+          - "NoEarlierAfterStart"
+          - "NoLaterAfterEnd"
+          - "NoEarlierAfterEnd"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "SegmentDependency.dependency"
+    "extensions":
+      "custom":
+        "source":
+          - "ProcessSegment_HAS_SEGMENT_DEPENDENCY_SegmentDependency"
+          - "SegmentDependency_HAS_PROCESS_SEGMENT_ProcessSegment"
+  "OperationsDefinition_INCLUDES_ProcessSegment":
+    "type": "INCLUDES"
+    "from":
+      "node": "OperationsDefinition"
+    "to":
+      "node": "ProcessSegment"
+    "description": "A process segment the definition runs through."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsDefinition.xsd#L131"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsDefinition_HAS_OPERATIONS_SEGMENT_OperationsSegment"
+          - "OperationsSegment_HAS_PROCESS_SEGMENT_ProcessSegment"
+  "OperationsSchedule_HAS_REQUEST_OperationsRequest":
+    "type": "HAS_REQUEST"
+    "from":
+      "node": "OperationsSchedule"
+      "min_count": 1
+    "to":
+      "node": "OperationsRequest"
+      "max_count": 1
+    "description": "A request the schedule is made of."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L96"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsSchedule_HAS_OPERATIONS_REQUEST_OperationsRequest"
+  "OperationsRequest_FOR_DEFINITION_OperationsDefinition":
+    "type": "FOR_DEFINITION"
+    "from":
+      "node": "OperationsRequest"
+      "max_count": 1
+    "to":
+      "node": "OperationsDefinition"
+    "description": "How the request is to be carried out."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L121"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsRequest_HAS_OPERATIONS_DEFINITION_OperationsDefinition"
+  "OperationsRequest_HAS_SEGMENT_SegmentRequirement":
+    "type": "HAS_SEGMENT"
+    "from":
+      "node": "OperationsRequest"
+      "min_count": 1
+    "to":
+      "node": "SegmentRequirement"
+      "max_count": 1
+    "description": "A segment the request needs run."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L125"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsRequest_HAS_SEGMENT_REQUIREMENT_OpSegmentRequirement"
+  "SegmentRequirement_FOR_SEGMENT_ProcessSegment":
+    "type": "FOR_SEGMENT"
+    "from":
+      "node": "SegmentRequirement"
+      "count": 1
+    "to":
+      "node": "ProcessSegment"
+    "description": "The process segment to run."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L151"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentRequirement_HAS_PROCESS_SEGMENT_ProcessSegment"
+  "SegmentRequirement_REQUIRES_Equipment":
+    "type": "REQUIRES"
+    "from":
+      "node": "SegmentRequirement"
+    "to":
+      "node": "Equipment"
+    "description": "Equipment the segment is to run on."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L162"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L899"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentRequirement.equipmentUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L900"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentRequirement.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L900"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentRequirement.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentRequirement_HAS_EQUIPMENT_REQUIREMENT_OpEquipmentRequirement"
+          - "OpEquipmentRequirement_HAS_EQUIPMENT_Equipment"
+  "SegmentRequirement_REQUIRES_Person":
+    "type": "REQUIRES"
+    "from":
+      "node": "SegmentRequirement"
+    "to":
+      "node": "Person"
+    "description": "A person the segment needs."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L160"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L938"
+        "extensions":
+          "custom":
+            "source":
+              - "OpPersonnelRequirement.personnelUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L939"
+        "extensions":
+          "custom":
+            "source":
+              - "OpPersonnelRequirement.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L939"
+        "extensions":
+          "custom":
+            "source":
+              - "OpPersonnelRequirement.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentRequirement_HAS_PERSONNEL_REQUIREMENT_OpPersonnelRequirement"
+          - "OpPersonnelRequirement_HAS_PERSON_Person"
+  "SegmentRequirement_REQUIRES_Material":
+    "type": "REQUIRES"
+    "from":
+      "node": "SegmentRequirement"
+    "to":
+      "node": "Material"
+    "description": "Material the segment needs."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsSchedule.xsd#L166"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L1018"
+        "one_of":
+          - "Consumable"
+          - "Consumed"
+          - "Produced"
+          - "By-product Produced"
+          - "Co-product Produced"
+          - "Yield Produced"
+          - "Material Consumed"
+          - "Material Produced"
+          - "Destructive Sample"
+          - "Returned Sample"
+          - "Retained Sample"
+          - "Inventoried"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OpMaterialRequirement.materialUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L1021"
+        "extensions":
+          "custom":
+            "source":
+              - "OpMaterialRequirement.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L1021"
+        "extensions":
+          "custom":
+            "source":
+              - "OpMaterialRequirement.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentRequirement_HAS_MATERIAL_REQUIREMENT_OpMaterialRequirement"
+          - "OpMaterialRequirement_HAS_MATERIAL_DEFINITION_MaterialDefinition"
+  "SegmentRequirement_REQUIRES_ResourceClass":
+    "type": "REQUIRES"
+    "from":
+      "node": "SegmentRequirement"
+    "to":
+      "node": "ResourceClass"
+    "description": "Any resource of a class, where the request doesn't name a particular one."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L896"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L899"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentRequirement.equipmentUse"
+              - "OpPersonnelRequirement.personnelUse"
+              - "OpMaterialRequirement.materialUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L900"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentRequirement.quantity"
+              - "OpPersonnelRequirement.quantity"
+              - "OpMaterialRequirement.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-Common.xsd#L900"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentRequirement.quantityUnitOfMeasure"
+              - "OpPersonnelRequirement.quantityUnitOfMeasure"
+              - "OpMaterialRequirement.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpEquipmentRequirement_HAS_EQUIPMENT_CLASS_EquipmentClass"
+          - "OpPersonnelRequirement_HAS_PERSONNEL_CLASS_PersonnelClass"
+          - "OpMaterialRequirement_HAS_MATERIAL_CLASS_MaterialClass"
+  "OperationsResponse_RESPONDS_TO_OperationsRequest":
+    "type": "RESPONDS_TO"
+    "from":
+      "node": "OperationsResponse"
+    "to":
+      "node": "OperationsRequest"
+    "description": "The request the response reports on."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L118"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsResponse_HAS_OPERATIONS_REQUEST_OperationsRequest"
+  "OperationsResponse_HAS_SEGMENT_SegmentResponse":
+    "type": "HAS_SEGMENT"
+    "from":
+      "node": "OperationsResponse"
+      "min_count": 1
+    "to":
+      "node": "SegmentResponse"
+      "max_count": 1
+    "description": "A segment that ran."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformance.xsd#L128"
+    "extensions":
+      "custom":
+        "source":
+          - "OperationsResponse_HAS_SEGMENT_RESPONSE_OpSegmentResponse"
+  "SegmentResponse_FULFILS_SegmentRequirement":
+    "type": "FULFILS"
+    "from":
+      "node": "SegmentResponse"
+    "to":
+      "node": "SegmentRequirement"
+    "description": "The requirement the segment ran to meet."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L79"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentResponse_HAS_SEGMENT_REQUIREMENT_OpSegmentRequirement"
+  "SegmentResponse_USED_Equipment":
+    "type": "USED"
+    "from":
+      "node": "SegmentResponse"
+    "to":
+      "node": "Equipment"
+    "description": "Equipment the segment actually ran on."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L95"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L193"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentActual.equipmentUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L195"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentActual.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L195"
+        "extensions":
+          "custom":
+            "source":
+              - "OpEquipmentActual.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentResponse_HAS_EQUIPMENT_ACTUAL_OpEquipmentActual"
+          - "OpEquipmentActual_HAS_EQUIPMENT_Equipment"
+  "SegmentResponse_USED_Person":
+    "type": "USED"
+    "from":
+      "node": "SegmentResponse"
+    "to":
+      "node": "Person"
+    "description": "A person who worked on the segment."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L93"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L137"
+        "extensions":
+          "custom":
+            "source":
+              - "OpPersonnelActual.personnelUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L139"
+        "extensions":
+          "custom":
+            "source":
+              - "OpPersonnelActual.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L139"
+        "extensions":
+          "custom":
+            "source":
+              - "OpPersonnelActual.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentResponse_HAS_PERSONNEL_ACTUAL_OpPersonnelActual"
+          - "OpPersonnelActual_HAS_PERSON_Person"
+  "SegmentResponse_USED_MaterialLot":
+    "type": "USED"
+    "from":
+      "node": "SegmentResponse"
+    "to":
+      "node": "MaterialLot"
+    "description": "A lot of material the segment actually consumed or produced."
+    "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L99"
+    "properties":
+      "use":
+        "type": "STRING"
+        "name": "use"
+        "description": "What the resource is used for, e.g. Primary or Consumed."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L310"
+        "one_of":
+          - "Consumable"
+          - "Consumed"
+          - "Produced"
+          - "By-product Produced"
+          - "Co-product Produced"
+          - "Yield Produced"
+          - "Material Consumed"
+          - "Material Produced"
+          - "Destructive Sample"
+          - "Returned Sample"
+          - "Retained Sample"
+          - "Inventoried"
+          - "Other"
+        "extensions":
+          "custom":
+            "source":
+              - "OpMaterialActual.materialUse"
+      "quantity":
+        "type": "FLOAT"
+        "name": "quantity"
+        "description": "How much of the resource, in the unit given."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L316"
+        "extensions":
+          "custom":
+            "source":
+              - "OpMaterialActual.quantity"
+      "unit":
+        "type": "STRING"
+        "name": "unit"
+        "description": "The unit of the quantity, e.g. kg, or EA for a count."
+        "reference": "https://github.com/MESAInternational/B2MML-BatchML/blob/6b051863c3e249a1c0d3db464d472795dcf854d9/Schema/B2MML-OperationsPerformanceTypes.xsd#L316"
+        "extensions":
+          "custom":
+            "source":
+              - "OpMaterialActual.quantityUnitOfMeasure"
+    "extensions":
+      "custom":
+        "source":
+          - "OpSegmentResponse_HAS_MATERIAL_ACTUAL_OpMaterialActual"
+          - "OpMaterialActual_HAS_MATERIAL_LOT_MaterialLot"

@@ -1,0 +1,14 @@
+{
+  "source": "the full LegalRuleML 1.0 ontology, simplified",
+  "link": "the LegalRuleML term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Rules and norms", "values": ["Rules and norms"]},
+      {"name": "Documents and sources", "values": ["Documents and sources"]},
+      {"name": "Parties and authorities", "values": ["Parties and authorities"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

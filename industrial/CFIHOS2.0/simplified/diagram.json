@@ -1,0 +1,15 @@
+{
+  "source": "the full CFIHOS 2.0 ontology, simplified",
+  "link": "the CFIHOS entity it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Plant and tags", "values": ["Plant and tags"]},
+      {"name": "Equipment and purchasing", "values": ["Equipment and purchasing"]},
+      {"name": "Reference data", "values": ["Reference data"]},
+      {"name": "Documents", "values": ["Documents"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

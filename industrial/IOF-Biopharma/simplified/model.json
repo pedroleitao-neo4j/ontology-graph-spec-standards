@@ -1,0 +1,1521 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "202603",
+  "id": "iof-biopharma-202603-simplified",
+  "name": "IOF Biopharma, simplified",
+  "description": "A simplified view of the IOF Biopharma ontology as a property graph: the manufacture of a biopharmaceutical batch as a process engineer describes it. An Organization owns the plant's Equipment, arranged in the ISA-95 hierarchy of site, area, process cell and unit, and employs the People who operate it. A Batch follows a Recipe and runs as ProcessSteps, from seed train to capture, that use the equipment, consume and produce Materials such as cell lines, culture media and harvested fluid, and measure Attributes. A Plan, e.g. a control strategy, specifies the critical process parameters and quality attributes, with their setpoints and limits, and a Certificate attests to the quality of a material lot. Kinds are properties rather than labels, identifiers and values sit on the nodes, and the BFO roles, functions, value expressions and specifications between them are left out. Derived from the full IOF Biopharma ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Organization": {
+      "labels": {
+        "identifier": "Organization"
+      },
+      "description": "A company or other organization that owns a plant and employs its people.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/Organization",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the organization.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Organization.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the organization is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "identifier": {
+          "type": "STRING",
+          "name": "identifier",
+          "description": "An identifier of the organization, e.g. its LEI.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "OrganizationIdentifier_DESIGNATES_Organization",
+                "OrganizationIdentifier"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Organization": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Organization_key"
+        },
+        "exists_Organization_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Organization_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Organization",
+            "BusinessOrganization",
+            "Enterprise",
+            "OrganizationIdentifier"
+          ],
+          "area": "Organization and plant"
+        }
+      }
+    },
+    "Person": {
+      "labels": {
+        "identifier": "Person"
+      },
+      "description": "A person who works for an organization, e.g. a manufacturing operator.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/Person",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the person.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The person's name.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "role": {
+          "type": "STRING",
+          "name": "role",
+          "description": "The part the person plays in manufacturing, e.g. manufacturing operator.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person_HAS_ROLE_ManufacturingOperatorRole",
+                "ManufacturingOperatorRole"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Person": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Person_key"
+        },
+        "exists_Person_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Person_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Person",
+            "ManufacturingOperator",
+            "ManufacturingOperatorRole"
+          ],
+          "area": "Organization and plant"
+        }
+      }
+    },
+    "Equipment": {
+      "labels": {
+        "identifier": "Equipment"
+      },
+      "description": "A level of the plant's physical hierarchy, in the terms of ISA-95 and ISA-88: a site, an area, a process cell, a unit, or a piece of equipment such as a bioreactor, its vessel or a probe.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/PhysicalSite",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the equipment.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PieceOfEquipment.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the equipment is called, e.g. its tag.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "level": {
+          "type": "STRING",
+          "name": "level",
+          "description": "The level of the hierarchy it is at: Site, Area, ProcessCell, Unit or Equipment.",
+          "one_of": [
+            "Site",
+            "Area",
+            "ProcessCell",
+            "Unit",
+            "Equipment"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalSite",
+                "PhysicalArea",
+                "ProcessCell",
+                "PhysicalUnit",
+                "PieceOfEquipment"
+              ]
+            }
+          }
+        },
+        "equipmentType": {
+          "type": "STRING",
+          "name": "equipmentType",
+          "description": "What kind of equipment it is, e.g. production bioreactor or pH probe.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProductionBioreactor",
+                "BioreactorVessel",
+                "ProductionUnit"
+              ]
+            }
+          }
+        },
+        "workingVolumeLitres": {
+          "type": "FLOAT",
+          "name": "workingVolumeLitres",
+          "description": "The working volume of a vessel or bioreactor, in litres.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "capabilities": {
+          "type": "LIST<STRING>",
+          "name": "capabilities",
+          "description": "What the equipment is designed or able to do, e.g. cell culture holding or cultivation environment: its IOF functions and capabilities, by name.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IndependentContinuant_HAS_CAPABILITY_Capability",
+                "IndependentContinuant_HAS_FUNCTION_Function"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Equipment": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Equipment_key"
+        },
+        "exists_Equipment_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Equipment_exists"
+        },
+        "exists_Equipment_level": {
+          "type": "EXISTS",
+          "properties": [
+            "level"
+          ],
+          "name": "level_Equipment_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "PhysicalSite",
+            "PhysicalArea",
+            "WorkCenter",
+            "ProcessCell",
+            "ProductionUnit",
+            "WorkUnit",
+            "PhysicalUnit",
+            "PieceOfEquipment",
+            "Bioreactor",
+            "ProductionBioreactor",
+            "BioreactorVessel"
+          ],
+          "area": "Organization and plant"
+        }
+      }
+    },
+    "Recipe": {
+      "labels": {
+        "identifier": "Recipe"
+      },
+      "description": "An ISA-88 recipe, or a procedural element of one: a master recipe for a product, the control recipe a batch is run by, and its procedure, unit procedures, operations and phases.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/Recipe",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the recipe or element.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Recipe.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the recipe or element is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether it is a master or control recipe, or a procedure, unit procedure, operation or phase.",
+          "one_of": [
+            "MasterRecipe",
+            "ControlRecipe",
+            "Procedure",
+            "UnitProcedure",
+            "Operation",
+            "Phase"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "MasterRecipe",
+                "ControlRecipe",
+                "RecipeProcedure",
+                "RecipeUnitProcedure",
+                "RecipeOperation",
+                "RecipePhase"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Recipe": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Recipe_key"
+        },
+        "exists_Recipe_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Recipe_exists"
+        },
+        "exists_Recipe_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Recipe_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Recipe",
+            "MasterRecipe",
+            "ControlRecipe",
+            "RecipeProceduralElement",
+            "RecipeProcedure",
+            "RecipeUnitProcedure",
+            "RecipeOperation",
+            "RecipePhase"
+          ],
+          "area": "Recipes and plans"
+        }
+      }
+    },
+    "Plan": {
+      "labels": {
+        "identifier": "Plan"
+      },
+      "description": "A plan the process follows other than a recipe: a control strategy, a monitoring or sampling plan, or a quality control plan.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/PlanSpecification",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the plan.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PlanSpecification.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the plan is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of plan.",
+          "one_of": [
+            "ControlStrategy",
+            "MonitoringPlan",
+            "SamplingPlan",
+            "QualityControlPlan"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ControlStrategy",
+                "MonitoringPlan",
+                "MaterialSamplingPlan",
+                "PlanSpecification"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Plan": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Plan_key"
+        },
+        "exists_Plan_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Plan_exists"
+        },
+        "exists_Plan_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Plan_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "PlanSpecification",
+            "ControlStrategy",
+            "MonitoringPlan",
+            "MaterialSamplingPlan"
+          ],
+          "area": "Recipes and plans"
+        }
+      }
+    },
+    "Batch": {
+      "labels": {
+        "identifier": "Batch"
+      },
+      "description": "A batch run: one execution of a control recipe, making one batch of product.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/BatchRun",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the batch run.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "BatchRun.uri"
+              ]
+            }
+          }
+        },
+        "batchId": {
+          "type": "STRING",
+          "name": "batchId",
+          "description": "The identifier of the batch, e.g. AB101-24-017.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "BatchRunIdentification_DESIGNATES_BatchRun",
+                "BatchRunIdentification"
+              ]
+            }
+          }
+        },
+        "product": {
+          "type": "STRING",
+          "name": "product",
+          "description": "The product the batch makes, e.g. a monoclonal antibody.",
+          "extensions": {
+            "custom": {}
+          }
+        }
+      },
+      "constraints": {
+        "key_Batch": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Batch_key"
+        },
+        "exists_Batch_batchId": {
+          "type": "EXISTS",
+          "properties": [
+            "batchId"
+          ],
+          "name": "batchId_Batch_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "BatchRun",
+            "BatchRunIdentification"
+          ],
+          "area": "Batches and process steps"
+        }
+      }
+    },
+    "ProcessStep": {
+      "labels": {
+        "identifier": "ProcessStep"
+      },
+      "description": "A step of the process, upstream or downstream, e.g. the seed train, the production culture, the harvest or the capture step; or a monitoring, sampling, measurement or quality control step.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/PlannedProcess",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the step.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PlannedProcess.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the step is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of step.",
+          "one_of": [
+            "SeedTrain",
+            "CellCultureExpansion",
+            "ProductionCulture",
+            "Harvest",
+            "Capture",
+            "Monitoring",
+            "Sampling",
+            "Measurement",
+            "Attesting",
+            "CertificateGranting"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "SeedTrain",
+                "CellCultureExpansionProcess",
+                "ProductionCultureProcess",
+                "HarvestingProcess",
+                "CaptureStep",
+                "MonitoringProcess",
+                "MaterialSamplingProcess",
+                "MeasurementProcess",
+                "AttestingProcess",
+                "CertificateGrantingProcess"
+              ]
+            }
+          }
+        },
+        "operatingMode": {
+          "type": "STRING",
+          "name": "operatingMode",
+          "description": "How a culture step is operated, e.g. FedBatch.",
+          "one_of": [
+            "Batch",
+            "FedBatch",
+            "Perfusion",
+            "Continuous"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "PlannedProcess_HAS_PROCESS_CHARACTERISTIC_FedBatchProcessOperatingMode",
+                "PlannedProcess_HAS_PROCESS_CHARACTERISTIC_PerfusionCultureProcessOperatingMode",
+                "PlannedProcess_HAS_PROCESS_CHARACTERISTIC_ContinuousProcessOperatingMode"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_ProcessStep": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_ProcessStep_key"
+        },
+        "exists_ProcessStep_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_ProcessStep_exists"
+        },
+        "exists_ProcessStep_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_ProcessStep_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "PlannedProcess",
+            "SeedTrain",
+            "CellCultureExpansionProcess",
+            "ProductionCultureProcess",
+            "HarvestingProcess",
+            "CaptureStep",
+            "MonitoringProcess",
+            "OfflineMonitoringProcess",
+            "MaterialSamplingProcess",
+            "MeasurementProcess",
+            "AttestingProcess",
+            "CertificateGrantingProcess"
+          ],
+          "area": "Batches and process steps"
+        }
+      }
+    },
+    "Material": {
+      "labels": {
+        "identifier": "Material"
+      },
+      "description": "A material of the process: a cell line or cell bank, a culture medium or one of its components, a cell culture, an intermediate such as harvested fluid, a chromatography resin, the product, or a sample. A material bought in carries its catalog and lot numbers.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000040",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the material.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "MaterialEntity.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the material is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of material.",
+          "one_of": [
+            "CellLine",
+            "CellBank",
+            "CultureMedium",
+            "ChemicalSubstance",
+            "CellCulture",
+            "IntermediateMaterial",
+            "ChromatographyMedium",
+            "Product",
+            "Sample"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CellLine",
+                "CellBank",
+                "ProductionCultureMedium",
+                "ChemicalSubstanceMaterial",
+                "CellCulture",
+                "ProcessIntermediateMaterial",
+                "ProteinAChromatographyMedium",
+                "Antibody",
+                "MaterialSample"
+              ]
+            }
+          }
+        },
+        "catalogNumber": {
+          "type": "STRING",
+          "name": "catalogNumber",
+          "description": "The supplier's catalog number of a material product.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CatalogNumber_CLASSIFIES_MaterialProduct",
+                "CatalogNumber"
+              ]
+            }
+          }
+        },
+        "lotNumber": {
+          "type": "STRING",
+          "name": "lotNumber",
+          "description": "The number of the lot the material comes from.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LotIdentifier_DESIGNATES_Lot",
+                "LotIdentifier"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Material": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Material_key"
+        },
+        "exists_Material_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Material_exists"
+        },
+        "exists_Material_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Material_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "MaterialEntity",
+            "MaterialProduct",
+            "ProductionCultureMedium",
+            "CellLine",
+            "CellBank",
+            "WorkingCellBank",
+            "CellCulture",
+            "ProcessIntermediateMaterial",
+            "ProteinAChromatographyMedium",
+            "ChemicalSubstanceMaterial",
+            "Antibody",
+            "MaterialSample",
+            "Lot"
+          ],
+          "area": "Materials and quality"
+        }
+      }
+    },
+    "Attribute": {
+      "labels": {
+        "identifier": "Attribute"
+      },
+      "description": "Something of the process or a material that is controlled or measured: a process parameter such as culture pH, a quality attribute such as aggregate content, or a monitored attribute such as viable cell density; with its setpoint and limits.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/ProcessParameter",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the attribute.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ProcessParameter.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the attribute is, e.g. culture pH.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether it is a (critical) process parameter, a (critical) quality attribute, or monitored only.",
+          "one_of": [
+            "CriticalProcessParameter",
+            "ProcessParameter",
+            "CriticalQualityAttribute",
+            "QualityAttribute",
+            "MonitoredAttribute"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CriticalProcessParameter",
+                "ProcessParameter",
+                "CriticalQualityAttribute",
+                "QualityAttribute"
+              ]
+            }
+          }
+        },
+        "unit": {
+          "type": "STRING",
+          "name": "unit",
+          "description": "The unit its values are in, e.g. % or cells/mL.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "setpoint": {
+          "type": "FLOAT",
+          "name": "setpoint",
+          "description": "The value the process is controlled to.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SetpointValueExpression"
+              ]
+            }
+          }
+        },
+        "lowerLimit": {
+          "type": "FLOAT",
+          "name": "lowerLimit",
+          "description": "The lowest acceptable value: the bottom of the normal operating range, or a specification limit.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "NormalOperatingRangeValueExpression",
+                "SpecificationLimitValueExpression"
+              ]
+            }
+          }
+        },
+        "upperLimit": {
+          "type": "FLOAT",
+          "name": "upperLimit",
+          "description": "The highest acceptable value: the top of the normal operating range, or a specification limit.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "NormalOperatingRangeValueExpression",
+                "SpecificationLimitValueExpression"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Attribute": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Attribute_key"
+        },
+        "exists_Attribute_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Attribute_exists"
+        },
+        "exists_Attribute_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Attribute_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "ProcessParameter",
+            "CriticalProcessParameter",
+            "QualityAttribute",
+            "CriticalQualityAttribute",
+            "PH",
+            "ViableCellDensity",
+            "CriticalProcessParameterSpecification",
+            "CriticalQualityAttributeSpecification",
+            "SetpointValueExpression",
+            "NormalOperatingRangeValueExpression",
+            "SpecificationLimitValueExpression"
+          ],
+          "area": "Materials and quality"
+        }
+      }
+    },
+    "Certificate": {
+      "labels": {
+        "identifier": "Certificate"
+      },
+      "description": "A certificate attesting to a material, e.g. a supplier's certificate of analysis for a lot.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/Certificate",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the certificate.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Certificate.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the certificate is called, e.g. its number.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of certificate.",
+          "one_of": [
+            "CertificateOfAnalysis",
+            "CertificateOfConformance"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CertificateOfAnalysis",
+                "CertificateOfConformance"
+              ]
+            }
+          }
+        },
+        "issued": {
+          "type": "DATE",
+          "name": "issued",
+          "description": "When the certificate was issued.",
+          "extensions": {
+            "custom": {}
+          }
+        }
+      },
+      "constraints": {
+        "key_Certificate": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Certificate_key"
+        },
+        "exists_Certificate_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Certificate_exists"
+        },
+        "exists_Certificate_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Certificate_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Certificate",
+            "CertificateOfAnalysis"
+          ],
+          "area": "Materials and quality"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Person_WORKS_FOR_Organization": {
+      "type": "WORKS_FOR",
+      "from": {
+        "node": "Person"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "The organization the person works for, and acts on behalf of.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000115",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Organization_HAS_MEMBER_PART_AT_SOME_TIME_Person",
+            "MaterialEntity_ACTS_ON_BEHALF_OF_AT_SOME_TIME_GroupOfAgents"
+          ]
+        }
+      }
+    },
+    "Organization_OWNS_Equipment": {
+      "type": "OWNS",
+      "from": {
+        "node": "Organization"
+      },
+      "to": {
+        "node": "Equipment"
+      },
+      "description": "A site, or other equipment, the organization owns.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/owns",
+      "extensions": {
+        "custom": {
+          "source": [
+            "BusinessOrganization_OWNS_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Equipment_HAS_PART_Equipment": {
+      "type": "HAS_PART",
+      "from": {
+        "node": "Equipment"
+      },
+      "to": {
+        "node": "Equipment"
+      },
+      "description": "The next level down the plant hierarchy, e.g. an area of a site, or the vessel of a bioreactor.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000115",
+      "extensions": {
+        "custom": {
+          "source": [
+            "PhysicalSite_HAS_MEMBER_PART_AT_SOME_TIME_PhysicalArea",
+            "PhysicalArea_HAS_MEMBER_PART_AT_SOME_TIME_WorkCenter",
+            "WorkCenter_HAS_MEMBER_PART_AT_SOME_TIME_PieceOfEquipment",
+            "WorkUnit_MEMBER_PART_OF_AT_ALL_TIMES_WorkCenter",
+            "Bioreactor_HAS_MEMBER_PART_AT_SOME_TIME_BioreactorVessel"
+          ]
+        }
+      }
+    },
+    "Recipe_HAS_PART_Recipe": {
+      "type": "HAS_PART",
+      "from": {
+        "node": "Recipe"
+      },
+      "to": {
+        "node": "Recipe"
+      },
+      "description": "A procedural element of the recipe, e.g. a unit procedure of a procedure.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000110",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Continuant_HAS_CONTINUANT_PART_AT_ALL_TIMES_Continuant",
+            "RecipeProcedure_HAS_CONTINUANT_PART_AT_ALL_TIMES_RecipeUnitProcedure",
+            "RecipeUnitProcedure_HAS_CONTINUANT_PART_AT_ALL_TIMES_RecipeOperation",
+            "RecipeOperation_HAS_CONTINUANT_PART_AT_ALL_TIMES_RecipePhase"
+          ]
+        }
+      }
+    },
+    "Recipe_PRESCRIBES_Batch": {
+      "type": "PRESCRIBES",
+      "from": {
+        "node": "Recipe"
+      },
+      "to": {
+        "node": "Batch"
+      },
+      "description": "The batch run the recipe prescribes.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/prescribes",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Recipe_PRESCRIBES_BatchRun"
+          ]
+        }
+      }
+    },
+    "Recipe_PRESCRIBES_ProcessStep": {
+      "type": "PRESCRIBES",
+      "from": {
+        "node": "Recipe"
+      },
+      "to": {
+        "node": "ProcessStep"
+      },
+      "description": "A step the recipe, or one of its elements, prescribes.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/prescribes",
+      "extensions": {
+        "custom": {
+          "source": [
+            "RecipeProceduralElement_PRESCRIBES_PlannedProcess"
+          ]
+        }
+      }
+    },
+    "Plan_PRESCRIBES_ProcessStep": {
+      "type": "PRESCRIBES",
+      "from": {
+        "node": "Plan"
+      },
+      "to": {
+        "node": "ProcessStep"
+      },
+      "description": "A step the plan prescribes, e.g. the monitoring a monitoring plan calls for.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/prescribes",
+      "extensions": {
+        "custom": {
+          "source": [
+            "PlanSpecification_PRESCRIBES_PlannedProcess",
+            "MonitoringPlan_PRESCRIBES_MonitoringProcess"
+          ]
+        }
+      }
+    },
+    "Plan_SPECIFIES_Attribute": {
+      "type": "SPECIFIES",
+      "from": {
+        "node": "Plan"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "A parameter or quality attribute the control strategy specifies, with its setpoint and limits.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000110",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ControlStrategy_HAS_CONTINUANT_PART_AT_ALL_TIMES_ProcessParameterSpecification",
+            "ControlStrategy_HAS_CONTINUANT_PART_AT_ALL_TIMES_QualityAttributeSpecification",
+            "CriticalProcessParameterSpecification_PRESCRIBES_CriticalProcessParameter",
+            "CriticalQualityAttributeSpecification_PRESCRIBES_CriticalQualityAttribute"
+          ]
+        }
+      }
+    },
+    "Batch_HAS_STEP_ProcessStep": {
+      "type": "HAS_STEP",
+      "from": {
+        "node": "Batch"
+      },
+      "to": {
+        "node": "ProcessStep"
+      },
+      "description": "A step of the batch run.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000117",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_OCCURRENT_PART_Process"
+          ]
+        }
+      }
+    },
+    "ProcessStep_HAS_STEP_ProcessStep": {
+      "type": "HAS_STEP",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "ProcessStep"
+      },
+      "description": "A part of the step, e.g. the expansion of a seed train, or the daily monitoring of a culture.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000117",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_OCCURRENT_PART_Process",
+            "PlannedProcess_HAS_OCCURRENT_PART_MonitoringProcess",
+            "OfflineMonitoringProcess_HAS_OCCURRENT_PART_MaterialSamplingProcess",
+            "MonitoringProcess_HAS_OCCURRENT_PART_MeasurementProcess",
+            "SeedTrain_HAS_OCCURRENT_PART_CellCultureExpansionProcess"
+          ]
+        }
+      }
+    },
+    "ProcessStep_PRECEDES_ProcessStep": {
+      "type": "PRECEDES",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "ProcessStep"
+      },
+      "description": "The step comes before the other.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000063",
+      "extensions": {
+        "custom": {
+          "source": [
+            "SeedTrain_PRECEDES_ProductionCultureProcess",
+            "Occurrent_PRECEDES_Occurrent"
+          ]
+        }
+      }
+    },
+    "Batch_PERFORMED_BY_Person": {
+      "type": "PERFORMED_BY",
+      "from": {
+        "node": "Batch"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "A person who takes part in the batch run.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ManufacturingProcess_HAS_PARTICIPANT_AT_SOME_TIME_Agent"
+          ]
+        }
+      }
+    },
+    "ProcessStep_PERFORMED_BY_Person": {
+      "type": "PERFORMED_BY",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "A person who carries out the step.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ManufacturingProcess_HAS_PARTICIPANT_AT_SOME_TIME_Agent"
+          ]
+        }
+      }
+    },
+    "Batch_USES_EQUIPMENT_Equipment": {
+      "type": "USES_EQUIPMENT",
+      "from": {
+        "node": "Batch"
+      },
+      "to": {
+        "node": "Equipment"
+      },
+      "description": "Equipment the batch run uses.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "BatchRun_HAS_PARTICIPANT_AT_SOME_TIME_PieceOfEquipment"
+          ]
+        }
+      }
+    },
+    "ProcessStep_USES_EQUIPMENT_Equipment": {
+      "type": "USES_EQUIPMENT",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Equipment"
+      },
+      "description": "Equipment the step uses, e.g. the bioreactor of a production culture.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ProductionCultureProcess_HAS_PARTICIPANT_AT_SOME_TIME_Bioreactor",
+            "MeasurementProcess_HAS_PARTICIPANT_AT_SOME_TIME_IndependentContinuant"
+          ]
+        }
+      }
+    },
+    "Batch_CONSUMES_Material": {
+      "type": "CONSUMES",
+      "from": {
+        "node": "Batch"
+      },
+      "to": {
+        "node": "Material"
+      },
+      "description": "A material that goes into the batch run.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasInput",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ManufacturingProcess_HAS_INPUT_MaterialEntity"
+          ]
+        }
+      }
+    },
+    "ProcessStep_CONSUMES_Material": {
+      "type": "CONSUMES",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Material"
+      },
+      "description": "A material that goes into the step.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasInput",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Process_HAS_INPUT_Continuant",
+            "SeedTrain_HAS_INPUT_CellCulture",
+            "HarvestingProcess_HAS_INPUT_ProcessIntermediateMaterial",
+            "MaterialSamplingProcess_HAS_INPUT_MaterialEntity"
+          ]
+        }
+      }
+    },
+    "ProcessStep_PRODUCES_Material": {
+      "type": "PRODUCES",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Material"
+      },
+      "description": "A material the step is meant to produce.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasSpecifiedOutput",
+      "extensions": {
+        "custom": {
+          "source": [
+            "PlannedProcess_HAS_SPECIFIED_OUTPUT_Continuant",
+            "SeedTrain_HAS_SPECIFIED_OUTPUT_CellCulture",
+            "MaterialSamplingProcess_HAS_SPECIFIED_OUTPUT_MaterialEntity"
+          ]
+        }
+      }
+    },
+    "ProcessStep_INVOLVES_Material": {
+      "type": "INVOLVES",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Material"
+      },
+      "description": "A material that takes part in the step without being its input or output, e.g. the culture in a bioreactor or a chromatography resin.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000057",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CellCultureExpansionProcess_HAS_PARTICIPANT_AT_SOME_TIME_CellCulture",
+            "ProductionCultureProcess_HAS_PARTICIPANT_AT_SOME_TIME_CellCulture",
+            "ChromatographyProcess_HAS_PARTICIPANT_AT_SOME_TIME_StationaryPhase"
+          ]
+        }
+      }
+    },
+    "Material_CONTAINS_Material": {
+      "type": "CONTAINS",
+      "from": {
+        "node": "Material"
+      },
+      "to": {
+        "node": "Material"
+      },
+      "description": "A material the other is made of or holds, e.g. the cells and medium of a culture, or the product in harvested fluid.",
+      "reference": "http://purl.obolibrary.org/obo/BFO_0000110",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CellCulture_HAS_CONTINUANT_PART_AT_ALL_TIMES_CultureMedium",
+            "CellCulture_HAS_CONTINUANT_PART_AT_ALL_TIMES_CulturedCellPopulation",
+            "MaterialEntity_HAS_MEMBER_PART_AT_SOME_TIME_MaterialEntity",
+            "MaterialEntity_IS_MADE_OF_AT_ALL_TIMES_MaterialEntity",
+            "MaterialEntity_HAS_CONTINUANT_PART_AT_SOME_TIME_MaterialEntity"
+          ]
+        }
+      }
+    },
+    "ProcessStep_HAS_PARAMETER_Attribute": {
+      "type": "HAS_PARAMETER",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "A process parameter of the step.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasProcessParameter",
+      "extensions": {
+        "custom": {
+          "source": [
+            "PlannedProcess_HAS_PROCESS_PARAMETER_ProcessParameter"
+          ]
+        }
+      }
+    },
+    "Material_HAS_ATTRIBUTE_Attribute": {
+      "type": "HAS_ATTRIBUTE",
+      "from": {
+        "node": "Material"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "A quality of the material, e.g. the pH or viable cell density of a culture.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasQuality",
+      "extensions": {
+        "custom": {
+          "source": [
+            "IndependentContinuant_HAS_QUALITY_Quality"
+          ]
+        }
+      }
+    },
+    "ProcessStep_MEASURES_Attribute": {
+      "type": "MEASURES",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "An attribute the step monitors or measures, with the value it found, if one is recorded.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasMonitoredAttribute",
+      "properties": {
+        "value": {
+          "type": "FLOAT",
+          "name": "value",
+          "description": "The value measured, in the attribute's unit.",
+          "reference": "https://spec.industrialontologies.org/ontology/construct/hasSimpleExpressionValue",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ValueExpression.hasSimpleExpressionValue"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "MonitoringProcess_HAS_MONITORED_ATTRIBUTE_SpecificallyDependentContinuant",
+            "Entity_HAS_VALUE_EXPRESSION_AT_SOME_TIME_ValueExpression"
+          ]
+        }
+      }
+    },
+    "Attribute_IMPACTS_Attribute": {
+      "type": "IMPACTS",
+      "from": {
+        "node": "Attribute"
+      },
+      "to": {
+        "node": "Attribute"
+      },
+      "description": "The critical quality attribute a critical process parameter is controlled to protect.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/isAbout",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CriticalProcessParameterSpecification_IS_ABOUT_CriticalQualityAttributeSpecification"
+          ]
+        }
+      }
+    },
+    "Material_HAS_CERTIFICATE_Certificate": {
+      "type": "HAS_CERTIFICATE",
+      "from": {
+        "node": "Material"
+      },
+      "to": {
+        "node": "Certificate"
+      },
+      "description": "A certificate for the material's lot.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasCertificate",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Lot_HAS_CERTIFICATE_CertificateOfAnalysis",
+            "MaterialProduct_HAS_CERTIFICATE_CertificateOfAnalysis"
+          ]
+        }
+      }
+    },
+    "ProcessStep_ISSUES_Certificate": {
+      "type": "ISSUES",
+      "from": {
+        "node": "ProcessStep"
+      },
+      "to": {
+        "node": "Certificate"
+      },
+      "description": "A certificate the step grants, or attests to.",
+      "reference": "https://spec.industrialontologies.org/ontology/construct/hasSpecifiedOutput",
+      "extensions": {
+        "custom": {
+          "source": [
+            "CertificateGrantingProcess_HAS_SPECIFIED_OUTPUT_Certificate",
+            "AttestingProcess_ATTESTS_TO_Certificate"
+          ]
+        }
+      }
+    }
+  }
+}

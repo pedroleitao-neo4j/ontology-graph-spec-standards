@@ -1,0 +1,15 @@
+{
+  "source": "the full IOF Core, Supply Chain, Maintenance, Certification and Production Planning ontology, simplified",
+  "link": "the IOF term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Agents and places", "values": ["Agents and places"]},
+      {"name": "Things", "values": ["Things"]},
+      {"name": "Plans and documents", "values": ["Plans and documents"]},
+      {"name": "Processes and events", "values": ["Processes and events"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}
