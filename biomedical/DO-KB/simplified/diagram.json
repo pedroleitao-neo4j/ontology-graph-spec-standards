@@ -1,0 +1,13 @@
+{
+  "source": "the full DO-KB 2026-10-29 ontology, simplified",
+  "link": "the DO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Diseases", "values": ["Diseases"]},
+      {"name": "Manifestations and causes", "values": ["Manifestations and causes"]}
+    ]
+  },
+  "sub": ["kind"],
+  "properties": true
+}

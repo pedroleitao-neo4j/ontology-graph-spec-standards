@@ -1,0 +1,21 @@
+{
+  "source": "the DO 2026-10-29 release, doid.json, with the relations' names from the RO 2026-09-04 release",
+  "link": "the term's page in the source vocabulary, or the Disease Ontology for a disease",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Diseases", "values": ["Diseases"]},
+      {"name": "Manifestations", "values": ["Manifestations"]},
+      {"name": "Anatomy and organisms", "values": ["Anatomy and organisms"]},
+      {"name": "Causes and triggers", "values": ["Causes and triggers"]}
+    ]
+  },
+  "sub": ["vocabulary", "count", "#properties"],
+  "lines": {
+    "by": "field:hierarchy",
+    "legend": {
+      "main": "the DO class hierarchy: is_a",
+      "dashed": "a DO relation to another vocabulary"
+    }
+  }
+}

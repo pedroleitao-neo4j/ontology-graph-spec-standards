@@ -19,7 +19,8 @@ The standards come from organisations including:
   <a href="https://caseontology.org" title="CASE Community"><img src="https://github.com/casework.png?size=80" alt="CASE" height="40"></a>&nbsp;
   <a href="https://op.europa.eu" title="Publications Office of the European Union"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" alt="European Union" height="40"></a>&nbsp;
   <a href="https://www.w3.org" title="W3C"><img src="https://github.com/w3c.png?size=80" alt="W3C" height="40"></a>&nbsp;
-  <a href="https://edmcouncil.org" title="EDM Council"><img src="https://github.com/edmcouncil.png?size=80" alt="EDM Council" height="40"></a>
+  <a href="https://edmcouncil.org" title="EDM Council"><img src="https://github.com/edmcouncil.png?size=80" alt="EDM Council" height="40"></a>&nbsp;
+  <a href="https://disease-ontology.org" title="Disease Ontology"><img src="https://github.com/DiseaseOntology.png?size=80" alt="Disease Ontology" height="40"></a>
 </p>
 
 ## Structure
@@ -31,6 +32,7 @@ The standards are grouped by domain:
 | [`industrial/`](industrial) | Engineering data and manufacturing: how plant designs, digital twins, grid models and production data are exchanged between tools and organisations |
 | [`cybersecurity/`](cybersecurity) | Threat intelligence and digital forensics: how adversary techniques, defences and investigations are described and shared |
 | [`legal/`](legal) | Legislation and legal rules: how acts are published, identified and linked, and how obligations, permissions and prohibitions are expressed |
+| [`biomedical/`](biomedical) | Disease and medicine: how diseases are named, classified and linked to their causes and manifestations |
 | [`foundational/`](foundational) | Foundational and mid-level ontologies that standards in the other domains build on |
 
 | Domain | Standard | Purpose and use | Nodes | Relationships | Generated from |
@@ -55,6 +57,7 @@ The standards are grouped by domain:
 | Legal | [LegalRuleML 1.0 (OASIS)](legal/LegalRuleML) | Legal rules: obligations, permissions, prohibitions and rights, the defeasible strengths and overrides between them, and the sources, authorities, jurisdictions, actors and times they hold for | 84 | 64 | The twelve RDFS modules of the OASIS LegalRuleML Core Specification 1.0 |
 | Legal | [ODRL 2.2 (W3C)](legal/ODRL) | Policies over digital content and services: permissions, prohibitions and duties granting actions over assets to parties, refined by constraints | 27 | 67 | The W3C ODRL 2.2 RDF vocabulary |
 | Legal | [FIBO legal modules (EDM Council)](legal/FIBO-Legal) | Law, legal capacity, agreements and contracts, parties and legal persons, with the FIBO foundations and OMG Commons modules they import | 387 | 535 | The FIBO OWL modules FND/Law, FND/Agreements, FND/Parties and BE/LegalEntities and their import closure |
+| Biomedical | [Disease Ontology 2026-10-29 (DO-KB)](biomedical/DO-KB) | The nomenclature and classification of human disease: disease terms and their hierarchy, and the organisms, genotypes, genes, anatomy, symptoms, phenotypes, chemicals and transmission routes they are linked to | 13 | 28 | The DO release's OBO Graph JSON, doid.json, with the relation names of the RO 2026-09-04 release |
 | Foundational | [Common Core Ontologies 2.2 (CCO)](foundational/CCO) | Mid-level ontology on top of BFO of the classes common to data in many domains: agents and organizations, acts and events, time, artifacts and facilities, information, qualities, units of measure and places | 1437 | 311 | The eleven CCO v2.2 Turtle modules, with the BFO 2020 they import |
 
 Each standard's folder has the same files:
@@ -72,8 +75,10 @@ Each standard's folder has the same files:
 
 D3FEND and ATT&CK are modelled as knowledge graphs rather than class hierarchies. D3FEND's 4,400-odd classes become
 nodes, labelled by the category they belong to, e.g. `DefensiveTechnique` or `DigitalArtifact`; ATT&CK's 5,600-odd
-active objects become nodes, labelled `Technique`, `Group` or `DetectionStrategy` and so on. Every other standard maps
-its classes or object types to labels. Each folder's README explains its mapping.
+active objects become nodes, labelled `Technique`, `Group` or `DetectionStrategy` and so on. DO-KB is modelled the
+same way: its 12,400-odd disease terms are the knowledge base's data, so they become `Disease` nodes, with the
+vocabularies they link to as further labels. Every other standard maps its classes or object types to labels. Each
+folder's README explains its mapping.
 
 ## Simplified ontologies
 

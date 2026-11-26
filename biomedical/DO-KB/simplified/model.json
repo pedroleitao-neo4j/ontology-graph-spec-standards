@@ -1,0 +1,306 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2026-10-29",
+  "id": "disease-ontology-simplified",
+  "name": "Disease Ontology (DO-KB), simplified",
+  "description": "A simplified view of the Human Disease Ontology as a property graph: diseases are classified by being a kind of other diseases, and each has features, which are its symptoms, phenotypes, locations, the organisms, genotypes, genes and chemicals it has a basis in, the routes it is transmitted by, and its susceptibility factors and drivers. The vocabularies DO refers to become one Feature node, whose kind says which vocabulary the feature is from, and names, identifiers, definitions and synonyms are values on the nodes rather than nodes of their own. Derived from the full DO-KB ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Disease": {
+      "labels": {
+        "identifier": "Disease"
+      },
+      "description": "A disease term of the Disease Ontology, e.g. cholera, influenza or asthma, with the identifier and definition DO gives it.",
+      "reference": "https://disease-ontology.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the disease term.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Disease.uri"
+              ]
+            }
+          }
+        },
+        "doid": {
+          "type": "STRING",
+          "name": "doid",
+          "description": "The DO identifier of the disease, e.g. DOID:1498.",
+          "reference": "https://disease-ontology.org/",
+          "pattern": "^DOID:\\d+$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Disease.doid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The disease's preferred name.",
+          "reference": "https://disease-ontology.org/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Disease.name"
+              ]
+            }
+          }
+        },
+        "definition": {
+          "type": "STRING",
+          "name": "definition",
+          "description": "What the disease is.",
+          "reference": "https://disease-ontology.org/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Disease.definition"
+              ]
+            }
+          }
+        },
+        "synonyms": {
+          "type": "LIST<STRING>",
+          "name": "synonyms",
+          "description": "Other names for the disease.",
+          "reference": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Disease.synonyms"
+              ]
+            }
+          }
+        },
+        "xrefs": {
+          "type": "LIST<STRING>",
+          "name": "xrefs",
+          "description": "The disease's identifiers in other vocabularies, e.g. MESH:D002771.",
+          "reference": "https://disease-ontology.org/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Disease.xrefs"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Disease": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Disease_key"
+        },
+        "exists_Disease_doid": {
+          "type": "EXISTS",
+          "properties": [
+            "doid"
+          ],
+          "name": "doid_Disease_exists"
+        },
+        "exists_Disease_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Disease_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Disease"
+          ],
+          "area": "Diseases"
+        }
+      }
+    },
+    "Feature": {
+      "labels": {
+        "identifier": "Feature"
+      },
+      "description": "Something a disease has or is linked to: a symptom or phenotype it causes, an anatomical entity or cell type it is located in, an organism, genotype, gene or chemical it has a basis in, a route it is transmitted by, or a susceptibility factor or driver.",
+      "reference": "https://www.ebi.ac.uk/ols4/ontologies/symp",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the feature term.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Symptom.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the feature is.",
+          "reference": "https://disease-ontology.org/",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Symptom.name"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The vocabulary the feature comes from, e.g. Symptom or Genotype.",
+          "one_of": [
+            "Symptom",
+            "Phenotype",
+            "AnatomicalEntity",
+            "CellType",
+            "Organism",
+            "TransmissionProcess",
+            "Genotype",
+            "Gene",
+            "Chemical",
+            "Food",
+            "SusceptibilityFactor",
+            "DiseaseDriver"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "Symptom",
+                "Phenotype",
+                "AnatomicalEntity",
+                "CellType",
+                "Organism",
+                "TransmissionProcess",
+                "Genotype",
+                "Gene",
+                "Chemical",
+                "Food",
+                "SusceptibilityFactor",
+                "DiseaseDriver"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Feature": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Feature_key"
+        },
+        "exists_Feature_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Feature_exists"
+        },
+        "exists_Feature_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Feature_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Symptom",
+            "Phenotype",
+            "AnatomicalEntity",
+            "CellType",
+            "Organism",
+            "TransmissionProcess",
+            "Genotype",
+            "Gene",
+            "Chemical",
+            "Food",
+            "SusceptibilityFactor",
+            "DiseaseDriver"
+          ],
+          "area": "Manifestations and causes"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Disease_SUBCLASS_OF_Disease": {
+      "type": "SUBCLASS_OF",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Disease"
+      },
+      "description": "A more general disease this disease is a kind of.",
+      "reference": "https://disease-ontology.org/",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Disease_SUBCLASS_OF_Disease"
+          ]
+        }
+      }
+    },
+    "Disease_HAS_FEATURE_Feature": {
+      "type": "HAS_FEATURE",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Feature"
+      },
+      "description": "Something the disease has: its symptom, phenotype, location, cause, transmission route or susceptibility factor.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002452",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Disease_HAS_SYMPTOM_Symptom",
+            "Disease_HAS_PHENOTYPE_Phenotype",
+            "Disease_DISEASE_HAS_LOCATION_AnatomicalEntity",
+            "Disease_DISEASE_HAS_LOCATION_CellType",
+            "Disease_HAS_MATERIAL_BASIS_IN_Genotype",
+            "Disease_HAS_MATERIAL_BASIS_IN_Organism",
+            "Disease_HAS_MATERIAL_BASIS_IN_CellType",
+            "Disease_HAS_MATERIAL_BASIS_IN_Gene",
+            "Disease_HAS_MATERIAL_BASIS_IN_Chemical",
+            "Disease_DISEASE_HAS_BASIS_IN_Phenotype",
+            "Disease_DISEASE_HAS_BASIS_IN_Gene",
+            "Disease_DISEASE_HAS_BASIS_IN_Symptom",
+            "Disease_DERIVES_FROM_CellType",
+            "Disease_DERIVES_FROM_AnatomicalEntity",
+            "Disease_EXISTENCE_STARTS_DURING_Phenotype",
+            "Disease_HAS_MAJOR_SUSCEPTIBILITY_FACTOR_SusceptibilityFactor",
+            "Disease_TRANSMITTED_BY_TransmissionProcess",
+            "Disease_TRANSMITTED_BY_Organism",
+            "Disease_HAS_ALLERGIC_TRIGGER_Chemical",
+            "Disease_HAS_ALLERGIC_TRIGGER_Food",
+            "Disease_HAS_ALLERGIC_TRIGGER_Organism",
+            "Disease_HAS_DISEASE_DRIVER_Chemical",
+            "Disease_HAS_DISEASE_DRIVER_DiseaseDriver",
+            "Disease_HAS_DISEASE_DRIVER_Organism",
+            "Disease_HAS_ORIGIN_AnatomicalEntity",
+            "Disease_ADJACENT_TO_AnatomicalEntity",
+            "Disease_DISEASE_HAS_FEATURE_Disease"
+          ]
+        }
+      }
+    }
+  }
+}

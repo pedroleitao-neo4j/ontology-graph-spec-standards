@@ -1,0 +1,1133 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2026-10-29",
+  "id": "disease-ontology",
+  "name": "Disease Ontology (DO-KB) 2026-10-29",
+  "description": "The Human Disease Ontology (DO), the nomenclature and classification of human disease maintained by the Disease Ontology Knowledgebase (https://disease-ontology.org), from its 2026-10-29 release. Its 12,419 active terms describe disease concepts: disease (DOID:4) and its subtypes, classified by is_a links and described by definitions, synonyms, cross references and subsets. As each term is a concept in a knowledge base rather than a schema, the model describes the graph that holds them: a Disease node for the DO terms, and a node for each vocabulary DO links diseases to, e.g. Symptom, Phenotype, AnatomicalEntity, Genotype or Organism. SUBCLASS_OF holds the is_a hierarchy; each other relation of DO, such as has symptom or disease has location, is a relationship from Disease to the label of its target vocabulary. Generated from the release's OBO Graph JSON, doid.json, at the v2026-10-29 tag, with the relations' names and definitions read from the Relations Ontology 2026-09-04 release. Deprecated terms are left out.",
+  "nodes": {
+    "Disease": {
+      "labels": {
+        "identifier": "Disease"
+      },
+      "description": "A disease term of the Disease Ontology: a kind of disease, e.g. cholera, influenza or asthma, as DO defines and classifies it. Holds the 12,419 active DO terms of the 2026-10-29 release. The is_a links between them form the hierarchy whose single root is disease (DOID:4); 4,880 terms have more than one parent, so a disease can be classified several ways.",
+      "reference": "https://disease-ontology.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the disease individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "doid": {
+          "type": "STRING",
+          "name": "doid",
+          "description": "The DO identifier of the term, e.g. `DOID:1498`, matching `^DOID:\\d+$`.",
+          "reference": "https://disease-ontology.org/",
+          "pattern": "^DOID:\\d+$"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the disease, e.g. `cholera`.",
+          "reference": "https://disease-ontology.org/"
+        },
+        "definition": {
+          "type": "STRING",
+          "name": "definition",
+          "description": "The definition the release gives the term, e.g. what the disease is and how it manifests.",
+          "reference": "https://disease-ontology.org/"
+        },
+        "synonyms": {
+          "type": "LIST<STRING>",
+          "name": "synonyms",
+          "description": "The exact, broad, narrow and related synonyms the release gives the term, e.g. `flu` for influenza.",
+          "reference": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym"
+        },
+        "xrefs": {
+          "type": "LIST<STRING>",
+          "name": "xrefs",
+          "description": "The identifiers the term has in other vocabularies, e.g. `MESH:D002771` and `ICD10CM:A00` for cholera.",
+          "reference": "https://disease-ontology.org/"
+        },
+        "subsets": {
+          "type": "LIST<STRING>",
+          "name": "subsets",
+          "description": "The DO subsets, or slims, the term belongs to, e.g. `DO_infectious_disease_slim`.",
+          "reference": "https://disease-ontology.org/"
+        },
+        "altIds": {
+          "type": "LIST<STRING>",
+          "name": "altIds",
+          "description": "The alternative identifiers that previously denoted the term, e.g. `DOID:1234`.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Disease": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Disease_key"
+        },
+        "exists_Disease_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Disease_exists"
+        },
+        "exists_Disease_doid": {
+          "type": "EXISTS",
+          "properties": [
+            "doid"
+          ],
+          "name": "doid_Disease_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "DOID",
+          "area": "Diseases",
+          "count": 12419,
+          "terms": 12419
+        }
+      }
+    },
+    "Symptom": {
+      "labels": {
+        "identifier": "Symptom"
+      },
+      "description": "A symptom term from the Symptom Ontology (SYMP) in the DO knowledge base. Holds the 306 distinct Symptom Ontology terms that DO links a disease to, through 'disease has basis in', 'has symptom'.",
+      "reference": "https://www.ebi.ac.uk/ols4/ontologies/symp",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Symptom individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Symptom term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Symptom": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Symptom_key"
+        },
+        "exists_Symptom_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Symptom_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "SYMP",
+          "area": "Manifestations",
+          "count": 306
+        }
+      }
+    },
+    "Phenotype": {
+      "labels": {
+        "identifier": "Phenotype"
+      },
+      "description": "A phenotype term from the Human Phenotype Ontology (HP) in the DO knowledge base. Holds the 124 distinct Human Phenotype Ontology terms that DO links a disease to, through 'disease has basis in', 'existence starts during', 'has phenotype'.",
+      "reference": "https://hpo.jax.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Phenotype individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Phenotype term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Phenotype": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Phenotype_key"
+        },
+        "exists_Phenotype_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Phenotype_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "HP",
+          "area": "Manifestations",
+          "count": 124
+        }
+      }
+    },
+    "AnatomicalEntity": {
+      "labels": {
+        "identifier": "AnatomicalEntity"
+      },
+      "description": "An anatomical entity from the Uber-anatomy Ontology (UBERON) in the DO knowledge base. Holds the 252 distinct Uber-anatomy Ontology terms that DO links a disease to, through 'adjacent to', 'derives from', 'disease has location', 'has origin'.",
+      "reference": "https://uberon.github.io/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the AnatomicalEntity individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the AnatomicalEntity term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_AnatomicalEntity": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_AnatomicalEntity_key"
+        },
+        "exists_AnatomicalEntity_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_AnatomicalEntity_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "UBERON",
+          "area": "Anatomy and organisms",
+          "count": 252
+        }
+      }
+    },
+    "CellType": {
+      "labels": {
+        "identifier": "CellType"
+      },
+      "description": "A cell type from the Cell Ontology (CL) in the DO knowledge base. Holds the 42 distinct Cell Ontology terms that DO links a disease to, through 'derives from', 'disease has location', 'has material basis in'.",
+      "reference": "https://cellontology.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the CellType individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the CellType term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_CellType": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_CellType_key"
+        },
+        "exists_CellType_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_CellType_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "CL",
+          "area": "Anatomy and organisms",
+          "count": 42
+        }
+      }
+    },
+    "Organism": {
+      "labels": {
+        "identifier": "Organism"
+      },
+      "description": "An organism from the NCBI Taxonomy (NCBITaxon) in the DO knowledge base. Holds the 243 distinct NCBI Taxonomy terms that DO links a disease to, through 'has allergic trigger', 'has disease driver', 'has material basis in', 'transmitted by'.",
+      "reference": "https://www.ncbi.nlm.nih.gov/taxonomy",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Organism individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Organism term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Organism": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Organism_key"
+        },
+        "exists_Organism_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Organism_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "NCBITaxon",
+          "area": "Anatomy and organisms",
+          "count": 243
+        }
+      }
+    },
+    "TransmissionProcess": {
+      "labels": {
+        "identifier": "TransmissionProcess"
+      },
+      "description": "A transmission process from the Transmission Ontology (TRANS) in the DO knowledge base. Holds the 12 distinct Transmission Ontology terms that DO links a disease to, through 'transmitted by'.",
+      "reference": "https://www.ebi.ac.uk/ols4/ontologies/trans",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the TransmissionProcess individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the TransmissionProcess term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_TransmissionProcess": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_TransmissionProcess_key"
+        },
+        "exists_TransmissionProcess_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_TransmissionProcess_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "TRANS",
+          "area": "Anatomy and organisms",
+          "count": 12
+        }
+      }
+    },
+    "Genotype": {
+      "labels": {
+        "identifier": "Genotype"
+      },
+      "description": "A genotype from the Genotype Ontology (GENO) in the DO knowledge base. Holds the 11 distinct Genotype Ontology terms that DO links a disease to, through 'has material basis in'.",
+      "reference": "https://www.ebi.ac.uk/ols4/ontologies/geno",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Genotype individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Genotype term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Genotype": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Genotype_key"
+        },
+        "exists_Genotype_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Genotype_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "GENO",
+          "area": "Causes and triggers",
+          "count": 11
+        }
+      }
+    },
+    "Gene": {
+      "labels": {
+        "identifier": "Gene"
+      },
+      "description": "A gene or sequence feature from the Sequence Ontology (SO) in the DO knowledge base. Holds the 9 distinct Sequence Ontology terms that DO links a disease to, through 'disease has basis in', 'has material basis in'.",
+      "reference": "http://www.sequenceontology.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Gene individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Gene term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Gene": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Gene_key"
+        },
+        "exists_Gene_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Gene_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "SO",
+          "area": "Causes and triggers",
+          "count": 9
+        }
+      }
+    },
+    "Chemical": {
+      "labels": {
+        "identifier": "Chemical"
+      },
+      "description": "A chemical entity from Chemical Entities of Biological Interest (CHEBI) in the DO knowledge base. Holds the 88 distinct Chemical Entities of Biological Interest terms that DO links a disease to, through 'has allergic trigger', 'has disease driver', 'has material basis in'.",
+      "reference": "https://www.ebi.ac.uk/chebi/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Chemical individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Chemical term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Chemical": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Chemical_key"
+        },
+        "exists_Chemical_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Chemical_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "CHEBI",
+          "area": "Causes and triggers",
+          "count": 88
+        }
+      }
+    },
+    "Food": {
+      "labels": {
+        "identifier": "Food"
+      },
+      "description": "A food from the Food Ontology (FOODON) in the DO knowledge base. Holds the 24 distinct Food Ontology terms that DO links a disease to, through 'has allergic trigger'.",
+      "reference": "https://foodon.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the Food individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the Food term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_Food": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Food_key"
+        },
+        "exists_Food_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Food_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "FOODON",
+          "area": "Causes and triggers",
+          "count": 24
+        }
+      }
+    },
+    "SusceptibilityFactor": {
+      "labels": {
+        "identifier": "SusceptibilityFactor"
+      },
+      "description": "A phenotype or locus OMIM records as a susceptibility factor (MIM) in the DO knowledge base. Holds the 267 distinct Online Mendelian Inheritance in Man terms that DO links a disease to, through 'has major susceptibility factor'.",
+      "reference": "https://www.omim.org/",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the SusceptibilityFactor individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the SusceptibilityFactor term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_SusceptibilityFactor": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_SusceptibilityFactor_key"
+        },
+        "exists_SusceptibilityFactor_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_SusceptibilityFactor_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "MIM",
+          "area": "Causes and triggers",
+          "count": 267
+        }
+      }
+    },
+    "DiseaseDriver": {
+      "labels": {
+        "identifier": "DiseaseDriver"
+      },
+      "description": "A disease driver from the Disease Drivers Ontology (DISDRIV) in the DO knowledge base. Holds the 2 distinct Disease Drivers Ontology terms that DO links a disease to, through 'has disease driver'.",
+      "reference": "https://www.ebi.ac.uk/ols4/ontologies/disdriv",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The identifier of the DiseaseDriver individual: its IRI in the source vocabulary. Unique within a data set.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred name of the DiseaseDriver term, e.g. the name the source vocabulary gives it.",
+          "reference": "https://disease-ontology.org/"
+        }
+      },
+      "constraints": {
+        "key_DiseaseDriver": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_DiseaseDriver_key"
+        },
+        "exists_DiseaseDriver_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_DiseaseDriver_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "vocabulary": "DISDRIV",
+          "area": "Causes and triggers",
+          "count": 2
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Disease_SUBCLASS_OF_Disease": {
+      "type": "SUBCLASS_OF",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Disease"
+      },
+      "description": "The more general disease term the term is a kind of, from the release's is_a links. Links 17,635 pairs: every active term but disease has at least one parent, and 4,880 have more than one, e.g. influenza is both a respiratory system disease and a viral infectious disease.",
+      "reference": "https://disease-ontology.org/",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO#_is_a",
+          "links": 17635,
+          "hierarchy": true,
+          "derived": true
+        }
+      }
+    },
+    "Disease_ADJACENT_TO_AnatomicalEntity": {
+      "type": "ADJACENT_TO",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "AnatomicalEntity"
+      },
+      "description": "X adjacent to y if and only if x and y share a boundary. Links 2 disease/term pairs from 2 diseases, to AnatomicalEntity nodes, e.g. eye disease → UBERON_0004088; orbital disease → UBERON_0000970.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002220",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0002220",
+          "links": 2,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DERIVES_FROM_AnatomicalEntity": {
+      "type": "DERIVES_FROM",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "AnatomicalEntity"
+      },
+      "description": "A relation between two distinct material entities, the new entity and the old entity, in which the new entity begins to exist when the old entity ceases to exist, and the new entity inherits the significant portion of the matter of the old entity. Links 19 disease/term pairs from 19 diseases, to AnatomicalEntity nodes, e.g. atypical choroid plexus papilloma → UBERON_0000344; biliary papillomatosis → UBERON_0000344; cervix squamous papilloma → UBERON_0000344.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0001000",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0001000",
+          "links": 19,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DERIVES_FROM_CellType": {
+      "type": "DERIVES_FROM",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "CellType"
+      },
+      "description": "A relation between two distinct material entities, the new entity and the old entity, in which the new entity begins to exist when the old entity ceases to exist, and the new entity inherits the significant portion of the matter of the old entity. Links 372 disease/term pairs from 353 diseases, to CellType nodes, e.g. Bartholin's gland squamous cell carcinoma → CL_0000076; Cowper gland carcinoma → CL_0000066; Ewing sarcoma → CL_0000222.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0001000",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0001000",
+          "links": 372,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DISEASE_HAS_BASIS_IN_Gene": {
+      "type": "DISEASE_HAS_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Gene"
+      },
+      "description": "Links 237 disease/term pairs from 237 diseases, to Gene nodes, e.g. 3-methylglutaconic aciduria type 7a → SO_0000704; 46,XX sex reversal 2 → SO_0000704; 46,XX sex reversal 4 → SO_0000704.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004019",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004019",
+          "links": 237,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DISEASE_HAS_BASIS_IN_Phenotype": {
+      "type": "DISEASE_HAS_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Phenotype"
+      },
+      "description": "Links 286 disease/term pairs from 286 diseases, to Phenotype nodes, e.g. Compton-North congenital myopathy → HP_0001197; Fukuyama congenital muscular dystrophy → HP_0001197; Leber congenital amaurosis → HP_0001197.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004019",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004019",
+          "links": 286,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DISEASE_HAS_BASIS_IN_Symptom": {
+      "type": "DISEASE_HAS_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Symptom"
+      },
+      "description": "Links 9 disease/term pairs from 9 diseases, to Symptom nodes, e.g. Antley-Bixler syndrome with disordered steroidogenesis → SYMP_0000462; Brunet-Wagner neurodevelopmental syndrome → SYMP_0000462; Prader-Willi syndrome → SYMP_0000462.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004019",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004019",
+          "links": 9,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DISEASE_HAS_FEATURE_Disease": {
+      "type": "DISEASE_HAS_FEATURE",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Disease"
+      },
+      "description": "A relationship between a disease and some feature of that disease, where the feature is either a phenotype or an isolated disease. Links 146 disease/term pairs from 109 diseases, to Disease nodes, e.g. Beukes hip dysplasia → DOID_8398; Churg-Strauss syndrome → DOID_2841; Cowden syndrome → DOID_3462.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004029",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004029",
+          "links": 146,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DISEASE_HAS_LOCATION_AnatomicalEntity": {
+      "type": "DISEASE_HAS_LOCATION",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "AnatomicalEntity"
+      },
+      "description": "A relationship between a disease and an anatomical entity where the disease has one or more features that are located in that entity. Links 825 disease/term pairs from 722 diseases, to AnatomicalEntity nodes, e.g. Axenfeld-Rieger syndrome → UBERON_0000970; Bartholin's duct cyst → UBERON_0000460; Bartholin's gland adenoma → UBERON_0000460.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004026",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004026",
+          "links": 825,
+          "derived": true
+        }
+      }
+    },
+    "Disease_DISEASE_HAS_LOCATION_CellType": {
+      "type": "DISEASE_HAS_LOCATION",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "CellType"
+      },
+      "description": "A relationship between a disease and an anatomical entity where the disease has one or more features that are located in that entity. Links 9 disease/term pairs from 9 diseases, to CellType nodes, e.g. ACTH-secreting pituitary adenoma → CL_0002309; Glanzmann thrombasthenia 1 → CL_0000233; Langerhans cell sarcoma → CL_0000453.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004026",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004026",
+          "links": 9,
+          "derived": true
+        }
+      }
+    },
+    "Disease_EXISTENCE_STARTS_DURING_Phenotype": {
+      "type": "EXISTENCE_STARTS_DURING",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Phenotype"
+      },
+      "description": "X existence starts during y if and only if the time point at which x starts is after or equivalent to the time point at which y starts and before or equivalent to the time point at which y ends. Formally: x existence starts during y iff α(x) >= α(y) & α(x) <= ω(y). Links 360 disease/term pairs from 350 diseases, to Phenotype nodes, e.g. Alsahan-Harris syndrome → HP_0011461; B-cell adult acute lymphocytic leukemia → HP_0003581; Charcot-Marie-Tooth disease axonal type 2JJ → HP_0003581.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002488",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0002488",
+          "links": 360,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_ALLERGIC_TRIGGER_Chemical": {
+      "type": "HAS_ALLERGIC_TRIGGER",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Chemical"
+      },
+      "description": "A relation between a condition (a phenotype or disease) of a host and a material entity, in which the material entity is not part of the host, and is considered harmless to non-allergic hosts, and the condition results in pathological processes that include an abnormally strong immune response against the material entity. Links 84 disease/term pairs from 84 diseases, to Chemical nodes, e.g. 1,4-phenylenediamine allergic contact dermatitis → CHEBI_51403; 1-chloro-2,4-dinitrobenzene allergic contact dermatitis → CHEBI_34718; 2,4-dinitrophenyl allergic contact dermatitis → CHEBI_53018.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0001022",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0001022",
+          "links": 84,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_ALLERGIC_TRIGGER_Food": {
+      "type": "HAS_ALLERGIC_TRIGGER",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Food"
+      },
+      "description": "A relation between a condition (a phenotype or disease) of a host and a material entity, in which the material entity is not part of the host, and is considered harmless to non-allergic hosts, and the condition results in pathological processes that include an abnormally strong immune response against the material entity. Links 24 disease/term pairs from 24 diseases, to Food nodes, e.g. Atlantic salmon allergy → FOODON_00001623; apple allergy → FOODON_00001611; apricot allergy → FOODON_00001615.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0001022",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0001022",
+          "links": 24,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_ALLERGIC_TRIGGER_Organism": {
+      "type": "HAS_ALLERGIC_TRIGGER",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Organism"
+      },
+      "description": "A relation between a condition (a phenotype or disease) of a host and a material entity, in which the material entity is not part of the host, and is considered harmless to non-allergic hosts, and the condition results in pathological processes that include an abnormally strong immune response against the material entity. Links 15 disease/term pairs from 14 diseases, to Organism nodes, e.g. Atlantic cod allergy → NCBITaxon_8049; Atlantic salmon allergy → NCBITaxon_8030; Indian prawn allergy → NCBITaxon_29960.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0001022",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0001022",
+          "links": 15,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_DISEASE_DRIVER_Chemical": {
+      "type": "HAS_DISEASE_DRIVER",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Chemical"
+      },
+      "description": "A relation between an entity and a disease of a host, in which the entity is not part of the host itself, and the condition results in pathological processes. Links 42 disease/term pairs from 41 diseases, to Chemical nodes, e.g. 1,4-phenylenediamine allergic contact dermatitis → CHEBI_51403; 1-chloro-2,4-dinitrobenzene allergic contact dermatitis → CHEBI_16716; 2,4-dinitrophenyl allergic contact dermatitis → CHEBI_53018.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0007001",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0007001",
+          "links": 42,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_DISEASE_DRIVER_DiseaseDriver": {
+      "type": "HAS_DISEASE_DRIVER",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "DiseaseDriver"
+      },
+      "description": "A relation between an entity and a disease of a host, in which the entity is not part of the host itself, and the condition results in pathological processes. Links 17 disease/term pairs from 17 diseases, to DiseaseDriver nodes, e.g. 1,4-phenylenediamine allergic contact dermatitis → DISDRIV_0000006; 1-chloro-2,4-dinitrobenzene allergic contact dermatitis → DISDRIV_0000006; 2,4-dinitrophenyl allergic contact dermatitis → DISDRIV_0000006.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0007001",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0007001",
+          "links": 17,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_DISEASE_DRIVER_Organism": {
+      "type": "HAS_DISEASE_DRIVER",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Organism"
+      },
+      "description": "A relation between an entity and a disease of a host, in which the entity is not part of the host itself, and the condition results in pathological processes. Links 1 disease/term pairs from 1 diseases, to Organism nodes, e.g. dental caries → NCBITaxon_2.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0007001",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0007001",
+          "links": 1,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_MAJOR_SUSCEPTIBILITY_FACTOR_SusceptibilityFactor": {
+      "type": "HAS_MAJOR_SUSCEPTIBILITY_FACTOR",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "SusceptibilityFactor"
+      },
+      "description": "Links 267 disease/term pairs from 79 diseases, to SusceptibilityFactor nodes, e.g. Asperger syndrome → MIM_300494; Graves' disease → MIM_300351; Hirschsprung's disease → MIM_142623.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0004005",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0004005",
+          "links": 267,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_MATERIAL_BASIS_IN_CellType": {
+      "type": "HAS_MATERIAL_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "CellType"
+      },
+      "description": "Relating the disease to it’s causation (disease and disorder). Links 46 disease/term pairs from 46 diseases, to CellType nodes, e.g. B-cell acute lymphoblastic leukemia → CL_0000945; B-cell adult acute lymphocytic leukemia → CL_0000945; T-cell adult acute lymphocytic leukemia → CL_0000084.",
+      "reference": "http://purl.obolibrary.org/obo/IDO_0000664",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/IDO_0000664",
+          "links": 46,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_MATERIAL_BASIS_IN_Chemical": {
+      "type": "HAS_MATERIAL_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Chemical"
+      },
+      "description": "Relating the disease to it’s causation (disease and disorder). Links 2 disease/term pairs from 2 diseases, to Chemical nodes, e.g. carbamoyl phosphate synthetase I deficiency disease → CHEBI_16134; ornithine translocase deficiency → CHEBI_16134.",
+      "reference": "http://purl.obolibrary.org/obo/IDO_0000664",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/IDO_0000664",
+          "links": 2,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_MATERIAL_BASIS_IN_Gene": {
+      "type": "HAS_MATERIAL_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Gene"
+      },
+      "description": "Relating the disease to it’s causation (disease and disorder). Links 19 disease/term pairs from 18 diseases, to Gene nodes, e.g. Angelman syndrome → SO_0002054; Bainbridge-Ropers syndrome → SO_0002054; Down syndrome → SO_0000055.",
+      "reference": "http://purl.obolibrary.org/obo/IDO_0000664",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/IDO_0000664",
+          "links": 19,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_MATERIAL_BASIS_IN_Genotype": {
+      "type": "HAS_MATERIAL_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Genotype"
+      },
+      "description": "Relating the disease to it’s causation (disease and disorder). Links 3,813 disease/term pairs from 3,733 diseases, to Genotype nodes, e.g. 17-beta hydroxysteroid dehydrogenase 3 deficiency → GENO_0000148; 2-aminoadipic 2-oxoadipic aciduria → GENO_0000148; 3-M syndrome → GENO_0000148.",
+      "reference": "http://purl.obolibrary.org/obo/IDO_0000664",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/IDO_0000664",
+          "links": 3813,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_MATERIAL_BASIS_IN_Organism": {
+      "type": "HAS_MATERIAL_BASIS_IN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Organism"
+      },
+      "description": "Relating the disease to it’s causation (disease and disorder). Links 258 disease/term pairs from 254 diseases, to Organism nodes, e.g. African tick-bite fever → NCBITaxon_35788; Alkhumra hemorrhagic fever → NCBITaxon_172148; Argentine hemorrhagic fever → NCBITaxon_2169991.",
+      "reference": "http://purl.obolibrary.org/obo/IDO_0000664",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/IDO_0000664",
+          "links": 258,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_ORIGIN_AnatomicalEntity": {
+      "type": "HAS_ORIGIN",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "AnatomicalEntity"
+      },
+      "description": "Links 3 disease/term pairs from 3 diseases, to AnatomicalEntity nodes, e.g. epididymis adenomatoid tumor → UBERON_0002530; fallopian tube adenomatoid tumor → UBERON_0002530; uterine corpus adenomatoid tumor → UBERON_0002530.",
+      "reference": "http://purl.obolibrary.org/obo/so#has_origin",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/so#has_origin",
+          "links": 3,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_PHENOTYPE_Phenotype": {
+      "type": "HAS_PHENOTYPE",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Phenotype"
+      },
+      "description": "A relationship that holds between a biological entity and a phenotype. Here a phenotype is construed broadly as any kind of quality of an organism part, a collection of these qualities, or a change in quality or qualities (e.g. abnormally increased temperature). The subject of this relationship can be an organism (where the organism has the phenotype, i.e. the qualities inhere in parts of this organism), a genomic entity such as a gene or genotype (if modifications of the gene or the genotype causes the phenotype), or a condition such as a disease (such that if the condition inheres in an organism, then the organism has the phenotype). Links 212 disease/term pairs from 175 diseases, to Phenotype nodes, e.g. 3-methylcrotonyl-CoA carboxylase deficiency → HP_0001252; Aicardi syndrome → HP_0007858; Alport syndrome → HP_0012212.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002200",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0002200",
+          "links": 212,
+          "derived": true
+        }
+      }
+    },
+    "Disease_HAS_SYMPTOM_Symptom": {
+      "type": "HAS_SYMPTOM",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Symptom"
+      },
+      "description": "A relation that holds between a disease or an organism and a phenotype. Links 2,262 disease/term pairs from 867 diseases, to Symptom nodes, e.g. 3-methylcrotonyl-CoA carboxylase deficiency → SYMP_0000075; 3MC syndrome → SYMP_0000369; 3p deletion syndrome → SYMP_0000369.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002452",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0002452",
+          "links": 2262,
+          "derived": true
+        }
+      }
+    },
+    "Disease_TRANSMITTED_BY_Organism": {
+      "type": "TRANSMITTED_BY",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "Organism"
+      },
+      "description": "A relationship that holds between a disease and organism. Links 52 disease/term pairs from 46 diseases, to Organism nodes, e.g. African tick-bite fever → NCBITaxon_34608; Alkhumra hemorrhagic fever → NCBITaxon_69826; Argentine hemorrhagic fever → NCBITaxon_56212.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002451",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0002451",
+          "links": 52,
+          "derived": true
+        }
+      }
+    },
+    "Disease_TRANSMITTED_BY_TransmissionProcess": {
+      "type": "TRANSMITTED_BY",
+      "from": {
+        "node": "Disease"
+      },
+      "to": {
+        "node": "TransmissionProcess"
+      },
+      "description": "A relationship that holds between a disease and organism. Links 122 disease/term pairs from 117 diseases, to TransmissionProcess nodes, e.g. Acinetobacter infectious disease → TRANS_0000007; African histoplasmosis → TRANS_0000009; African tick-bite fever → TRANS_0000024.",
+      "reference": "http://purl.obolibrary.org/obo/RO_0002451",
+      "extensions": {
+        "custom": {
+          "iri": "http://purl.obolibrary.org/obo/RO_0002451",
+          "links": 122,
+          "derived": true
+        }
+      }
+    }
+  }
+}

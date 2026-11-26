@@ -1,0 +1,261 @@
+{
+  "scenario": "Cholera, influenza and asthma in the simplified Disease Ontology: the diseases they are kinds of, and their features, such as the organisms and routes that cause and spread them, their symptoms, phenotypes and anatomical locations.",
+  "nodes": {
+    "disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_4",
+        "doid": "DOID:4",
+        "name": "disease",
+        "definition": "A disease is a disposition (i) to undergo pathological processes that (ii) exists in an organism because of one or more disorders in that organism."
+      }
+    },
+    "disease_by_infectious_agent": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_0050117",
+        "doid": "DOID:0050117",
+        "name": "disease by infectious agent",
+        "definition": "A disease that is the consequence of the presence of pathogenic microbial agents, including pathogenic viruses, pathogenic bacteria, fungi, protozoa, multicellular parasites, and aberrant proteins known as prions.",
+        "synonyms": ["infectious disease"]
+      }
+    },
+    "bacterial_infectious_disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_104",
+        "doid": "DOID:104",
+        "name": "bacterial infectious disease",
+        "definition": "A disease by infectious agent that results_in infection, has_material_basis_in Bacteria."
+      }
+    },
+    "primary_bacterial_infectious_disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_0050338",
+        "doid": "DOID:0050338",
+        "name": "primary bacterial infectious disease",
+        "definition": "A bacterial infectious disease that results_in infection by bacteria as a result of their presence or activity within the normal, healthy host, and their intrinsic virulence is, in part, a necessary consequence of their need to reproduce and spread."
+      }
+    },
+    "cholera": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_1498",
+        "doid": "DOID:1498",
+        "name": "cholera",
+        "definition": "A primary bacterial infectious disease that is described as an acute, diarrheal illness caused by infection of the intestine with the bacterium Vibrio cholerae, which is characterized by profuse watery diarrhea, vomiting, leg cramps, circulatory collapse and shock.",
+        "synonyms": ["Cholera - Vibrio cholerae", "Cholera due to Vibrio cholerae", "Vibrio cholerae"],
+        "xrefs": ["GARD:6043", "ICD10CM:A00", "ICD9CM:001", "MESH:D002771", "UMLS_CUI:C0008354"]
+      }
+    },
+    "disease_of_anatomical_entity": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_7",
+        "doid": "DOID:7",
+        "name": "disease of anatomical entity",
+        "definition": "A disease that manifests in a defined anatomical structure."
+      }
+    },
+    "viral_infectious_disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_934",
+        "doid": "DOID:934",
+        "name": "viral infectious disease",
+        "definition": "A disease by infectious agent that results in infection, has_material_basis_in Viruses.",
+        "synonyms": ["Viral Infection", "Viral disease", "virus infection"]
+      }
+    },
+    "respiratory_system_disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_1579",
+        "doid": "DOID:1579",
+        "name": "respiratory system disease",
+        "definition": "A disease of anatomical entity that located_in the respiratory system which extends from the nasal sinuses to the diaphragm."
+      }
+    },
+    "influenza": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_8469",
+        "doid": "DOID:8469",
+        "name": "influenza",
+        "definition": "A viral infectious disease that results in infection, located in respiratory tract, has_material_basis_in Influenzavirus A (Alphainfluenzavirus), has_material_basis_in Influenzavirus B (Betainfluenzavirus), or has_material_basis_in Influenzavirus C (Gammainfluenzavirus), which are transmitted_by droplet spread of oronasal secretions during coughing, sneezing, or talking from an infected person. It is a highly contagious disease that affects birds and mammals and has_symptom chills, has_symptom fever, has_symptom sore throat, has_symptom runny nose, has_symptom muscle pains, has_symptom severe headache, has_symptom cough, and has_symptom weakness.",
+        "synonyms": ["Influenza with other manifestations", "flu", "influenza with non-respiratory manifestation"],
+        "xrefs": ["ICD10CM:J11.1", "ICD9CM:487", "MESH:D007251", "NCI:C53482", "UMLS_CUI:C0021400"]
+      }
+    },
+    "lower_respiratory_tract_disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_0050161",
+        "doid": "DOID:0050161",
+        "name": "lower respiratory tract disease",
+        "definition": "A respiratory system disease which involves the lower respiratory tract."
+      }
+    },
+    "bronchial_disease": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_1176",
+        "doid": "DOID:1176",
+        "name": "bronchial disease",
+        "definition": "A lower respiratory tract disease that affects the airways leading into the lungs, which is caused due to inflammation of the bronchi and bronchioles, infection, or blockage."
+      }
+    },
+    "asthma": {
+      "node": "Disease",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/DOID_2841",
+        "doid": "DOID:2841",
+        "name": "asthma",
+        "definition": "A bronchial disease that is characterized by chronic inflammation and narrowing of the airways, which is caused by a combination of environmental and genetic factors. The disease has_symptom recurring periods of wheezing (a whistling sound while breathing), has_symptom chest tightness, has_symptom shortness of breath, has_symptom mucus production and has_symptom coughing.",
+        "synonyms": ["bronchial hyperreactivity", "chronic obstructive asthma", "chronic obstructive asthma with acute exacerbation", "chronic obstructive asthma with status asthmaticus"],
+        "xrefs": ["GARD:10246", "ICD10CM:J45", "ICD9CM:493", "MESH:D001249", "MIM:600807", "NCI:C28397"]
+      }
+    },
+    "vibrio_cholerae": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/NCBITaxon_666",
+        "name": "Vibrio cholerae",
+        "kind": "Organism"
+      }
+    },
+    "diarrhea": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0000570",
+        "name": "diarrhea",
+        "kind": "Symptom"
+      }
+    },
+    "vomiting": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0019145",
+        "name": "vomiting",
+        "kind": "Symptom"
+      }
+    },
+    "shock": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0000450",
+        "name": "shock",
+        "kind": "Symptom"
+      }
+    },
+    "ingestion_transmission": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/TRANS_0000012",
+        "name": "vehicle-borne ingestion transmission",
+        "kind": "TransmissionProcess"
+      }
+    },
+    "droplet_transmission": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/TRANS_0000008",
+        "name": "droplet spread transmission",
+        "kind": "TransmissionProcess"
+      }
+    },
+    "fever": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0000613",
+        "name": "fever",
+        "kind": "Symptom"
+      }
+    },
+    "cough": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0000614",
+        "name": "cough",
+        "kind": "Symptom"
+      }
+    },
+    "muscle_pain": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0019161",
+        "name": "muscle pain",
+        "kind": "Symptom"
+      }
+    },
+    "respiratory_system": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/UBERON_0001004",
+        "name": "respiratory system",
+        "kind": "AnatomicalEntity"
+      }
+    },
+    "abnormal_respiratory_physiology": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/HP_0002795",
+        "name": "Abnormal respiratory system physiology",
+        "kind": "Phenotype"
+      }
+    },
+    "wheezing": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0000604",
+        "name": "wheezing",
+        "kind": "Symptom"
+      }
+    },
+    "dyspnea": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0019153",
+        "name": "dyspnea",
+        "kind": "Symptom"
+      }
+    },
+    "chest_tightness": {
+      "node": "Feature",
+      "properties": {
+        "uri": "http://purl.obolibrary.org/obo/SYMP_0020032",
+        "name": "chest tightness",
+        "kind": "Symptom"
+      }
+    }
+  },
+  "relationships": [
+    ["cholera", "SUBCLASS_OF", "primary_bacterial_infectious_disease"],
+    ["primary_bacterial_infectious_disease", "SUBCLASS_OF", "bacterial_infectious_disease"],
+    ["bacterial_infectious_disease", "SUBCLASS_OF", "disease_by_infectious_agent"],
+    ["disease_by_infectious_agent", "SUBCLASS_OF", "disease"],
+    ["influenza", "SUBCLASS_OF", "respiratory_system_disease"],
+    ["influenza", "SUBCLASS_OF", "viral_infectious_disease"],
+    ["respiratory_system_disease", "SUBCLASS_OF", "disease_of_anatomical_entity"],
+    ["disease_of_anatomical_entity", "SUBCLASS_OF", "disease"],
+    ["viral_infectious_disease", "SUBCLASS_OF", "disease_by_infectious_agent"],
+    ["asthma", "SUBCLASS_OF", "bronchial_disease"],
+    ["bronchial_disease", "SUBCLASS_OF", "lower_respiratory_tract_disease"],
+    ["lower_respiratory_tract_disease", "SUBCLASS_OF", "respiratory_system_disease"],
+    ["cholera", "HAS_FEATURE", "vibrio_cholerae"],
+    ["cholera", "HAS_FEATURE", "ingestion_transmission"],
+    ["cholera", "HAS_FEATURE", "diarrhea"],
+    ["cholera", "HAS_FEATURE", "vomiting"],
+    ["cholera", "HAS_FEATURE", "shock"],
+    ["influenza", "HAS_FEATURE", "droplet_transmission"],
+    ["influenza", "HAS_FEATURE", "fever"],
+    ["influenza", "HAS_FEATURE", "cough"],
+    ["influenza", "HAS_FEATURE", "muscle_pain"],
+    ["influenza", "HAS_FEATURE", "respiratory_system"],
+    ["asthma", "HAS_FEATURE", "abnormal_respiratory_physiology"],
+    ["asthma", "HAS_FEATURE", "wheezing"],
+    ["asthma", "HAS_FEATURE", "dyspnea"],
+    ["asthma", "HAS_FEATURE", "chest_tightness"]
+  ]
+}
