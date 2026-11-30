@@ -1,0 +1,14 @@
+{
+  "source": "the full FIBO loans ontology, simplified",
+  "link": "the FIBO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Loans", "values": ["Loans"]},
+      {"name": "Parties", "values": ["Parties"]},
+      {"name": "Collateral", "values": ["Collateral"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

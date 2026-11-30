@@ -1,0 +1,881 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2026-10",
+  "id": "fibo-loans-2026-10-simplified",
+  "name": "FIBO loans, simplified",
+  "description": "A simplified view of the loan modules of FIBO, the EDM Council's Financial Industry Business Ontology, as a property graph. A Party submits a LoanApplication; a Loan is made by its lender to its borrower, originated by a loan officer and serviced by a servicer, all Parties; a Property secures it, owned by its borrower and appraised by an appraiser; and its Payments are made into its account. The kind of loan and the kind of party are properties rather than labels; amounts, interest rates, dates, names, addresses and account numbers are values on the nodes rather than nodes of their own; and the roles a party plays in a loan are the relationships from the loan to it. Derived from the full FIBO loans ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Loan": {
+      "labels": {
+        "identifier": "Loan"
+      },
+      "description": "A loan: an agreement under which a lender lends a principal amount to a borrower, to be repaid with interest, e.g. a mortgage loan; with the account its payments are made into.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the loan.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Loan.uri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of loan, the FIBO subclass of Loan it is, if any.",
+          "one_of": [
+            "ClosedEndMortgageLoan",
+            "OpenEndMortgageLoan",
+            "ReverseMortgageLoan",
+            "CommercialLoan",
+            "ConsumerLoan",
+            "SecuredConsumerLoan",
+            "UnsecuredConsumerLoan",
+            "StudentLoan",
+            "MotorVehicleLoan",
+            "GovernmentSponsoredLoan"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ClosedEndMortgageLoan",
+                "OpenEndMortgageLoan",
+                "ReverseMortgageLoan",
+                "CommercialLoan",
+                "ConsumerLoan",
+                "SecuredConsumerLoan",
+                "UnsecuredConsumerLoan",
+                "StudentLoan",
+                "MotorVehicleLoan",
+                "GovernmentSponsoredLoan"
+              ]
+            }
+          }
+        },
+        "principalAmount": {
+          "type": "FLOAT",
+          "name": "principalAmount",
+          "description": "The amount lent.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Loan_HAS_PRINCIPAL_AMOUNT_MonetaryAmount",
+                "MonetaryAmount.hasAmount"
+              ]
+            }
+          }
+        },
+        "currency": {
+          "type": "STRING",
+          "name": "currency",
+          "description": "The currency the loan is denominated in, e.g. US Dollar.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FinancialInstrument_IS_DENOMINATED_IN_Currency",
+                "Currency.hasTextualName"
+              ]
+            }
+          }
+        },
+        "interestRate": {
+          "type": "FLOAT",
+          "name": "interestRate",
+          "description": "The annual interest rate, in percent, e.g. 6.25.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Thing_HAS_INTEREST_RATE_InterestRate",
+                "InterestRate.hasRateValue"
+              ]
+            }
+          }
+        },
+        "executionDate": {
+          "type": "DATE",
+          "name": "executionDate",
+          "description": "When the loan agreement was signed.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "WrittenContract_HAS_EXECUTION_DATE_Date",
+                "Date.hasDateValue"
+              ]
+            }
+          }
+        },
+        "fundingDate": {
+          "type": "DATE",
+          "name": "fundingDate",
+          "description": "When the loan was first funded.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanSecuredByRealEstate_HAS_INITIAL_FUNDING_DATE_TransactionDate",
+                "Date.hasDateValue"
+              ]
+            }
+          }
+        },
+        "maturityDate": {
+          "type": "DATE",
+          "name": "maturityDate",
+          "description": "When the loan is due to be repaid in full.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Loan_HAS_MATURITY_DATE_ExplicitDate",
+                "ExplicitDate.hasDateValue"
+              ]
+            }
+          }
+        },
+        "term": {
+          "type": "DURATION",
+          "name": "term",
+          "description": "How long the loan runs for, e.g. P30Y.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Contract_HAS_CONTRACT_DURATION_Duration",
+                "Duration.hasDurationValue"
+              ]
+            }
+          }
+        },
+        "numberOfPayments": {
+          "type": "INTEGER",
+          "name": "numberOfPayments",
+          "description": "How many payments the loan's payment schedule anticipates, e.g. 360.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Loan_HAS_CORRESPONDING_ACCOUNT_LoanSpecificCustomerAccount",
+                "LoanPaymentSchedule.hasAnticipatedNumberOfPayments"
+              ]
+            }
+          }
+        },
+        "isInterestOnly": {
+          "type": "BOOLEAN",
+          "name": "isInterestOnly",
+          "description": "Whether the borrower pays only interest for a time.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/isInterestOnly",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Loan.isInterestOnly"
+              ]
+            }
+          }
+        },
+        "governingLaw": {
+          "type": "STRING",
+          "name": "governingLaw",
+          "description": "The jurisdiction whose law governs the loan, e.g. Maine.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Contract_HAS_GOVERNING_JURISDICTION_Jurisdiction",
+                "GeographicRegion.hasTextualName"
+              ]
+            }
+          }
+        },
+        "accountNumber": {
+          "type": "STRING",
+          "name": "accountNumber",
+          "description": "The number of the loan's account with its servicer.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "AccountIdentifier_IDENTIFIES_Account",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "balance": {
+          "type": "FLOAT",
+          "name": "balance",
+          "description": "The principal still owed, as the loan's account last showed it.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Account_HAS_BALANCE_Balance",
+                "MonetaryAmount.hasAmount"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Loan": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Loan_key"
+        },
+        "exists_Loan_principalAmount": {
+          "type": "EXISTS",
+          "properties": [
+            "principalAmount"
+          ],
+          "name": "principalAmount_Loan_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Loan",
+            "ClosedEndMortgageLoan",
+            "OpenEndMortgageLoan",
+            "ReverseMortgageLoan",
+            "CommercialLoan",
+            "ConsumerLoan",
+            "SecuredConsumerLoan",
+            "UnsecuredConsumerLoan",
+            "StudentLoan",
+            "MotorVehicleLoan",
+            "GovernmentSponsoredLoan",
+            "LoanSpecificCustomerAccount",
+            "AccountIdentifier",
+            "LoanPaymentSchedule"
+          ],
+          "area": "Loans"
+        }
+      }
+    },
+    "Party": {
+      "labels": {
+        "identifier": "Party"
+      },
+      "description": "A person or organisation that applies for, makes, owes, originates, services or secures a loan.",
+      "reference": "https://www.omg.org/spec/Commons/Organizations/LegalEntity",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the party.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Agent.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The party's name, e.g. its legal name.",
+          "reference": "https://www.omg.org/spec/Commons/Designators/hasTextualName",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Agent.hasTextualName"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the party is a legal entity, e.g. a bank, or a natural person.",
+          "one_of": [
+            "LegalEntity",
+            "Person"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalEntity",
+                "LegallyCompetentNaturalPerson"
+              ]
+            }
+          }
+        },
+        "dateOfBirth": {
+          "type": "DATE",
+          "name": "dateOfBirth",
+          "description": "When a person was born.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person_HAS_DATE_OF_BIRTH_DateOfBirth",
+                "ExplicitDate.hasDateValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Party": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Party_key"
+        },
+        "exists_Party_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Party_exists"
+        },
+        "exists_Party_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Party_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalEntity",
+            "LegallyCompetentNaturalPerson",
+            "Person",
+            "Agent"
+          ],
+          "area": "Parties"
+        }
+      }
+    },
+    "LoanApplication": {
+      "labels": {
+        "identifier": "LoanApplication"
+      },
+      "description": "Request by a potential borrower to a potential lender to borrow money containing information used to decide whether to grant the loan.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/LoanApplications/LoanApplication",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the application.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanApplication.uri"
+              ]
+            }
+          }
+        },
+        "applicationDate": {
+          "type": "DATE",
+          "name": "applicationDate",
+          "description": "When the application was made.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanApplication_HAS_APPLICATION_DATE_ExplicitDate",
+                "ExplicitDate.hasDateValue"
+              ]
+            }
+          }
+        },
+        "purpose": {
+          "type": "STRING",
+          "name": "purpose",
+          "description": "What the applicant intends the loan for.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/LoanApplications/hasIntendedLoanPurpose",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanApplication.hasIntendedLoanPurpose"
+              ]
+            }
+          }
+        },
+        "preApprovalRequested": {
+          "type": "BOOLEAN",
+          "name": "preApprovalRequested",
+          "description": "Whether the applicant asked to be pre-approved.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/LoanApplications/isPreApprovalRequested",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanApplication.isPreApprovalRequested"
+              ]
+            }
+          }
+        },
+        "monthlyIncome": {
+          "type": "FLOAT",
+          "name": "monthlyIncome",
+          "description": "The qualifying monthly income of all the borrowers on the application.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanApplication_COMPRISES_AllBorrowersMonthlyIncome",
+                "MonetaryAmount.hasAmount"
+              ]
+            }
+          }
+        },
+        "debtToIncomeRatio": {
+          "type": "FLOAT",
+          "name": "debtToIncomeRatio",
+          "description": "All the borrowers' monthly debt payments over their monthly income, e.g. 0.3.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LoanApplication_COMPRISES_TotalDebtExpenseRatio"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_LoanApplication": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_LoanApplication_key"
+        },
+        "exists_LoanApplication_applicationDate": {
+          "type": "EXISTS",
+          "properties": [
+            "applicationDate"
+          ],
+          "name": "applicationDate_LoanApplication_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LoanApplication",
+            "BorrowerMonthlyIncome",
+            "AllBorrowersMonthlyIncome",
+            "TotalDebtExpenseRatio"
+          ],
+          "area": "Loans"
+        }
+      }
+    },
+    "Property": {
+      "labels": {
+        "identifier": "Property"
+      },
+      "description": "Real property, land and the buildings on it, that secures a loan; with its address and appraised value.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Places/RealProperty/RealProperty",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the property.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RealProperty.uri"
+              ]
+            }
+          }
+        },
+        "addressLine": {
+          "type": "STRING",
+          "name": "addressLine",
+          "description": "The first line of the property's address.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasAddressLine1",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ConventionalStreetAddress.hasAddressLine1"
+              ]
+            }
+          }
+        },
+        "city": {
+          "type": "STRING",
+          "name": "city",
+          "description": "The city of the property's address.",
+          "reference": "https://www.omg.org/spec/Commons/Locations/hasCityName",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalAddress.hasCityName"
+              ]
+            }
+          }
+        },
+        "postalCode": {
+          "type": "STRING",
+          "name": "postalCode",
+          "description": "The postal code of the property's address.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasPostalCode",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalAddress.hasPostalCode"
+              ]
+            }
+          }
+        },
+        "region": {
+          "type": "STRING",
+          "name": "region",
+          "description": "The state or other subdivision the property is in, e.g. Maine.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalAddress_HAS_SUBDIVISION_CountrySubdivision",
+                "GeographicRegion.hasTextualName"
+              ]
+            }
+          }
+        },
+        "dwellingUnits": {
+          "type": "INTEGER",
+          "name": "dwellingUnits",
+          "description": "How many homes the property has.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/MortgageOrigination/hasNumberOfDwellingUnits",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RealProperty.hasNumberOfDwellingUnits"
+              ]
+            }
+          }
+        },
+        "appraisedValue": {
+          "type": "FLOAT",
+          "name": "appraisedValue",
+          "description": "The market value an appraiser estimated for the property.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Appraisal_ESTIMATES_VALUE_AT_AppraisedValue",
+                "MonetaryAmount.hasAmount"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Property": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Property_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "RealProperty",
+            "ConventionalStreetAddress",
+            "AppraisedValue"
+          ],
+          "area": "Collateral"
+        }
+      }
+    },
+    "Payment": {
+      "labels": {
+        "identifier": "Payment"
+      },
+      "description": "A payment of principal, interest or fees made towards a loan.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/IndividualPaymentTransaction",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the payment.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IndividualPaymentTransaction.uri"
+              ]
+            }
+          }
+        },
+        "amount": {
+          "type": "FLOAT",
+          "name": "amount",
+          "description": "How much was paid.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Payment_HAS_PAYMENT_AMOUNT_MonetaryAmount",
+                "MonetaryAmount.hasAmount"
+              ]
+            }
+          }
+        },
+        "date": {
+          "type": "DATE",
+          "name": "date",
+          "description": "When the payment was made.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IndividualTransaction_HAS_TRANSACTION_DATE_TransactionDate",
+                "Date.hasDateValue"
+              ]
+            }
+          }
+        },
+        "postingDate": {
+          "type": "DATE",
+          "name": "postingDate",
+          "description": "When the payment was posted to the account.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IndividualTransaction_HAS_POSTING_DATE_PostingDate",
+                "Date.hasDateValue"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "STRING",
+          "name": "description",
+          "description": "What the payment was for.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasTransactionDescription",
+          "extensions": {
+            "custom": {
+              "source": [
+                "IndividualTransaction.hasTransactionDescription"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Payment": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Payment_key"
+        },
+        "exists_Payment_amount": {
+          "type": "EXISTS",
+          "properties": [
+            "amount"
+          ],
+          "name": "amount_Payment_exists"
+        },
+        "exists_Payment_date": {
+          "type": "EXISTS",
+          "properties": [
+            "date"
+          ],
+          "name": "date_Payment_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "IndividualPaymentTransaction",
+            "Payment"
+          ],
+          "area": "Loans"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Party_SUBMITTED_LoanApplication": {
+      "type": "SUBMITTED",
+      "from": {
+        "node": "Party"
+      },
+      "to": {
+        "node": "LoanApplication"
+      },
+      "description": "The party applied for a loan with the application.",
+      "reference": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Thing_PLAYS_ROLE_Role",
+            "Requester_SUBMITS_LoanApplication"
+          ]
+        }
+      }
+    },
+    "Loan_HAS_BORROWER_Party": {
+      "type": "HAS_BORROWER",
+      "from": {
+        "node": "Loan"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party the loan is made to, who owes it.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasBorrower",
+      "extensions": {
+        "custom": {
+          "source": [
+            "DebtInstrument_HAS_BORROWER_Borrower",
+            "Thing_PLAYS_ROLE_Borrower"
+          ]
+        }
+      }
+    },
+    "Loan_HAS_LENDER_Party": {
+      "type": "HAS_LENDER",
+      "from": {
+        "node": "Loan"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party that makes the loan and is owed it.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/hasLender",
+      "extensions": {
+        "custom": {
+          "source": [
+            "DebtInstrument_HAS_LENDER_Lender",
+            "Thing_PLAYS_ROLE_Lender"
+          ]
+        }
+      }
+    },
+    "Loan_ORIGINATED_BY_Party": {
+      "type": "ORIGINATED_BY",
+      "from": {
+        "node": "Loan"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The loan officer who originated the loan.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/MortgageOrigination/hasOriginatorPerson",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LoanSecuredByRealEstate_HAS_ORIGINATOR_PERSON_LegallyCompetentNaturalPerson"
+          ]
+        }
+      }
+    },
+    "Loan_SERVICED_BY_Party": {
+      "type": "SERVICED_BY",
+      "from": {
+        "node": "Loan"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party that collects the loan's payments on the lender's behalf.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/isServicedBy",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LoanSecuredByRealEstate_IS_SERVICED_BY_Servicer",
+            "LegalEntity_PLAYS_ROLE_FinancialServiceProvider"
+          ]
+        }
+      }
+    },
+    "Loan_SECURED_BY_Property": {
+      "type": "SECURED_BY",
+      "from": {
+        "node": "Loan"
+      },
+      "to": {
+        "node": "Property"
+      },
+      "description": "The property pledged as collateral for the loan, by the mortgage that secures it.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/isCollateralizedBy",
+      "properties": {
+        "lienPosition": {
+          "type": "STRING",
+          "name": "lienPosition",
+          "description": "The priority of the lender's lien on the property, e.g. first.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LenderLienPosition_CLASSIFIES_SecurityAgreement"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LoanSecuredByRealEstate_IS_COLLATERALIZED_BY_RealProperty",
+            "Mortgage_IS_COLLATERALIZED_BY_RealProperty",
+            "LoanSecuredByRealEstate_REFERS_TO_SecurityAgreement"
+          ]
+        }
+      }
+    },
+    "Party_OWNS_Property": {
+      "type": "OWNS",
+      "from": {
+        "node": "Party"
+      },
+      "to": {
+        "node": "Property"
+      },
+      "description": "The party owns the property.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/ownsAsset",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Owner_OWNS_ASSET_Asset"
+          ]
+        }
+      }
+    },
+    "Property_APPRAISED_BY_Party": {
+      "type": "APPRAISED_BY",
+      "from": {
+        "node": "Property"
+      },
+      "to": {
+        "node": "Party"
+      },
+      "description": "The party that valued the property, in its appraisal.",
+      "reference": "https://www.omg.org/spec/Commons/Organizations/provides",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Appraiser_PROVIDES_Appraisal",
+            "Appraiser_PROVIDES_CollateralValuation"
+          ]
+        }
+      }
+    },
+    "Loan_HAS_PAYMENT_Payment": {
+      "type": "HAS_PAYMENT",
+      "from": {
+        "node": "Loan"
+      },
+      "to": {
+        "node": "Payment"
+      },
+      "description": "A payment made towards the loan, into its account.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasCorrespondingAccount",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Loan_HAS_CORRESPONDING_ACCOUNT_LoanSpecificCustomerAccount",
+            "IndividualTransaction_APPLIES_TO_ACCOUNT_Account",
+            "PaymentSchedule_HAS_MEMBER_Payment"
+          ]
+        }
+      }
+    }
+  }
+}

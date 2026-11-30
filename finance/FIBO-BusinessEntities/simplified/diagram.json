@@ -1,0 +1,14 @@
+{
+  "source": "the full FIBO business entities and ownership ontology, simplified",
+  "link": "the FIBO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Legal entities", "values": ["Legal entities"]},
+      {"name": "People", "values": ["People"]},
+      {"name": "Jurisdictions and agreements", "values": ["Jurisdictions and agreements"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

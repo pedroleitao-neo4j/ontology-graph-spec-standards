@@ -1,0 +1,225 @@
+{
+  "scenario": "The full ontology's sample in the simplified model: market data for 3 March 2026, all fictional. Harbor Reserve Bank publishes the Harbor Overnight Financing Rate, a US dollar benchmark, with the day's fixing of 4.31%, and quotes the euro at 1.0842 US dollars. The Northwind Three Index closes at 1,287.45 points on three common shares, weighted half, three tenths and a fifth, each actively trading. The Federal Bureau of Price Statistics releases the seasonally adjusted consumer price index for February 2026 at 319.08.",
+  "nodes": {
+    "hofrBenchmark": {
+      "node": "Indicator",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofrBenchmark",
+        "name": "Harbor Overnight Financing Rate",
+        "kind": "InterestRateBenchmark"
+      }
+    },
+    "nw3": {
+      "node": "Indicator",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/nw3",
+        "name": "Northwind Three Index",
+        "kind": "ReferenceIndex"
+      }
+    },
+    "cpi": {
+      "node": "Indicator",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpi",
+        "name": "Consumer price index",
+        "kind": "EconomicIndicator",
+        "isSeasonallyAdjusted": true
+      }
+    },
+    "hofr": {
+      "node": "Observation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofr",
+        "kind": "InterestRate",
+        "value": 4.31,
+        "observedAt": "2026-03-03T08:00:00-05:00"
+      }
+    },
+    "eurusd": {
+      "node": "Observation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/eurusd",
+        "kind": "ExchangeRate",
+        "value": 1.0842,
+        "observedAt": "2026-03-03T16:00:00Z"
+      }
+    },
+    "nw3Level": {
+      "node": "Observation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/nw3Level",
+        "kind": "IndexValue",
+        "value": 1287.45,
+        "observedAt": "2026-03-03T16:00:00-05:00",
+        "periodStart": "2026-03-03",
+        "periodEnd": "2026-03-03"
+      }
+    },
+    "cpiLevel": {
+      "node": "Observation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpiLevel",
+        "kind": "IndexValue",
+        "value": 319.08,
+        "observedAt": "2026-03-11T08:30:00-04:00",
+        "periodStart": "2026-02-01",
+        "periodEnd": "2026-02-28"
+      }
+    },
+    "harbor": {
+      "node": "Publisher",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/harbor",
+        "name": "Harbor Reserve Bank",
+        "kind": "InterestRateAuthority"
+      }
+    },
+    "bureau": {
+      "node": "Publisher",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/bureau",
+        "name": "Federal Bureau of Price Statistics",
+        "kind": "StatisticalInformationPublisher"
+      }
+    },
+    "usd": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usd",
+        "code": "840",
+        "name": "US Dollar"
+      }
+    },
+    "eur": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/eur",
+        "code": "978",
+        "name": "Euro"
+      }
+    },
+    "alphaShare": {
+      "node": "Security",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaShare",
+        "name": "Alpha Robotics, Inc. common share",
+        "issuer": "Alpha Robotics, Inc.",
+        "tradingStatus": "Active"
+      }
+    },
+    "betaShare": {
+      "node": "Security",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaShare",
+        "name": "Beta Grid Corporation common share",
+        "issuer": "Beta Grid Corporation",
+        "tradingStatus": "Active"
+      }
+    },
+    "gammaShare": {
+      "node": "Security",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaShare",
+        "name": "Gamma Health, Inc. common share",
+        "issuer": "Gamma Health, Inc.",
+        "tradingStatus": "Active"
+      }
+    }
+  },
+  "relationships": [
+    [
+      "harbor",
+      "PUBLISHES",
+      "hofrBenchmark"
+    ],
+    [
+      "bureau",
+      "PUBLISHES",
+      "cpi"
+    ],
+    [
+      "harbor",
+      "PUBLISHES",
+      "hofr"
+    ],
+    [
+      "harbor",
+      "PUBLISHES",
+      "eurusd"
+    ],
+    [
+      "hofrBenchmark",
+      "HAS_OBSERVATION",
+      "hofr"
+    ],
+    [
+      "nw3",
+      "HAS_OBSERVATION",
+      "nw3Level"
+    ],
+    [
+      "cpi",
+      "HAS_OBSERVATION",
+      "cpiLevel"
+    ],
+    [
+      "hofrBenchmark",
+      "IN_CURRENCY",
+      "usd"
+    ],
+    [
+      "hofr",
+      "IN_CURRENCY",
+      "usd"
+    ],
+    [
+      "eurusd",
+      "BASE_CURRENCY",
+      "eur"
+    ],
+    [
+      "eurusd",
+      "QUOTE_CURRENCY",
+      "usd"
+    ],
+    [
+      "nw3",
+      "HAS_CONSTITUENT",
+      "alphaShare",
+      {
+        "weight": 0.5
+      }
+    ],
+    [
+      "alphaShare",
+      "DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "nw3",
+      "HAS_CONSTITUENT",
+      "betaShare",
+      {
+        "weight": 0.3
+      }
+    ],
+    [
+      "betaShare",
+      "DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "nw3",
+      "HAS_CONSTITUENT",
+      "gammaShare",
+      {
+        "weight": 0.2
+      }
+    ],
+    [
+      "gammaShare",
+      "DENOMINATED_IN",
+      "usd"
+    ]
+  ]
+}

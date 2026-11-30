@@ -1,0 +1,480 @@
+"schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+"version": "2026-10"
+"id": "fibo-indicators-2026-10-simplified"
+"name": "FIBO indicators and market data, simplified"
+"description": "A simplified view of the indicators and market data modules of FIBO, the EDM Council's Financial Industry Business Ontology, as a property graph. Publishers, such as interest rate authorities and statistical agencies, publish Indicators: interest rate benchmarks, reference indices and economic indicators. An indicator has Observations, each a value at a time or for a period, such as a day's fixing of an overnight rate, an index's closing level or a month's consumer price index; an exchange rate is an observation between two Currencies. An index is made of Securities, each with a weight, and each security has a trading status. The kinds of indicator, observation and publisher are properties rather than labels; values, dates and names are values on the nodes rather than nodes of their own; and a constituent's weight is a property of its HAS_CONSTITUENT relationship. Derived from the full FIBO indicators and market data ontology in the folder above, which every node, property and relationship cites."
+"nodes":
+  "Indicator":
+    "labels":
+      "identifier": "Indicator"
+    "description": "Something markets or agencies measure and publish over time: an interest rate benchmark, a reference index such as an equity index, or an economic indicator such as a consumer price index."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the indicator."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "InterestRateBenchmark.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the indicator is called, e.g. its index name."
+        "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexName"
+        "extensions":
+          "custom":
+            "source":
+              - "ReferenceIndex.hasIndexName"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The kind of indicator, the FIBO class it is or specialises."
+        "one_of":
+          - "InterestRateBenchmark"
+          - "ReferenceIndex"
+          - "EconomicIndicator"
+        "extensions":
+          "custom":
+            "source":
+              - "InterestRateBenchmark"
+              - "ReferenceIndex"
+              - "EconomicIndicator"
+      "isSeasonallyAdjusted":
+        "type": "BOOLEAN"
+        "name": "isSeasonallyAdjusted"
+        "description": "Whether an economic indicator's figures are seasonally adjusted."
+        "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/EconomicIndicators/isSeasonallyAdjusted"
+        "extensions":
+          "custom":
+            "source":
+              - "EconomicIndicator.isSeasonallyAdjusted"
+    "constraints":
+      "key_Indicator":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Indicator_key"
+      "exists_Indicator_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Indicator_exists"
+      "exists_Indicator_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Indicator_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "InterestRateBenchmark"
+          - "ReferenceIndex"
+          - "EquityIndex"
+          - "EconomicIndicator"
+          - "ConsumerPriceIndex"
+        "area": "Indicators"
+  "Observation":
+    "labels":
+      "identifier": "Observation"
+    "description": "A value of an indicator at a time or for a period: a fixing of an interest rate, a quoted exchange rate, or the level of an index or economic indicator."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/Indicators/Indicators/MarketRate"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the observation."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "MarketRate.uri"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "Whether the observation is an interest rate, an exchange rate or an index value."
+        "one_of":
+          - "InterestRate"
+          - "ExchangeRate"
+          - "IndexValue"
+        "extensions":
+          "custom":
+            "source":
+              - "ReferenceInterestRate"
+              - "QuotedExchangeRate"
+              - "NumericIndexValue"
+      "value":
+        "type": "FLOAT"
+        "name": "value"
+        "description": "The value observed: a rate in percent, an exchange rate, or an index level."
+        "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasRateValue"
+        "extensions":
+          "custom":
+            "source":
+              - "MarketRate.hasRateValue"
+              - "ScalarQuantityValue.hasNumericValue"
+      "observedAt":
+        "type": "ZONED DATETIME"
+        "name": "observedAt"
+        "description": "When the value was quoted, measured or released."
+        "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/Indicators/Indicators/hasQuotationDateTime"
+        "extensions":
+          "custom":
+            "source":
+              - "MarketRate.hasQuotationDateTime"
+              - "NumericIndexValue.hasMeasurementDateTime"
+              - "EconomicIndicator.hasReleaseDateTime"
+      "periodStart":
+        "type": "DATE"
+        "name": "periodStart"
+        "description": "The first day of the period the value is for, e.g. a month for a price index."
+        "extensions":
+          "custom":
+            "source":
+              - "ExplicitDatePeriod_HAS_START_DATE_ExplicitDate"
+              - "ExplicitDate.hasDateValue"
+      "periodEnd":
+        "type": "DATE"
+        "name": "periodEnd"
+        "description": "The last day of the period the value is for."
+        "extensions":
+          "custom":
+            "source":
+              - "ExplicitDatePeriod_HAS_END_DATE_ExplicitDate"
+              - "ExplicitDate.hasDateValue"
+    "constraints":
+      "key_Observation":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Observation_key"
+      "exists_Observation_kind":
+        "type": "EXISTS"
+        "properties":
+          - "kind"
+        "name": "kind_Observation_exists"
+      "exists_Observation_value":
+        "type": "EXISTS"
+        "properties":
+          - "value"
+        "name": "value_Observation_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "MarketRate"
+          - "ReferenceInterestRate"
+          - "OvernightRate"
+          - "QuotedExchangeRate"
+          - "CurrencySpotRate"
+          - "CurrencySpotMidRate"
+          - "NumericIndexValue"
+          - "ExplicitDatePeriod"
+        "area": "Observations"
+  "Publisher":
+    "labels":
+      "identifier": "Publisher"
+    "description": "An organisation that publishes indicators and quotes rates, e.g. a central bank administering a benchmark rate or a statistical agency releasing a price index."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/Publisher"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the publisher."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Publisher.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the organisation."
+        "extensions":
+          "custom":
+            "source":
+              - "Organization_HAS_NAME_OrganizationName"
+              - "Designation.hasTextValue"
+      "kind":
+        "type": "STRING"
+        "name": "kind"
+        "description": "The publisher role the organisation plays, the FIBO subclass of Publisher."
+        "one_of":
+          - "InterestRateAuthority"
+          - "StatisticalInformationPublisher"
+        "extensions":
+          "custom":
+            "source":
+              - "InterestRateAuthority"
+              - "StatisticalInformationPublisher"
+    "constraints":
+      "key_Publisher":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Publisher_key"
+      "exists_Publisher_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Publisher_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Publisher"
+          - "InterestRateAuthority"
+          - "StatisticalInformationPublisher"
+          - "LegalEntity"
+          - "GovernmentBody"
+          - "OrganizationName"
+        "area": "Publishers and currencies"
+  "Currency":
+    "labels":
+      "identifier": "Currency"
+    "description": "Medium of exchange value, defined by reference to the geographical location of the monetary authorities responsible for it."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the currency."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Currency.uri"
+      "code":
+        "type": "STRING"
+        "name": "code"
+        "description": "The ISO 4217 numeric code of the currency, e.g. 840 for the US dollar."
+        "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasNumericCode"
+        "extensions":
+          "custom":
+            "source":
+              - "Currency.hasNumericCode"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "The name of the currency, e.g. US Dollar."
+        "reference": "https://www.omg.org/spec/Commons/Designators/hasTextualName"
+        "extensions":
+          "custom":
+            "source":
+              - "Currency.hasTextualName"
+    "constraints":
+      "key_Currency":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Currency_key"
+      "exists_Currency_code":
+        "type": "EXISTS"
+        "properties":
+          - "code"
+        "name": "code_Currency_exists"
+      "exists_Currency_name":
+        "type": "EXISTS"
+        "properties":
+          - "name"
+        "name": "name_Currency_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "Currency"
+        "area": "Publishers and currencies"
+  "Security":
+    "labels":
+      "identifier": "Security"
+    "description": "A security an index is made of, e.g. a company's common share, with its trading status."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security"
+    "properties":
+      "uri":
+        "type": "STRING"
+        "name": "uri"
+        "description": "The IRI of the security."
+        "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs"
+        "extensions":
+          "custom":
+            "source":
+              - "Security.uri"
+      "name":
+        "type": "STRING"
+        "name": "name"
+        "description": "What the security is called, e.g. the issuer's name and the share class."
+        "extensions":
+          "custom": {}
+      "issuer":
+        "type": "STRING"
+        "name": "issuer"
+        "description": "The name of the organisation that issued the security."
+        "extensions":
+          "custom":
+            "source":
+              - "Issuer_ISSUES_FinancialInstrument"
+              - "Designation.hasTextValue"
+      "tradingStatus":
+        "type": "STRING"
+        "name": "tradingStatus"
+        "description": "The security's trading status, the FIBO SecurityTradingStatus that classifies it."
+        "one_of":
+          - "Active"
+          - "Inactive"
+          - "ActivelyTrading"
+          - "TradingHalted"
+        "extensions":
+          "custom":
+            "source":
+              - "SecurityTradingStatus_CLASSIFIES_Security"
+              - "Active"
+              - "Inactive"
+              - "ActivelyTrading"
+              - "TradingHalted"
+    "constraints":
+      "key_Security":
+        "type": "KEY"
+        "properties":
+          - "uri"
+        "name": "uri_Security_key"
+    "extensions":
+      "custom":
+        "source":
+          - "Security"
+          - "Share"
+          - "CommonShare"
+          - "SecurityTradingStatus"
+          - "SharePaymentStatus"
+        "area": "Indicators"
+"relationships":
+  "Publisher_PUBLISHES_Indicator":
+    "type": "PUBLISHES"
+    "from":
+      "node": "Publisher"
+    "to":
+      "node": "Indicator"
+    "description": "An indicator the publisher administers or releases."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/produces"
+    "extensions":
+      "custom":
+        "source":
+          - "Publisher_PRODUCES_InterestRateBenchmark"
+          - "StatisticalProgram_PROVIDES_StatisticalMeasure"
+  "Publisher_PUBLISHES_Observation":
+    "type": "PUBLISHES"
+    "from":
+      "node": "Publisher"
+    "to":
+      "node": "Observation"
+    "description": "A value the publisher fixes or quotes, e.g. a day's rate or an exchange rate."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/produces"
+    "extensions":
+      "custom":
+        "source":
+          - "InterestRateAuthority_PRODUCES_ReferenceInterestRate"
+          - "QuotedExchangeRate_HAS_EXCHANGE_RATE_QUOTATION_SOURCE_Publisher"
+  "Indicator_HAS_OBSERVATION_Observation":
+    "type": "HAS_OBSERVATION"
+    "from":
+      "node": "Indicator"
+    "to":
+      "node": "Observation"
+    "description": "A value of the indicator, e.g. a day's fixing of a benchmark rate or a month's index level."
+    "reference": "https://www.omg.org/spec/Commons/Classifiers/classifies"
+    "extensions":
+      "custom":
+        "source":
+          - "InterestRateBenchmark_CLASSIFIES_ReferenceInterestRate"
+          - "QualifiedMeasure_HAS_QUANTITY_VALUE_NumericIndexValue"
+  "Indicator_IN_CURRENCY_Currency":
+    "type": "IN_CURRENCY"
+    "from":
+      "node": "Indicator"
+    "to":
+      "node": "Currency"
+    "description": "The currency an interest rate benchmark is for."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasReferenceCurrency"
+    "extensions":
+      "custom":
+        "source":
+          - "InterestRateBenchmark_HAS_REFERENCE_CURRENCY_Currency"
+  "Observation_IN_CURRENCY_Currency":
+    "type": "IN_CURRENCY"
+    "from":
+      "node": "Observation"
+    "to":
+      "node": "Currency"
+    "description": "The currency an interest rate is for."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/hasReferenceCurrency"
+    "extensions":
+      "custom":
+        "source":
+          - "ReferenceInterestRate_HAS_REFERENCE_CURRENCY_Currency"
+          - "PercentageMonetaryAmount_HAS_CURRENCY_Currency"
+  "Observation_BASE_CURRENCY_Currency":
+    "type": "BASE_CURRENCY"
+    "from":
+      "node": "Observation"
+      "max_count": 1
+    "to":
+      "node": "Currency"
+    "description": "The currency an exchange rate prices, e.g. the euro in EUR/USD."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasBaseCurrency"
+    "extensions":
+      "custom":
+        "source":
+          - "ExchangeRate_HAS_BASE_CURRENCY_Currency"
+  "Observation_QUOTE_CURRENCY_Currency":
+    "type": "QUOTE_CURRENCY"
+    "from":
+      "node": "Observation"
+      "max_count": 1
+    "to":
+      "node": "Currency"
+    "description": "The currency an exchange rate is quoted in, e.g. the US dollar in EUR/USD."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/hasQuoteCurrency"
+    "extensions":
+      "custom":
+        "source":
+          - "QuotedExchangeRate_HAS_QUOTE_CURRENCY_Currency"
+  "Indicator_HAS_CONSTITUENT_Security":
+    "type": "HAS_CONSTITUENT"
+    "from":
+      "node": "Indicator"
+    "to":
+      "node": "Security"
+    "description": "A security the index's basket is made of."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/isBasedOn"
+    "properties":
+      "weight":
+        "type": "FLOAT"
+        "name": "weight"
+        "description": "The share of the basket the security makes up, e.g. 0.5 for half."
+        "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/Analytics/hasWeight"
+        "extensions":
+          "custom":
+            "source":
+              - "WeightedBasketConstituent.hasWeight"
+    "constraints":
+      "exists_Indicator_HAS_CONSTITUENT_Security_weight":
+        "type": "EXISTS"
+        "properties":
+          - "weight"
+        "name": "weight_Indicator_HAS_CONSTITUENT_Security_exists"
+    "extensions":
+      "custom":
+        "source":
+          - "EquityIndex_IS_BASED_ON_BasketOfEquities"
+          - "WeightedBasket_HAS_MEMBER_WeightedBasketConstituent"
+          - "SecuritiesBasketConstituent_COMPRISES_Security"
+  "Security_DENOMINATED_IN_Currency":
+    "type": "DENOMINATED_IN"
+    "from":
+      "node": "Security"
+    "to":
+      "node": "Currency"
+    "description": "The currency the security is denominated in."
+    "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/isDenominatedIn"
+    "extensions":
+      "custom":
+        "source":
+          - "FinancialInstrument_IS_DENOMINATED_IN_Currency"

@@ -1,0 +1,863 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2026-10",
+  "id": "fibo-business-entities-2026-10-simplified",
+  "name": "FIBO business entities and ownership, simplified",
+  "description": "A simplified view of the business entities and ownership modules of FIBO, the EDM Council's Financial Industry Business Ontology, as a property graph. Legal entities, from corporations and private limited companies to partnerships and trusts, are organised in Jurisdictions. Legal entities and People own them, with the percentage and number of shares on the OWNS relationship; people beneficially own them through others; legal entities control them, as a parent controls a subsidiary; people hold roles in them, as officers, directors, trustees or partners; and agreements such as trust and partnership agreements govern them. The kinds of entity, role and agreement are properties rather than labels; names, identifiers such as the LEI, legal forms, addresses and dates are values on the nodes rather than nodes of their own. Derived from the full FIBO business entities ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "LegalEntity": {
+      "labels": {
+        "identifier": "LegalEntity"
+      },
+      "description": "An organisation the law recognises as a person, able to own property, enter contracts and be held liable, e.g. a corporation, a private limited company, a partnership or a trust; with its name, identifiers, legal form and address.",
+      "reference": "https://www.omg.org/spec/Commons/Organizations/LegalEntity",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the legal entity.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalEntity.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The legal name of the entity.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Organization_HAS_NAME_OrganizationName",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of legal entity, the FIBO class it is, e.g. PrivateLimitedCompany.",
+          "one_of": [
+            "PrivatelyHeldCompany",
+            "PubliclyHeldCompany",
+            "StockCorporation",
+            "NotForProfitCorporation",
+            "PrivateLimitedCompany",
+            "LimitedLiabilityCompany",
+            "GeneralPartnership",
+            "LimitedPartnership",
+            "LimitedLiabilityPartnership",
+            "SoleProprietorship",
+            "RevocableTrust",
+            "IrrevocableTrust",
+            "StatutoryBody",
+            "SpecialPurposeVehicle",
+            "JointVenture"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "PrivatelyHeldCompany",
+                "PubliclyHeldCompany",
+                "StockCorporation",
+                "NotForProfitCorporation",
+                "PrivateLimitedCompany",
+                "LimitedLiabilityCompany",
+                "GeneralPartnership",
+                "LimitedPartnership",
+                "LimitedLiabilityPartnership",
+                "SoleProprietorship",
+                "RevocableTrust",
+                "IrrevocableTrust",
+                "StatutoryBody",
+                "SpecialPurposeVehicle",
+                "JointVenture"
+              ]
+            }
+          }
+        },
+        "legalForm": {
+          "type": "STRING",
+          "name": "legalForm",
+          "description": "The entity legal form under the law of its jurisdiction, as ISO 20275 lists it, e.g. private limited company.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EntityLegalForm_CLASSIFIES_LegalPerson",
+                "EntityLegalForm.hasTextualName"
+              ]
+            }
+          }
+        },
+        "lei": {
+          "type": "STRING",
+          "name": "lei",
+          "description": "The entity's Legal Entity Identifier, the 20-character ISO 17442 code.",
+          "pattern": "^[A-Z0-9]{18}[0-9]{2}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalEntityIdentifier_IDENTIFIES_LegalPerson",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "registrationNumber": {
+          "type": "STRING",
+          "name": "registrationNumber",
+          "description": "The identifier the entity is registered under in its jurisdiction, e.g. a company number.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "RegistrationIdentifier_IDENTIFIES_FormalOrganization",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "incorporationDate": {
+          "type": "DATE",
+          "name": "incorporationDate",
+          "description": "When the entity was incorporated.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "StockCorporation_HAS_DATE_OF_INCORPORATION_ExplicitDate",
+                "ExplicitDate.hasDateValue"
+              ]
+            }
+          }
+        },
+        "addressLine": {
+          "type": "STRING",
+          "name": "addressLine",
+          "description": "The first line of the entity's legal address.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalEntity_HAS_LEGAL_ADDRESS_ConventionalStreetAddress",
+                "ConventionalStreetAddress.hasAddressLine1"
+              ]
+            }
+          }
+        },
+        "city": {
+          "type": "STRING",
+          "name": "city",
+          "description": "The city of the legal address.",
+          "reference": "https://www.omg.org/spec/Commons/Locations/hasCityName",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalAddress.hasCityName"
+              ]
+            }
+          }
+        },
+        "postalCode": {
+          "type": "STRING",
+          "name": "postalCode",
+          "description": "The postal code of the legal address.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasPostalCode",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalAddress.hasPostalCode"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_LegalEntity": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_LegalEntity_key"
+        },
+        "exists_LegalEntity_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_LegalEntity_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalEntity",
+            "LegalPerson",
+            "PrivatelyHeldCompany",
+            "PubliclyHeldCompany",
+            "StockCorporation",
+            "NotForProfitCorporation",
+            "PrivateLimitedCompany",
+            "LimitedLiabilityCompany",
+            "GeneralPartnership",
+            "LimitedPartnership",
+            "LimitedLiabilityPartnership",
+            "SoleProprietorship",
+            "RevocableTrust",
+            "IrrevocableTrust",
+            "StatutoryBody",
+            "SpecialPurposeVehicle",
+            "JointVenture",
+            "OrganizationName",
+            "LegalEntityIdentifier",
+            "RegistrationIdentifier",
+            "EntityLegalForm",
+            "ConventionalStreetAddress"
+          ],
+          "area": "Legal entities"
+        }
+      }
+    },
+    "Person": {
+      "labels": {
+        "identifier": "Person"
+      },
+      "description": "A natural person: someone who can own or control an entity, or hold a role in it.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the person.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The full legal name of the person.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person_HAS_NAME_PersonName",
+                "PersonName.hasFullLegalName"
+              ]
+            }
+          }
+        },
+        "dateOfBirth": {
+          "type": "DATE",
+          "name": "dateOfBirth",
+          "description": "When the person was born.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Person_HAS_DATE_OF_BIRTH_DateOfBirth",
+                "ExplicitDate.hasDateValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Person": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Person_key"
+        },
+        "exists_Person_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Person_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Person",
+            "LegallyCompetentNaturalPerson",
+            "PersonName",
+            "DateOfBirth"
+          ],
+          "area": "People"
+        }
+      }
+    },
+    "Jurisdiction": {
+      "labels": {
+        "identifier": "Jurisdiction"
+      },
+      "description": "Power of a court or regulatory agency to adjudicate cases, issue orders, and interpret and apply the law with respect to some specific geographic area.",
+      "reference": "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the jurisdiction.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Jurisdiction.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the jurisdiction is called, e.g. Delaware.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "region": {
+          "type": "STRING",
+          "name": "region",
+          "description": "The geographic region the jurisdiction reaches, e.g. a state or a country.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Jurisdiction_HAS_REACH_GeographicRegion",
+                "GeographicRegion.hasTextualName"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Jurisdiction": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Jurisdiction_key"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Jurisdiction",
+            "GeographicRegion"
+          ],
+          "area": "Jurisdictions and agreements"
+        }
+      }
+    },
+    "Agreement": {
+      "labels": {
+        "identifier": "Agreement"
+      },
+      "description": "An agreement that governs a legal entity: the trust agreement of a trust, the partnership agreement of a partnership, or the agreement setting out a corporation's board.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/OrganizationCoveringAgreement",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the agreement.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "OrganizationCoveringAgreement.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the agreement is called.",
+          "extensions": {
+            "custom": {}
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of agreement, the FIBO class it is.",
+          "one_of": [
+            "TrustAgreement",
+            "PartnershipAgreement",
+            "BoardAgreement"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "TrustAgreement",
+                "PartnershipAgreement",
+                "BoardAgreement"
+              ]
+            }
+          }
+        },
+        "text": {
+          "type": "STRING",
+          "name": "text",
+          "description": "The wording of its main provision.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasLegalDescription",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ContractualElement.hasLegalDescription"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Agreement": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Agreement_key"
+        },
+        "exists_Agreement_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Agreement_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "OrganizationCoveringAgreement",
+            "TrustAgreement",
+            "PartnershipAgreement",
+            "BoardAgreement",
+            "ContractualElement"
+          ],
+          "area": "Jurisdictions and agreements"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "LegalEntity_ORGANIZED_IN_Jurisdiction": {
+      "type": "ORGANIZED_IN",
+      "from": {
+        "node": "LegalEntity",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Jurisdiction"
+      },
+      "description": "The jurisdiction whose law the entity is incorporated or registered under.",
+      "reference": "https://www.omg.org/spec/Commons/RegulatoryAgencies/isOrganizedIn",
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalEntity_IS_ORGANIZED_IN_Jurisdiction"
+          ]
+        }
+      }
+    },
+    "LegalEntity_OWNS_LegalEntity": {
+      "type": "OWNS",
+      "from": {
+        "node": "LegalEntity"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "A holding of shares or another ownership interest in another entity, e.g. a parent's holding in its subsidiary.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwnership",
+      "properties": {
+        "percentage": {
+          "type": "FLOAT",
+          "name": "percentage",
+          "description": "The percentage of the entity the owner owns, e.g. 62.0.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/hasOwnershipPercentage",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EntityOwnership.hasOwnershipPercentage"
+              ]
+            }
+          }
+        },
+        "units": {
+          "type": "FLOAT",
+          "name": "units",
+          "description": "The number of shares or other units held.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/consistsOfNumberOfUnits",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Shareholding.consistsOfNumberOfUnits"
+              ]
+            }
+          }
+        },
+        "acquired": {
+          "type": "DATE",
+          "name": "acquired",
+          "description": "When the holding was acquired.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/hasAcquisitionDate",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.hasAcquisitionDate"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "EntityOwnership",
+            "EntityOwnership_HAS_OWNING_ENTITY_LegalPerson",
+            "Owner_OWNS_ASSET_Asset",
+            "Shareholding"
+          ]
+        }
+      }
+    },
+    "Person_OWNS_LegalEntity": {
+      "type": "OWNS",
+      "from": {
+        "node": "Person"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "A holding of shares or another ownership interest in an entity, held directly.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwnership",
+      "properties": {
+        "percentage": {
+          "type": "FLOAT",
+          "name": "percentage",
+          "description": "The percentage of the entity the person owns, e.g. 62.0.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/hasOwnershipPercentage",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EntityOwnership.hasOwnershipPercentage"
+              ]
+            }
+          }
+        },
+        "units": {
+          "type": "FLOAT",
+          "name": "units",
+          "description": "The number of shares or other units held.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/consistsOfNumberOfUnits",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Shareholding.consistsOfNumberOfUnits"
+              ]
+            }
+          }
+        },
+        "acquired": {
+          "type": "DATE",
+          "name": "acquired",
+          "description": "When the holding was acquired.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/hasAcquisitionDate",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Asset.hasAcquisitionDate"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "EntityOwnership",
+            "EntityOwnership_HAS_OWNING_ENTITY_LegalPerson",
+            "Owner_OWNS_ASSET_Asset",
+            "Shareholding"
+          ]
+        }
+      }
+    },
+    "Person_BENEFICIALLY_OWNS_LegalEntity": {
+      "type": "BENEFICIALLY_OWNS",
+      "from": {
+        "node": "Person"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "The person enjoys the benefits of a holding in the entity that someone else holds, e.g. shares held by a trust the person settled.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/BeneficialOwnership",
+      "properties": {
+        "percentage": {
+          "type": "FLOAT",
+          "name": "percentage",
+          "description": "The percentage of the entity the beneficially owned holding amounts to.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/hasOwnershipPercentage",
+          "extensions": {
+            "custom": {
+              "source": [
+                "EntityOwnership.hasOwnershipPercentage"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "BeneficialOwnership",
+            "BeneficialOwner_IS_OWNING_PARTY_BeneficialOwnership",
+            "Asset_HAS_BENEFICIAL_OWNER_BeneficialOwner"
+          ]
+        }
+      }
+    },
+    "LegalEntity_CONTROLS_LegalEntity": {
+      "type": "CONTROLS",
+      "from": {
+        "node": "LegalEntity"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "The entity controls the other, e.g. as its parent or its controlling shareholder.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/hasPartyInControl",
+      "properties": {
+        "role": {
+          "type": "STRING",
+          "name": "role",
+          "description": "The FIBO role of the controlling entity, e.g. GlobalUltimateParent.",
+          "one_of": [
+            "GlobalUltimateParent",
+            "DomesticUltimateParent",
+            "MajorityControllingParty",
+            "SoleControllingParty",
+            "JointControllingParty",
+            "SignificantShareholder"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "GlobalUltimateParent",
+                "DomesticUltimateParent",
+                "MajorityControllingParty",
+                "SoleControllingParty",
+                "JointControllingParty",
+                "SignificantShareholder"
+              ]
+            }
+          }
+        },
+        "basis": {
+          "type": "STRING",
+          "name": "basis",
+          "description": "Whether the control is de jure, by right, e.g. a majority of the votes, or de facto, by influence or investment.",
+          "one_of": [
+            "DeJure",
+            "DeFacto"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "DeJureControl",
+                "DeFactoControl"
+              ]
+            }
+          }
+        },
+        "since": {
+          "type": "DATE",
+          "name": "since",
+          "description": "When the control began.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/isInitiallyControlledOn",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ControlledThing.isInitiallyControlledOn"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "exists_LegalEntity_CONTROLS_LegalEntity_role": {
+          "type": "EXISTS",
+          "properties": [
+            "role"
+          ],
+          "name": "role_LegalEntity_CONTROLS_LegalEntity_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Control_HAS_PARTY_IN_CONTROL_ControllingParty",
+            "Control_INVOLVES_CONTROLLED_THING_ControlledThing",
+            "EntityControllingParty_IS_CONTROLLING_PARTY_OF_LegalEntity",
+            "GlobalUltimateParent",
+            "DomesticUltimateParent",
+            "MajorityControllingParty",
+            "SoleControllingParty",
+            "JointControllingParty",
+            "SignificantShareholder"
+          ]
+        }
+      }
+    },
+    "Person_HOLDS_ROLE_LegalEntity": {
+      "type": "HOLDS_ROLE",
+      "from": {
+        "node": "Person"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "A role the person holds in the entity: an officer, a director, a trustee, settlor or beneficiary of a trust, or a partner.",
+      "reference": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole",
+      "properties": {
+        "role": {
+          "type": "STRING",
+          "name": "role",
+          "description": "The FIBO role the person holds, e.g. ChiefExecutiveOfficer or Trustee.",
+          "one_of": [
+            "ChiefExecutiveOfficer",
+            "ChiefFinancialOfficer",
+            "CompanySecretary",
+            "ExecutiveBoardMember",
+            "NonExecutiveBoardMember",
+            "Trustee",
+            "Trustor",
+            "TrustBeneficiary",
+            "GeneralPartner",
+            "LimitedPartner",
+            "ManagingMember",
+            "SoleProprietor"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ChiefExecutiveOfficer",
+                "ChiefFinancialOfficer",
+                "CompanySecretary",
+                "ExecutiveBoardMember",
+                "NonExecutiveBoardMember",
+                "Trustee",
+                "Trustor",
+                "TrustBeneficiary",
+                "GeneralPartner",
+                "LimitedPartner",
+                "ManagingMember",
+                "SoleProprietor"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "exists_Person_HOLDS_ROLE_LegalEntity_role": {
+          "type": "EXISTS",
+          "properties": [
+            "role"
+          ],
+          "name": "role_Person_HOLDS_ROLE_LegalEntity_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Party_PLAYS_ROLE_PartyRole",
+            "Employer_HAS_EMPLOYEE_Employee",
+            "Trust_HAS_PARTY_ROLE_Trustee",
+            "Trust_HAS_PARTY_ROLE_Trustor",
+            "Trust_HAS_PARTY_ROLE_TrustBeneficiary",
+            "ChiefExecutiveOfficer",
+            "ChiefFinancialOfficer",
+            "CompanySecretary",
+            "ExecutiveBoardMember",
+            "NonExecutiveBoardMember",
+            "Trustee",
+            "Trustor",
+            "TrustBeneficiary",
+            "GeneralPartner",
+            "LimitedPartner",
+            "ManagingMember",
+            "SoleProprietor"
+          ]
+        }
+      }
+    },
+    "Agreement_GOVERNS_LegalEntity": {
+      "type": "GOVERNS",
+      "from": {
+        "node": "Agreement"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "The agreement governs the entity, e.g. a trust agreement its trust.",
+      "reference": "https://www.omg.org/spec/Commons/RegulatoryAgencies/governs",
+      "extensions": {
+        "custom": {
+          "source": [
+            "OrganizationCoveringAgreement_GOVERNS_LegalEntity",
+            "TrustAgreement_GOVERNS_Trust",
+            "PartnershipAgreement_GOVERNS_Partnership",
+            "BoardAgreement_GOVERNS_StockCorporation"
+          ]
+        }
+      }
+    },
+    "Agreement_HAS_PARTY_Person": {
+      "type": "HAS_PARTY",
+      "from": {
+        "node": "Agreement"
+      },
+      "to": {
+        "node": "Person"
+      },
+      "description": "A person who is a party to the agreement, e.g. the settlor or trustee of a trust.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasContractParty",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Contract_HAS_CONTRACT_PARTY_ContractParty",
+            "Agreement_HAS_PARTY_ROLE_PartyRole"
+          ]
+        }
+      }
+    },
+    "Agreement_HAS_PARTY_LegalEntity": {
+      "type": "HAS_PARTY",
+      "from": {
+        "node": "Agreement"
+      },
+      "to": {
+        "node": "LegalEntity"
+      },
+      "description": "A legal entity that is a party to the agreement, e.g. the corporation a board agreement covers.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasContractParty",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Contract_HAS_CONTRACT_PARTY_ContractParty",
+            "Agreement_HAS_PARTY_ROLE_PartyRole"
+          ]
+        }
+      }
+    }
+  }
+}

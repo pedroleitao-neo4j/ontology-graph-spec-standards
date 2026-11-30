@@ -1,0 +1,15 @@
+{
+  "source": "the full SNOMED CT International Edition 2026-07-01 ontology, simplified",
+  "link": "the SNOMED CT concept it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Findings and procedures", "values": ["Findings and procedures"]},
+      {"name": "Anatomy and organisms", "values": ["Anatomy and organisms"]},
+      {"name": "Products and substances", "values": ["Products and substances"]},
+      {"name": "Qualifiers", "values": ["Qualifiers"]}
+    ]
+  },
+  "sub": [],
+  "properties": true
+}

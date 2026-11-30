@@ -1,0 +1,21 @@
+{
+  "source": "the SNOMED CT International Edition 2026-07-01, read from the FHIR terminology server tx.fhir.org with ECL",
+  "link": "the concept's SNOMED CT URI",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Findings and procedures", "values": ["Findings and procedures"]},
+      {"name": "Anatomy and organisms", "values": ["Anatomy and organisms"]},
+      {"name": "Substances, products and objects", "values": ["Substances, products and objects"]},
+      {"name": "Qualifiers and context", "values": ["Qualifiers and context"]}
+    ]
+  },
+  "sub": ["sctid", "count", "domain"],
+  "lines": {
+    "by": "field:hierarchy",
+    "legend": {
+      "main": "the SNOMED CT hierarchy: is a",
+      "dashed": "an attribute of the concept model"
+    }
+  }
+}

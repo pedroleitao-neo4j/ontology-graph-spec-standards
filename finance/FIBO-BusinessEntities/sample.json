@@ -1,0 +1,1777 @@
+{
+  "scenario": "A fictional family-controlled corporate group. Harbor Lane Holdings, Inc., a privately held Delaware stock corporation with a Legal Entity Identifier, is the global ultimate parent of Harbor Lane Logistics Limited, an English private limited company it wholly owns and controls. The parent's 10,000,000 shares are held 62% by the Okafor Family Trust, a revocable Delaware trust that controls it as its significant shareholder, and 38% by its founder and chief executive, Maya Okafor. She settled the trust, is the beneficial owner of its shares and has delegated their control to the trustee, Daniel Reyes, who is also a non-executive director; Priya Natarajan is the chief financial officer and Amara Okafor the trust's beneficiary. The data has the entities' names, legal forms, registration identifiers, LEI, addresses and jurisdictions; the shareholdings, ownership percentages and shareholders' equity; the de jure control of the parent over its subsidiary and of the trust over the parent; the board's and officers' control and authority, and the chief executive's employment; and the trust agreement and board agreement, with their parties, provisions and documents.",
+  "nodes": {
+    "usa": {
+      "node": "Country",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/usa",
+        "isIndependent": true,
+        "hasTextualName": [
+          "United States of America"
+        ]
+      }
+    },
+    "uk": {
+      "node": "Country",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/uk",
+        "isIndependent": true,
+        "hasTextualName": [
+          "United Kingdom of Great Britain and Northern Ireland"
+        ]
+      }
+    },
+    "delaware": {
+      "node": "FederalState",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/delaware",
+        "hasTextualName": [
+          "Delaware"
+        ]
+      }
+    },
+    "england": {
+      "node": "CountrySubdivision",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/england",
+        "hasTextualName": [
+          "England"
+        ]
+      }
+    },
+    "wilmington": {
+      "node": "Municipality",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/wilmington",
+        "hasTextualName": [
+          "Wilmington"
+        ]
+      }
+    },
+    "london": {
+      "node": "Municipality",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/london",
+        "hasTextualName": [
+          "London"
+        ]
+      }
+    },
+    "kindState": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/kindState"
+      }
+    },
+    "kindNation": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/kindNation"
+      }
+    },
+    "kindCity": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/kindCity"
+      }
+    },
+    "jurDelaware": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/jurDelaware"
+      }
+    },
+    "jurEnglandWales": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/jurEnglandWales"
+      }
+    },
+    "parent": {
+      "node": [
+        "PrivatelyHeldCompany",
+        "LEIRegisteredEntity"
+      ],
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parent",
+        "hasLegalName": [
+          "Harbor Lane Holdings, Inc."
+        ]
+      }
+    },
+    "sub": {
+      "node": "PrivateLimitedCompany",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/sub"
+      }
+    },
+    "trust": {
+      "node": "RevocableTrust",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trust"
+      }
+    },
+    "addrScheme": {
+      "node": "PhysicalAddressingScheme",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrScheme"
+      }
+    },
+    "addrParent": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrParent",
+        "hasAddressLine1": "1209 Orange Street",
+        "hasCityName": "Wilmington",
+        "hasPostalCode": "19801"
+      }
+    },
+    "addrParentSite": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrParentSite"
+      }
+    },
+    "addrSub": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrSub",
+        "hasAddressLine1": "20 Gresham Street",
+        "hasCityName": "London",
+        "hasPostalCode": "EC2V 7JE"
+      }
+    },
+    "addrSubSite": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrSubSite"
+      }
+    },
+    "addrTrust": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrTrust",
+        "hasAddressLine1": "1000 North King Street",
+        "hasCityName": "Wilmington",
+        "hasPostalCode": "19801"
+      }
+    },
+    "addrTrustSite": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/addrTrustSite"
+      }
+    },
+    "leiScheme": {
+      "node": "LegalEntityIdentifierScheme",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/leiScheme"
+      }
+    },
+    "lei": {
+      "node": "LegalEntityIdentifier",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/lei",
+        "hasTextValue": [
+          "5493004HLHGRPXQ7KD87"
+        ]
+      }
+    },
+    "deFileScheme": {
+      "node": "RegistrationIdentifierScheme",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/deFileScheme"
+      }
+    },
+    "chScheme": {
+      "node": "RegistrationIdentifierScheme",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/chScheme"
+      }
+    },
+    "deFileNumber": {
+      "node": "RegistrationIdentifier",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/deFileNumber",
+        "hasTextValue": [
+          "7731942"
+        ]
+      }
+    },
+    "companyNumber": {
+      "node": "RegistrationIdentifier",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/companyNumber",
+        "hasTextValue": [
+          "14873520"
+        ]
+      }
+    },
+    "parentIncDate": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentIncDate",
+        "hasDateValue": "2011-04-18"
+      }
+    },
+    "parentCapital": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentCapital",
+        "hasAmount": 10000000.0,
+        "hasNumericValue": 10000000.0
+      }
+    },
+    "usd": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/usd",
+        "hasNumericCode": [
+          "840"
+        ],
+        "hasTextualName": [
+          "US Dollar"
+        ]
+      }
+    },
+    "currencyKind": {
+      "node": "QuantityKind",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/currencyKind"
+      }
+    },
+    "currencyDimension": {
+      "node": "QuantityDimension",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/currencyDimension"
+      }
+    },
+    "maya": {
+      "node": "LegallyCompetentNaturalPerson",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/maya",
+        "hasGender": "female"
+      }
+    },
+    "mayaName": {
+      "node": "PersonName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaName",
+        "hasFullLegalName": [
+          "Maya Adaeze Okafor"
+        ],
+        "hasSurname": [
+          "Okafor"
+        ]
+      }
+    },
+    "mayaDob": {
+      "node": "DateOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaDob",
+        "hasDateValue": "1974-03-12"
+      }
+    },
+    "mayaPob": {
+      "node": "PlaceOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaPob"
+      }
+    },
+    "daniel": {
+      "node": "LegallyCompetentNaturalPerson",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/daniel",
+        "hasGender": "male"
+      }
+    },
+    "danielName": {
+      "node": "PersonName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/danielName",
+        "hasFullLegalName": [
+          "Daniel Reyes"
+        ],
+        "hasSurname": [
+          "Reyes"
+        ]
+      }
+    },
+    "danielDob": {
+      "node": "DateOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/danielDob",
+        "hasDateValue": "1968-09-30"
+      }
+    },
+    "danielPob": {
+      "node": "PlaceOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/danielPob"
+      }
+    },
+    "priya": {
+      "node": "LegallyCompetentNaturalPerson",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/priya",
+        "hasGender": "female"
+      }
+    },
+    "priyaName": {
+      "node": "PersonName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/priyaName",
+        "hasFullLegalName": [
+          "Priya Natarajan"
+        ],
+        "hasSurname": [
+          "Natarajan"
+        ]
+      }
+    },
+    "priyaDob": {
+      "node": "DateOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/priyaDob",
+        "hasDateValue": "1981-01-22"
+      }
+    },
+    "priyaPob": {
+      "node": "PlaceOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/priyaPob"
+      }
+    },
+    "amara": {
+      "node": "LegallyCompetentNaturalPerson",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/amara",
+        "hasGender": "female"
+      }
+    },
+    "amaraName": {
+      "node": "PersonName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/amaraName",
+        "hasFullLegalName": [
+          "Amara Okafor"
+        ],
+        "hasSurname": [
+          "Okafor"
+        ]
+      }
+    },
+    "amaraDob": {
+      "node": "DateOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/amaraDob",
+        "hasDateValue": "2006-07-04"
+      }
+    },
+    "amaraPob": {
+      "node": "PlaceOfBirth",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/amaraPob"
+      }
+    },
+    "parentRole": {
+      "node": [
+        "GlobalUltimateParent",
+        "ControllingAffiliate"
+      ],
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentRole"
+      }
+    },
+    "subRole": {
+      "node": "Subsidiary",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subRole",
+        "isInitiallyControlledOn": "2019-06-03T00:00:00Z"
+      }
+    },
+    "parentControlled": {
+      "node": "ControlledParty",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentControlled",
+        "isInitiallyControlledOn": "2011-04-18T00:00:00Z"
+      }
+    },
+    "trustShareholder": {
+      "node": "SignificantShareholder",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustShareholder"
+      }
+    },
+    "mayaShareholder": {
+      "node": "Shareholder",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaShareholder"
+      }
+    },
+    "mayaBO": {
+      "node": "BeneficialOwner",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaBO"
+      }
+    },
+    "mayaCEO": {
+      "node": "ChiefExecutiveOfficer",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaCEO"
+      }
+    },
+    "priyaCFO": {
+      "node": "ChiefFinancialOfficer",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/priyaCFO"
+      }
+    },
+    "danielDirector": {
+      "node": [
+        "NonExecutiveBoardMember",
+        "Counterparty"
+      ],
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/danielDirector"
+      }
+    },
+    "trustor": {
+      "node": [
+        "Trustor",
+        "ContractPrincipal"
+      ],
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustor"
+      }
+    },
+    "trustee": {
+      "node": [
+        "Trustee",
+        "ControllingNominee",
+        "Counterparty"
+      ],
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustee"
+      }
+    },
+    "beneficiary": {
+      "node": [
+        "TrustBeneficiary"
+      ],
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/beneficiary"
+      }
+    },
+    "parentEmployer": {
+      "node": "Employer",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentEmployer"
+      }
+    },
+    "parentBoardPrincipal": {
+      "node": "ContractPrincipal",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentBoardPrincipal"
+      }
+    },
+    "trustAgreement": {
+      "node": "TrustAgreement",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustAgreement",
+        "isAssignable": false
+      }
+    },
+    "trustAgreementClause": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustAgreementClause",
+        "hasLegalDescription": [
+          "The trustee shall hold the trust property, including the settlor's shares in Harbor Lane Holdings, Inc., for the benefit of the beneficiary, and the settlor may revoke this trust at any time during her lifetime."
+        ]
+      }
+    },
+    "trustAgreementDoc": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustAgreementDoc"
+      }
+    },
+    "boardAgreement": {
+      "node": "BoardAgreement",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/boardAgreement",
+        "isAssignable": false
+      }
+    },
+    "boardAgreementClause": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/boardAgreementClause",
+        "hasLegalDescription": [
+          "The board of directors of the Corporation shall consist of not fewer than two nor more than seven directors, elected annually by the stockholders."
+        ]
+      }
+    },
+    "boardAgreementDoc": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/boardAgreementDoc"
+      }
+    },
+    "statusActive": {
+      "node": "RelationshipStatus",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/statusActive"
+      }
+    },
+    "parentEquity": {
+      "node": "ShareholdersEquity",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentEquity"
+      }
+    },
+    "subEquity": {
+      "node": "ShareholdersEquity",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subEquity"
+      }
+    },
+    "parentEquityPaidIn": {
+      "node": "PaidInCapital",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentEquityPaidIn"
+      }
+    },
+    "parentEquityRetained": {
+      "node": "RetainedEarnings",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentEquityRetained"
+      }
+    },
+    "subEquityPaidIn": {
+      "node": "PaidInCapital",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subEquityPaidIn"
+      }
+    },
+    "subEquityRetained": {
+      "node": "RetainedEarnings",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subEquityRetained"
+      }
+    },
+    "subShares": {
+      "node": "Shareholding",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subShares",
+        "consistsOfNumberOfUnits": 1000000.0,
+        "hasAcquisitionDate": "2019-06-03T00:00:00Z"
+      }
+    },
+    "subSharesOwnership": {
+      "node": "DirectConsolidation",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subSharesOwnership",
+        "hasOwnershipPercentage": [
+          100.0
+        ]
+      }
+    },
+    "trustShares": {
+      "node": "Shareholding",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustShares",
+        "consistsOfNumberOfUnits": 6200000.0,
+        "hasAcquisitionDate": "2015-11-02T00:00:00Z"
+      }
+    },
+    "trustSharesOwnership": {
+      "node": "EntityOwnership",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustSharesOwnership",
+        "hasOwnershipPercentage": [
+          62.0
+        ]
+      }
+    },
+    "mayaShares": {
+      "node": "Shareholding",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaShares",
+        "consistsOfNumberOfUnits": 3800000.0,
+        "hasAcquisitionDate": "2011-04-18T00:00:00Z"
+      }
+    },
+    "mayaSharesOwnership": {
+      "node": "EntityOwnership",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaSharesOwnership",
+        "hasOwnershipPercentage": [
+          38.0
+        ]
+      }
+    },
+    "boOwnership": {
+      "node": "BeneficialOwnership",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/boOwnership"
+      }
+    },
+    "subControl": {
+      "node": "DeJureControl",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subControl"
+      }
+    },
+    "shareholderControl": {
+      "node": "DeJureControl",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/shareholderControl"
+      }
+    },
+    "boardControl": {
+      "node": "BoardMembership",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/boardControl"
+      }
+    },
+    "trustControl": {
+      "node": "DeJureControl",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustControl"
+      }
+    },
+    "trustControlled": {
+      "node": "ControlledParty",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustControlled",
+        "isInitiallyControlledOn": "2015-11-02T00:00:00Z"
+      }
+    },
+    "mayaEmployment": {
+      "node": "Employment",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/mayaEmployment"
+      }
+    },
+    "officerAuthority": {
+      "node": "Authorization",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/officerAuthority"
+      }
+    },
+    "parentAuthorizer": {
+      "node": "AuthorizingParty",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentAuthorizer"
+      }
+    },
+    "parentOrgName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parentOrgName",
+        "hasTextValue": [
+          "Harbor Lane Holdings, Inc."
+        ]
+      }
+    },
+    "subOrgName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/subOrgName",
+        "hasTextValue": [
+          "Harbor Lane Logistics Limited"
+        ]
+      }
+    },
+    "trustOrgName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustOrgName",
+        "hasTextValue": [
+          "Okafor Family Trust"
+        ]
+      }
+    },
+    "elfScheme": {
+      "node": "EntityLegalFormScheme",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/elfScheme"
+      }
+    },
+    "formDeCorp": {
+      "node": "EntityLegalForm",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/formDeCorp",
+        "hasTextualName": [
+          "Corporation"
+        ],
+        "hasLegalFormAbbreviation": [
+          "Inc."
+        ]
+      }
+    },
+    "formDeCorpCode": {
+      "node": "EntityLegalFormIdentifier",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/formDeCorpCode",
+        "hasTextValue": [
+          "DEC1"
+        ]
+      }
+    },
+    "formUkLtd": {
+      "node": "EntityLegalForm",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/formUkLtd",
+        "hasTextualName": [
+          "Private limited company"
+        ],
+        "hasLegalFormAbbreviation": [
+          "Ltd"
+        ]
+      }
+    },
+    "formUkLtdCode": {
+      "node": "EntityLegalFormIdentifier",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/formUkLtdCode",
+        "hasTextValue": [
+          "UKL1"
+        ]
+      }
+    }
+  },
+  "relationships": [
+    [
+      "kindState",
+      "CLASSIFIES",
+      "delaware"
+    ],
+    [
+      "kindNation",
+      "CLASSIFIES",
+      "england"
+    ],
+    [
+      "kindCity",
+      "CLASSIFIES",
+      "wilmington"
+    ],
+    [
+      "kindCity",
+      "CLASSIFIES",
+      "london"
+    ],
+    [
+      "usa",
+      "HAS_PART",
+      "delaware"
+    ],
+    [
+      "delaware",
+      "HAS_PART",
+      "wilmington"
+    ],
+    [
+      "uk",
+      "HAS_PART",
+      "england"
+    ],
+    [
+      "england",
+      "HAS_PART",
+      "london"
+    ],
+    [
+      "jurDelaware",
+      "HAS_REACH",
+      "delaware"
+    ],
+    [
+      "jurEnglandWales",
+      "HAS_REACH",
+      "england"
+    ],
+    [
+      "parent",
+      "IS_ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "parent",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "sub",
+      "IS_ORGANIZED_IN",
+      "jurEnglandWales"
+    ],
+    [
+      "sub",
+      "IS_RECOGNIZED_IN",
+      "jurEnglandWales"
+    ],
+    [
+      "trust",
+      "IS_ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "trust",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "parent",
+      "IS_INCORPORATED_IN",
+      "jurDelaware"
+    ],
+    [
+      "addrScheme",
+      "DEFINES",
+      "addrParent"
+    ],
+    [
+      "addrParent",
+      "HAS_SUBDIVISION",
+      "delaware"
+    ],
+    [
+      "addrParent",
+      "IS_INDEX_TO",
+      "addrParentSite"
+    ],
+    [
+      "addrScheme",
+      "DEFINES",
+      "addrSub"
+    ],
+    [
+      "addrSub",
+      "HAS_SUBDIVISION",
+      "england"
+    ],
+    [
+      "addrSub",
+      "IS_INDEX_TO",
+      "addrSubSite"
+    ],
+    [
+      "addrScheme",
+      "DEFINES",
+      "addrTrust"
+    ],
+    [
+      "addrTrust",
+      "HAS_SUBDIVISION",
+      "delaware"
+    ],
+    [
+      "addrTrust",
+      "IS_INDEX_TO",
+      "addrTrustSite"
+    ],
+    [
+      "parent",
+      "HAS_LEGAL_ADDRESS",
+      "addrParent"
+    ],
+    [
+      "sub",
+      "HAS_LEGAL_ADDRESS",
+      "addrSub"
+    ],
+    [
+      "trust",
+      "HAS_LEGAL_ADDRESS",
+      "addrTrust"
+    ],
+    [
+      "leiScheme",
+      "DEFINES",
+      "lei"
+    ],
+    [
+      "leiScheme",
+      "HAS_MEMBER",
+      "lei"
+    ],
+    [
+      "lei",
+      "IDENTIFIES",
+      "parent"
+    ],
+    [
+      "lei",
+      "DENOTES",
+      "parent"
+    ],
+    [
+      "deFileScheme",
+      "DEFINES",
+      "deFileNumber"
+    ],
+    [
+      "deFileScheme",
+      "HAS_MEMBER",
+      "deFileNumber"
+    ],
+    [
+      "deFileNumber",
+      "IDENTIFIES",
+      "parent"
+    ],
+    [
+      "deFileNumber",
+      "DENOTES",
+      "parent"
+    ],
+    [
+      "chScheme",
+      "DEFINES",
+      "companyNumber"
+    ],
+    [
+      "chScheme",
+      "HAS_MEMBER",
+      "companyNumber"
+    ],
+    [
+      "companyNumber",
+      "IDENTIFIES",
+      "sub"
+    ],
+    [
+      "companyNumber",
+      "DENOTES",
+      "sub"
+    ],
+    [
+      "parent",
+      "HAS_DATE_OF_INCORPORATION",
+      "parentIncDate"
+    ],
+    [
+      "parent",
+      "HAS_ISSUED_CAPITAL",
+      "parentCapital"
+    ],
+    [
+      "usd",
+      "HAS_QUANTITY_KIND",
+      "currencyKind"
+    ],
+    [
+      "currencyKind",
+      "HAS_DIMENSION",
+      "currencyDimension"
+    ],
+    [
+      "usa",
+      "USES",
+      "usd"
+    ],
+    [
+      "parentCapital",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "parentCapital",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "maya",
+      "HAS_NAME",
+      "mayaName"
+    ],
+    [
+      "maya",
+      "HAS_DATE_OF_BIRTH",
+      "mayaDob"
+    ],
+    [
+      "maya",
+      "HAS_PLACE_OF_BIRTH",
+      "mayaPob"
+    ],
+    [
+      "maya",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "mayaName",
+      "DENOTES",
+      "maya"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "mayaName"
+    ],
+    [
+      "daniel",
+      "HAS_NAME",
+      "danielName"
+    ],
+    [
+      "daniel",
+      "HAS_DATE_OF_BIRTH",
+      "danielDob"
+    ],
+    [
+      "daniel",
+      "HAS_PLACE_OF_BIRTH",
+      "danielPob"
+    ],
+    [
+      "daniel",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "danielName",
+      "DENOTES",
+      "daniel"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "danielName"
+    ],
+    [
+      "priya",
+      "HAS_NAME",
+      "priyaName"
+    ],
+    [
+      "priya",
+      "HAS_DATE_OF_BIRTH",
+      "priyaDob"
+    ],
+    [
+      "priya",
+      "HAS_PLACE_OF_BIRTH",
+      "priyaPob"
+    ],
+    [
+      "priya",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "priyaName",
+      "DENOTES",
+      "priya"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "priyaName"
+    ],
+    [
+      "amara",
+      "HAS_NAME",
+      "amaraName"
+    ],
+    [
+      "amara",
+      "HAS_DATE_OF_BIRTH",
+      "amaraDob"
+    ],
+    [
+      "amara",
+      "HAS_PLACE_OF_BIRTH",
+      "amaraPob"
+    ],
+    [
+      "amara",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "amaraName",
+      "DENOTES",
+      "amara"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "amaraName"
+    ],
+    [
+      "parent",
+      "PLAYS_ROLE",
+      "parentRole"
+    ],
+    [
+      "sub",
+      "PLAYS_ROLE",
+      "subRole"
+    ],
+    [
+      "subRole",
+      "IS_AFFILIATE_OF",
+      "parentRole"
+    ],
+    [
+      "parentRole",
+      "IS_AFFILIATE_OF",
+      "subRole"
+    ],
+    [
+      "parent",
+      "PLAYS_ROLE",
+      "parentControlled"
+    ],
+    [
+      "trust",
+      "PLAYS_ROLE",
+      "trustShareholder"
+    ],
+    [
+      "maya",
+      "PLAYS_ROLE",
+      "mayaShareholder"
+    ],
+    [
+      "maya",
+      "PLAYS_ROLE",
+      "mayaBO"
+    ],
+    [
+      "maya",
+      "PLAYS_ROLE",
+      "mayaCEO"
+    ],
+    [
+      "priya",
+      "PLAYS_ROLE",
+      "priyaCFO"
+    ],
+    [
+      "daniel",
+      "PLAYS_ROLE",
+      "danielDirector"
+    ],
+    [
+      "maya",
+      "PLAYS_ROLE",
+      "trustor"
+    ],
+    [
+      "daniel",
+      "PLAYS_ROLE",
+      "trustee"
+    ],
+    [
+      "amara",
+      "PLAYS_ROLE",
+      "beneficiary"
+    ],
+    [
+      "parent",
+      "PLAYS_ROLE",
+      "parentEmployer"
+    ],
+    [
+      "parent",
+      "PLAYS_ROLE",
+      "parentBoardPrincipal"
+    ],
+    [
+      "trust",
+      "HAS_PARTY_ROLE",
+      "trustor"
+    ],
+    [
+      "trust",
+      "HAS_PARTY_ROLE",
+      "trustee"
+    ],
+    [
+      "trust",
+      "HAS_PARTY_ROLE",
+      "beneficiary"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PARTY_ROLE",
+      "trustor"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PARTY_ROLE",
+      "trustee"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PARTY_ROLE",
+      "beneficiary"
+    ],
+    [
+      "trustAgreement",
+      "HAS_CONTRACT_PARTY",
+      "trustor"
+    ],
+    [
+      "trustAgreement",
+      "HAS_CONTRACT_PARTY",
+      "trustee"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PRINCIPAL_PARTY",
+      "trustor"
+    ],
+    [
+      "trustAgreement",
+      "HAS_COUNTERPARTY",
+      "trustee"
+    ],
+    [
+      "trustAgreement",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "trustAgreementClause"
+    ],
+    [
+      "trustAgreement",
+      "MANDATES",
+      "trustAgreementClause"
+    ],
+    [
+      "trustAgreementDoc",
+      "IS_EVIDENCE_FOR",
+      "trustAgreement"
+    ],
+    [
+      "trustAgreementDoc",
+      "RECORDS",
+      "trustAgreement"
+    ],
+    [
+      "trustAgreement",
+      "HAS_SUBJECT_ROLE",
+      "trustor"
+    ],
+    [
+      "trustAgreement",
+      "GOVERNS",
+      "trust"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PARTY_ROLE",
+      "parentBoardPrincipal"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PARTY_ROLE",
+      "danielDirector"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PARTY_ROLE",
+      "mayaCEO"
+    ],
+    [
+      "boardAgreement",
+      "HAS_CONTRACT_PARTY",
+      "parentBoardPrincipal"
+    ],
+    [
+      "boardAgreement",
+      "HAS_CONTRACT_PARTY",
+      "danielDirector"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PRINCIPAL_PARTY",
+      "parentBoardPrincipal"
+    ],
+    [
+      "boardAgreement",
+      "HAS_COUNTERPARTY",
+      "danielDirector"
+    ],
+    [
+      "boardAgreement",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "boardAgreementClause"
+    ],
+    [
+      "boardAgreement",
+      "MANDATES",
+      "boardAgreementClause"
+    ],
+    [
+      "boardAgreementDoc",
+      "IS_EVIDENCE_FOR",
+      "boardAgreement"
+    ],
+    [
+      "boardAgreementDoc",
+      "RECORDS",
+      "boardAgreement"
+    ],
+    [
+      "boardAgreement",
+      "HAS_SUBJECT_ROLE",
+      "parentBoardPrincipal"
+    ],
+    [
+      "boardAgreement",
+      "GOVERNS",
+      "parent"
+    ],
+    [
+      "parentEquity",
+      "HAS_ARGUMENT",
+      "parentEquityPaidIn"
+    ],
+    [
+      "parentEquity",
+      "HAS_ARGUMENT",
+      "parentEquityRetained"
+    ],
+    [
+      "subEquity",
+      "HAS_ARGUMENT",
+      "subEquityPaidIn"
+    ],
+    [
+      "subEquity",
+      "HAS_ARGUMENT",
+      "subEquityRetained"
+    ],
+    [
+      "parentRole",
+      "OWNS_ASSET",
+      "subShares"
+    ],
+    [
+      "parentRole",
+      "IS_OWNING_PARTY",
+      "subSharesOwnership"
+    ],
+    [
+      "subShares",
+      "IS_OWNED_ASSET",
+      "subSharesOwnership"
+    ],
+    [
+      "subSharesOwnership",
+      "HAS_OWNING_ENTITY",
+      "parent"
+    ],
+    [
+      "statusActive",
+      "CLASSIFIES",
+      "subSharesOwnership"
+    ],
+    [
+      "subSharesOwnership",
+      "HAS_SUBJECT_ROLE",
+      "subRole"
+    ],
+    [
+      "parentRole",
+      "HOLDS",
+      "subEquity"
+    ],
+    [
+      "trustShareholder",
+      "OWNS_ASSET",
+      "trustShares"
+    ],
+    [
+      "trustShareholder",
+      "IS_OWNING_PARTY",
+      "trustSharesOwnership"
+    ],
+    [
+      "trustShares",
+      "IS_OWNED_ASSET",
+      "trustSharesOwnership"
+    ],
+    [
+      "trustSharesOwnership",
+      "HAS_OWNING_ENTITY",
+      "trust"
+    ],
+    [
+      "statusActive",
+      "CLASSIFIES",
+      "trustSharesOwnership"
+    ],
+    [
+      "trustSharesOwnership",
+      "HAS_SUBJECT_ROLE",
+      "parentControlled"
+    ],
+    [
+      "trustShareholder",
+      "HOLDS",
+      "parentEquity"
+    ],
+    [
+      "mayaShareholder",
+      "OWNS_ASSET",
+      "mayaShares"
+    ],
+    [
+      "mayaShareholder",
+      "IS_OWNING_PARTY",
+      "mayaSharesOwnership"
+    ],
+    [
+      "mayaShares",
+      "IS_OWNED_ASSET",
+      "mayaSharesOwnership"
+    ],
+    [
+      "mayaSharesOwnership",
+      "HAS_OWNING_ENTITY",
+      "maya"
+    ],
+    [
+      "statusActive",
+      "CLASSIFIES",
+      "mayaSharesOwnership"
+    ],
+    [
+      "mayaSharesOwnership",
+      "HAS_SUBJECT_ROLE",
+      "parentControlled"
+    ],
+    [
+      "mayaShareholder",
+      "HOLDS",
+      "parentEquity"
+    ],
+    [
+      "trustShares",
+      "HAS_BENEFICIAL_OWNER",
+      "mayaBO"
+    ],
+    [
+      "mayaBO",
+      "OWNS_ASSET",
+      "trustShares"
+    ],
+    [
+      "mayaBO",
+      "IS_OWNING_PARTY",
+      "boOwnership"
+    ],
+    [
+      "trustShares",
+      "IS_OWNED_ASSET",
+      "boOwnership"
+    ],
+    [
+      "boOwnership",
+      "HAS_SUBJECT_ROLE",
+      "mayaBO"
+    ],
+    [
+      "mayaBO",
+      "DELEGATES_CONTROL_TO",
+      "trustee"
+    ],
+    [
+      "trustee",
+      "HAS_DELEGATED_CONTROL_OF",
+      "trustShares"
+    ],
+    [
+      "subControl",
+      "HAS_PARTY_IN_CONTROL",
+      "parentRole"
+    ],
+    [
+      "subControl",
+      "INVOLVES_CONTROLLED_THING",
+      "subRole"
+    ],
+    [
+      "subControl",
+      "HAS_SUBJECT_ROLE",
+      "subRole"
+    ],
+    [
+      "subRole",
+      "HAS_CONTROLLING_PARTY",
+      "parentRole"
+    ],
+    [
+      "parentRole",
+      "IS_CONTROLLING_PARTY_OF",
+      "sub"
+    ],
+    [
+      "shareholderControl",
+      "HAS_PARTY_IN_CONTROL",
+      "trustShareholder"
+    ],
+    [
+      "shareholderControl",
+      "INVOLVES_CONTROLLED_THING",
+      "parentControlled"
+    ],
+    [
+      "shareholderControl",
+      "HAS_SUBJECT_ROLE",
+      "parentControlled"
+    ],
+    [
+      "boardControl",
+      "HAS_PARTY_IN_CONTROL",
+      "mayaCEO"
+    ],
+    [
+      "parentControlled",
+      "HAS_CONTROLLING_PARTY",
+      "mayaCEO"
+    ],
+    [
+      "boardControl",
+      "HAS_PARTY_IN_CONTROL",
+      "priyaCFO"
+    ],
+    [
+      "parentControlled",
+      "HAS_CONTROLLING_PARTY",
+      "priyaCFO"
+    ],
+    [
+      "boardControl",
+      "HAS_PARTY_IN_CONTROL",
+      "danielDirector"
+    ],
+    [
+      "parentControlled",
+      "HAS_CONTROLLING_PARTY",
+      "danielDirector"
+    ],
+    [
+      "boardControl",
+      "INVOLVES_CONTROLLED_THING",
+      "parentControlled"
+    ],
+    [
+      "boardControl",
+      "HAS_SUBJECT_ROLE",
+      "parentControlled"
+    ],
+    [
+      "parentControlled",
+      "HAS_CONTROLLING_PARTY",
+      "trustShareholder"
+    ],
+    [
+      "trustControl",
+      "HAS_PARTY_IN_CONTROL",
+      "trustee"
+    ],
+    [
+      "trust",
+      "PLAYS_ROLE",
+      "trustControlled"
+    ],
+    [
+      "trustControl",
+      "INVOLVES_CONTROLLED_THING",
+      "trustControlled"
+    ],
+    [
+      "trustControl",
+      "HAS_SUBJECT_ROLE",
+      "trustControlled"
+    ],
+    [
+      "trustControlled",
+      "HAS_CONTROLLING_PARTY",
+      "trustee"
+    ],
+    [
+      "mayaEmployment",
+      "HAS_EMPLOYED_PARTY",
+      "mayaCEO"
+    ],
+    [
+      "parentEmployer",
+      "HAS_EMPLOYEE",
+      "mayaCEO"
+    ],
+    [
+      "parentEmployer",
+      "IS_EMPLOYING_PARTY",
+      "mayaEmployment"
+    ],
+    [
+      "mayaEmployment",
+      "HAS_MEMBERSHIP",
+      "parentEmployer"
+    ],
+    [
+      "mayaCEO",
+      "IS_ORGANIZATION_MEMBER",
+      "mayaEmployment"
+    ],
+    [
+      "mayaEmployment",
+      "HAS_SUBJECT_ROLE",
+      "mayaCEO"
+    ],
+    [
+      "officerAuthority",
+      "HAS_AUTHORIZED_PARTY",
+      "mayaCEO"
+    ],
+    [
+      "officerAuthority",
+      "HAS_AUTHORIZED_PARTY",
+      "priyaCFO"
+    ],
+    [
+      "officerAuthority",
+      "HAS_AUTHORIZED_PARTY",
+      "danielDirector"
+    ],
+    [
+      "officerAuthority",
+      "HAS_AUTHORIZED_PARTY",
+      "trustee"
+    ],
+    [
+      "parent",
+      "PLAYS_ROLE",
+      "parentAuthorizer"
+    ],
+    [
+      "officerAuthority",
+      "HAS_AUTHORIZING_PARTY",
+      "parentAuthorizer"
+    ],
+    [
+      "officerAuthority",
+      "HAS_SUBJECT_ROLE",
+      "parentAuthorizer"
+    ],
+    [
+      "parent",
+      "HAS_NAME",
+      "parentOrgName"
+    ],
+    [
+      "parentOrgName",
+      "DENOTES",
+      "parent"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "parentOrgName"
+    ],
+    [
+      "sub",
+      "HAS_NAME",
+      "subOrgName"
+    ],
+    [
+      "subOrgName",
+      "DENOTES",
+      "sub"
+    ],
+    [
+      "jurEnglandWales",
+      "APPLIES_TO",
+      "subOrgName"
+    ],
+    [
+      "trust",
+      "HAS_NAME",
+      "trustOrgName"
+    ],
+    [
+      "trustOrgName",
+      "DENOTES",
+      "trust"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "trustOrgName"
+    ],
+    [
+      "formDeCorp",
+      "CLASSIFIES",
+      "parent"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "formDeCorp"
+    ],
+    [
+      "elfScheme",
+      "DEFINES",
+      "formDeCorp"
+    ],
+    [
+      "elfScheme",
+      "DEFINES",
+      "formDeCorpCode"
+    ],
+    [
+      "elfScheme",
+      "HAS_MEMBER",
+      "formDeCorpCode"
+    ],
+    [
+      "formDeCorpCode",
+      "DENOTES",
+      "formDeCorp"
+    ],
+    [
+      "formUkLtd",
+      "CLASSIFIES",
+      "sub"
+    ],
+    [
+      "jurEnglandWales",
+      "APPLIES_TO",
+      "formUkLtd"
+    ],
+    [
+      "elfScheme",
+      "DEFINES",
+      "formUkLtd"
+    ],
+    [
+      "elfScheme",
+      "DEFINES",
+      "formUkLtdCode"
+    ],
+    [
+      "elfScheme",
+      "HAS_MEMBER",
+      "formUkLtdCode"
+    ],
+    [
+      "formUkLtdCode",
+      "DENOTES",
+      "formUkLtd"
+    ]
+  ],
+  "open": {
+    "OwnersEquity_HAS_ARGUMENT_PaidInCapital": "FIBO requires every OwnersEquity to have a PaidInCapital and a RetainedEarnings argument, but PaidInCapital and RetainedEarnings are themselves OwnersEquity, so no finite data can meet the minimum without a cycle; the shareholders' equity of each company has both, and they have none.",
+    "OwnersEquity_HAS_ARGUMENT_RetainedEarnings": "As for HAS_ARGUMENT to PaidInCapital: RetainedEarnings and PaidInCapital are themselves OwnersEquity, so the minimum can't be met by finite data."
+  }
+}

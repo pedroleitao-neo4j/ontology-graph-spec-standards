@@ -1,0 +1,939 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2026-10",
+  "id": "fibo-securities-2026-10-simplified",
+  "name": "FIBO securities and derivatives, simplified",
+  "description": "A simplified view of the securities and derivatives modules of FIBO, the EDM Council's Financial Industry Business Ontology, as a property graph. Organizations issue Securities, such as shares and bonds, hold them and underwrite them, and securities are listed on Exchanges. Derivatives, such as swaps, options and futures, are entered into by organizations, exchange Legs that each organization pays or receives, and are written on an underlier, a ReferenceRate or a Security. The kinds of security, derivative and leg are properties rather than labels; identifiers such as the ISIN, prices, coupon and leg rates, currencies and dates are values on the nodes rather than nodes of their own; and an organization's role in a derivative is a property of its HAS_PARTY relationship. Derived from the full FIBO securities and derivatives ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Organization": {
+      "labels": {
+        "identifier": "Organization"
+      },
+      "description": "An organization that issues, holds, underwrites or trades securities and derivatives, e.g. a corporation, a bank or an asset manager; with its legal name and address.",
+      "reference": "https://www.omg.org/spec/Commons/Organizations/LegalEntity",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the organization.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalEntity.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The legal name of the organization.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Organization_HAS_NAME_OrganizationName",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "city": {
+          "type": "STRING",
+          "name": "city",
+          "description": "The city of its legal address.",
+          "reference": "https://www.omg.org/spec/Commons/Locations/hasCityName",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PhysicalAddress.hasCityName"
+              ]
+            }
+          }
+        },
+        "jurisdiction": {
+          "type": "STRING",
+          "name": "jurisdiction",
+          "description": "The jurisdiction it is organized in, e.g. Delaware.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "LegalEntity_IS_ORGANIZED_IN_Jurisdiction"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Organization": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Organization_key"
+        },
+        "exists_Organization_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Organization_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "LegalEntity",
+            "Corporation",
+            "StockCorporation",
+            "OrganizationName",
+            "ConventionalStreetAddress"
+          ],
+          "area": "Parties and markets"
+        }
+      }
+    },
+    "Exchange": {
+      "labels": {
+        "identifier": "Exchange"
+      },
+      "description": "A regulated market on which securities are listed and traded, e.g. the New York Stock Exchange.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/Exchange",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the exchange.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Exchange.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The formal name of the exchange.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasFormalName",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Exchange.hasFormalName"
+              ]
+            }
+          }
+        },
+        "acronym": {
+          "type": "STRING",
+          "name": "acronym",
+          "description": "The acronym the exchange is known by, e.g. NYSE.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/hasFacilityAcronym",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Exchange.hasFacilityAcronym"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Exchange": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Exchange_key"
+        },
+        "exists_Exchange_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Exchange_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Exchange"
+          ],
+          "area": "Parties and markets"
+        }
+      }
+    },
+    "Security": {
+      "labels": {
+        "identifier": "Security"
+      },
+      "description": "A tradable financial instrument an issuer issues to investors: a share, which confers ownership of the issuer, or a bond or other debt instrument, which the issuer must repay with interest.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the security.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Security.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the security is called, e.g. its class or series.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/hasInstrumentDescription",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FinancialInstrument.hasInstrumentDescription",
+                "Bond.hasSeries"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of security, the FIBO class it is.",
+          "one_of": [
+            "CommonShare",
+            "PreferredShare",
+            "CorporateBond",
+            "SovereignBond",
+            "MunicipalBond",
+            "Bond",
+            "DebtInstrument"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "CommonShare",
+                "PreferredShare",
+                "CorporateBond",
+                "SovereignBond",
+                "MunicipalBond",
+                "Bond",
+                "DebtInstrument"
+              ]
+            }
+          }
+        },
+        "isin": {
+          "type": "STRING",
+          "name": "isin",
+          "description": "The International Securities Identification Number of the security (ISO 6166).",
+          "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InternationalSecuritiesIdentificationNumber",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "nationalId": {
+          "type": "STRING",
+          "name": "nationalId",
+          "description": "Its national identifier, e.g. a CUSIP in the United States.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "NationalSecuritiesIdentifyingNumber",
+                "Designation.hasTextValue"
+              ]
+            }
+          }
+        },
+        "currency": {
+          "type": "STRING",
+          "name": "currency",
+          "description": "The ISO 4217 code of the currency the security is denominated in, e.g. USD.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FinancialInstrument_IS_DENOMINATED_IN_Currency"
+              ]
+            }
+          }
+        },
+        "price": {
+          "type": "FLOAT",
+          "name": "price",
+          "description": "Its latest price, in its currency; for a bond, per 100 of face value.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Security_HAS_PRICE_SecurityPrice",
+                "MonetaryAmount.hasAmount"
+              ]
+            }
+          }
+        },
+        "priceDateTime": {
+          "type": "ZONED DATETIME",
+          "name": "priceDateTime",
+          "description": "When the price was observed.",
+          "reference": "https://www.omg.org/spec/Commons/DatesAndTimes/hasObservedDateTime",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SecurityPrice.hasObservedDateTime"
+              ]
+            }
+          }
+        },
+        "sharesOutstanding": {
+          "type": "INTEGER",
+          "name": "sharesOutstanding",
+          "description": "For a share, the number of shares outstanding.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasSharesOutstanding",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Share.hasSharesOutstanding"
+              ]
+            }
+          }
+        },
+        "couponRate": {
+          "type": "FLOAT",
+          "name": "couponRate",
+          "description": "For a bond, its coupon as a percentage a year, e.g. 4.75.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CouponPaymentTerms_HAS_INTEREST_RATE_BondCoupon",
+                "InterestRate.hasRateValue"
+              ]
+            }
+          }
+        },
+        "maturityDate": {
+          "type": "DATE",
+          "name": "maturityDate",
+          "description": "For a bond, when its principal is repaid.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "CreditAgreementRepaidAtMaturity_HAS_MATURITY_DATE_ExplicitDate",
+                "Date.hasDateValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Security": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Security_key"
+        },
+        "exists_Security_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Security_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Security",
+            "Share",
+            "CommonShare",
+            "Bond",
+            "CorporateBond",
+            "DebtInstrument",
+            "ListedSecurity",
+            "InternationalSecuritiesIdentificationNumber",
+            "NationalSecuritiesIdentifyingNumber",
+            "SecurityPrice"
+          ],
+          "area": "Securities"
+        }
+      }
+    },
+    "Derivative": {
+      "labels": {
+        "identifier": "Derivative"
+      },
+      "description": "A contract whose value derives from an underlier, such as a reference rate or a security: a swap, an option, a future or a forward.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/DerivativeInstrument",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the derivative.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "DerivativeInstrument.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "What the derivative is, in a few words.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/hasInstrumentDescription",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FinancialInstrument.hasInstrumentDescription"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The kind of derivative, the FIBO class it is.",
+          "one_of": [
+            "InterestRateSwap",
+            "CreditDefaultSwap",
+            "EquitySwap",
+            "Swap",
+            "CallOption",
+            "PutOption",
+            "Option",
+            "Future",
+            "Forward"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "InterestRateSwap",
+                "CreditDefaultSwap",
+                "EquitySwap",
+                "Swap",
+                "CallOption",
+                "PutOption",
+                "Option",
+                "Future",
+                "Forward"
+              ]
+            }
+          }
+        },
+        "currency": {
+          "type": "STRING",
+          "name": "currency",
+          "description": "The ISO 4217 code of the currency it is denominated in.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "FinancialInstrument_IS_DENOMINATED_IN_Currency"
+              ]
+            }
+          }
+        },
+        "expirationDate": {
+          "type": "DATE",
+          "name": "expirationDate",
+          "description": "When the derivative expires.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "DerivativeInstrument_HAS_EXPIRATION_DATE_Date",
+                "Date.hasDateValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Derivative": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Derivative_key"
+        },
+        "exists_Derivative_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Derivative_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "DerivativeInstrument",
+            "Swap",
+            "InterestRateSwap",
+            "Option",
+            "Future",
+            "Forward"
+          ],
+          "area": "Derivatives"
+        }
+      }
+    },
+    "Leg": {
+      "labels": {
+        "identifier": "Leg"
+      },
+      "description": "One side of a swap: the payments one party makes to the other, at a fixed or a floating rate.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Swaps/SwapLeg",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the leg.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SwapLeg.uri"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "Whether the leg pays a fixed or a floating rate.",
+          "one_of": [
+            "Fixed",
+            "Floating"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "FixedInterestRateLeg",
+                "FloatingInterestRateLeg"
+              ]
+            }
+          }
+        },
+        "rate": {
+          "type": "FLOAT",
+          "name": "rate",
+          "description": "The leg's rate as a percentage a year: the fixed rate, or the latest floating rate.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InterestRateSwapLeg_HAS_INTEREST_RATE_InterestRate",
+                "InterestRate.hasRateValue"
+              ]
+            }
+          }
+        },
+        "currency": {
+          "type": "STRING",
+          "name": "currency",
+          "description": "The ISO 4217 code of the currency the leg pays in.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "SwapLeg_IS_DENOMINATED_IN_Currency"
+              ]
+            }
+          }
+        },
+        "terms": {
+          "type": "STRING",
+          "name": "terms",
+          "description": "The leg's terms, e.g. its notional, frequency and day count.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasLegalDescription",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ContractualElement.hasLegalDescription"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Leg": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Leg_key"
+        },
+        "exists_Leg_kind": {
+          "type": "EXISTS",
+          "properties": [
+            "kind"
+          ],
+          "name": "kind_Leg_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "SwapLeg",
+            "InterestRateSwapLeg",
+            "FixedInterestRateLeg",
+            "FloatingInterestRateLeg"
+          ],
+          "area": "Derivatives"
+        }
+      }
+    },
+    "ReferenceRate": {
+      "labels": {
+        "identifier": "ReferenceRate"
+      },
+      "description": "A published rate a floating leg or a rate derivative is based on, e.g. SOFR.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/ReferenceInterestRate",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The IRI of the reference rate.",
+          "reference": "https://www.w3.org/TR/rdf11-concepts/#section-IRIs",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ReferenceInterestRate.uri"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The benchmark the rate is, e.g. SOFR.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "ReferenceInterestRate_HAS_QUANTITY_KIND_InterestRateBenchmark"
+              ]
+            }
+          }
+        },
+        "rate": {
+          "type": "FLOAT",
+          "name": "rate",
+          "description": "Its latest value as a percentage a year.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasRateValue",
+          "extensions": {
+            "custom": {
+              "source": [
+                "InterestRate.hasRateValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_ReferenceRate": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_ReferenceRate_key"
+        },
+        "exists_ReferenceRate_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_ReferenceRate_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "ReferenceInterestRate",
+            "OvernightRate",
+            "InterestRateBenchmark",
+            "Underlier"
+          ],
+          "area": "Derivatives"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Organization_ISSUES_Security": {
+      "type": "ISSUES",
+      "from": {
+        "node": "Organization"
+      },
+      "to": {
+        "node": "Security",
+        "min_count": 1
+      },
+      "description": "The organization issues the security, in the FIBO role of Issuer.",
+      "reference": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Thing_PLAYS_ROLE_Issuer",
+            "Issuer_ISSUES_FinancialInstrument"
+          ]
+        }
+      }
+    },
+    "Organization_HOLDS_Security": {
+      "type": "HOLDS",
+      "from": {
+        "node": "Organization"
+      },
+      "to": {
+        "node": "Security"
+      },
+      "description": "The organization holds the security, as a shareholder or a lender.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/ownsAsset",
+      "properties": {
+        "units": {
+          "type": "FLOAT",
+          "name": "units",
+          "description": "How many shares or units it holds, if known.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/consistsOfNumberOfUnits",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Shareholding.consistsOfNumberOfUnits"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Owner_OWNS_ASSET_Asset",
+            "DebtInstrument_HAS_LENDER_Lender",
+            "Shareholding.consistsOfNumberOfUnits"
+          ]
+        }
+      }
+    },
+    "Organization_UNDERWRITES_Security": {
+      "type": "UNDERWRITES",
+      "from": {
+        "node": "Organization"
+      },
+      "to": {
+        "node": "Security"
+      },
+      "description": "The organization underwrites an offering of the security.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/underwrites",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Underwriter_UNDERWRITES_SecuritiesOffering",
+            "SecuritiesOffering_APPLIES_TO_Security"
+          ]
+        }
+      }
+    },
+    "Security_LISTED_ON_Exchange": {
+      "type": "LISTED_ON",
+      "from": {
+        "node": "Security"
+      },
+      "to": {
+        "node": "Exchange"
+      },
+      "description": "The security is listed on the exchange.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/lists",
+      "properties": {
+        "listingDate": {
+          "type": "ZONED DATETIME",
+          "name": "listingDate",
+          "description": "When the listing began.",
+          "reference": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/hasListingDate",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Listing.hasListingDate"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Listing_LISTS_ListedSecurity",
+            "ListedSecurity_HAS_HOME_EXCHANGE_Exchange"
+          ]
+        }
+      }
+    },
+    "Derivative_HAS_PARTY_Organization": {
+      "type": "HAS_PARTY",
+      "from": {
+        "node": "Derivative"
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "An organization that is a party to the derivative, in the role the relationship names.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasContractParty",
+      "properties": {
+        "role": {
+          "type": "STRING",
+          "name": "role",
+          "description": "The FIBO role of the party: the principal party or the counterparty.",
+          "one_of": [
+            "Principal",
+            "Counterparty"
+          ],
+          "extensions": {
+            "custom": {
+              "source": [
+                "ContractPrincipal",
+                "Counterparty"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "exists_Derivative_HAS_PARTY_Organization_role": {
+          "type": "EXISTS",
+          "properties": [
+            "role"
+          ],
+          "name": "role_Derivative_HAS_PARTY_Organization_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Contract_HAS_CONTRACT_PARTY_ContractParty",
+            "LegalPerson_PLAYS_ROLE_ContractParty",
+            "WrittenContract_HAS_PRINCIPAL_PARTY_ContractPrincipal",
+            "WrittenContract_HAS_COUNTERPARTY_Counterparty"
+          ]
+        }
+      }
+    },
+    "Derivative_HAS_LEG_Leg": {
+      "type": "HAS_LEG",
+      "from": {
+        "node": "Derivative"
+      },
+      "to": {
+        "node": "Leg"
+      },
+      "description": "A leg of the swap.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Swaps/hasLeg",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Swap_HAS_LEG_SwapLeg",
+            "InterestRateSwap_HAS_LEG_InterestRateSwapLeg"
+          ]
+        }
+      }
+    },
+    "Leg_PAID_BY_Organization": {
+      "type": "PAID_BY",
+      "from": {
+        "node": "Leg",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "The organization that makes the leg's payments.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/hasBuyer",
+      "extensions": {
+        "custom": {
+          "source": [
+            "SwapLeg_HAS_BUYER_SwapPayingParty"
+          ]
+        }
+      }
+    },
+    "Leg_RECEIVED_BY_Organization": {
+      "type": "RECEIVED_BY",
+      "from": {
+        "node": "Leg",
+        "max_count": 1
+      },
+      "to": {
+        "node": "Organization"
+      },
+      "description": "The organization that receives the leg's payments.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/hasSeller",
+      "extensions": {
+        "custom": {
+          "source": [
+            "SwapLeg_HAS_SELLER_SwapReceivingParty"
+          ]
+        }
+      }
+    },
+    "Leg_BASED_ON_ReferenceRate": {
+      "type": "BASED_ON",
+      "from": {
+        "node": "Leg"
+      },
+      "to": {
+        "node": "ReferenceRate"
+      },
+      "description": "The reference rate a floating leg's rate is based on.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/isBasedOn",
+      "extensions": {
+        "custom": {
+          "source": [
+            "FloatingInterestRate_IS_BASED_ON_ReferenceInterestRate",
+            "RateBasedLeg_HAS_UNDERLIER_Underlier"
+          ]
+        }
+      }
+    },
+    "Derivative_HAS_UNDERLIER_ReferenceRate": {
+      "type": "HAS_UNDERLIER",
+      "from": {
+        "node": "Derivative"
+      },
+      "to": {
+        "node": "ReferenceRate"
+      },
+      "description": "The reference rate the derivative is written on, e.g. for an interest rate swap.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier",
+      "extensions": {
+        "custom": {
+          "source": [
+            "DerivativeInstrument_HAS_UNDERLIER_Underlier"
+          ]
+        }
+      }
+    },
+    "Derivative_HAS_UNDERLIER_Security": {
+      "type": "HAS_UNDERLIER",
+      "from": {
+        "node": "Derivative"
+      },
+      "to": {
+        "node": "Security"
+      },
+      "description": "The security the derivative is written on, e.g. the share of an equity option.",
+      "reference": "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/hasUnderlier",
+      "extensions": {
+        "custom": {
+          "source": [
+            "DerivativeInstrument_HAS_UNDERLIER_Underlier",
+            "SecurityBasedDerivative_HAS_UNDERLIER_Underlier"
+          ]
+        }
+      }
+    }
+  }
+}

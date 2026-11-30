@@ -1,0 +1,14 @@
+{
+  "source": "the full FIBO indicators and market data ontology, simplified",
+  "link": "the FIBO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Indicators", "values": ["Indicators"]},
+      {"name": "Observations", "values": ["Observations"]},
+      {"name": "Publishers and currencies", "values": ["Publishers and currencies"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}

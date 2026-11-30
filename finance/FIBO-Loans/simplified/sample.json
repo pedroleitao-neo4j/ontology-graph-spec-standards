@@ -1,0 +1,141 @@
+{
+  "scenario": "The full ontology's sample in the simplified model: Harbor Point Bank, N.A.'s 30-year fixed-rate mortgage loan of USD 400,000 at 6.25% to Jordan Ellis, originated by its loan officer Priya Raman and serviced by the bank; Ellis's application for it; the house at 14 Linden Lane, Falmouth, Maine that secures it with a first lien, which Ellis owns and Casco Bay Appraisal LLC valued at USD 505,000; and the loan's first monthly payment.",
+  "nodes": {
+    "loan": {
+      "node": "Loan",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/loan",
+        "kind": "ClosedEndMortgageLoan",
+        "principalAmount": 400000.0,
+        "currency": "US Dollar",
+        "interestRate": 6.25,
+        "executionDate": "2026-06-26",
+        "fundingDate": "2026-06-30",
+        "maturityDate": "2056-08-01",
+        "term": "P30Y",
+        "numberOfPayments": 360,
+        "isInterestOnly": false,
+        "governingLaw": "Maine",
+        "accountNumber": "7720-0041-5583",
+        "balance": 399620.46
+      }
+    },
+    "bank": {
+      "node": "Party",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/bank",
+        "name": "Harbor Point Bank, N.A.",
+        "kind": "LegalEntity"
+      }
+    },
+    "appraiser": {
+      "node": "Party",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraiser",
+        "name": "Casco Bay Appraisal LLC",
+        "kind": "LegalEntity"
+      }
+    },
+    "ellis": {
+      "node": "Party",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellis",
+        "name": "Jordan Ellis",
+        "kind": "Person",
+        "dateOfBirth": "1988-03-14"
+      }
+    },
+    "raman": {
+      "node": "Party",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/raman",
+        "name": "Priya Raman",
+        "kind": "Person",
+        "dateOfBirth": "1979-11-02"
+      }
+    },
+    "application": {
+      "node": "LoanApplication",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/application",
+        "applicationDate": "2026-04-20",
+        "purpose": "purchase of a primary residence",
+        "preApprovalRequested": false,
+        "monthlyIncome": 11800.0,
+        "debtToIncomeRatio": 0.3
+      }
+    },
+    "property": {
+      "node": "Property",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/property",
+        "addressLine": "14 Linden Lane",
+        "city": "Falmouth",
+        "postalCode": "04105",
+        "region": "Maine",
+        "dwellingUnits": 1,
+        "appraisedValue": 505000.0
+      }
+    },
+    "firstPayment": {
+      "node": "Payment",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/firstPayment",
+        "amount": 2462.87,
+        "date": "2026-08-01",
+        "postingDate": "2026-08-03",
+        "description": "First monthly principal and interest payment"
+      }
+    }
+  },
+  "relationships": [
+    [
+      "ellis",
+      "SUBMITTED",
+      "application"
+    ],
+    [
+      "loan",
+      "HAS_BORROWER",
+      "ellis"
+    ],
+    [
+      "loan",
+      "HAS_LENDER",
+      "bank"
+    ],
+    [
+      "loan",
+      "ORIGINATED_BY",
+      "raman"
+    ],
+    [
+      "loan",
+      "SERVICED_BY",
+      "bank"
+    ],
+    [
+      "loan",
+      "SECURED_BY",
+      "property",
+      {
+        "lienPosition": "first"
+      }
+    ],
+    [
+      "ellis",
+      "OWNS",
+      "property"
+    ],
+    [
+      "property",
+      "APPRAISED_BY",
+      "appraiser"
+    ],
+    [
+      "loan",
+      "HAS_PAYMENT",
+      "firstPayment"
+    ]
+  ]
+}

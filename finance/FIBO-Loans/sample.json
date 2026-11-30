@@ -1,0 +1,1522 @@
+{
+  "scenario": "A 30-year fixed-rate residential mortgage loan of USD 400,000 at 6.25% that the fictional Harbor Point Bank, N.A. makes to Jordan Ellis to buy a single-family house at 14 Linden Lane, Falmouth, Maine. The data has Ellis's loan application, with her monthly income and debt-to-income ratio; the closed-end mortgage loan, its parties and roles, its principal, interest rate, execution, funding and maturity dates and its debt, disclosure and use of proceeds terms, originated by the bank's loan officer Priya Raman; the mortgage that secures it with a first lien on the property, which Casco Bay Appraisal LLC valued at USD 505,000; and its servicing by the bank: the loan account, its number and the servicing agreement that defines it, the 360-payment schedule and the first monthly payment of USD 2,462.87. Around it are the parties' names, addresses and jurisdictions, and the US dollar.",
+  "nodes": {
+    "usa": {
+      "node": "Country",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/usa",
+        "isIndependent": true,
+        "hasTextualName": [
+          "United States of America"
+        ]
+      }
+    },
+    "maine": {
+      "node": "CountrySubdivision",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/maine",
+        "hasTextualName": [
+          "Maine"
+        ]
+      }
+    },
+    "kindState": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/kindState"
+      }
+    },
+    "jurUS": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/jurUS"
+      }
+    },
+    "usd": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/usd",
+        "hasNumericCode": [
+          "840"
+        ],
+        "hasTextualName": [
+          "US Dollar"
+        ]
+      }
+    },
+    "currencyKind": {
+      "node": "QuantityKind",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/currencyKind"
+      }
+    },
+    "currencyDimension": {
+      "node": "QuantityDimension",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/currencyDimension"
+      }
+    },
+    "uspsScheme": {
+      "node": "IndexingScheme",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/uspsScheme"
+      }
+    },
+    "bank": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/bank",
+        "hasTextualName": [
+          "Harbor Point Bank, N.A."
+        ]
+      }
+    },
+    "bankAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/bankAddress",
+        "hasAddressLine1": "200 Commercial Street",
+        "hasCityName": "Portland",
+        "hasPostalCode": "04101"
+      }
+    },
+    "bankSite": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/bankSite"
+      }
+    },
+    "ellis": {
+      "node": "LegallyCompetentNaturalPerson",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellis",
+        "hasGender": "female",
+        "hasTextualName": [
+          "Jordan Ellis"
+        ]
+      }
+    },
+    "ellisBorn": {
+      "node": "DateOfBirth",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellisBorn",
+        "hasDateValue": "1988-03-14"
+      }
+    },
+    "ellisBirthplace": {
+      "node": "PlaceOfBirth",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellisBirthplace"
+      }
+    },
+    "raman": {
+      "node": "LegallyCompetentNaturalPerson",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/raman",
+        "hasGender": "female",
+        "hasTextualName": [
+          "Priya Raman"
+        ]
+      }
+    },
+    "ramanBorn": {
+      "node": "DateOfBirth",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ramanBorn",
+        "hasDateValue": "1979-11-02"
+      }
+    },
+    "ramanBirthplace": {
+      "node": "PlaceOfBirth",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ramanBirthplace"
+      }
+    },
+    "bankAsLender": {
+      "node": [
+        "Lender",
+        "ContractPrincipal",
+        "Issuer",
+        "Supplier"
+      ],
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/bankAsLender"
+      }
+    },
+    "ellisAsBorrower": {
+      "node": [
+        "Borrower",
+        "Counterparty"
+      ],
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellisAsBorrower"
+      }
+    },
+    "bankAsServicer": {
+      "node": [
+        "Servicer",
+        "AccountProvider",
+        "Registrar"
+      ],
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/bankAsServicer"
+      }
+    },
+    "servicing": {
+      "node": "FinancialService",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/servicing"
+      }
+    },
+    "fixed30": {
+      "node": "FinancialProduct",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/fixed30"
+      }
+    },
+    "loan": {
+      "node": "ClosedEndMortgageLoan",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/loan",
+        "isAssignable": true,
+        "isNegotiable": true,
+        "isInterestOnly": [
+          false
+        ],
+        "hasNegativeAmortization": [
+          false
+        ],
+        "isARMConvertible": [
+          false
+        ]
+      }
+    },
+    "loanDocument": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/loanDocument"
+      }
+    },
+    "principal": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/principal",
+        "hasAmount": 400000.0,
+        "hasNumericValue": 400000.0
+      }
+    },
+    "fundingDate": {
+      "node": "TransactionDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/fundingDate",
+        "hasDateValue": "2026-06-30"
+      }
+    },
+    "debtTerms": {
+      "node": "DebtTerms",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/debtTerms"
+      }
+    },
+    "disclosure": {
+      "node": "DisclosureProvision",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/disclosure"
+      }
+    },
+    "useOfProceeds": {
+      "node": "UseOfProceedsProvision",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/useOfProceeds"
+      }
+    },
+    "debt": {
+      "node": "Debt",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/debt"
+      }
+    },
+    "marketCategory": {
+      "node": "LoanMarketCategory",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/marketCategory"
+      }
+    },
+    "marketScheme": {
+      "node": "IndustrySectorClassificationScheme",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/marketScheme"
+      }
+    },
+    "property": {
+      "node": [
+        "RealProperty",
+        "Collateral"
+      ],
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/property",
+        "hasNumberOfDwellingUnits": [
+          1
+        ],
+        "hasNumberOfAffordableDwellingUnits": [
+          0
+        ],
+        "hasAcquisitionDate": "2026-06-30T12:00:00-04:00"
+      }
+    },
+    "propertyAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/propertyAddress",
+        "hasAddressLine1": "14 Linden Lane",
+        "hasCityName": "Falmouth",
+        "hasPostalCode": "04105"
+      }
+    },
+    "propertySite": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/propertySite"
+      }
+    },
+    "singleFamily": {
+      "node": "DwellingCapacity",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/singleFamily"
+      }
+    },
+    "siteBuilt": {
+      "node": "ManufacturedHomeLegalClassification",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/siteBuilt"
+      }
+    },
+    "ellisAsOwner": {
+      "node": [
+        "Owner",
+        "CustomerAccountHolder"
+      ],
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellisAsOwner"
+      }
+    },
+    "ownership": {
+      "node": "Ownership",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ownership"
+      }
+    },
+    "securityInstrument": {
+      "node": "Mortgage",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/securityInstrument",
+        "isAssignable": true
+      }
+    },
+    "mortgageDocument": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/mortgageDocument"
+      }
+    },
+    "appraisedValue": {
+      "node": "AppraisedValue",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraisedValue",
+        "hasAmount": 505000.0,
+        "hasNumericValue": 505000.0
+      }
+    },
+    "powerOfSale": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/powerOfSale"
+      }
+    },
+    "firstLien": {
+      "node": "LenderLienPosition",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/firstLien"
+      }
+    },
+    "feeSimple": {
+      "node": "OwnershipInterest",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/feeSimple"
+      }
+    },
+    "rate": {
+      "node": "FixedInterestRate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/rate",
+        "hasRateValue": 6.25
+      }
+    },
+    "annualInterest": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/annualInterest",
+        "hasAmount": 25000.0,
+        "hasNumericValue": 25000.0
+      }
+    },
+    "executionDate": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/executionDate",
+        "hasDateValue": "2026-06-26"
+      }
+    },
+    "maturityDate": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/maturityDate",
+        "hasDateValue": "2056-08-01"
+      }
+    },
+    "term": {
+      "node": "Duration",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/term",
+        "hasDurationValue": "P30Y"
+      }
+    },
+    "jurMaine": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/jurMaine"
+      }
+    },
+    "application": {
+      "node": "LoanApplication",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/application",
+        "isPreApprovalRequested": [
+          false
+        ],
+        "hasIntendedLoanPurpose": [
+          "purchase of a primary residence"
+        ]
+      }
+    },
+    "ellisAsApplicant": {
+      "node": "Requester",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellisAsApplicant"
+      }
+    },
+    "applicationDate": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/applicationDate",
+        "hasDateValue": "2026-04-20"
+      }
+    },
+    "incomePeriod": {
+      "node": "DatePeriod",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/incomePeriod"
+      }
+    },
+    "ellisIncome": {
+      "node": "BorrowerMonthlyIncome",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/ellisIncome",
+        "hasAmount": 11800.0,
+        "hasNumericValue": 11800.0
+      }
+    },
+    "allIncome": {
+      "node": "AllBorrowersMonthlyIncome",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/allIncome",
+        "hasAmount": 11800.0,
+        "hasNumericValue": 11800.0
+      }
+    },
+    "monthlyDebt": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/monthlyDebt",
+        "hasAmount": 3540.0,
+        "hasNumericValue": 3540.0
+      }
+    },
+    "debtToIncome": {
+      "node": "TotalDebtExpenseRatio",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/debtToIncome"
+      }
+    },
+    "appraiser": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraiser",
+        "hasTextualName": [
+          "Casco Bay Appraisal LLC"
+        ]
+      }
+    },
+    "appraiserAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraiserAddress",
+        "hasAddressLine1": "45 Exchange Street",
+        "hasCityName": "Portland",
+        "hasPostalCode": "04101"
+      }
+    },
+    "appraiserSite": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraiserSite"
+      }
+    },
+    "appraiserRole": {
+      "node": [
+        "Appraiser",
+        "ReportingParty"
+      ],
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraiserRole"
+      }
+    },
+    "collateralValuation": {
+      "node": "CollateralValuation",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/collateralValuation"
+      }
+    },
+    "appraisal": {
+      "node": "Occurrence",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraisal"
+      }
+    },
+    "appraisalReport": {
+      "node": "Appraisal",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/appraisalReport"
+      }
+    },
+    "account": {
+      "node": "LoanSpecificCustomerAccount",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/account"
+      }
+    },
+    "openDate": {
+      "node": "OpenDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/openDate",
+        "hasDateValue": "2026-06-30"
+      }
+    },
+    "balance": {
+      "node": "Balance",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/balance",
+        "hasAmount": 399620.46,
+        "hasNumericValue": 399620.46
+      }
+    },
+    "servicingAgreement": {
+      "node": "ServiceAgreement",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/servicingAgreement",
+        "isAssignable": true
+      }
+    },
+    "servicingDocument": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/servicingDocument"
+      }
+    },
+    "paymentTerms": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/paymentTerms"
+      }
+    },
+    "accountNumber": {
+      "node": "AccountIdentifier",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/accountNumber",
+        "hasTextValue": [
+          "7720-0041-5583"
+        ],
+        "hasRegistrationDate": "2026-06-30T09:00:00-04:00"
+      }
+    },
+    "accountNumbering": {
+      "node": "RegistrationScheme",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/accountNumbering"
+      }
+    },
+    "accountContext": {
+      "node": "Context",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/accountContext"
+      }
+    },
+    "accountRegister": {
+      "node": "Registry",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/accountRegister"
+      }
+    },
+    "loanPeriod": {
+      "node": "DatePeriod",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/loanPeriod"
+      }
+    },
+    "schedule": {
+      "node": "LoanPaymentSchedule",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/schedule",
+        "hasAnticipatedNumberOfPayments": [
+          360
+        ]
+      }
+    },
+    "monthlyInstallment": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/monthlyInstallment"
+      }
+    },
+    "firstPayment": {
+      "node": "IndividualPaymentTransaction",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/firstPayment",
+        "hasObservedDateTime": [
+          "2026-08-01T10:15:00-04:00"
+        ],
+        "hasTransactionDescription": [
+          "First monthly principal and interest payment"
+        ]
+      }
+    },
+    "paymentAmount": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/paymentAmount",
+        "hasAmount": 2462.87,
+        "hasNumericValue": 2462.87
+      }
+    },
+    "paymentDate": {
+      "node": "TransactionDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/paymentDate",
+        "hasDateValue": "2026-08-01"
+      }
+    },
+    "postingDate": {
+      "node": "PostingDate",
+      "properties": {
+        "uri": "https://example.com/linden-lane-mortgage/postingDate",
+        "hasDateValue": "2026-08-03"
+      }
+    }
+  },
+  "relationships": [
+    [
+      "jurUS",
+      "HAS_REACH",
+      "usa"
+    ],
+    [
+      "usa",
+      "HAS_SUBREGION",
+      "maine"
+    ],
+    [
+      "kindState",
+      "CLASSIFIES",
+      "maine"
+    ],
+    [
+      "usa",
+      "USES",
+      "usd"
+    ],
+    [
+      "usd",
+      "HAS_QUANTITY_KIND",
+      "currencyKind"
+    ],
+    [
+      "currencyKind",
+      "HAS_DIMENSION",
+      "currencyDimension"
+    ],
+    [
+      "bank",
+      "HAS_LEGAL_ADDRESS",
+      "bankAddress"
+    ],
+    [
+      "bankAddress",
+      "IS_INDEX_TO",
+      "bankSite"
+    ],
+    [
+      "bankAddress",
+      "HAS_SUBDIVISION",
+      "maine"
+    ],
+    [
+      "uspsScheme",
+      "DEFINES",
+      "bankAddress"
+    ],
+    [
+      "bank",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "bank",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "ellis",
+      "HAS_DATE_OF_BIRTH",
+      "ellisBorn"
+    ],
+    [
+      "ellis",
+      "HAS_PLACE_OF_BIRTH",
+      "ellisBirthplace"
+    ],
+    [
+      "ellis",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "raman",
+      "HAS_DATE_OF_BIRTH",
+      "ramanBorn"
+    ],
+    [
+      "raman",
+      "HAS_PLACE_OF_BIRTH",
+      "ramanBirthplace"
+    ],
+    [
+      "raman",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "bank",
+      "PLAYS_ROLE",
+      "bankAsLender"
+    ],
+    [
+      "ellis",
+      "PLAYS_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "bank",
+      "PLAYS_ROLE",
+      "bankAsServicer"
+    ],
+    [
+      "bankAsServicer",
+      "PROVIDES",
+      "servicing"
+    ],
+    [
+      "bankAsServicer",
+      "PROVIDES",
+      "fixed30"
+    ],
+    [
+      "ellisAsBorrower",
+      "BUYS",
+      "fixed30"
+    ],
+    [
+      "ellisAsBorrower",
+      "BUYS_FROM",
+      "bankAsLender"
+    ],
+    [
+      "bankAsLender",
+      "SUPPLIES",
+      "fixed30"
+    ],
+    [
+      "loanDocument",
+      "RECORDS",
+      "loan"
+    ],
+    [
+      "loanDocument",
+      "IS_EVIDENCE_FOR",
+      "loan"
+    ],
+    [
+      "principal",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "principal",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "loan",
+      "HAS_PRINCIPAL_AMOUNT",
+      "principal"
+    ],
+    [
+      "loan",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "loan",
+      "HAS_INITIAL_FUNDING_DATE",
+      "fundingDate"
+    ],
+    [
+      "loan",
+      "HAS_ORIGINATING_SERVICE_PROVIDER",
+      "bankAsServicer"
+    ],
+    [
+      "loan",
+      "HAS_ORIGINATOR_PERSON",
+      "raman"
+    ],
+    [
+      "loan",
+      "HAS_CONTRACT_PARTY",
+      "bankAsLender"
+    ],
+    [
+      "loan",
+      "HAS_PARTY_ROLE",
+      "bankAsLender"
+    ],
+    [
+      "loan",
+      "HAS_CONTRACT_PARTY",
+      "ellisAsBorrower"
+    ],
+    [
+      "loan",
+      "HAS_PARTY_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "loan",
+      "HAS_BORROWER",
+      "ellisAsBorrower"
+    ],
+    [
+      "loan",
+      "HAS_LENDER",
+      "bankAsLender"
+    ],
+    [
+      "loan",
+      "HAS_COUNTERPARTY",
+      "ellisAsBorrower"
+    ],
+    [
+      "loan",
+      "HAS_PRINCIPAL_PARTY",
+      "bankAsLender"
+    ],
+    [
+      "loan",
+      "HAS_SUBJECT_ROLE",
+      "property"
+    ],
+    [
+      "bankAsLender",
+      "ISSUES",
+      "loan"
+    ],
+    [
+      "loan",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "debtTerms"
+    ],
+    [
+      "loan",
+      "MANDATES",
+      "debtTerms"
+    ],
+    [
+      "loan",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "disclosure"
+    ],
+    [
+      "loan",
+      "MANDATES",
+      "disclosure"
+    ],
+    [
+      "loan",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "useOfProceeds"
+    ],
+    [
+      "loan",
+      "MANDATES",
+      "useOfProceeds"
+    ],
+    [
+      "ellisAsBorrower",
+      "OWES",
+      "debt"
+    ],
+    [
+      "bankAsLender",
+      "IS_OWED",
+      "debt"
+    ],
+    [
+      "debt",
+      "IS_OWED_TO",
+      "bankAsLender"
+    ],
+    [
+      "debt",
+      "HAS_PARTY_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "debt",
+      "HAS_SUBJECT_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "ellisAsBorrower",
+      "HAS_OBLIGATION",
+      "debt"
+    ],
+    [
+      "marketScheme",
+      "DEFINES",
+      "marketCategory"
+    ],
+    [
+      "marketCategory",
+      "CLASSIFIES",
+      "loan"
+    ],
+    [
+      "propertyAddress",
+      "IS_INDEX_TO",
+      "propertySite"
+    ],
+    [
+      "propertyAddress",
+      "HAS_SUBDIVISION",
+      "maine"
+    ],
+    [
+      "uspsScheme",
+      "DEFINES",
+      "propertyAddress"
+    ],
+    [
+      "loan",
+      "IS_COLLATERALIZED_BY",
+      "property"
+    ],
+    [
+      "singleFamily",
+      "CLASSIFIES",
+      "property"
+    ],
+    [
+      "siteBuilt",
+      "CLASSIFIES",
+      "property"
+    ],
+    [
+      "ellis",
+      "PLAYS_ROLE",
+      "ellisAsOwner"
+    ],
+    [
+      "ellisAsOwner",
+      "OWNS_ASSET",
+      "property"
+    ],
+    [
+      "ellisAsOwner",
+      "IS_OWNING_PARTY",
+      "ownership"
+    ],
+    [
+      "property",
+      "IS_OWNED_ASSET",
+      "ownership"
+    ],
+    [
+      "ownership",
+      "HAS_SUBJECT_ROLE",
+      "property"
+    ],
+    [
+      "mortgageDocument",
+      "RECORDS",
+      "securityInstrument"
+    ],
+    [
+      "mortgageDocument",
+      "IS_EVIDENCE_FOR",
+      "securityInstrument"
+    ],
+    [
+      "securityInstrument",
+      "IS_COLLATERALIZED_BY",
+      "property"
+    ],
+    [
+      "securityInstrument",
+      "IS_SUBORDINATE_TO",
+      "loan"
+    ],
+    [
+      "loan",
+      "REFERS_TO",
+      "securityInstrument"
+    ],
+    [
+      "appraisedValue",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "appraisedValue",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "securityInstrument",
+      "HAS_ESTIMATED_VALUE",
+      "appraisedValue"
+    ],
+    [
+      "securityInstrument",
+      "HAS_CONTRACT_PARTY",
+      "bankAsLender"
+    ],
+    [
+      "securityInstrument",
+      "HAS_PARTY_ROLE",
+      "bankAsLender"
+    ],
+    [
+      "securityInstrument",
+      "HAS_CONTRACT_PARTY",
+      "ellisAsBorrower"
+    ],
+    [
+      "securityInstrument",
+      "HAS_PARTY_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "securityInstrument",
+      "HAS_COUNTERPARTY",
+      "ellisAsBorrower"
+    ],
+    [
+      "securityInstrument",
+      "HAS_PRINCIPAL_PARTY",
+      "bankAsLender"
+    ],
+    [
+      "securityInstrument",
+      "HAS_SUBJECT_ROLE",
+      "property"
+    ],
+    [
+      "securityInstrument",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "powerOfSale"
+    ],
+    [
+      "securityInstrument",
+      "MANDATES",
+      "powerOfSale"
+    ],
+    [
+      "firstLien",
+      "CLASSIFIES",
+      "securityInstrument"
+    ],
+    [
+      "feeSimple",
+      "CLASSIFIES",
+      "securityInstrument"
+    ],
+    [
+      "feeSimple",
+      "CLASSIFIES",
+      "ownership"
+    ],
+    [
+      "ellis",
+      "HAS_PRIMARY_RESIDENCE",
+      "propertyAddress"
+    ],
+    [
+      "annualInterest",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "annualInterest",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "rate",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "rate",
+      "HAS_NUMERATOR",
+      "annualInterest"
+    ],
+    [
+      "rate",
+      "HAS_DENOMINATOR",
+      "principal"
+    ],
+    [
+      "loan",
+      "HAS_INTEREST_RATE",
+      "rate"
+    ],
+    [
+      "loan",
+      "HAS_EXECUTION_DATE",
+      "executionDate"
+    ],
+    [
+      "loan",
+      "HAS_MATURITY_DATE",
+      "maturityDate"
+    ],
+    [
+      "loan",
+      "HAS_CONTRACT_DURATION",
+      "term"
+    ],
+    [
+      "jurMaine",
+      "HAS_REACH",
+      "maine"
+    ],
+    [
+      "loan",
+      "HAS_GOVERNING_JURISDICTION",
+      "jurMaine"
+    ],
+    [
+      "loan",
+      "IS_LEGALLY_RECORDED_IN",
+      "jurMaine"
+    ],
+    [
+      "loan",
+      "IS_SERVICED_BY",
+      "bankAsServicer"
+    ],
+    [
+      "ellis",
+      "PLAYS_ROLE",
+      "ellisAsApplicant"
+    ],
+    [
+      "ellisAsApplicant",
+      "SUBMITS",
+      "application"
+    ],
+    [
+      "application",
+      "HAS_APPLICATION_DATE",
+      "applicationDate"
+    ],
+    [
+      "ellisIncome",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "ellisIncome",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "ellisIncome",
+      "HAS_DATE_PERIOD",
+      "incomePeriod"
+    ],
+    [
+      "application",
+      "COMPRISES",
+      "ellisIncome"
+    ],
+    [
+      "allIncome",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "allIncome",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "allIncome",
+      "HAS_DATE_PERIOD",
+      "incomePeriod"
+    ],
+    [
+      "application",
+      "COMPRISES",
+      "allIncome"
+    ],
+    [
+      "ellisIncome",
+      "HAS_PARTY_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "allIncome",
+      "IS_BASED_ON",
+      "ellisIncome"
+    ],
+    [
+      "monthlyDebt",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "monthlyDebt",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "debtToIncome",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "debtToIncome",
+      "HAS_NUMERATOR",
+      "monthlyDebt"
+    ],
+    [
+      "debtToIncome",
+      "HAS_DENOMINATOR",
+      "allIncome"
+    ],
+    [
+      "application",
+      "COMPRISES",
+      "debtToIncome"
+    ],
+    [
+      "appraiser",
+      "HAS_LEGAL_ADDRESS",
+      "appraiserAddress"
+    ],
+    [
+      "appraiserAddress",
+      "IS_INDEX_TO",
+      "appraiserSite"
+    ],
+    [
+      "appraiserAddress",
+      "HAS_SUBDIVISION",
+      "maine"
+    ],
+    [
+      "uspsScheme",
+      "DEFINES",
+      "appraiserAddress"
+    ],
+    [
+      "appraiser",
+      "IS_ORGANIZED_IN",
+      "jurMaine"
+    ],
+    [
+      "appraiser",
+      "IS_RECOGNIZED_IN",
+      "jurMaine"
+    ],
+    [
+      "appraiser",
+      "PLAYS_ROLE",
+      "appraiserRole"
+    ],
+    [
+      "appraiserRole",
+      "PROVIDES",
+      "collateralValuation"
+    ],
+    [
+      "collateralValuation",
+      "CLASSIFIES",
+      "appraisal"
+    ],
+    [
+      "appraisal",
+      "EXEMPLIFIES",
+      "collateralValuation"
+    ],
+    [
+      "appraiserRole",
+      "PROVIDES",
+      "appraisalReport"
+    ],
+    [
+      "appraisalReport",
+      "ESTIMATES_VALUE_AT",
+      "appraisedValue"
+    ],
+    [
+      "appraisalReport",
+      "IS_REPORTED_TO",
+      "bankAsLender"
+    ],
+    [
+      "account",
+      "RELATES_TO",
+      "loan"
+    ],
+    [
+      "loan",
+      "HAS_CORRESPONDING_ACCOUNT",
+      "account"
+    ],
+    [
+      "account",
+      "HAS_OPEN_DATE",
+      "openDate"
+    ],
+    [
+      "balance",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "balance",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "account",
+      "HAS_BALANCE",
+      "balance"
+    ],
+    [
+      "ellisAsBorrower",
+      "HOLDS",
+      "account"
+    ],
+    [
+      "ellisAsOwner",
+      "HOLDS",
+      "account"
+    ],
+    [
+      "bankAsServicer",
+      "PROVIDES",
+      "account"
+    ],
+    [
+      "servicingDocument",
+      "RECORDS",
+      "servicingAgreement"
+    ],
+    [
+      "servicingDocument",
+      "IS_EVIDENCE_FOR",
+      "servicingAgreement"
+    ],
+    [
+      "servicingAgreement",
+      "DEFINES",
+      "account"
+    ],
+    [
+      "servicingAgreement",
+      "GOVERNS",
+      "servicing"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_CONTRACT_PARTY",
+      "bankAsServicer"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_PARTY_ROLE",
+      "bankAsServicer"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_CONTRACT_PARTY",
+      "ellisAsBorrower"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_PARTY_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_COUNTERPARTY",
+      "ellisAsBorrower"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_PRINCIPAL_PARTY",
+      "bankAsLender"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_SUBJECT_ROLE",
+      "ellisAsBorrower"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "paymentTerms"
+    ],
+    [
+      "servicingAgreement",
+      "MANDATES",
+      "paymentTerms"
+    ],
+    [
+      "accountNumber",
+      "COMPLIES_WITH",
+      "accountNumbering"
+    ],
+    [
+      "accountContext",
+      "APPLIES_TO",
+      "accountNumber"
+    ],
+    [
+      "accountNumber",
+      "DENOTES",
+      "account"
+    ],
+    [
+      "accountNumber",
+      "IDENTIFIES",
+      "account"
+    ],
+    [
+      "accountNumber",
+      "IS_REGISTERED_IN",
+      "accountRegister"
+    ],
+    [
+      "bankAsServicer",
+      "REGISTERS",
+      "accountNumber"
+    ],
+    [
+      "schedule",
+      "HAS_OVERALL_PERIOD",
+      "loanPeriod"
+    ],
+    [
+      "schedule",
+      "APPLIES_TO",
+      "account"
+    ],
+    [
+      "schedule",
+      "HAS_MEMBER",
+      "firstPayment"
+    ],
+    [
+      "monthlyInstallment",
+      "CLASSIFIES",
+      "firstPayment"
+    ],
+    [
+      "firstPayment",
+      "EXEMPLIFIES",
+      "monthlyInstallment"
+    ],
+    [
+      "firstPayment",
+      "APPLIES_TO_ACCOUNT",
+      "account"
+    ],
+    [
+      "paymentAmount",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "paymentAmount",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "firstPayment",
+      "HAS_MONETARY_AMOUNT",
+      "paymentAmount"
+    ],
+    [
+      "firstPayment",
+      "HAS_PAYMENT_AMOUNT",
+      "paymentAmount"
+    ],
+    [
+      "firstPayment",
+      "HAS_TRANSACTION_DATE",
+      "paymentDate"
+    ],
+    [
+      "firstPayment",
+      "HAS_POSTING_DATE",
+      "postingDate"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_CONTRACT_PARTY",
+      "bankAsLender"
+    ],
+    [
+      "servicingAgreement",
+      "HAS_PARTY_ROLE",
+      "bankAsLender"
+    ]
+  ],
+  "open": {
+    "RegistrationAuthority_MANAGES_Registry": "The bank numbers its own loan accounts and keeps the register itself; no outside registration authority manages it.",
+    "RegistrationAuthority_DESIGNATES_Registrar": "The bank registers its own account numbers; no outside registration authority designates it as registrar."
+  }
+}

@@ -31,7 +31,7 @@ quantities and units, regulatory agencies and more.
 | File | Contents |
 |---|---|
 | [`model.yaml`](model.yaml), [`model.json`](model.json) | The ontology, as YAML and as JSON |
-| [`generate.py`](generate.py) | Generates both files from the pinned commit of the FIBO repository |
+| [`generate.py`](generate.py) | Generates both files from the pinned commit of the FIBO repository, with the engine the FIBO standards share, [`../../fibo.py`](../../fibo.py) |
 | [`model.svg`](model.svg) | A diagram of the ontology |
 | [`diagram.json`](diagram.json) | How the diagram colours cards and draws arrows |
 | [`sample.json`](sample.json) | Sample data: a master services agreement between two Delaware corporations |
@@ -59,8 +59,10 @@ python3 generate.py                          # downloads the pinned commit from 
 python3 generate.py path/to/fibo             # or a FIBO checkout; Commons still comes from the OMG
 ```
 
-The script needs only the Python standard library. It prints the module, node and relationship counts and
-a report of every construct it had to drop, so nothing is left out silently.
+`generate.py` names the entry modules, the areas, the model's metadata and the simplified ontology; the work is
+done by [`../../fibo.py`](../../fibo.py), which the FIBO standards in [`../../finance`](../../finance) share. It
+needs only the Python standard library. It prints the module, node and relationship counts and a report of every
+construct it had to drop, so nothing is left out silently.
 
 ### What the modules cover
 
@@ -196,8 +198,9 @@ a sentence in its description for the restriction.
   `Agent` from `Commons/PartiesAndSituations`, not `FND/Parties/Parties`; `Jurisdiction` from
   `Commons/RegulatoryAgencies`. The area follows the defining module, so those classes are coloured as
   Commons foundations even though they're the heart of the parties area. No two classes of the closure
-  share a local name at this commit; if one ever does, the generator appends its module to the label and
-  says so here.
+  share a local name at this commit. Where two do, as in the larger closures of the FIBO standards in
+  `finance/`, the generator appends the name of the ontology module that defines each, e.g.
+  `AuthorizationExecutives` and `AuthorizationBusinessAuthorizations`, and lists them when it runs.
 - **Datatypes are rounded to Neo4j's.** Commons' `CombinedDateTime`, a union of a string and two
   dateTime forms, is a `ZONED DATETIME`; `owl:rational`, e.g. a fractional interest of a third, is a
   `FLOAT`, which can't hold it exactly. The min and max facets of `hasLatitude` and `hasLongitude`'s

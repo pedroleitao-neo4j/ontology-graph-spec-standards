@@ -1,0 +1,22 @@
+{
+  "source": "the EDM Council FIBO ontology at commit 33a92cd, entry modules BE/LegalEntities, BE/OwnershipAndControl, BE/Trusts, BE/Partnerships, BE/SoleProprietorships, BE/PrivateLimitedCompanies and BE/FunctionalEntities, with their OMG Commons imports",
+  "link": "the term IRI",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Legal entities and business organizations", "values": ["Legal entities and business organizations"]},
+      {"name": "Ownership and control", "values": ["Ownership and control"]},
+      {"name": "Parties, agreements and law", "values": ["Parties, agreements and law"]},
+      {"name": "Commons foundations and other support modules", "values": ["Commons foundations and other support modules"]}
+    ]
+  },
+  "sub": ["module", "#properties"],
+  "lines": {
+    "by": "from",
+    "legend": {
+      "main": "required: every source has one or more",
+      "dashed": "functional: every source has at most one",
+      "thin": "otherwise unconstrained"
+    }
+  }
+}

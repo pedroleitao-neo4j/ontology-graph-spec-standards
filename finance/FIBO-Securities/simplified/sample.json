@@ -1,0 +1,206 @@
+{
+  "scenario": "The full ontology's sample in the simplified model: Aldgate Robotics, Inc. issues Class A common stock, listed on the New York Stock Exchange, and 4.750% Senior Notes due 2034, both underwritten by Meridian Securities LLC and held by Harbor Point Capital LLC; and Aldgate and Meridian are the parties to a five-year interest rate swap whose fixed leg Meridian pays and whose floating leg, based on SOFR, Aldgate pays.",
+  "nodes": {
+    "aldgate": {
+      "node": "Organization",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgate",
+        "name": "Aldgate Robotics, Inc.",
+        "city": "Wilmington",
+        "jurisdiction": "Delaware"
+      }
+    },
+    "harbor": {
+      "node": "Organization",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harbor",
+        "name": "Harbor Point Capital LLC",
+        "city": "New York",
+        "jurisdiction": "Delaware"
+      }
+    },
+    "meridian": {
+      "node": "Organization",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridian",
+        "name": "Meridian Securities LLC",
+        "city": "New York",
+        "jurisdiction": "Delaware"
+      }
+    },
+    "nyse": {
+      "node": "Exchange",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyse",
+        "name": "New York Stock Exchange",
+        "acronym": "NYSE"
+      }
+    },
+    "classA": {
+      "node": "Security",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classA",
+        "name": "Class A common stock",
+        "kind": "CommonShare",
+        "isin": "US01449R1077",
+        "nationalId": "01449R107",
+        "currency": "USD",
+        "price": 42.17,
+        "priceDateTime": "2026-10-30T20:00:00Z",
+        "sharesOutstanding": 61400000
+      }
+    },
+    "notes2034": {
+      "node": "Security",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notes2034",
+        "name": "4.750% Senior Notes due 2034",
+        "kind": "CorporateBond",
+        "isin": "US01449RAB33",
+        "nationalId": "01449RAB3",
+        "currency": "USD",
+        "price": 98.42,
+        "priceDateTime": "2026-10-30T20:00:00Z",
+        "couponRate": 4.75,
+        "maturityDate": "2034-03-15"
+      }
+    },
+    "irs": {
+      "node": "Derivative",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irs",
+        "name": "Five-year USD 600,000,000 fixed/float interest rate swap: Aldgate receives 3.920% fixed and pays compounded SOFR, hedging its 4.750% notes.",
+        "kind": "InterestRateSwap",
+        "currency": "USD",
+        "expirationDate": "2031-11-04"
+      }
+    },
+    "fixedLeg": {
+      "node": "Leg",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/fixedLeg",
+        "kind": "Fixed",
+        "rate": 3.92,
+        "currency": "USD",
+        "terms": "Meridian pays Aldgate 3.920% a year on USD 600,000,000, semi-annually, 30/360."
+      }
+    },
+    "floatingLeg": {
+      "node": "Leg",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/floatingLeg",
+        "kind": "Floating",
+        "rate": 4.31,
+        "currency": "USD",
+        "terms": "Aldgate pays Meridian SOFR compounded in arrears on USD 600,000,000, quarterly, Actual/360."
+      }
+    },
+    "sofr": {
+      "node": "ReferenceRate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/sofr",
+        "name": "SOFR",
+        "rate": 4.31
+      }
+    }
+  },
+  "relationships": [
+    [
+      "aldgate",
+      "ISSUES",
+      "classA"
+    ],
+    [
+      "aldgate",
+      "ISSUES",
+      "notes2034"
+    ],
+    [
+      "harbor",
+      "HOLDS",
+      "classA",
+      {
+        "units": 1250000.0
+      }
+    ],
+    [
+      "harbor",
+      "HOLDS",
+      "notes2034"
+    ],
+    [
+      "meridian",
+      "UNDERWRITES",
+      "classA"
+    ],
+    [
+      "meridian",
+      "UNDERWRITES",
+      "notes2034"
+    ],
+    [
+      "classA",
+      "LISTED_ON",
+      "nyse",
+      {
+        "listingDate": "2019-05-16T13:30:00Z"
+      }
+    ],
+    [
+      "irs",
+      "HAS_PARTY",
+      "meridian",
+      {
+        "role": "Principal"
+      }
+    ],
+    [
+      "irs",
+      "HAS_PARTY",
+      "aldgate",
+      {
+        "role": "Counterparty"
+      }
+    ],
+    [
+      "irs",
+      "HAS_LEG",
+      "fixedLeg"
+    ],
+    [
+      "irs",
+      "HAS_LEG",
+      "floatingLeg"
+    ],
+    [
+      "fixedLeg",
+      "PAID_BY",
+      "meridian"
+    ],
+    [
+      "fixedLeg",
+      "RECEIVED_BY",
+      "aldgate"
+    ],
+    [
+      "floatingLeg",
+      "PAID_BY",
+      "aldgate"
+    ],
+    [
+      "floatingLeg",
+      "RECEIVED_BY",
+      "meridian"
+    ],
+    [
+      "floatingLeg",
+      "BASED_ON",
+      "sofr"
+    ],
+    [
+      "irs",
+      "HAS_UNDERLIER",
+      "sofr"
+    ]
+  ]
+}

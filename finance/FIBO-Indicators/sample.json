@@ -1,0 +1,2000 @@
+{
+  "scenario": "Market data for Tuesday 3 March 2026, all fictional. Harbor Reserve Bank, as interest rate authority, publishes the Harbor Overnight Financing Rate, a US dollar overnight benchmark, at 4.31% and quotes the euro at 1.0842 US dollars. The Northwind Three Index, an equity index on a basket of three weighted constituents, closes at 1,287.45 points; each constituent is the common share of a New York company, with its issuer, its holder, the document evidencing it, the shareholders' equity it confers, and the security lifecycle it is in, whose trading stage gives it an active trading status and a fully paid status. And the Federal Bureau of Price Statistics, through its consumer price programme, releases the seasonally adjusted consumer price index for February 2026 at 319.08, from a fixed basket of food, shelter and energy, over the urban civilian population of the United States.",
+  "nodes": {
+    "usa": {
+      "node": "Country",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usa",
+        "isIndependent": true,
+        "hasTextualName": [
+          "United States of America"
+        ]
+      }
+    },
+    "ea": {
+      "node": "GeopoliticalEntity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/ea",
+        "hasTextualName": [
+          "Euro area"
+        ]
+      }
+    },
+    "jurUS": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/jurUS"
+      }
+    },
+    "usd": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usd",
+        "hasNumericCode": [
+          "840"
+        ],
+        "hasTextualName": [
+          "US Dollar"
+        ]
+      }
+    },
+    "eur": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/eur",
+        "hasNumericCode": [
+          "978"
+        ],
+        "hasTextualName": [
+          "Euro"
+        ]
+      }
+    },
+    "money": {
+      "node": "QuantityKind",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/money"
+      }
+    },
+    "moneyDimension": {
+      "node": "QuantityDimension",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/moneyDimension"
+      }
+    },
+    "dimensionless": {
+      "node": "QuantityDimension",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/dimensionless"
+      }
+    },
+    "hofr": {
+      "node": "OvernightRate",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofr",
+        "hasRateValue": 4.31,
+        "hasQuotationDateTime": [
+          "2026-03-03T08:00:00-05:00"
+        ]
+      }
+    },
+    "hofrBenchmark": {
+      "node": "InterestRateBenchmark",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofrBenchmark"
+      }
+    },
+    "hofrInterest": {
+      "node": "ScalarQuantityValue",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofrInterest",
+        "hasNumericValue": 4.31
+      }
+    },
+    "hofrPrincipal": {
+      "node": "ScalarQuantityValue",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofrPrincipal",
+        "hasNumericValue": 100.0
+      }
+    },
+    "harbor": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/harbor"
+      }
+    },
+    "newYork": {
+      "node": "FederalState",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/newYork",
+        "hasTextualName": [
+          "New York"
+        ]
+      }
+    },
+    "kindState": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/kindState"
+      }
+    },
+    "harborAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/harborAddress",
+        "hasAddressLine1": "33 Liberty Street",
+        "hasCityName": "New York",
+        "hasPostalCode": "10045"
+      }
+    },
+    "harborPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/harborPremises"
+      }
+    },
+    "usPostalAddressing": {
+      "node": "PhysicalAddressingScheme",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usPostalAddressing"
+      }
+    },
+    "hofrAdmin": {
+      "node": "InterestRateAuthority",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/hofrAdmin"
+      }
+    },
+    "ratePublication": {
+      "node": "FinancialService",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/ratePublication"
+      }
+    },
+    "eurusd": {
+      "node": "CurrencySpotMidRate",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/eurusd",
+        "hasRateValue": 1.0842,
+        "hasQuotationDateTime": [
+          "2026-03-03T16:00:00Z"
+        ]
+      }
+    },
+    "eurusdQuote": {
+      "node": "ScalarQuantityValue",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/eurusdQuote",
+        "hasNumericValue": 1.0842
+      }
+    },
+    "eurusdBase": {
+      "node": "ScalarQuantityValue",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/eurusdBase",
+        "hasNumericValue": 1.0
+      }
+    },
+    "nw3": {
+      "node": "EquityIndex",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/nw3",
+        "isEstimate": false,
+        "hasIndexName": [
+          "Northwind Three Index"
+        ],
+        "hasReleaseDateTime": [
+          "2026-03-03T16:15:00-05:00"
+        ]
+      }
+    },
+    "nw3Basket": {
+      "node": "BasketOfEquities",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/nw3Basket"
+      }
+    },
+    "nw3Weighting": {
+      "node": "WeightingFunction",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/nw3Weighting",
+        "isEstimate": false
+      }
+    },
+    "tradingDay": {
+      "node": "ExplicitDatePeriod",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/tradingDay"
+      }
+    },
+    "mar3": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/mar3",
+        "hasDateValue": "2026-03-03"
+      }
+    },
+    "indexLevel": {
+      "node": "QuantityKind",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexLevel"
+      }
+    },
+    "indexDimension": {
+      "node": "QuantityDimension",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexDimension"
+      }
+    },
+    "indexPoint": {
+      "node": "MeasurementUnit",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexPoint"
+      }
+    },
+    "nw3Level": {
+      "node": "NumericIndexValue",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/nw3Level",
+        "hasNumericValue": 1287.45,
+        "hasMeasurementDateTime": [
+          "2026-03-03T16:00:00-05:00"
+        ]
+      }
+    },
+    "alphaConstituent": {
+      "node": "SecuritiesBasketConstituent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaConstituent",
+        "hasWeight": 0.5,
+        "hasObservedDateTime": [
+          "2026-03-03T08:00:00-05:00"
+        ]
+      }
+    },
+    "betaConstituent": {
+      "node": "SecuritiesBasketConstituent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaConstituent",
+        "hasWeight": 0.3,
+        "hasObservedDateTime": [
+          "2026-03-03T08:00:00-05:00"
+        ]
+      }
+    },
+    "gammaConstituent": {
+      "node": "SecuritiesBasketConstituent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaConstituent",
+        "hasWeight": 0.2,
+        "hasObservedDateTime": [
+          "2026-03-03T08:00:00-05:00"
+        ]
+      }
+    },
+    "cpi": {
+      "node": "ConsumerPriceIndex",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpi",
+        "isEstimate": false,
+        "isSeasonallyAdjusted": [
+          true
+        ],
+        "hasReleaseDateTime": [
+          "2026-03-11T08:30:00-04:00"
+        ]
+      }
+    },
+    "feb2026": {
+      "node": "ExplicitDatePeriod",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/feb2026"
+      }
+    },
+    "feb1": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/feb1",
+        "hasDateValue": "2026-02-01"
+      }
+    },
+    "feb28": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/feb28",
+        "hasDateValue": "2026-02-28"
+      }
+    },
+    "cpiPoint": {
+      "node": "MeasurementUnit",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpiPoint"
+      }
+    },
+    "cpiLevel": {
+      "node": "NumericIndexValue",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpiLevel",
+        "hasNumericValue": 319.08
+      }
+    },
+    "cpiBasket": {
+      "node": "FixedBasket",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpiBasket"
+      }
+    },
+    "foodItem": {
+      "node": "FixedBasketConstituent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/foodItem",
+        "hasObservedDateTime": [
+          "2026-02-15T00:00:00-05:00"
+        ]
+      }
+    },
+    "shelterItem": {
+      "node": "FixedBasketConstituent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/shelterItem",
+        "hasObservedDateTime": [
+          "2026-02-15T00:00:00-05:00"
+        ]
+      }
+    },
+    "energyItem": {
+      "node": "FixedBasketConstituent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/energyItem",
+        "hasObservedDateTime": [
+          "2026-02-15T00:00:00-05:00"
+        ]
+      }
+    },
+    "usArea": {
+      "node": "GovernmentSpecifiedStatisticalArea",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usArea"
+      }
+    },
+    "urbanPopulation": {
+      "node": "CivilianNonInstitutionalPopulation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/urbanPopulation"
+      }
+    },
+    "bureau": {
+      "node": "GovernmentBody",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/bureau"
+      }
+    },
+    "bureauPublisher": {
+      "node": "StatisticalInformationPublisher",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/bureauPublisher"
+      }
+    },
+    "cpiProgram": {
+      "node": "StatisticalProgram",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/cpiProgram",
+        "hasDescription": [
+          "Monthly survey of the prices urban consumers pay for a fixed basket of goods and services."
+        ]
+      }
+    },
+    "usGovernment": {
+      "node": "GovernmentBody",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usGovernment"
+      }
+    },
+    "usAreaCode": {
+      "node": "StatisticalAreaIdentifier",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usAreaCode",
+        "hasTextValue": [
+          "0000"
+        ]
+      }
+    },
+    "areaCodes": {
+      "node": [
+        "GeographicRegionIdentificationScheme",
+        "CodeSet"
+      ],
+      "properties": {
+        "uri": "https://example.com/market-data-2026/areaCodes"
+      }
+    },
+    "indexFund": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexFund"
+      }
+    },
+    "indexFundAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexFundAddress",
+        "hasAddressLine1": "75 Water Street",
+        "hasCityName": "New York",
+        "hasPostalCode": "10005"
+      }
+    },
+    "indexFundPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexFundPremises"
+      }
+    },
+    "fundHolder": {
+      "node": "Counterparty",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/fundHolder"
+      }
+    },
+    "activeStatus": {
+      "node": "Active",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/activeStatus"
+      }
+    },
+    "fullyPaidStatus": {
+      "node": "SharePaymentStatus",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/fullyPaidStatus"
+      }
+    },
+    "votingRight": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/votingRight",
+        "hasLegalDescription": [
+          "Each common share carries one vote at meetings of shareholders."
+        ]
+      }
+    },
+    "securityLifecycle": {
+      "node": "Lifecycle",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/securityLifecycle"
+      }
+    },
+    "tradingStage": {
+      "node": "LifecycleStage",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/tradingStage"
+      }
+    },
+    "listingEvent": {
+      "node": "LifecycleEvent",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/listingEvent"
+      }
+    },
+    "lifeKind": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/lifeKind"
+      }
+    },
+    "stageKind": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/stageKind"
+      }
+    },
+    "alphaCorp": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaCorp"
+      }
+    },
+    "alphaCorpAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaCorpAddress",
+        "hasAddressLine1": "200 Hudson Street",
+        "hasCityName": "New York",
+        "hasPostalCode": "10013"
+      }
+    },
+    "alphaCorpPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaCorpPremises"
+      }
+    },
+    "alphaShare": {
+      "node": "CommonShare",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaShare",
+        "isNegotiable": true,
+        "isAssignable": true,
+        "confersNumberOfVotesPerShare": [
+          1.0
+        ],
+        "hasSharesAuthorized": [
+          500000000
+        ]
+      }
+    },
+    "alphaIssuer": {
+      "node": "Issuer",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaIssuer"
+      }
+    },
+    "alphaCertificate": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaCertificate"
+      }
+    },
+    "alphaEquity": {
+      "node": "ShareholdersEquity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaEquity"
+      }
+    },
+    "alphaPaidIn": {
+      "node": "PaidInCapital",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaPaidIn"
+      }
+    },
+    "alphaRetained": {
+      "node": "RetainedEarnings",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaRetained"
+      }
+    },
+    "alphaLife": {
+      "node": "LifecycleOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaLife"
+      }
+    },
+    "alphaTrading": {
+      "node": "LifecycleStageOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaTrading"
+      }
+    },
+    "alphaListed": {
+      "node": "LifecycleEventOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaListed"
+      }
+    },
+    "betaCorp": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaCorp"
+      }
+    },
+    "betaCorpAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaCorpAddress",
+        "hasAddressLine1": "11 Madison Avenue",
+        "hasCityName": "New York",
+        "hasPostalCode": "10010"
+      }
+    },
+    "betaCorpPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaCorpPremises"
+      }
+    },
+    "betaShare": {
+      "node": "CommonShare",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaShare",
+        "isNegotiable": true,
+        "isAssignable": true,
+        "confersNumberOfVotesPerShare": [
+          1.0
+        ],
+        "hasSharesAuthorized": [
+          1200000000
+        ]
+      }
+    },
+    "betaIssuer": {
+      "node": "Issuer",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaIssuer"
+      }
+    },
+    "betaCertificate": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaCertificate"
+      }
+    },
+    "betaEquity": {
+      "node": "ShareholdersEquity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaEquity"
+      }
+    },
+    "betaPaidIn": {
+      "node": "PaidInCapital",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaPaidIn"
+      }
+    },
+    "betaRetained": {
+      "node": "RetainedEarnings",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaRetained"
+      }
+    },
+    "betaLife": {
+      "node": "LifecycleOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaLife"
+      }
+    },
+    "betaTrading": {
+      "node": "LifecycleStageOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaTrading"
+      }
+    },
+    "betaListed": {
+      "node": "LifecycleEventOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaListed"
+      }
+    },
+    "gammaCorp": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaCorp"
+      }
+    },
+    "gammaCorpAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaCorpAddress",
+        "hasAddressLine1": "1 Penn Plaza",
+        "hasCityName": "New York",
+        "hasPostalCode": "10119"
+      }
+    },
+    "gammaCorpPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaCorpPremises"
+      }
+    },
+    "gammaShare": {
+      "node": "CommonShare",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaShare",
+        "isNegotiable": true,
+        "isAssignable": true,
+        "confersNumberOfVotesPerShare": [
+          1.0
+        ],
+        "hasSharesAuthorized": [
+          800000000
+        ]
+      }
+    },
+    "gammaIssuer": {
+      "node": "Issuer",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaIssuer"
+      }
+    },
+    "gammaCertificate": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaCertificate"
+      }
+    },
+    "gammaEquity": {
+      "node": "ShareholdersEquity",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaEquity"
+      }
+    },
+    "gammaPaidIn": {
+      "node": "PaidInCapital",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaPaidIn"
+      }
+    },
+    "gammaRetained": {
+      "node": "RetainedEarnings",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaRetained"
+      }
+    },
+    "gammaLife": {
+      "node": "LifecycleOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaLife"
+      }
+    },
+    "gammaTrading": {
+      "node": "LifecycleStageOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaTrading"
+      }
+    },
+    "gammaListed": {
+      "node": "LifecycleEventOccurrence",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaListed"
+      }
+    },
+    "harborName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/harborName",
+        "hasTextValue": [
+          "Harbor Reserve Bank"
+        ]
+      }
+    },
+    "bureauName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/bureauName",
+        "hasTextValue": [
+          "Federal Bureau of Price Statistics"
+        ]
+      }
+    },
+    "usGovernmentName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/usGovernmentName",
+        "hasTextValue": [
+          "United States federal government"
+        ]
+      }
+    },
+    "indexFundName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/indexFundName",
+        "hasTextValue": [
+          "Northwind Three Index Fund, L.P."
+        ]
+      }
+    },
+    "alphaCorpName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/alphaCorpName",
+        "hasTextValue": [
+          "Alpha Robotics, Inc."
+        ]
+      }
+    },
+    "betaCorpName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/betaCorpName",
+        "hasTextValue": [
+          "Beta Grid Corporation"
+        ]
+      }
+    },
+    "gammaCorpName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/market-data-2026/gammaCorpName",
+        "hasTextValue": [
+          "Gamma Health, Inc."
+        ]
+      }
+    }
+  },
+  "relationships": [
+    [
+      "jurUS",
+      "HAS_REACH",
+      "usa"
+    ],
+    [
+      "usa",
+      "USES",
+      "usd"
+    ],
+    [
+      "ea",
+      "USES",
+      "eur"
+    ],
+    [
+      "money",
+      "HAS_DIMENSION",
+      "moneyDimension"
+    ],
+    [
+      "usd",
+      "HAS_QUANTITY_KIND",
+      "money"
+    ],
+    [
+      "eur",
+      "HAS_QUANTITY_KIND",
+      "money"
+    ],
+    [
+      "hofrBenchmark",
+      "HAS_REFERENCE_CURRENCY",
+      "usd"
+    ],
+    [
+      "hofrBenchmark",
+      "CLASSIFIES",
+      "hofr"
+    ],
+    [
+      "hofrBenchmark",
+      "HAS_DIMENSION",
+      "dimensionless"
+    ],
+    [
+      "hofr",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "hofr",
+      "HAS_REFERENCE_CURRENCY",
+      "usd"
+    ],
+    [
+      "hofr",
+      "HAS_QUANTITY_KIND",
+      "hofrBenchmark"
+    ],
+    [
+      "hofr",
+      "HAS_NUMERATOR",
+      "hofrInterest"
+    ],
+    [
+      "hofr",
+      "HAS_DENOMINATOR",
+      "hofrPrincipal"
+    ],
+    [
+      "hofrInterest",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "hofrPrincipal",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "usa",
+      "HAS_PART",
+      "newYork"
+    ],
+    [
+      "kindState",
+      "CLASSIFIES",
+      "newYork"
+    ],
+    [
+      "harbor",
+      "HAS_LEGAL_ADDRESS",
+      "harborAddress"
+    ],
+    [
+      "harborAddress",
+      "IS_INDEX_TO",
+      "harborPremises"
+    ],
+    [
+      "harborAddress",
+      "HAS_SUBDIVISION",
+      "newYork"
+    ],
+    [
+      "harborAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "harborAddress"
+    ],
+    [
+      "harbor",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "harbor",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "harbor",
+      "PLAYS_ROLE",
+      "hofrAdmin"
+    ],
+    [
+      "hofrAdmin",
+      "PRODUCES",
+      "hofr"
+    ],
+    [
+      "hofrAdmin",
+      "PRODUCES",
+      "hofrBenchmark"
+    ],
+    [
+      "hofrAdmin",
+      "PROVIDES",
+      "ratePublication"
+    ],
+    [
+      "eurusd",
+      "HAS_BASE_CURRENCY",
+      "eur"
+    ],
+    [
+      "eurusd",
+      "HAS_DEALT_CURRENCY",
+      "eur"
+    ],
+    [
+      "eurusd",
+      "HAS_QUOTE_CURRENCY",
+      "usd"
+    ],
+    [
+      "eurusd",
+      "HAS_NUMERATOR",
+      "eurusdQuote"
+    ],
+    [
+      "eurusd",
+      "HAS_DENOMINATOR",
+      "eurusdBase"
+    ],
+    [
+      "eurusdQuote",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "eurusdBase",
+      "HAS_MEASUREMENT_REFERENCE",
+      "eur"
+    ],
+    [
+      "eurusd",
+      "HAS_EXCHANGE_RATE_QUOTATION_SOURCE",
+      "hofrAdmin"
+    ],
+    [
+      "nw3",
+      "IS_BASED_ON",
+      "nw3Basket"
+    ],
+    [
+      "nw3Basket",
+      "HAS_EXPRESSION",
+      "nw3Weighting"
+    ],
+    [
+      "nw3",
+      "HAS_REPORTING_PERIOD",
+      "tradingDay"
+    ],
+    [
+      "tradingDay",
+      "HAS_START_DATE",
+      "mar3"
+    ],
+    [
+      "tradingDay",
+      "HAS_END_DATE",
+      "mar3"
+    ],
+    [
+      "indexLevel",
+      "HAS_DIMENSION",
+      "indexDimension"
+    ],
+    [
+      "indexPoint",
+      "HAS_QUANTITY_KIND",
+      "indexLevel"
+    ],
+    [
+      "nw3",
+      "HAS_QUANTITY_VALUE",
+      "nw3Level"
+    ],
+    [
+      "nw3Level",
+      "HAS_MEASUREMENT_REFERENCE",
+      "indexPoint"
+    ],
+    [
+      "nw3Basket",
+      "HAS_MEMBER",
+      "alphaConstituent"
+    ],
+    [
+      "nw3Basket",
+      "HAS_CONSTITUENT",
+      "alphaConstituent"
+    ],
+    [
+      "nw3Basket",
+      "HAS_MEMBER",
+      "betaConstituent"
+    ],
+    [
+      "nw3Basket",
+      "HAS_CONSTITUENT",
+      "betaConstituent"
+    ],
+    [
+      "nw3Basket",
+      "HAS_MEMBER",
+      "gammaConstituent"
+    ],
+    [
+      "nw3Basket",
+      "HAS_CONSTITUENT",
+      "gammaConstituent"
+    ],
+    [
+      "cpi",
+      "HAS_REPORTING_PERIOD",
+      "feb2026"
+    ],
+    [
+      "feb2026",
+      "HAS_START_DATE",
+      "feb1"
+    ],
+    [
+      "feb2026",
+      "HAS_END_DATE",
+      "feb28"
+    ],
+    [
+      "cpiPoint",
+      "HAS_QUANTITY_KIND",
+      "indexLevel"
+    ],
+    [
+      "cpi",
+      "HAS_QUANTITY_VALUE",
+      "cpiLevel"
+    ],
+    [
+      "cpiLevel",
+      "HAS_MEASUREMENT_REFERENCE",
+      "cpiPoint"
+    ],
+    [
+      "cpiBasket",
+      "IS_INPUT_TO",
+      "cpi"
+    ],
+    [
+      "cpiBasket",
+      "HAS_MEMBER",
+      "foodItem"
+    ],
+    [
+      "cpiBasket",
+      "HAS_CONSTITUENT",
+      "foodItem"
+    ],
+    [
+      "cpiBasket",
+      "HAS_MEMBER",
+      "shelterItem"
+    ],
+    [
+      "cpiBasket",
+      "HAS_CONSTITUENT",
+      "shelterItem"
+    ],
+    [
+      "cpiBasket",
+      "HAS_MEMBER",
+      "energyItem"
+    ],
+    [
+      "cpiBasket",
+      "HAS_CONSTITUENT",
+      "energyItem"
+    ],
+    [
+      "cpi",
+      "HAS_COVERAGE_AREA",
+      "usArea"
+    ],
+    [
+      "cpi",
+      "HAS_BASELINE_POPULATION",
+      "urbanPopulation"
+    ],
+    [
+      "bureau",
+      "PLAYS_ROLE",
+      "bureauPublisher"
+    ],
+    [
+      "cpiProgram",
+      "APPLIES_TO",
+      "urbanPopulation"
+    ],
+    [
+      "cpiProgram",
+      "HAS_COVERAGE_AREA",
+      "usArea"
+    ],
+    [
+      "cpiProgram",
+      "PROVIDES",
+      "cpi"
+    ],
+    [
+      "cpiProgram",
+      "HAS_SUBJECT_ROLE",
+      "bureauPublisher"
+    ],
+    [
+      "usGovernment",
+      "GOVERNS",
+      "usArea"
+    ],
+    [
+      "usAreaCode",
+      "IDENTIFIES",
+      "usArea"
+    ],
+    [
+      "usAreaCode",
+      "DENOTES",
+      "usArea"
+    ],
+    [
+      "areaCodes",
+      "HAS_MEMBER",
+      "usAreaCode"
+    ],
+    [
+      "indexFund",
+      "HAS_LEGAL_ADDRESS",
+      "indexFundAddress"
+    ],
+    [
+      "indexFundAddress",
+      "IS_INDEX_TO",
+      "indexFundPremises"
+    ],
+    [
+      "indexFundAddress",
+      "HAS_SUBDIVISION",
+      "newYork"
+    ],
+    [
+      "indexFundAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "indexFundAddress"
+    ],
+    [
+      "indexFund",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "indexFund",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "indexFund",
+      "PLAYS_ROLE",
+      "fundHolder"
+    ],
+    [
+      "securityLifecycle",
+      "HAS_STAGE",
+      "tradingStage"
+    ],
+    [
+      "securityLifecycle",
+      "DEFINES",
+      "tradingStage"
+    ],
+    [
+      "tradingStage",
+      "COMPRISES",
+      "listingEvent"
+    ],
+    [
+      "listingEvent",
+      "APPLIES_TO",
+      "tradingStage"
+    ],
+    [
+      "alphaCorp",
+      "HAS_LEGAL_ADDRESS",
+      "alphaCorpAddress"
+    ],
+    [
+      "alphaCorpAddress",
+      "IS_INDEX_TO",
+      "alphaCorpPremises"
+    ],
+    [
+      "alphaCorpAddress",
+      "HAS_SUBDIVISION",
+      "newYork"
+    ],
+    [
+      "alphaCorpAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "alphaCorpAddress"
+    ],
+    [
+      "alphaCorp",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "alphaCorp",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "alphaConstituent",
+      "COMPRISES",
+      "alphaShare"
+    ],
+    [
+      "alphaCorp",
+      "PLAYS_ROLE",
+      "alphaIssuer"
+    ],
+    [
+      "alphaIssuer",
+      "ISSUES",
+      "alphaShare"
+    ],
+    [
+      "alphaShare",
+      "HAS_CONTRACT_PARTY",
+      "alphaIssuer"
+    ],
+    [
+      "alphaShare",
+      "HAS_PARTY_ROLE",
+      "alphaIssuer"
+    ],
+    [
+      "alphaShare",
+      "HAS_CONTRACT_PARTY",
+      "fundHolder"
+    ],
+    [
+      "alphaShare",
+      "HAS_PARTY_ROLE",
+      "fundHolder"
+    ],
+    [
+      "alphaShare",
+      "HAS_PRINCIPAL_PARTY",
+      "alphaIssuer"
+    ],
+    [
+      "alphaShare",
+      "HAS_COUNTERPARTY",
+      "fundHolder"
+    ],
+    [
+      "alphaShare",
+      "HAS_SUBJECT_ROLE",
+      "alphaIssuer"
+    ],
+    [
+      "alphaShare",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "alphaShare",
+      "IS_LEGALLY_RECORDED_IN",
+      "jurUS"
+    ],
+    [
+      "alphaShare",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "votingRight"
+    ],
+    [
+      "alphaShare",
+      "MANDATES",
+      "votingRight"
+    ],
+    [
+      "alphaCertificate",
+      "RECORDS",
+      "alphaShare"
+    ],
+    [
+      "alphaCertificate",
+      "IS_EVIDENCE_FOR",
+      "alphaShare"
+    ],
+    [
+      "alphaShare",
+      "CONFERS_OWNERSHIP_OF",
+      "alphaEquity"
+    ],
+    [
+      "alphaEquity",
+      "HAS_ARGUMENT",
+      "alphaPaidIn"
+    ],
+    [
+      "alphaEquity",
+      "HAS_ARGUMENT",
+      "alphaRetained"
+    ],
+    [
+      "fullyPaidStatus",
+      "CLASSIFIES",
+      "alphaShare"
+    ],
+    [
+      "alphaShare",
+      "HAS_SHARE_PAYMENT_STATUS",
+      "fullyPaidStatus"
+    ],
+    [
+      "activeStatus",
+      "CLASSIFIES",
+      "alphaShare"
+    ],
+    [
+      "alphaShare",
+      "HAS_LIFECYCLE",
+      "securityLifecycle"
+    ],
+    [
+      "alphaLife",
+      "EXEMPLIFIES",
+      "securityLifecycle"
+    ],
+    [
+      "alphaLife",
+      "EXEMPLIFIES",
+      "lifeKind"
+    ],
+    [
+      "lifeKind",
+      "CLASSIFIES",
+      "alphaLife"
+    ],
+    [
+      "alphaLife",
+      "HAS_STAGE",
+      "alphaTrading"
+    ],
+    [
+      "alphaTrading",
+      "EXEMPLIFIES",
+      "tradingStage"
+    ],
+    [
+      "alphaTrading",
+      "EXEMPLIFIES",
+      "stageKind"
+    ],
+    [
+      "stageKind",
+      "CLASSIFIES",
+      "alphaTrading"
+    ],
+    [
+      "alphaTrading",
+      "COMPRISES",
+      "alphaListed"
+    ],
+    [
+      "alphaListed",
+      "EXEMPLIFIES",
+      "listingEvent"
+    ],
+    [
+      "listingEvent",
+      "CLASSIFIES",
+      "alphaListed"
+    ],
+    [
+      "alphaListed",
+      "APPLIES_TO",
+      "alphaTrading"
+    ],
+    [
+      "activeStatus",
+      "HAS_STAGE",
+      "alphaTrading"
+    ],
+    [
+      "fullyPaidStatus",
+      "HAS_STAGE",
+      "alphaTrading"
+    ],
+    [
+      "betaCorp",
+      "HAS_LEGAL_ADDRESS",
+      "betaCorpAddress"
+    ],
+    [
+      "betaCorpAddress",
+      "IS_INDEX_TO",
+      "betaCorpPremises"
+    ],
+    [
+      "betaCorpAddress",
+      "HAS_SUBDIVISION",
+      "newYork"
+    ],
+    [
+      "betaCorpAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "betaCorpAddress"
+    ],
+    [
+      "betaCorp",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "betaCorp",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "betaConstituent",
+      "COMPRISES",
+      "betaShare"
+    ],
+    [
+      "betaCorp",
+      "PLAYS_ROLE",
+      "betaIssuer"
+    ],
+    [
+      "betaIssuer",
+      "ISSUES",
+      "betaShare"
+    ],
+    [
+      "betaShare",
+      "HAS_CONTRACT_PARTY",
+      "betaIssuer"
+    ],
+    [
+      "betaShare",
+      "HAS_PARTY_ROLE",
+      "betaIssuer"
+    ],
+    [
+      "betaShare",
+      "HAS_CONTRACT_PARTY",
+      "fundHolder"
+    ],
+    [
+      "betaShare",
+      "HAS_PARTY_ROLE",
+      "fundHolder"
+    ],
+    [
+      "betaShare",
+      "HAS_PRINCIPAL_PARTY",
+      "betaIssuer"
+    ],
+    [
+      "betaShare",
+      "HAS_COUNTERPARTY",
+      "fundHolder"
+    ],
+    [
+      "betaShare",
+      "HAS_SUBJECT_ROLE",
+      "betaIssuer"
+    ],
+    [
+      "betaShare",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "betaShare",
+      "IS_LEGALLY_RECORDED_IN",
+      "jurUS"
+    ],
+    [
+      "betaShare",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "votingRight"
+    ],
+    [
+      "betaShare",
+      "MANDATES",
+      "votingRight"
+    ],
+    [
+      "betaCertificate",
+      "RECORDS",
+      "betaShare"
+    ],
+    [
+      "betaCertificate",
+      "IS_EVIDENCE_FOR",
+      "betaShare"
+    ],
+    [
+      "betaShare",
+      "CONFERS_OWNERSHIP_OF",
+      "betaEquity"
+    ],
+    [
+      "betaEquity",
+      "HAS_ARGUMENT",
+      "betaPaidIn"
+    ],
+    [
+      "betaEquity",
+      "HAS_ARGUMENT",
+      "betaRetained"
+    ],
+    [
+      "fullyPaidStatus",
+      "CLASSIFIES",
+      "betaShare"
+    ],
+    [
+      "betaShare",
+      "HAS_SHARE_PAYMENT_STATUS",
+      "fullyPaidStatus"
+    ],
+    [
+      "activeStatus",
+      "CLASSIFIES",
+      "betaShare"
+    ],
+    [
+      "betaShare",
+      "HAS_LIFECYCLE",
+      "securityLifecycle"
+    ],
+    [
+      "betaLife",
+      "EXEMPLIFIES",
+      "securityLifecycle"
+    ],
+    [
+      "betaLife",
+      "EXEMPLIFIES",
+      "lifeKind"
+    ],
+    [
+      "lifeKind",
+      "CLASSIFIES",
+      "betaLife"
+    ],
+    [
+      "betaLife",
+      "HAS_STAGE",
+      "betaTrading"
+    ],
+    [
+      "betaTrading",
+      "EXEMPLIFIES",
+      "tradingStage"
+    ],
+    [
+      "betaTrading",
+      "EXEMPLIFIES",
+      "stageKind"
+    ],
+    [
+      "stageKind",
+      "CLASSIFIES",
+      "betaTrading"
+    ],
+    [
+      "betaTrading",
+      "COMPRISES",
+      "betaListed"
+    ],
+    [
+      "betaListed",
+      "EXEMPLIFIES",
+      "listingEvent"
+    ],
+    [
+      "listingEvent",
+      "CLASSIFIES",
+      "betaListed"
+    ],
+    [
+      "betaListed",
+      "APPLIES_TO",
+      "betaTrading"
+    ],
+    [
+      "activeStatus",
+      "HAS_STAGE",
+      "betaTrading"
+    ],
+    [
+      "fullyPaidStatus",
+      "HAS_STAGE",
+      "betaTrading"
+    ],
+    [
+      "gammaCorp",
+      "HAS_LEGAL_ADDRESS",
+      "gammaCorpAddress"
+    ],
+    [
+      "gammaCorpAddress",
+      "IS_INDEX_TO",
+      "gammaCorpPremises"
+    ],
+    [
+      "gammaCorpAddress",
+      "HAS_SUBDIVISION",
+      "newYork"
+    ],
+    [
+      "gammaCorpAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "gammaCorpAddress"
+    ],
+    [
+      "gammaCorp",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "gammaCorp",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "gammaConstituent",
+      "COMPRISES",
+      "gammaShare"
+    ],
+    [
+      "gammaCorp",
+      "PLAYS_ROLE",
+      "gammaIssuer"
+    ],
+    [
+      "gammaIssuer",
+      "ISSUES",
+      "gammaShare"
+    ],
+    [
+      "gammaShare",
+      "HAS_CONTRACT_PARTY",
+      "gammaIssuer"
+    ],
+    [
+      "gammaShare",
+      "HAS_PARTY_ROLE",
+      "gammaIssuer"
+    ],
+    [
+      "gammaShare",
+      "HAS_CONTRACT_PARTY",
+      "fundHolder"
+    ],
+    [
+      "gammaShare",
+      "HAS_PARTY_ROLE",
+      "fundHolder"
+    ],
+    [
+      "gammaShare",
+      "HAS_PRINCIPAL_PARTY",
+      "gammaIssuer"
+    ],
+    [
+      "gammaShare",
+      "HAS_COUNTERPARTY",
+      "fundHolder"
+    ],
+    [
+      "gammaShare",
+      "HAS_SUBJECT_ROLE",
+      "gammaIssuer"
+    ],
+    [
+      "gammaShare",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "gammaShare",
+      "IS_LEGALLY_RECORDED_IN",
+      "jurUS"
+    ],
+    [
+      "gammaShare",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "votingRight"
+    ],
+    [
+      "gammaShare",
+      "MANDATES",
+      "votingRight"
+    ],
+    [
+      "gammaCertificate",
+      "RECORDS",
+      "gammaShare"
+    ],
+    [
+      "gammaCertificate",
+      "IS_EVIDENCE_FOR",
+      "gammaShare"
+    ],
+    [
+      "gammaShare",
+      "CONFERS_OWNERSHIP_OF",
+      "gammaEquity"
+    ],
+    [
+      "gammaEquity",
+      "HAS_ARGUMENT",
+      "gammaPaidIn"
+    ],
+    [
+      "gammaEquity",
+      "HAS_ARGUMENT",
+      "gammaRetained"
+    ],
+    [
+      "fullyPaidStatus",
+      "CLASSIFIES",
+      "gammaShare"
+    ],
+    [
+      "gammaShare",
+      "HAS_SHARE_PAYMENT_STATUS",
+      "fullyPaidStatus"
+    ],
+    [
+      "activeStatus",
+      "CLASSIFIES",
+      "gammaShare"
+    ],
+    [
+      "gammaShare",
+      "HAS_LIFECYCLE",
+      "securityLifecycle"
+    ],
+    [
+      "gammaLife",
+      "EXEMPLIFIES",
+      "securityLifecycle"
+    ],
+    [
+      "gammaLife",
+      "EXEMPLIFIES",
+      "lifeKind"
+    ],
+    [
+      "lifeKind",
+      "CLASSIFIES",
+      "gammaLife"
+    ],
+    [
+      "gammaLife",
+      "HAS_STAGE",
+      "gammaTrading"
+    ],
+    [
+      "gammaTrading",
+      "EXEMPLIFIES",
+      "tradingStage"
+    ],
+    [
+      "gammaTrading",
+      "EXEMPLIFIES",
+      "stageKind"
+    ],
+    [
+      "stageKind",
+      "CLASSIFIES",
+      "gammaTrading"
+    ],
+    [
+      "gammaTrading",
+      "COMPRISES",
+      "gammaListed"
+    ],
+    [
+      "gammaListed",
+      "EXEMPLIFIES",
+      "listingEvent"
+    ],
+    [
+      "listingEvent",
+      "CLASSIFIES",
+      "gammaListed"
+    ],
+    [
+      "gammaListed",
+      "APPLIES_TO",
+      "gammaTrading"
+    ],
+    [
+      "activeStatus",
+      "HAS_STAGE",
+      "gammaTrading"
+    ],
+    [
+      "fullyPaidStatus",
+      "HAS_STAGE",
+      "gammaTrading"
+    ],
+    [
+      "harbor",
+      "HAS_NAME",
+      "harborName"
+    ],
+    [
+      "harborName",
+      "DENOTES",
+      "harbor"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "harborName"
+    ],
+    [
+      "bureau",
+      "HAS_NAME",
+      "bureauName"
+    ],
+    [
+      "bureauName",
+      "DENOTES",
+      "bureau"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "bureauName"
+    ],
+    [
+      "usGovernment",
+      "HAS_NAME",
+      "usGovernmentName"
+    ],
+    [
+      "usGovernmentName",
+      "DENOTES",
+      "usGovernment"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "usGovernmentName"
+    ],
+    [
+      "indexFund",
+      "HAS_NAME",
+      "indexFundName"
+    ],
+    [
+      "indexFundName",
+      "DENOTES",
+      "indexFund"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "indexFundName"
+    ],
+    [
+      "alphaCorp",
+      "HAS_NAME",
+      "alphaCorpName"
+    ],
+    [
+      "alphaCorpName",
+      "DENOTES",
+      "alphaCorp"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "alphaCorpName"
+    ],
+    [
+      "betaCorp",
+      "HAS_NAME",
+      "betaCorpName"
+    ],
+    [
+      "betaCorpName",
+      "DENOTES",
+      "betaCorp"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "betaCorpName"
+    ],
+    [
+      "gammaCorp",
+      "HAS_NAME",
+      "gammaCorpName"
+    ],
+    [
+      "gammaCorpName",
+      "DENOTES",
+      "gammaCorp"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "gammaCorpName"
+    ]
+  ],
+  "open": {
+    "CivilianNonInstitutionalPopulation_HAS_MEMBER_CivilianNonInstitutionalPerson": "A statistical population of some 270 million people is not enumerated person by person; the sample keeps the population as a whole.",
+    "OwnersEquity_HAS_ARGUMENT_PaidInCapital": "Every OwnersEquity must have paid-in capital and retained earnings as arguments, and PaidInCapital and RetainedEarnings are themselves OwnersEquity, so each would need arguments of its own without end; no finite data meets the restriction, so each shareholders' equity in the sample has its two arguments and stops there.",
+    "OwnersEquity_HAS_ARGUMENT_RetainedEarnings": "Every OwnersEquity must have paid-in capital and retained earnings as arguments, and PaidInCapital and RetainedEarnings are themselves OwnersEquity, so each would need arguments of its own without end; no finite data meets the restriction, so each shareholders' equity in the sample has its two arguments and stops there."
+  }
+}

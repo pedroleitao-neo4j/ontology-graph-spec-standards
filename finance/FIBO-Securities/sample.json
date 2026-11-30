@@ -1,0 +1,3090 @@
+{
+  "scenario": "Three instruments of a fictional Delaware corporation, Aldgate Robotics, Inc. Its Class A common stock, ISIN US01449R1077, is listed on the New York Stock Exchange since its 2019 initial public offering at USD 24.00, registered with the SEC, held in book-entry form, fully paid and quoted at USD 42.17; Harbor Point Capital LLC holds 1,250,000 shares. Its USD 600,000,000 4.750% Senior Notes due 2034, ISIN US01449RAB33, carry semi-annual coupon terms and repay their principal at maturity, with Harbor Point as a noteholder and Meridian Securities LLC as underwriter. And a five-year USD 600,000,000 interest rate swap with Meridian, in which Aldgate receives 3.920% fixed and pays SOFR, with its fixed and floating legs, net cash settlement terms and daily valuation. Around them are the parties' names, addresses and jurisdictions, the ISIN and CUSIP schemes, FactSet Research Systems Inc., which runs CUSIP Global Services, as the numbering agency, and the corporation's bylaws.",
+  "nodes": {
+    "usa": {
+      "node": "Country",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/usa",
+        "isIndependent": true,
+        "hasTextualName": [
+          "United States of America"
+        ]
+      }
+    },
+    "delaware": {
+      "node": "FederalState",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/delaware",
+        "hasTextualName": [
+          "Delaware"
+        ]
+      }
+    },
+    "newYorkState": {
+      "node": "FederalState",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/newYorkState",
+        "hasTextualName": [
+          "New York"
+        ]
+      }
+    },
+    "wilmington": {
+      "node": "Municipality",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/wilmington",
+        "hasTextualName": [
+          "Wilmington"
+        ]
+      }
+    },
+    "newYorkCity": {
+      "node": "Municipality",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/newYorkCity",
+        "hasTextualName": [
+          "New York"
+        ]
+      }
+    },
+    "kindState": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/kindState"
+      }
+    },
+    "kindMunicipality": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/kindMunicipality"
+      }
+    },
+    "jurUS": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/jurUS"
+      }
+    },
+    "jurDelaware": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/jurDelaware"
+      }
+    },
+    "jurNewYork": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/jurNewYork"
+      }
+    },
+    "usd": {
+      "node": "Currency",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/usd",
+        "hasNumericCode": [
+          "840"
+        ],
+        "hasTextualName": [
+          "US Dollar"
+        ]
+      }
+    },
+    "monetaryValue": {
+      "node": "QuantityKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/monetaryValue"
+      }
+    },
+    "currencyDimension": {
+      "node": "QuantityDimension",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/currencyDimension"
+      }
+    },
+    "connecticut": {
+      "node": "FederalState",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/connecticut",
+        "hasTextualName": [
+          "Connecticut"
+        ]
+      }
+    },
+    "norwalk": {
+      "node": "Municipality",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/norwalk",
+        "hasTextualName": [
+          "Norwalk"
+        ]
+      }
+    },
+    "washington": {
+      "node": "Municipality",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/washington",
+        "hasTextualName": [
+          "Washington"
+        ]
+      }
+    },
+    "districtOfColumbia": {
+      "node": "FederalCapitalArea",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/districtOfColumbia",
+        "hasTextualName": [
+          "District of Columbia"
+        ]
+      }
+    },
+    "kindFederalDistrict": {
+      "node": "GeographicRegionKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/kindFederalDistrict"
+      }
+    },
+    "usPostalAddressing": {
+      "node": "PhysicalAddressingScheme",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/usPostalAddressing"
+      }
+    },
+    "aldgate": {
+      "node": "StockCorporation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgate",
+        "hasLegalName": [
+          "Aldgate Robotics, Inc."
+        ]
+      }
+    },
+    "aldgateName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateName",
+        "hasTextValue": [
+          "Aldgate Robotics, Inc."
+        ]
+      }
+    },
+    "aldgateAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateAddress",
+        "hasAddressLine1": "1209 Orange Street",
+        "hasCityName": "Wilmington",
+        "hasPostalCode": "19801"
+      }
+    },
+    "aldgatePremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgatePremises"
+      }
+    },
+    "aldgateIncorporated": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateIncorporated",
+        "hasDateValue": "2011-04-06"
+      }
+    },
+    "aldgateIssuedCapital": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateIssuedCapital",
+        "hasAmount": 184200000.0,
+        "hasNumericValue": 184200000.0
+      }
+    },
+    "aldgateIssuer": {
+      "node": "Issuer",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateIssuer",
+        "hasIssuerShortName": [
+          "ALDGATE ROBOTICS"
+        ]
+      }
+    },
+    "nyse": {
+      "node": "Exchange",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyse",
+        "hasFacilityAcronym": [
+          "NYSE"
+        ],
+        "hasFormalName": [
+          "New York Stock Exchange"
+        ]
+      }
+    },
+    "nyseListingService": {
+      "node": "ListingService",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyseListingService"
+      }
+    },
+    "sec": {
+      "node": "RegistrationAuthority",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/sec"
+      }
+    },
+    "classA": {
+      "node": [
+        "CommonShare",
+        "ListedSecurity"
+      ],
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classA",
+        "isNegotiable": true,
+        "isAssignable": true,
+        "confersNumberOfVotesPerShare": [
+          1.0
+        ],
+        "hasSharesAuthorized": [
+          500000000
+        ],
+        "hasSharesOutstanding": [
+          61400000
+        ],
+        "hasRegistrationDate": [
+          "2019-05-16T00:00:00Z"
+        ]
+      }
+    },
+    "bookEntry": {
+      "node": "SecurityForm",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/bookEntry"
+      }
+    },
+    "classAListing": {
+      "node": "Listing",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classAListing",
+        "hasListingDate": "2019-05-16T13:30:00Z"
+      }
+    },
+    "classAIsin": {
+      "node": "InternationalSecuritiesIdentificationNumber",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classAIsin",
+        "hasTextValue": [
+          "US01449R1077"
+        ]
+      }
+    },
+    "classACusip": {
+      "node": "NationalSecuritiesIdentifyingNumber",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classACusip",
+        "hasTextValue": [
+          "01449R107"
+        ]
+      }
+    },
+    "usCode": {
+      "node": "Alpha2CodeCountryRepresentation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/usCode",
+        "hasTag": "US"
+      }
+    },
+    "classAPrice": {
+      "node": "SecurityPrice",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classAPrice",
+        "hasAmount": 42.17,
+        "hasNumericValue": 42.17,
+        "hasObservedDateTime": [
+          "2026-10-30T20:00:00Z"
+        ]
+      }
+    },
+    "iso3166": {
+      "node": [
+        "CodeSetLanguageRepresentation",
+        "IdentificationSchemeLanguageRepresentation"
+      ],
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/iso3166"
+      }
+    },
+    "isinScheme": {
+      "node": "SecurityIdentificationScheme",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/isinScheme"
+      }
+    },
+    "cusipScheme": {
+      "node": "NationalSecurityIdentificationScheme",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/cusipScheme"
+      }
+    },
+    "factset": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/factset"
+      }
+    },
+    "factsetName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/factsetName",
+        "hasTextValue": [
+          "FactSet Research Systems Inc."
+        ]
+      }
+    },
+    "factsetAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/factsetAddress",
+        "hasAddressLine1": "45 Glover Avenue",
+        "hasCityName": "Norwalk",
+        "hasPostalCode": "06850"
+      }
+    },
+    "factsetPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/factsetPremises"
+      }
+    },
+    "cgs": {
+      "node": "NationalNumberingAgency",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/cgs"
+      }
+    },
+    "cusipRegistry": {
+      "node": "NationalSecuritiesIdentifyingNumberRegistry",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/cusipRegistry"
+      }
+    },
+    "cusipService": {
+      "node": "Service",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/cusipService"
+      }
+    },
+    "secAgency": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/secAgency"
+      }
+    },
+    "secAgencyName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/secAgencyName",
+        "hasTextValue": [
+          "U.S. Securities and Exchange Commission"
+        ]
+      }
+    },
+    "secAgencyAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/secAgencyAddress",
+        "hasAddressLine1": "100 F Street NE",
+        "hasCityName": "Washington",
+        "hasPostalCode": "20549"
+      }
+    },
+    "secAgencyPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/secAgencyPremises"
+      }
+    },
+    "secRegistrationService": {
+      "node": "Service",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/secRegistrationService"
+      }
+    },
+    "aldgateRegistration": {
+      "node": "Authorization",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateRegistration"
+      }
+    },
+    "aldgateRegistrant": {
+      "node": "AuthorizedParty",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateRegistrant"
+      }
+    },
+    "isinAuthorization": {
+      "node": "Authorization",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/isinAuthorization"
+      }
+    },
+    "nyseLlc": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyseLlc"
+      }
+    },
+    "nyseLlcName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyseLlcName",
+        "hasTextValue": [
+          "New York Stock Exchange LLC"
+        ]
+      }
+    },
+    "nyseLlcAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyseLlcAddress",
+        "hasAddressLine1": "11 Wall Street",
+        "hasCityName": "New York",
+        "hasPostalCode": "10005"
+      }
+    },
+    "nyseLlcPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyseLlcPremises"
+      }
+    },
+    "nyseOperator": {
+      "node": "FinancialServiceProvider",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/nyseOperator"
+      }
+    },
+    "harbor": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harbor"
+      }
+    },
+    "harborName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborName",
+        "hasTextValue": [
+          "Harbor Point Capital LLC"
+        ]
+      }
+    },
+    "harborAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborAddress",
+        "hasAddressLine1": "200 Vesey Street",
+        "hasCityName": "New York",
+        "hasPostalCode": "10281"
+      }
+    },
+    "harborPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborPremises"
+      }
+    },
+    "harborShareholder": {
+      "node": "Shareholder",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborShareholder"
+      }
+    },
+    "votingRight": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/votingRight",
+        "hasLegalDescription": [
+          "Each share of Class A common stock entitles its holder to one vote on each matter submitted to a vote of stockholders."
+        ]
+      }
+    },
+    "harborShareholding": {
+      "node": "Shareholding",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborShareholding",
+        "hasAcquisitionDate": "2023-02-14T00:00:00Z",
+        "consistsOfNumberOfUnits": 1250000.0
+      }
+    },
+    "harborOwnership": {
+      "node": "Ownership",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborOwnership"
+      }
+    },
+    "aldgateEquity": {
+      "node": "ShareholdersEquity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateEquity"
+      }
+    },
+    "paidInCapital": {
+      "node": "PaidInCapital",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/paidInCapital"
+      }
+    },
+    "retainedEarnings": {
+      "node": "RetainedEarnings",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/retainedEarnings"
+      }
+    },
+    "fullyPaid": {
+      "node": "SharePaymentStatus",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/fullyPaid"
+      }
+    },
+    "classARegistryEntry": {
+      "node": "NationalSecuritiesIdentifyingNumberRegistryEntry",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classARegistryEntry"
+      }
+    },
+    "aldgateBylaws": {
+      "node": "BoardAgreement",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateBylaws",
+        "isAssignable": false
+      }
+    },
+    "aldgateCorporateParty": {
+      "node": "ContractPrincipal",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateCorporateParty"
+      }
+    },
+    "boardProvision": {
+      "node": "ContractualCommitment",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/boardProvision",
+        "hasLegalDescription": [
+          "The business and affairs of the Corporation shall be managed by or under the direction of its Board of Directors."
+        ]
+      }
+    },
+    "bylawsDocument": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/bylawsDocument"
+      }
+    },
+    "ipo": {
+      "node": "PublicOffering",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/ipo"
+      }
+    },
+    "aldgateOfferor": {
+      "node": "Offeror",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateOfferor"
+      }
+    },
+    "ipoPrice": {
+      "node": "MonetaryPrice",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/ipoPrice",
+        "hasAmount": 24.0,
+        "hasNumericValue": 24.0
+      }
+    },
+    "prospectus": {
+      "node": "Prospectus",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/prospectus"
+      }
+    },
+    "prospectusDate": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/prospectusDate",
+        "hasDateValue": "2019-05-15"
+      }
+    },
+    "prospectusExpiry": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/prospectusExpiry",
+        "hasDateValue": "2020-05-15"
+      }
+    },
+    "shareLifecycle": {
+      "node": "Lifecycle",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/shareLifecycle"
+      }
+    },
+    "paidUpStage": {
+      "node": "LifecycleStage",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/paidUpStage"
+      }
+    },
+    "paymentReceived": {
+      "node": "LifecycleEvent",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/paymentReceived"
+      }
+    },
+    "shareLifecycleKind": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/shareLifecycleKind"
+      }
+    },
+    "paidUpKind": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/paidUpKind"
+      }
+    },
+    "classALifecycleOccurrence": {
+      "node": "LifecycleOccurrence",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classALifecycleOccurrence"
+      }
+    },
+    "classAPaidUp": {
+      "node": "LifecycleStageOccurrence",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/classAPaidUp"
+      }
+    },
+    "ipoProceedsReceived": {
+      "node": "LifecycleEventOccurrence",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/ipoProceedsReceived"
+      }
+    },
+    "meridian": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridian"
+      }
+    },
+    "meridianName": {
+      "node": "OrganizationName",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianName",
+        "hasTextValue": [
+          "Meridian Securities LLC"
+        ]
+      }
+    },
+    "meridianAddress": {
+      "node": "ConventionalStreetAddress",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianAddress",
+        "hasAddressLine1": "390 Park Avenue",
+        "hasCityName": "New York",
+        "hasPostalCode": "10022"
+      }
+    },
+    "meridianPremises": {
+      "node": "PhysicalLocation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianPremises"
+      }
+    },
+    "meridianProvider": {
+      "node": "FinancialServiceProvider",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianProvider"
+      }
+    },
+    "debtUnderwriting": {
+      "node": "FinancialService",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/debtUnderwriting"
+      }
+    },
+    "underwritingProduct": {
+      "node": "FinancialProduct",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/underwritingProduct"
+      }
+    },
+    "meridianUnderwriter": {
+      "node": "Supplier",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianUnderwriter"
+      }
+    },
+    "notes2034": {
+      "node": "CorporateBond",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notes2034",
+        "isAssignable": true,
+        "isNegotiable": true,
+        "hasSeries": [
+          "4.750% Senior Notes due 2034"
+        ],
+        "isCallable": [
+          true
+        ],
+        "isSubordinated": [
+          false
+        ],
+        "hasInstrumentDescription": [
+          "USD 600,000,000 4.750% senior unsecured notes of Aldgate Robotics, Inc. due 15 March 2034, interest payable semi-annually."
+        ]
+      }
+    },
+    "notesMaturity": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesMaturity",
+        "hasDateValue": "2034-03-15"
+      }
+    },
+    "aldgateBorrower": {
+      "node": "Borrower",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateBorrower"
+      }
+    },
+    "harborNoteholder": {
+      "node": [
+        "Lender",
+        "Counterparty"
+      ],
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/harborNoteholder"
+      }
+    },
+    "notesIndenture": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesIndenture"
+      }
+    },
+    "notesDebt": {
+      "node": "Debt",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesDebt"
+      }
+    },
+    "couponTerms": {
+      "node": "CouponPaymentTerms",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/couponTerms",
+        "hasLegalDescription": [
+          "Interest accrues at 4.750% a year and is payable semi-annually in arrears on 15 March and 15 September of each year."
+        ]
+      }
+    },
+    "coupon": {
+      "node": "BondCoupon",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/coupon",
+        "hasRateValue": 4.75
+      }
+    },
+    "notesInterest": {
+      "node": "Interest",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesInterest",
+        "hasAmount": 14250000.0,
+        "hasNumericValue": 14250000.0
+      }
+    },
+    "couponSchedule": {
+      "node": "InterestPaymentSchedule",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/couponSchedule",
+        "hasAnticipatedNumberOfPayments": [
+          20
+        ],
+        "hasCount": 20
+      }
+    },
+    "notesTerm": {
+      "node": "DatePeriod",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesTerm"
+      }
+    },
+    "semiAnnual": {
+      "node": "RecurrenceInterval",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/semiAnnual"
+      }
+    },
+    "firstCoupon": {
+      "node": "InterestPayment",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/firstCoupon"
+      }
+    },
+    "interestPaymentKind": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/interestPaymentKind"
+      }
+    },
+    "repaymentTerms": {
+      "node": "BondPrincipalRepaymentTerms",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/repaymentTerms",
+        "hasLegalDescription": [
+          "The principal of the notes is payable in full at maturity on 15 March 2034."
+        ]
+      }
+    },
+    "notesPrincipal": {
+      "node": "Principal",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesPrincipal"
+      }
+    },
+    "principalSchedule": {
+      "node": "PrincipalPaymentSchedule",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/principalSchedule",
+        "hasAnticipatedNumberOfPayments": [
+          1
+        ],
+        "hasCount": 1
+      }
+    },
+    "atMaturity": {
+      "node": "RecurrenceInterval",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/atMaturity"
+      }
+    },
+    "principalAmount": {
+      "node": "MonetaryAmount",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/principalAmount",
+        "hasAmount": 600000000.0,
+        "hasNumericValue": 600000000.0
+      }
+    },
+    "finalRepayment": {
+      "node": "PrincipalPayment",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/finalRepayment"
+      }
+    },
+    "principalPaymentKind": {
+      "node": "OccurrenceKind",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/principalPaymentKind"
+      }
+    },
+    "notesIsin": {
+      "node": "InternationalSecuritiesIdentificationNumber",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesIsin",
+        "hasTextValue": [
+          "US01449RAB33"
+        ]
+      }
+    },
+    "notesCusip": {
+      "node": "NationalSecuritiesIdentifyingNumber",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesCusip",
+        "hasTextValue": [
+          "01449RAB3"
+        ]
+      }
+    },
+    "notesPrice": {
+      "node": "SecurityPrice",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/notesPrice",
+        "hasAmount": 98.42,
+        "hasNumericValue": 98.42,
+        "hasObservedDateTime": [
+          "2026-10-30T20:00:00Z"
+        ]
+      }
+    },
+    "sofrBenchmark": {
+      "node": "InterestRateBenchmark",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/sofrBenchmark"
+      }
+    },
+    "sofr": {
+      "node": "OvernightRate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/sofr",
+        "hasRateValue": 4.31
+      }
+    },
+    "sofrUnderlier": {
+      "node": "Underlier",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/sofrUnderlier"
+      }
+    },
+    "irs": {
+      "node": "InterestRateSwap",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irs",
+        "isNegotiable": false,
+        "isAssignable": false,
+        "hasInstrumentDescription": [
+          "Five-year USD 600,000,000 fixed/float interest rate swap: Aldgate receives 3.920% fixed and pays compounded SOFR, hedging its 4.750% notes."
+        ]
+      }
+    },
+    "irsExpiry": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsExpiry",
+        "hasDateValue": "2031-11-04"
+      }
+    },
+    "irsEffective": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsEffective",
+        "hasDateValue": "2026-11-04"
+      }
+    },
+    "meridianSwapParty": {
+      "node": "SwapPayingParty",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianSwapParty"
+      }
+    },
+    "aldgateSwapParty": {
+      "node": "SwapReceivingParty",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateSwapParty"
+      }
+    },
+    "aldgateFloatingPayer": {
+      "node": "SwapPayingParty",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateFloatingPayer"
+      }
+    },
+    "meridianFloatingReceiver": {
+      "node": "SwapReceivingParty",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianFloatingReceiver"
+      }
+    },
+    "meridianPrincipal": {
+      "node": "ContractPrincipal",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/meridianPrincipal"
+      }
+    },
+    "aldgateSwapCounterparty": {
+      "node": "Counterparty",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/aldgateSwapCounterparty"
+      }
+    },
+    "irsConfirmation": {
+      "node": "ContractDocument",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsConfirmation"
+      }
+    },
+    "irsProduct": {
+      "node": "ContractualProduct",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsProduct"
+      }
+    },
+    "fixedLeg": {
+      "node": "FixedInterestRateLeg",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/fixedLeg",
+        "hasLegalDescription": [
+          "Meridian pays Aldgate 3.920% a year on USD 600,000,000, semi-annually, 30/360."
+        ]
+      }
+    },
+    "floatingLeg": {
+      "node": "FloatingInterestRateLeg",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/floatingLeg",
+        "hasLegalDescription": [
+          "Aldgate pays Meridian SOFR compounded in arrears on USD 600,000,000, quarterly, Actual/360."
+        ]
+      }
+    },
+    "swapFixedRate": {
+      "node": "FixedInterestRate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/swapFixedRate",
+        "hasRateValue": 3.92
+      }
+    },
+    "swapFloatingRate": {
+      "node": "FloatingInterestRate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/swapFloatingRate",
+        "hasRateValue": 4.31
+      }
+    },
+    "fixedPaymentObligation": {
+      "node": "Commitment",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/fixedPaymentObligation"
+      }
+    },
+    "floatingPaymentObligation": {
+      "node": "Commitment",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/floatingPaymentObligation"
+      }
+    },
+    "irsSettlementTerms": {
+      "node": "SettlementTerms",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsSettlementTerms",
+        "hasLegalDescription": [
+          "Net cash settlement in USD on each payment date, two business days after the end of each calculation period."
+        ]
+      }
+    },
+    "cashDelivery": {
+      "node": "DeliveryMethod",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/cashDelivery"
+      }
+    },
+    "tPlus2": {
+      "node": "SettlementConvention",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/tPlus2",
+        "hasNumericValue": [
+          2
+        ]
+      }
+    },
+    "irsSettlement": {
+      "node": "Settlement",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsSettlement"
+      }
+    },
+    "irsLifecycle": {
+      "node": "ContractLifecycle",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsLifecycle"
+      }
+    },
+    "irsPaymentStage": {
+      "node": "ContractLifecycleStage",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsPaymentStage"
+      }
+    },
+    "firstNetSettlement": {
+      "node": "Occurrence",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/firstNetSettlement"
+      }
+    },
+    "irsValuationTerms": {
+      "node": "ValuationTerms",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsValuationTerms",
+        "hasLegalDescription": [
+          "Meridian, as calculation agent, values the swap at the end of each business day from the SOFR curve."
+        ]
+      }
+    },
+    "valuationDate": {
+      "node": "ExplicitDate",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/valuationDate",
+        "hasDateValue": "2026-11-30"
+      }
+    },
+    "sofrValuation": {
+      "node": "UnderlyingAssetValuation",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/sofrValuation"
+      }
+    },
+    "calculationAgent": {
+      "node": "AgentRole",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/calculationAgent"
+      }
+    },
+    "dailyMarkToMarket": {
+      "node": "AssessmentActivity",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/dailyMarkToMarket"
+      }
+    },
+    "irsMarkToMarket": {
+      "node": "Opinion",
+      "properties": {
+        "uri": "https://example.com/aldgate-2026/irsMarkToMarket"
+      }
+    }
+  },
+  "relationships": [
+    [
+      "kindState",
+      "CLASSIFIES",
+      "delaware"
+    ],
+    [
+      "usa",
+      "HAS_PART",
+      "delaware"
+    ],
+    [
+      "kindState",
+      "CLASSIFIES",
+      "newYorkState"
+    ],
+    [
+      "usa",
+      "HAS_PART",
+      "newYorkState"
+    ],
+    [
+      "kindMunicipality",
+      "CLASSIFIES",
+      "wilmington"
+    ],
+    [
+      "delaware",
+      "HAS_PART",
+      "wilmington"
+    ],
+    [
+      "kindMunicipality",
+      "CLASSIFIES",
+      "newYorkCity"
+    ],
+    [
+      "newYorkState",
+      "HAS_PART",
+      "newYorkCity"
+    ],
+    [
+      "jurUS",
+      "HAS_REACH",
+      "usa"
+    ],
+    [
+      "jurDelaware",
+      "HAS_REACH",
+      "delaware"
+    ],
+    [
+      "jurNewYork",
+      "HAS_REACH",
+      "newYorkState"
+    ],
+    [
+      "usa",
+      "USES",
+      "usd"
+    ],
+    [
+      "usd",
+      "HAS_QUANTITY_KIND",
+      "monetaryValue"
+    ],
+    [
+      "monetaryValue",
+      "HAS_DIMENSION",
+      "currencyDimension"
+    ],
+    [
+      "kindState",
+      "CLASSIFIES",
+      "connecticut"
+    ],
+    [
+      "usa",
+      "HAS_PART",
+      "connecticut"
+    ],
+    [
+      "kindMunicipality",
+      "CLASSIFIES",
+      "norwalk"
+    ],
+    [
+      "connecticut",
+      "HAS_PART",
+      "norwalk"
+    ],
+    [
+      "kindFederalDistrict",
+      "CLASSIFIES",
+      "districtOfColumbia"
+    ],
+    [
+      "usa",
+      "HAS_PART",
+      "districtOfColumbia"
+    ],
+    [
+      "kindMunicipality",
+      "CLASSIFIES",
+      "washington"
+    ],
+    [
+      "districtOfColumbia",
+      "HAS_PART",
+      "washington"
+    ],
+    [
+      "aldgate",
+      "HAS_NAME",
+      "aldgateName"
+    ],
+    [
+      "aldgateName",
+      "DENOTES",
+      "aldgate"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "aldgateName"
+    ],
+    [
+      "aldgate",
+      "HAS_LEGAL_ADDRESS",
+      "aldgateAddress"
+    ],
+    [
+      "aldgateAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "aldgateAddress",
+      "HAS_MUNICIPALITY",
+      "wilmington"
+    ],
+    [
+      "aldgateAddress",
+      "HAS_SUBDIVISION",
+      "delaware"
+    ],
+    [
+      "aldgateAddress",
+      "IS_INDEX_TO",
+      "aldgatePremises"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "aldgateAddress"
+    ],
+    [
+      "aldgate",
+      "IS_ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "aldgate",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "aldgate",
+      "IS_INCORPORATED_IN",
+      "jurDelaware"
+    ],
+    [
+      "aldgate",
+      "HAS_DATE_OF_INCORPORATION",
+      "aldgateIncorporated"
+    ],
+    [
+      "aldgate",
+      "HAS_ISSUED_CAPITAL",
+      "aldgateIssuedCapital"
+    ],
+    [
+      "aldgateIssuedCapital",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "aldgateIssuedCapital",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateIssuer"
+    ],
+    [
+      "nyse",
+      "OPERATES_IN_COUNTRY",
+      "usa"
+    ],
+    [
+      "nyse",
+      "OPERATES_IN_MUNICIPALITY",
+      "newYorkCity"
+    ],
+    [
+      "nyse",
+      "PROVIDES",
+      "nyseListingService"
+    ],
+    [
+      "aldgateIssuer",
+      "ISSUES",
+      "classA"
+    ],
+    [
+      "classA",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "classA",
+      "IS_LEGALLY_RECORDED_IN",
+      "jurUS"
+    ],
+    [
+      "classA",
+      "IS_ISSUED_IN_FORM",
+      "bookEntry"
+    ],
+    [
+      "classA",
+      "IS_REGISTERED_WITH",
+      "sec"
+    ],
+    [
+      "classA",
+      "HAS_HOME_EXCHANGE",
+      "nyse"
+    ],
+    [
+      "classA",
+      "HAS_ORIGINAL_PLACE_OF_LISTING",
+      "nyse"
+    ],
+    [
+      "nyseListingService",
+      "PROVIDES",
+      "classAListing"
+    ],
+    [
+      "classAListing",
+      "LISTS",
+      "classA"
+    ],
+    [
+      "classAListing",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "classAIsin",
+      "IDENTIFIES",
+      "classA"
+    ],
+    [
+      "classACusip",
+      "IDENTIFIES",
+      "classA"
+    ],
+    [
+      "classAIsin",
+      "COMPRISES",
+      "classACusip"
+    ],
+    [
+      "classAIsin",
+      "COMPRISES",
+      "usCode"
+    ],
+    [
+      "classAListing",
+      "COMPRISES",
+      "classAIsin"
+    ],
+    [
+      "classAListing",
+      "APPLIES_TO",
+      "classA"
+    ],
+    [
+      "classA",
+      "HAS_PRICE",
+      "classAPrice"
+    ],
+    [
+      "classAPrice",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "classAPrice",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "classAPrice",
+      "HAS_PRICING_SOURCE",
+      "nyse"
+    ],
+    [
+      "iso3166",
+      "HAS_MEMBER",
+      "usCode"
+    ],
+    [
+      "usCode",
+      "DENOTES",
+      "usa"
+    ],
+    [
+      "usCode",
+      "IDENTIFIES",
+      "usa"
+    ],
+    [
+      "isinScheme",
+      "DEFINES",
+      "classAIsin"
+    ],
+    [
+      "isinScheme",
+      "HAS_MEMBER",
+      "classAIsin"
+    ],
+    [
+      "cusipScheme",
+      "DEFINES",
+      "classACusip"
+    ],
+    [
+      "cusipScheme",
+      "HAS_MEMBER",
+      "classACusip"
+    ],
+    [
+      "cusipScheme",
+      "APPLIES_TO",
+      "usa"
+    ],
+    [
+      "classAIsin",
+      "DENOTES",
+      "classA"
+    ],
+    [
+      "classACusip",
+      "DENOTES",
+      "classA"
+    ],
+    [
+      "factset",
+      "HAS_NAME",
+      "factsetName"
+    ],
+    [
+      "factsetName",
+      "DENOTES",
+      "factset"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "factsetName"
+    ],
+    [
+      "factset",
+      "HAS_LEGAL_ADDRESS",
+      "factsetAddress"
+    ],
+    [
+      "factsetAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "factsetAddress",
+      "HAS_MUNICIPALITY",
+      "norwalk"
+    ],
+    [
+      "factsetAddress",
+      "HAS_SUBDIVISION",
+      "connecticut"
+    ],
+    [
+      "factsetAddress",
+      "IS_INDEX_TO",
+      "factsetPremises"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "factsetAddress"
+    ],
+    [
+      "factset",
+      "IS_ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "factset",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "factset",
+      "PLAYS_ROLE",
+      "cgs"
+    ],
+    [
+      "cgs",
+      "ISSUES",
+      "classACusip"
+    ],
+    [
+      "cgs",
+      "REGISTERS",
+      "classACusip"
+    ],
+    [
+      "cgs",
+      "HAS_COVERAGE_AREA",
+      "usa"
+    ],
+    [
+      "cgs",
+      "MANAGES",
+      "cusipRegistry"
+    ],
+    [
+      "cgs",
+      "PROVIDES",
+      "cusipService"
+    ],
+    [
+      "secAgency",
+      "HAS_NAME",
+      "secAgencyName"
+    ],
+    [
+      "secAgencyName",
+      "DENOTES",
+      "secAgency"
+    ],
+    [
+      "jurUS",
+      "APPLIES_TO",
+      "secAgencyName"
+    ],
+    [
+      "secAgency",
+      "HAS_LEGAL_ADDRESS",
+      "secAgencyAddress"
+    ],
+    [
+      "secAgencyAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "secAgencyAddress",
+      "HAS_MUNICIPALITY",
+      "washington"
+    ],
+    [
+      "secAgencyAddress",
+      "HAS_SUBDIVISION",
+      "districtOfColumbia"
+    ],
+    [
+      "secAgencyAddress",
+      "IS_INDEX_TO",
+      "secAgencyPremises"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "secAgencyAddress"
+    ],
+    [
+      "secAgency",
+      "IS_ORGANIZED_IN",
+      "jurUS"
+    ],
+    [
+      "secAgency",
+      "IS_RECOGNIZED_IN",
+      "jurUS"
+    ],
+    [
+      "secAgency",
+      "PLAYS_ROLE",
+      "sec"
+    ],
+    [
+      "sec",
+      "PROVIDES",
+      "secRegistrationService"
+    ],
+    [
+      "aldgateRegistration",
+      "HAS_AUTHORIZING_PARTY",
+      "sec"
+    ],
+    [
+      "aldgateRegistration",
+      "HAS_AUTHORIZED_PARTY",
+      "aldgateRegistrant"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateRegistrant"
+    ],
+    [
+      "isinAuthorization",
+      "HAS_AUTHORIZING_PARTY",
+      "cgs"
+    ],
+    [
+      "isinAuthorization",
+      "HAS_AUTHORIZED_PARTY",
+      "aldgateRegistrant"
+    ],
+    [
+      "nyseLlc",
+      "HAS_NAME",
+      "nyseLlcName"
+    ],
+    [
+      "nyseLlcName",
+      "DENOTES",
+      "nyseLlc"
+    ],
+    [
+      "jurNewYork",
+      "APPLIES_TO",
+      "nyseLlcName"
+    ],
+    [
+      "nyseLlc",
+      "HAS_LEGAL_ADDRESS",
+      "nyseLlcAddress"
+    ],
+    [
+      "nyseLlcAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "nyseLlcAddress",
+      "HAS_MUNICIPALITY",
+      "newYorkCity"
+    ],
+    [
+      "nyseLlcAddress",
+      "HAS_SUBDIVISION",
+      "newYorkState"
+    ],
+    [
+      "nyseLlcAddress",
+      "IS_INDEX_TO",
+      "nyseLlcPremises"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "nyseLlcAddress"
+    ],
+    [
+      "nyseLlc",
+      "IS_ORGANIZED_IN",
+      "jurNewYork"
+    ],
+    [
+      "nyseLlc",
+      "IS_RECOGNIZED_IN",
+      "jurNewYork"
+    ],
+    [
+      "nyseLlc",
+      "PLAYS_ROLE",
+      "nyseOperator"
+    ],
+    [
+      "nyseOperator",
+      "PROVIDES",
+      "nyseListingService"
+    ],
+    [
+      "nyseOperator",
+      "MANAGES",
+      "nyse"
+    ],
+    [
+      "harbor",
+      "HAS_NAME",
+      "harborName"
+    ],
+    [
+      "harborName",
+      "DENOTES",
+      "harbor"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "harborName"
+    ],
+    [
+      "harbor",
+      "HAS_LEGAL_ADDRESS",
+      "harborAddress"
+    ],
+    [
+      "harborAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "harborAddress",
+      "HAS_MUNICIPALITY",
+      "newYorkCity"
+    ],
+    [
+      "harborAddress",
+      "HAS_SUBDIVISION",
+      "newYorkState"
+    ],
+    [
+      "harborAddress",
+      "IS_INDEX_TO",
+      "harborPremises"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "harborAddress"
+    ],
+    [
+      "harbor",
+      "IS_ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "harbor",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "harbor",
+      "PLAYS_ROLE",
+      "harborShareholder"
+    ],
+    [
+      "classA",
+      "HAS_CONTRACT_PARTY",
+      "aldgateIssuer"
+    ],
+    [
+      "classA",
+      "HAS_CONTRACT_PARTY",
+      "harborShareholder"
+    ],
+    [
+      "classA",
+      "HAS_PARTY_ROLE",
+      "aldgateIssuer"
+    ],
+    [
+      "classA",
+      "HAS_PARTY_ROLE",
+      "harborShareholder"
+    ],
+    [
+      "classA",
+      "HAS_PRINCIPAL_PARTY",
+      "aldgateIssuer"
+    ],
+    [
+      "classA",
+      "HAS_COUNTERPARTY",
+      "harborShareholder"
+    ],
+    [
+      "classA",
+      "HAS_SUBJECT_ROLE",
+      "aldgateIssuer"
+    ],
+    [
+      "classA",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "votingRight"
+    ],
+    [
+      "classA",
+      "MANDATES",
+      "votingRight"
+    ],
+    [
+      "bookEntry",
+      "IS_EVIDENCE_FOR",
+      "classA"
+    ],
+    [
+      "bookEntry",
+      "RECORDS",
+      "classA"
+    ],
+    [
+      "bookEntry",
+      "APPLIES_TO",
+      "classA"
+    ],
+    [
+      "classA",
+      "PLAYS_ROLE",
+      "harborShareholding"
+    ],
+    [
+      "bookEntry",
+      "EXEMPLIFIES",
+      "harborShareholding"
+    ],
+    [
+      "harborShareholder",
+      "IS_OWNING_PARTY",
+      "harborOwnership"
+    ],
+    [
+      "harborShareholding",
+      "IS_OWNED_ASSET",
+      "harborOwnership"
+    ],
+    [
+      "harborShareholder",
+      "OWNS_ASSET",
+      "harborShareholding"
+    ],
+    [
+      "classA",
+      "CONFERS_OWNERSHIP_OF",
+      "aldgateEquity"
+    ],
+    [
+      "harborShareholder",
+      "HOLDS",
+      "aldgateEquity"
+    ],
+    [
+      "aldgateEquity",
+      "HAS_ARGUMENT",
+      "paidInCapital"
+    ],
+    [
+      "aldgateEquity",
+      "HAS_ARGUMENT",
+      "retainedEarnings"
+    ],
+    [
+      "classA",
+      "HAS_SHARE_PAYMENT_STATUS",
+      "fullyPaid"
+    ],
+    [
+      "fullyPaid",
+      "CLASSIFIES",
+      "classA"
+    ],
+    [
+      "aldgateRegistration",
+      "HAS_SUBJECT_ROLE",
+      "aldgateRegistrant"
+    ],
+    [
+      "isinAuthorization",
+      "HAS_SUBJECT_ROLE",
+      "aldgateRegistrant"
+    ],
+    [
+      "harborOwnership",
+      "HAS_SUBJECT_ROLE",
+      "harborShareholder"
+    ],
+    [
+      "cusipScheme",
+      "CHARACTERIZES",
+      "cusipRegistry"
+    ],
+    [
+      "cusipRegistry",
+      "COMPRISES",
+      "classARegistryEntry"
+    ],
+    [
+      "classARegistryEntry",
+      "COMPRISES",
+      "classACusip"
+    ],
+    [
+      "classARegistryEntry",
+      "APPLIES_TO",
+      "classA"
+    ],
+    [
+      "aldgateBylaws",
+      "GOVERNS",
+      "aldgate"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateCorporateParty"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_CONTRACT_PARTY",
+      "aldgateCorporateParty"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_CONTRACT_PARTY",
+      "harborShareholder"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_PARTY_ROLE",
+      "aldgateCorporateParty"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_PARTY_ROLE",
+      "harborShareholder"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_PRINCIPAL_PARTY",
+      "aldgateCorporateParty"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_COUNTERPARTY",
+      "harborShareholder"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_SUBJECT_ROLE",
+      "aldgateCorporateParty"
+    ],
+    [
+      "aldgateBylaws",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "boardProvision"
+    ],
+    [
+      "aldgateBylaws",
+      "MANDATES",
+      "boardProvision"
+    ],
+    [
+      "bylawsDocument",
+      "RECORDS",
+      "aldgateBylaws"
+    ],
+    [
+      "bylawsDocument",
+      "IS_EVIDENCE_FOR",
+      "aldgateBylaws"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateOfferor"
+    ],
+    [
+      "aldgateOfferor",
+      "ISSUES",
+      "ipo"
+    ],
+    [
+      "ipo",
+      "HAS_PARTY_ROLE",
+      "aldgateOfferor"
+    ],
+    [
+      "ipo",
+      "APPLIES_TO",
+      "classA"
+    ],
+    [
+      "ipo",
+      "HAS_GOVERNING_JURISDICTION",
+      "jurUS"
+    ],
+    [
+      "ipo",
+      "HAS_SUBJECT_ROLE",
+      "aldgateOfferor"
+    ],
+    [
+      "ipo",
+      "HAS_OFFERING_PRICE",
+      "ipoPrice"
+    ],
+    [
+      "ipoPrice",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "ipoPrice",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "prospectus",
+      "IS_EVIDENCE_FOR",
+      "ipo"
+    ],
+    [
+      "prospectus",
+      "APPLIES_TO",
+      "classA"
+    ],
+    [
+      "prospectus",
+      "HAS_DATE_OF_ISSUANCE",
+      "prospectusDate"
+    ],
+    [
+      "prospectus",
+      "HAS_EXPIRATION_DATE",
+      "prospectusExpiry"
+    ],
+    [
+      "classAListing",
+      "LISTS",
+      "ipo"
+    ],
+    [
+      "classA",
+      "HAS_LIFECYCLE",
+      "shareLifecycle"
+    ],
+    [
+      "shareLifecycle",
+      "HAS_STAGE",
+      "paidUpStage"
+    ],
+    [
+      "shareLifecycle",
+      "DEFINES",
+      "paidUpStage"
+    ],
+    [
+      "paidUpStage",
+      "COMPRISES",
+      "paymentReceived"
+    ],
+    [
+      "paymentReceived",
+      "APPLIES_TO",
+      "paidUpStage"
+    ],
+    [
+      "classALifecycleOccurrence",
+      "EXEMPLIFIES",
+      "shareLifecycle"
+    ],
+    [
+      "classALifecycleOccurrence",
+      "EXEMPLIFIES",
+      "shareLifecycleKind"
+    ],
+    [
+      "shareLifecycleKind",
+      "CLASSIFIES",
+      "classALifecycleOccurrence"
+    ],
+    [
+      "classALifecycleOccurrence",
+      "HAS_STAGE",
+      "classAPaidUp"
+    ],
+    [
+      "classAPaidUp",
+      "EXEMPLIFIES",
+      "paidUpStage"
+    ],
+    [
+      "classAPaidUp",
+      "EXEMPLIFIES",
+      "paidUpKind"
+    ],
+    [
+      "paidUpKind",
+      "CLASSIFIES",
+      "classAPaidUp"
+    ],
+    [
+      "classAPaidUp",
+      "COMPRISES",
+      "ipoProceedsReceived"
+    ],
+    [
+      "ipoProceedsReceived",
+      "APPLIES_TO",
+      "classAPaidUp"
+    ],
+    [
+      "ipoProceedsReceived",
+      "EXEMPLIFIES",
+      "paymentReceived"
+    ],
+    [
+      "paymentReceived",
+      "CLASSIFIES",
+      "ipoProceedsReceived"
+    ],
+    [
+      "fullyPaid",
+      "HAS_STAGE",
+      "classAPaidUp"
+    ],
+    [
+      "meridian",
+      "HAS_NAME",
+      "meridianName"
+    ],
+    [
+      "meridianName",
+      "DENOTES",
+      "meridian"
+    ],
+    [
+      "jurDelaware",
+      "APPLIES_TO",
+      "meridianName"
+    ],
+    [
+      "meridian",
+      "HAS_LEGAL_ADDRESS",
+      "meridianAddress"
+    ],
+    [
+      "meridianAddress",
+      "HAS_COUNTRY",
+      "usa"
+    ],
+    [
+      "meridianAddress",
+      "HAS_MUNICIPALITY",
+      "newYorkCity"
+    ],
+    [
+      "meridianAddress",
+      "HAS_SUBDIVISION",
+      "newYorkState"
+    ],
+    [
+      "meridianAddress",
+      "IS_INDEX_TO",
+      "meridianPremises"
+    ],
+    [
+      "usPostalAddressing",
+      "DEFINES",
+      "meridianAddress"
+    ],
+    [
+      "meridian",
+      "IS_ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "meridian",
+      "IS_RECOGNIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "meridian",
+      "PLAYS_ROLE",
+      "meridianProvider"
+    ],
+    [
+      "meridianProvider",
+      "PROVIDES",
+      "debtUnderwriting"
+    ],
+    [
+      "meridianProvider",
+      "PROVIDES",
+      "underwritingProduct"
+    ],
+    [
+      "meridian",
+      "PLAYS_ROLE",
+      "meridianUnderwriter"
+    ],
+    [
+      "meridianUnderwriter",
+      "SUPPLIES",
+      "underwritingProduct"
+    ],
+    [
+      "aldgateIssuer",
+      "ISSUES",
+      "notes2034"
+    ],
+    [
+      "notes2034",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "notes2034",
+      "IS_LEGALLY_RECORDED_IN",
+      "jurUS"
+    ],
+    [
+      "notes2034",
+      "HAS_GOVERNING_JURISDICTION",
+      "jurNewYork"
+    ],
+    [
+      "notes2034",
+      "HAS_MATURITY_DATE",
+      "notesMaturity"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateBorrower"
+    ],
+    [
+      "harbor",
+      "PLAYS_ROLE",
+      "harborNoteholder"
+    ],
+    [
+      "notes2034",
+      "HAS_BORROWER",
+      "aldgateBorrower"
+    ],
+    [
+      "notes2034",
+      "HAS_LENDER",
+      "harborNoteholder"
+    ],
+    [
+      "notes2034",
+      "HAS_CONTRACT_PARTY",
+      "aldgateBorrower"
+    ],
+    [
+      "notes2034",
+      "HAS_CONTRACT_PARTY",
+      "harborNoteholder"
+    ],
+    [
+      "notes2034",
+      "HAS_PARTY_ROLE",
+      "aldgateBorrower"
+    ],
+    [
+      "notes2034",
+      "HAS_PARTY_ROLE",
+      "harborNoteholder"
+    ],
+    [
+      "notes2034",
+      "HAS_PRINCIPAL_PARTY",
+      "aldgateIssuer"
+    ],
+    [
+      "notes2034",
+      "HAS_COUNTERPARTY",
+      "harborNoteholder"
+    ],
+    [
+      "notes2034",
+      "HAS_SUBJECT_ROLE",
+      "aldgateBorrower"
+    ],
+    [
+      "notesIndenture",
+      "RECORDS",
+      "notes2034"
+    ],
+    [
+      "notesIndenture",
+      "IS_EVIDENCE_FOR",
+      "notes2034"
+    ],
+    [
+      "aldgateBorrower",
+      "OWES",
+      "notesDebt"
+    ],
+    [
+      "notesDebt",
+      "IS_OWED_TO",
+      "harborNoteholder"
+    ],
+    [
+      "harborNoteholder",
+      "IS_OWED",
+      "notesDebt"
+    ],
+    [
+      "aldgateBorrower",
+      "HAS_OBLIGATION",
+      "notesDebt"
+    ],
+    [
+      "notesDebt",
+      "HAS_PARTY_ROLE",
+      "aldgateBorrower"
+    ],
+    [
+      "notesDebt",
+      "HAS_SUBJECT_ROLE",
+      "aldgateBorrower"
+    ],
+    [
+      "aldgateBorrower",
+      "BUYS",
+      "underwritingProduct"
+    ],
+    [
+      "aldgateBorrower",
+      "BUYS_FROM",
+      "meridianUnderwriter"
+    ],
+    [
+      "notes2034",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "couponTerms"
+    ],
+    [
+      "notes2034",
+      "MANDATES",
+      "couponTerms"
+    ],
+    [
+      "notes2034",
+      "HAS_INTEREST_PAYMENT_TERMS",
+      "couponTerms"
+    ],
+    [
+      "couponTerms",
+      "HAS_INTEREST_RATE",
+      "coupon"
+    ],
+    [
+      "coupon",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "couponTerms",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "couponTerms",
+      "GOVERNS_PAYMENT_OF",
+      "notesInterest"
+    ],
+    [
+      "notesInterest",
+      "IS_INTEREST_ON",
+      "notesDebt"
+    ],
+    [
+      "notesInterest",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "notesInterest",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "couponTerms",
+      "HAS_SCHEDULE",
+      "couponSchedule"
+    ],
+    [
+      "couponSchedule",
+      "HAS_OVERALL_PERIOD",
+      "notesTerm"
+    ],
+    [
+      "couponSchedule",
+      "HAS_RECURRENCE_INTERVAL",
+      "semiAnnual"
+    ],
+    [
+      "couponSchedule",
+      "HAS_OCCURRENCE",
+      "firstCoupon"
+    ],
+    [
+      "couponSchedule",
+      "HAS_MEMBER",
+      "firstCoupon"
+    ],
+    [
+      "firstCoupon",
+      "HAS_PAYMENT_AMOUNT",
+      "notesInterest"
+    ],
+    [
+      "firstCoupon",
+      "EXEMPLIFIES",
+      "interestPaymentKind"
+    ],
+    [
+      "interestPaymentKind",
+      "CLASSIFIES",
+      "firstCoupon"
+    ],
+    [
+      "notes2034",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "repaymentTerms"
+    ],
+    [
+      "notes2034",
+      "MANDATES",
+      "repaymentTerms"
+    ],
+    [
+      "notes2034",
+      "HAS_REPAYMENT_TERMS",
+      "repaymentTerms"
+    ],
+    [
+      "repaymentTerms",
+      "GOVERNS_PAYMENT_OF",
+      "notesPrincipal"
+    ],
+    [
+      "notesPrincipal",
+      "IS_PRINCIPAL_OF",
+      "notesDebt"
+    ],
+    [
+      "repaymentTerms",
+      "HAS_SCHEDULE",
+      "principalSchedule"
+    ],
+    [
+      "principalSchedule",
+      "HAS_OVERALL_PERIOD",
+      "notesTerm"
+    ],
+    [
+      "principalSchedule",
+      "HAS_RECURRENCE_INTERVAL",
+      "atMaturity"
+    ],
+    [
+      "principalAmount",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "principalAmount",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "principalSchedule",
+      "HAS_OCCURRENCE",
+      "finalRepayment"
+    ],
+    [
+      "principalSchedule",
+      "HAS_MEMBER",
+      "finalRepayment"
+    ],
+    [
+      "finalRepayment",
+      "HAS_PAYMENT_AMOUNT",
+      "principalAmount"
+    ],
+    [
+      "finalRepayment",
+      "EXEMPLIFIES",
+      "principalPaymentKind"
+    ],
+    [
+      "principalPaymentKind",
+      "CLASSIFIES",
+      "finalRepayment"
+    ],
+    [
+      "notesIsin",
+      "IDENTIFIES",
+      "notes2034"
+    ],
+    [
+      "notesIsin",
+      "DENOTES",
+      "notes2034"
+    ],
+    [
+      "notesCusip",
+      "IDENTIFIES",
+      "notes2034"
+    ],
+    [
+      "notesCusip",
+      "DENOTES",
+      "notes2034"
+    ],
+    [
+      "notesIsin",
+      "COMPRISES",
+      "notesCusip"
+    ],
+    [
+      "notesIsin",
+      "COMPRISES",
+      "usCode"
+    ],
+    [
+      "isinScheme",
+      "DEFINES",
+      "notesIsin"
+    ],
+    [
+      "isinScheme",
+      "HAS_MEMBER",
+      "notesIsin"
+    ],
+    [
+      "cusipScheme",
+      "DEFINES",
+      "notesCusip"
+    ],
+    [
+      "cusipScheme",
+      "HAS_MEMBER",
+      "notesCusip"
+    ],
+    [
+      "cgs",
+      "ISSUES",
+      "notesCusip"
+    ],
+    [
+      "cgs",
+      "REGISTERS",
+      "notesCusip"
+    ],
+    [
+      "notes2034",
+      "HAS_PRICE",
+      "notesPrice"
+    ],
+    [
+      "notesPrice",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "notesPrice",
+      "HAS_MEASUREMENT_REFERENCE",
+      "usd"
+    ],
+    [
+      "notesPrice",
+      "HAS_PRICING_SOURCE",
+      "meridianProvider"
+    ],
+    [
+      "sofrBenchmark",
+      "HAS_REFERENCE_CURRENCY",
+      "usd"
+    ],
+    [
+      "sofrBenchmark",
+      "HAS_DIMENSION",
+      "currencyDimension"
+    ],
+    [
+      "sofrBenchmark",
+      "CLASSIFIES",
+      "sofr"
+    ],
+    [
+      "sofr",
+      "HAS_QUANTITY_KIND",
+      "sofrBenchmark"
+    ],
+    [
+      "sofr",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "sofr",
+      "HAS_REFERENCE_CURRENCY",
+      "usd"
+    ],
+    [
+      "sofr",
+      "PLAYS_ROLE",
+      "sofrUnderlier"
+    ],
+    [
+      "irs",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "irs",
+      "HAS_GOVERNING_JURISDICTION",
+      "jurNewYork"
+    ],
+    [
+      "irs",
+      "HAS_UNDERLIER",
+      "sofrUnderlier"
+    ],
+    [
+      "irs",
+      "HAS_EXPIRATION_DATE",
+      "irsExpiry"
+    ],
+    [
+      "meridian",
+      "PLAYS_ROLE",
+      "meridianSwapParty"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateSwapParty"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateFloatingPayer"
+    ],
+    [
+      "meridian",
+      "PLAYS_ROLE",
+      "meridianFloatingReceiver"
+    ],
+    [
+      "meridian",
+      "PLAYS_ROLE",
+      "meridianPrincipal"
+    ],
+    [
+      "aldgate",
+      "PLAYS_ROLE",
+      "aldgateSwapCounterparty"
+    ],
+    [
+      "irs",
+      "HAS_CONTRACT_PARTY",
+      "meridianSwapParty"
+    ],
+    [
+      "irs",
+      "HAS_PARTY_ROLE",
+      "meridianSwapParty"
+    ],
+    [
+      "irs",
+      "HAS_CONTRACT_PARTY",
+      "aldgateSwapParty"
+    ],
+    [
+      "irs",
+      "HAS_PARTY_ROLE",
+      "aldgateSwapParty"
+    ],
+    [
+      "irs",
+      "HAS_PRINCIPAL_PARTY",
+      "meridianPrincipal"
+    ],
+    [
+      "irs",
+      "HAS_COUNTERPARTY",
+      "aldgateSwapCounterparty"
+    ],
+    [
+      "irs",
+      "HAS_SUBJECT_ROLE",
+      "aldgateSwapParty"
+    ],
+    [
+      "irsConfirmation",
+      "RECORDS",
+      "irs"
+    ],
+    [
+      "irsConfirmation",
+      "IS_EVIDENCE_FOR",
+      "irs"
+    ],
+    [
+      "irs",
+      "EXEMPLIFIES",
+      "irsProduct"
+    ],
+    [
+      "meridianSwapParty",
+      "BUYS",
+      "irsProduct"
+    ],
+    [
+      "aldgateFloatingPayer",
+      "BUYS",
+      "irsProduct"
+    ],
+    [
+      "aldgateSwapParty",
+      "SELLS",
+      "irsProduct"
+    ],
+    [
+      "meridianFloatingReceiver",
+      "SELLS",
+      "irsProduct"
+    ],
+    [
+      "swapFixedRate",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "swapFloatingRate",
+      "HAS_CURRENCY",
+      "usd"
+    ],
+    [
+      "swapFloatingRate",
+      "IS_BASED_ON",
+      "sofr"
+    ],
+    [
+      "fixedLeg",
+      "HAS_INTEREST_RATE",
+      "swapFixedRate"
+    ],
+    [
+      "floatingLeg",
+      "HAS_INTEREST_RATE",
+      "swapFloatingRate"
+    ],
+    [
+      "fixedLeg",
+      "HAS_BUYER",
+      "meridianSwapParty"
+    ],
+    [
+      "fixedLeg",
+      "HAS_SELLER",
+      "aldgateSwapParty"
+    ],
+    [
+      "floatingLeg",
+      "HAS_BUYER",
+      "aldgateFloatingPayer"
+    ],
+    [
+      "floatingLeg",
+      "HAS_SELLER",
+      "meridianFloatingReceiver"
+    ],
+    [
+      "irs",
+      "HAS_LEG",
+      "fixedLeg"
+    ],
+    [
+      "irs",
+      "EXCHANGES",
+      "fixedLeg"
+    ],
+    [
+      "irs",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "fixedLeg"
+    ],
+    [
+      "irs",
+      "MANDATES",
+      "fixedLeg"
+    ],
+    [
+      "fixedLeg",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "fixedLeg",
+      "SPECIFIES",
+      "usd"
+    ],
+    [
+      "fixedLeg",
+      "HAS_EFFECTIVE_DATE",
+      "irsEffective"
+    ],
+    [
+      "irs",
+      "HAS_LEG",
+      "floatingLeg"
+    ],
+    [
+      "irs",
+      "EXCHANGES",
+      "floatingLeg"
+    ],
+    [
+      "irs",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "floatingLeg"
+    ],
+    [
+      "irs",
+      "MANDATES",
+      "floatingLeg"
+    ],
+    [
+      "floatingLeg",
+      "IS_DENOMINATED_IN",
+      "usd"
+    ],
+    [
+      "floatingLeg",
+      "SPECIFIES",
+      "usd"
+    ],
+    [
+      "floatingLeg",
+      "HAS_EFFECTIVE_DATE",
+      "irsEffective"
+    ],
+    [
+      "floatingLeg",
+      "HAS_UNDERLIER",
+      "sofrUnderlier"
+    ],
+    [
+      "meridianSwapParty",
+      "HAS_OBLIGATION",
+      "fixedPaymentObligation"
+    ],
+    [
+      "fixedPaymentObligation",
+      "HAS_PARTY_ROLE",
+      "meridianSwapParty"
+    ],
+    [
+      "fixedPaymentObligation",
+      "HAS_SUBJECT_ROLE",
+      "meridianSwapParty"
+    ],
+    [
+      "aldgateFloatingPayer",
+      "HAS_OBLIGATION",
+      "floatingPaymentObligation"
+    ],
+    [
+      "floatingPaymentObligation",
+      "HAS_PARTY_ROLE",
+      "aldgateFloatingPayer"
+    ],
+    [
+      "floatingPaymentObligation",
+      "HAS_SUBJECT_ROLE",
+      "aldgateFloatingPayer"
+    ],
+    [
+      "irs",
+      "HAS_SETTLEMENT_TERMS",
+      "irsSettlementTerms"
+    ],
+    [
+      "irs",
+      "MANDATES",
+      "irsSettlementTerms"
+    ],
+    [
+      "irs",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "irsSettlementTerms"
+    ],
+    [
+      "irsSettlementTerms",
+      "HAS_DELIVERY_METHOD",
+      "cashDelivery"
+    ],
+    [
+      "irsSettlementTerms",
+      "SPECIFIES",
+      "tPlus2"
+    ],
+    [
+      "irsSettlementTerms",
+      "APPLIES_TO",
+      "irsSettlement"
+    ],
+    [
+      "irs",
+      "HAS_LIFECYCLE",
+      "irsLifecycle"
+    ],
+    [
+      "irsLifecycle",
+      "HAS_STAGE",
+      "irsPaymentStage"
+    ],
+    [
+      "irsLifecycle",
+      "DEFINES",
+      "irsPaymentStage"
+    ],
+    [
+      "irsPaymentStage",
+      "CLASSIFIES",
+      "irs"
+    ],
+    [
+      "irsPaymentStage",
+      "COMPRISES",
+      "irsSettlement"
+    ],
+    [
+      "irsSettlement",
+      "APPLIES_TO",
+      "irsPaymentStage"
+    ],
+    [
+      "irsSettlement",
+      "CLASSIFIES",
+      "firstNetSettlement"
+    ],
+    [
+      "firstNetSettlement",
+      "EXEMPLIFIES",
+      "irsSettlement"
+    ],
+    [
+      "irs",
+      "HAS_VALUATION_TERMS",
+      "irsValuationTerms"
+    ],
+    [
+      "irs",
+      "MANDATES",
+      "irsValuationTerms"
+    ],
+    [
+      "irs",
+      "HAS_CONTRACTUAL_ELEMENT",
+      "irsValuationTerms"
+    ],
+    [
+      "irsValuationTerms",
+      "HAS_DATE_OF_ASSESSMENT",
+      "valuationDate"
+    ],
+    [
+      "irsValuationTerms",
+      "INVOLVES",
+      "sofrValuation"
+    ],
+    [
+      "sofrValuation",
+      "EVALUATES",
+      "sofrUnderlier"
+    ],
+    [
+      "meridian",
+      "PLAYS_ROLE",
+      "calculationAgent"
+    ],
+    [
+      "sofrValuation",
+      "HAS_APPRAISER",
+      "calculationAgent"
+    ],
+    [
+      "calculationAgent",
+      "PROVIDES",
+      "sofrValuation"
+    ],
+    [
+      "sofrValuation",
+      "EXEMPLIFIES",
+      "dailyMarkToMarket"
+    ],
+    [
+      "dailyMarkToMarket",
+      "CLASSIFIES",
+      "sofrValuation"
+    ],
+    [
+      "calculationAgent",
+      "PROVIDES",
+      "dailyMarkToMarket"
+    ],
+    [
+      "irsMarkToMarket",
+      "IS_OUTPUT_FROM",
+      "sofrValuation"
+    ],
+    [
+      "calculationAgent",
+      "GENERATES",
+      "irsMarkToMarket"
+    ],
+    [
+      "ipo",
+      "HAS_PARTY_ROLE",
+      "meridianUnderwriter"
+    ]
+  ],
+  "open": {
+    "OwnersEquity_HAS_ARGUMENT_PaidInCapital": "Every OwnersEquity must have paid-in capital and retained earnings as arguments, and both are themselves OwnersEquity, so no finite data can meet the minimum; the shareholders' equity has them, its components don't.",
+    "OwnersEquity_HAS_ARGUMENT_RetainedEarnings": "As for OwnersEquity_HAS_ARGUMENT_PaidInCapital: retained earnings is itself OwnersEquity, so the minimum regresses without end.",
+    "Ratio_HAS_NUMERATOR_ScalarQuantityValue": "Commons makes every Ratio, and so every InterestRate, have a numerator and a denominator quantity; a coupon or swap rate is given by its percentage value, hasRateValue, and has no quantities to divide.",
+    "Ratio_HAS_DENOMINATOR_ScalarQuantityValue": "As for Ratio_HAS_NUMERATOR_ScalarQuantityValue: a rate given as a percentage has no separate denominator quantity.",
+    "RateBasedLeg_HAS_UNDERLIER_Underlier": "FIBO gives every leg of a rates swap an underlier, but a fixed leg pays a rate set in the contract and has none; the floating leg's underlier is SOFR.",
+    "Issuer_ISSUES_FinancialInstrument": "FIBO gives every financial instrument an issuer, but a bilateral over-the-counter swap is entered into by its two parties rather than issued; the share and the notes have theirs."
+  }
+}

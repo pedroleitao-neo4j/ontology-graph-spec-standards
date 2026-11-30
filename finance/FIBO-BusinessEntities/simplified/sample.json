@@ -1,0 +1,273 @@
+{
+  "scenario": "The full ontology's sample in the simplified model: Harbor Lane Holdings, Inc., a privately held Delaware corporation with an LEI, wholly owns and controls Harbor Lane Logistics Limited, an English private limited company. It is owned 62% by the Okafor Family Trust, a revocable Delaware trust, and 38% by its founder and CEO Maya Okafor, who settled the trust and beneficially owns its shares; Daniel Reyes is the trustee and a non-executive director, Priya Natarajan the CFO, and Amara Okafor the trust's beneficiary. The trust agreement and the board agreement govern the trust and the corporation.",
+  "nodes": {
+    "jurDelaware": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/jurDelaware",
+        "name": "Delaware",
+        "region": "Delaware"
+      }
+    },
+    "jurEnglandWales": {
+      "node": "Jurisdiction",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/jurEnglandWales",
+        "name": "England and Wales",
+        "region": "England"
+      }
+    },
+    "parent": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/parent",
+        "name": "Harbor Lane Holdings, Inc.",
+        "kind": "PrivatelyHeldCompany",
+        "legalForm": "Corporation",
+        "lei": "5493004HLHGRPXQ7KD87",
+        "registrationNumber": "7731942",
+        "incorporationDate": "2011-04-18",
+        "addressLine": "1209 Orange Street",
+        "city": "Wilmington",
+        "postalCode": "19801"
+      }
+    },
+    "sub": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/sub",
+        "name": "Harbor Lane Logistics Limited",
+        "kind": "PrivateLimitedCompany",
+        "legalForm": "Private limited company",
+        "registrationNumber": "14873520",
+        "addressLine": "20 Gresham Street",
+        "city": "London",
+        "postalCode": "EC2V 7JE"
+      }
+    },
+    "trust": {
+      "node": "LegalEntity",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trust",
+        "name": "Okafor Family Trust",
+        "kind": "RevocableTrust",
+        "addressLine": "1000 North King Street",
+        "city": "Wilmington",
+        "postalCode": "19801"
+      }
+    },
+    "maya": {
+      "node": "Person",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/maya",
+        "name": "Maya Adaeze Okafor",
+        "dateOfBirth": "1974-03-12"
+      }
+    },
+    "daniel": {
+      "node": "Person",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/daniel",
+        "name": "Daniel Reyes",
+        "dateOfBirth": "1968-09-30"
+      }
+    },
+    "priya": {
+      "node": "Person",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/priya",
+        "name": "Priya Natarajan",
+        "dateOfBirth": "1981-01-22"
+      }
+    },
+    "amara": {
+      "node": "Person",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/amara",
+        "name": "Amara Okafor",
+        "dateOfBirth": "2006-07-04"
+      }
+    },
+    "trustAgreement": {
+      "node": "Agreement",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/trustAgreement",
+        "name": "Okafor Family Trust Agreement",
+        "kind": "TrustAgreement",
+        "text": "The trustee shall hold the trust property, including the settlor's shares in Harbor Lane Holdings, Inc., for the benefit of the beneficiary, and the settlor may revoke this trust at any time during her lifetime."
+      }
+    },
+    "boardAgreement": {
+      "node": "Agreement",
+      "properties": {
+        "uri": "https://example.com/harbor-lane-group/boardAgreement",
+        "name": "Bylaws of Harbor Lane Holdings, Inc.",
+        "kind": "BoardAgreement",
+        "text": "The board of directors of the Corporation shall consist of not fewer than two nor more than seven directors, elected annually by the stockholders."
+      }
+    }
+  },
+  "relationships": [
+    [
+      "parent",
+      "ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "sub",
+      "ORGANIZED_IN",
+      "jurEnglandWales"
+    ],
+    [
+      "trust",
+      "ORGANIZED_IN",
+      "jurDelaware"
+    ],
+    [
+      "parent",
+      "OWNS",
+      "sub",
+      {
+        "percentage": 100.0,
+        "units": 1000000.0,
+        "acquired": "2019-06-03"
+      }
+    ],
+    [
+      "trust",
+      "OWNS",
+      "parent",
+      {
+        "percentage": 62.0,
+        "units": 6200000.0,
+        "acquired": "2015-11-02"
+      }
+    ],
+    [
+      "maya",
+      "OWNS",
+      "parent",
+      {
+        "percentage": 38.0,
+        "units": 3800000.0,
+        "acquired": "2011-04-18"
+      }
+    ],
+    [
+      "maya",
+      "BENEFICIALLY_OWNS",
+      "parent",
+      {
+        "percentage": 62.0
+      }
+    ],
+    [
+      "parent",
+      "CONTROLS",
+      "sub",
+      {
+        "role": "GlobalUltimateParent",
+        "basis": "DeJure",
+        "since": "2019-06-03"
+      }
+    ],
+    [
+      "trust",
+      "CONTROLS",
+      "parent",
+      {
+        "role": "SignificantShareholder",
+        "basis": "DeJure",
+        "since": "2015-11-02"
+      }
+    ],
+    [
+      "maya",
+      "HOLDS_ROLE",
+      "parent",
+      {
+        "role": "ChiefExecutiveOfficer"
+      }
+    ],
+    [
+      "priya",
+      "HOLDS_ROLE",
+      "parent",
+      {
+        "role": "ChiefFinancialOfficer"
+      }
+    ],
+    [
+      "daniel",
+      "HOLDS_ROLE",
+      "parent",
+      {
+        "role": "NonExecutiveBoardMember"
+      }
+    ],
+    [
+      "maya",
+      "HOLDS_ROLE",
+      "trust",
+      {
+        "role": "Trustor"
+      }
+    ],
+    [
+      "daniel",
+      "HOLDS_ROLE",
+      "trust",
+      {
+        "role": "Trustee"
+      }
+    ],
+    [
+      "amara",
+      "HOLDS_ROLE",
+      "trust",
+      {
+        "role": "TrustBeneficiary"
+      }
+    ],
+    [
+      "trustAgreement",
+      "GOVERNS",
+      "trust"
+    ],
+    [
+      "boardAgreement",
+      "GOVERNS",
+      "parent"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PARTY",
+      "maya"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PARTY",
+      "daniel"
+    ],
+    [
+      "trustAgreement",
+      "HAS_PARTY",
+      "amara"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PARTY",
+      "parent"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PARTY",
+      "daniel"
+    ],
+    [
+      "boardAgreement",
+      "HAS_PARTY",
+      "maya"
+    ]
+  ]
+}

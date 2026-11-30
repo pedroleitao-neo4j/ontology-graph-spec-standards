@@ -1,0 +1,1076 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "version": "2026-07-01",
+  "id": "snomed-ct-simplified",
+  "name": "SNOMED CT International Edition, simplified",
+  "description": "A simplified view of SNOMED CT as a property graph: the findings and disorders, procedures and medicinal products a clinical record codes, each a kind of more general ones, and what defines them: the body structures findings are at and procedures act on, the organisms and substances that cause findings, the substances products contain and at what strength, and the qualifiers such as methods, processes and dose forms that refine them. Sub-hierarchies become a kind, and the strength and unit of an ingredient are values on its link rather than nodes of their own. Derived from the full SNOMED CT ontology in the folder above, which every node, property and relationship cites.",
+  "nodes": {
+    "Finding": {
+      "labels": {
+        "identifier": "Finding"
+      },
+      "description": "A clinical finding or disorder, e.g. cholera, fever or a fracture of the femur.",
+      "reference": "http://snomed.info/id/404684003",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the finding.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the finding, e.g. 63650001 for cholera.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the finding.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the finding, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "ClinicalFinding",
+                "Disease"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Finding": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Finding_key"
+        },
+        "exists_Finding_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_Finding_exists"
+        },
+        "exists_Finding_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Finding_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding",
+            "Disease"
+          ],
+          "area": "Findings and procedures"
+        }
+      }
+    },
+    "Procedure": {
+      "labels": {
+        "identifier": "Procedure"
+      },
+      "description": "An activity performed in providing health care, e.g. an appendectomy or a blood test.",
+      "reference": "http://snomed.info/id/71388002",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the procedure.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the procedure, e.g. 80146002 for appendectomy.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the procedure.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the procedure, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "Procedure",
+                "EvaluationProcedure"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Procedure": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Procedure_key"
+        },
+        "exists_Procedure_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_Procedure_exists"
+        },
+        "exists_Procedure_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Procedure_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Procedure",
+            "EvaluationProcedure"
+          ],
+          "area": "Findings and procedures"
+        }
+      }
+    },
+    "Product": {
+      "labels": {
+        "identifier": "Product"
+      },
+      "description": "A medicinal or other pharmaceutical product, from what it contains, e.g. irbesartan-containing product, to a clinical drug of a precise strength and dose form, e.g. irbesartan 300 mg oral tablet.",
+      "reference": "http://snomed.info/id/373873005",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the product.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the product, e.g. 318970006 for irbesartan 300 mg oral tablet.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the product.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the product, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "PharmaceuticalBiologicProduct"
+              ]
+            }
+          }
+        },
+        "unitOfPresentation": {
+          "type": "STRING",
+          "name": "unitOfPresentation",
+          "description": "The unit the product is presented in, e.g. tablet or vial.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PharmaceuticalBiologicProduct_HAS_UNIT_OF_PRESENTATION_QualifierValue"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Product": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Product_key"
+        },
+        "exists_Product_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_Product_exists"
+        },
+        "exists_Product_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Product_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "PharmaceuticalBiologicProduct"
+          ],
+          "area": "Products and substances"
+        }
+      }
+    },
+    "Substance": {
+      "labels": {
+        "identifier": "Substance"
+      },
+      "description": "A chemical or biological substance, e.g. irbesartan, a toxin or an allergen.",
+      "reference": "http://snomed.info/id/105590001",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the substance.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the substance, e.g. 386877005 for irbesartan.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the substance.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the substance, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "Substance"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Substance": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Substance_key"
+        },
+        "exists_Substance_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_Substance_exists"
+        },
+        "exists_Substance_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Substance_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Substance"
+          ],
+          "area": "Products and substances"
+        }
+      }
+    },
+    "BodyStructure": {
+      "labels": {
+        "identifier": "BodyStructure"
+      },
+      "description": "A normal or abnormal structure of the body, e.g. the appendix, the intestine, or a morphologic abnormality such as an ulcer or a transudate.",
+      "reference": "http://snomed.info/id/123037004",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the body structure.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the body structure, e.g. 66754008 for the appendix.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the body structure.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the body structure, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "BodyStructure",
+                "AnatomicalStructure",
+                "LateralizableBodyStructure"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_BodyStructure": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_BodyStructure_key"
+        },
+        "exists_BodyStructure_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_BodyStructure_exists"
+        },
+        "exists_BodyStructure_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_BodyStructure_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "BodyStructure",
+            "AnatomicalStructure",
+            "LateralizableBodyStructure"
+          ],
+          "area": "Anatomy and organisms"
+        }
+      }
+    },
+    "Organism": {
+      "labels": {
+        "identifier": "Organism"
+      },
+      "description": "An organism, e.g. Vibrio cholerae, a virus or a parasite.",
+      "reference": "http://snomed.info/id/410607006",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the organism.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the organism, e.g. 75953000 for Vibrio cholerae.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the organism.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the organism, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "Organism"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Organism": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Organism_key"
+        },
+        "exists_Organism_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_Organism_exists"
+        },
+        "exists_Organism_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Organism_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "Organism"
+          ],
+          "area": "Anatomy and organisms"
+        }
+      }
+    },
+    "Qualifier": {
+      "labels": {
+        "identifier": "Qualifier"
+      },
+      "description": "A value that refines a definition, e.g. an action such as excision, a process such as an infectious process, or a dose form such as oral tablet.",
+      "reference": "http://snomed.info/id/362981000",
+      "properties": {
+        "uri": {
+          "type": "STRING",
+          "name": "uri",
+          "description": "The URI of the qualifier.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-uri-standard",
+          "pattern": "^http://snomed\\.info/id/\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.uri"
+              ]
+            }
+          }
+        },
+        "sctid": {
+          "type": "STRING",
+          "name": "sctid",
+          "description": "The SNOMED CT identifier of the qualifier, e.g. 129304002 for excision.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-technical-implementation-guide",
+          "pattern": "^\\d{6,18}$",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.sctid"
+              ]
+            }
+          }
+        },
+        "name": {
+          "type": "STRING",
+          "name": "name",
+          "description": "The preferred term of the qualifier.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.preferredTerm"
+              ]
+            }
+          }
+        },
+        "fsn": {
+          "type": "STRING",
+          "name": "fsn",
+          "description": "The fully specified name, ending in its semantic tag.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.fsn"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "STRING",
+          "name": "kind",
+          "description": "The semantic tag of the qualifier, which says what kind it is.",
+          "reference": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide",
+          "extensions": {
+            "custom": {
+              "source": [
+                "Concept.semanticTag",
+                "QualifierValue",
+                "PharmaceuticalDoseForm",
+                "BasicDoseForm"
+              ]
+            }
+          }
+        }
+      },
+      "constraints": {
+        "key_Qualifier": {
+          "type": "KEY",
+          "properties": [
+            "uri"
+          ],
+          "name": "uri_Qualifier_key"
+        },
+        "exists_Qualifier_sctid": {
+          "type": "EXISTS",
+          "properties": [
+            "sctid"
+          ],
+          "name": "sctid_Qualifier_exists"
+        },
+        "exists_Qualifier_name": {
+          "type": "EXISTS",
+          "properties": [
+            "name"
+          ],
+          "name": "name_Qualifier_exists"
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "QualifierValue",
+            "PharmaceuticalDoseForm",
+            "BasicDoseForm"
+          ],
+          "area": "Qualifiers"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "Finding_IS_A_Finding": {
+      "type": "IS_A",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "Finding"
+      },
+      "description": "A more general finding this finding is a kind of.",
+      "reference": "http://snomed.info/id/116680003",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Concept_IS_A_Concept"
+          ]
+        }
+      }
+    },
+    "Procedure_IS_A_Procedure": {
+      "type": "IS_A",
+      "from": {
+        "node": "Procedure"
+      },
+      "to": {
+        "node": "Procedure"
+      },
+      "description": "A more general procedure this procedure is a kind of.",
+      "reference": "http://snomed.info/id/116680003",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Concept_IS_A_Concept"
+          ]
+        }
+      }
+    },
+    "Product_IS_A_Product": {
+      "type": "IS_A",
+      "from": {
+        "node": "Product"
+      },
+      "to": {
+        "node": "Product"
+      },
+      "description": "A more general product this product is a kind of.",
+      "reference": "http://snomed.info/id/116680003",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Concept_IS_A_Concept"
+          ]
+        }
+      }
+    },
+    "Finding_FINDING_SITE_BodyStructure": {
+      "type": "FINDING_SITE",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "BodyStructure"
+      },
+      "description": "The body structure the finding is at, e.g. the intestine for cholera.",
+      "reference": "http://snomed.info/id/363698007",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding_FINDING_SITE_BodyStructure"
+          ]
+        }
+      }
+    },
+    "Finding_MORPHOLOGY_BodyStructure": {
+      "type": "MORPHOLOGY",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "BodyStructure"
+      },
+      "description": "The structural change that characterises the finding, e.g. a transudate or an ulcer.",
+      "reference": "http://snomed.info/id/116676008",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding_ASSOCIATED_MORPHOLOGY_BodyStructure"
+          ]
+        }
+      }
+    },
+    "Finding_CAUSED_BY_Organism": {
+      "type": "CAUSED_BY",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "Organism"
+      },
+      "description": "The organism that causes the finding, e.g. Vibrio cholerae for cholera.",
+      "reference": "http://snomed.info/id/246075003",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding_CAUSATIVE_AGENT_Organism"
+          ]
+        }
+      }
+    },
+    "Finding_CAUSED_BY_Substance": {
+      "type": "CAUSED_BY",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "Substance"
+      },
+      "description": "The substance that causes the finding, e.g. a toxin or an allergen.",
+      "reference": "http://snomed.info/id/246075003",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding_CAUSATIVE_AGENT_Substance"
+          ]
+        }
+      }
+    },
+    "Finding_DUE_TO_Finding": {
+      "type": "DUE_TO",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "Finding"
+      },
+      "description": "Another finding this finding is a consequence of.",
+      "reference": "http://snomed.info/id/42752001",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding_DUE_TO_ClinicalFinding"
+          ]
+        }
+      }
+    },
+    "Finding_PROCESS_Qualifier": {
+      "type": "PROCESS",
+      "from": {
+        "node": "Finding"
+      },
+      "to": {
+        "node": "Qualifier"
+      },
+      "description": "The pathological process underlying the finding, e.g. an infectious process.",
+      "reference": "http://snomed.info/id/370135005",
+      "extensions": {
+        "custom": {
+          "source": [
+            "ClinicalFinding_PATHOLOGICAL_PROCESS_QualifierValue"
+          ]
+        }
+      }
+    },
+    "Procedure_SITE_BodyStructure": {
+      "type": "SITE",
+      "from": {
+        "node": "Procedure"
+      },
+      "to": {
+        "node": "BodyStructure"
+      },
+      "description": "The body structure the procedure acts on, e.g. the appendix for an appendectomy.",
+      "reference": "http://snomed.info/id/405813007",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Procedure_PROCEDURE_SITE_DIRECT_BodyStructure",
+            "Procedure_PROCEDURE_SITE_INDIRECT_BodyStructure",
+            "Procedure_PROCEDURE_SITE_BodyStructure"
+          ]
+        }
+      }
+    },
+    "Procedure_METHOD_Qualifier": {
+      "type": "METHOD",
+      "from": {
+        "node": "Procedure"
+      },
+      "to": {
+        "node": "Qualifier"
+      },
+      "description": "The action the procedure performs, e.g. excision.",
+      "reference": "http://snomed.info/id/260686004",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Procedure_METHOD_QualifierValue"
+          ]
+        }
+      }
+    },
+    "Procedure_SUBSTANCE_Substance": {
+      "type": "SUBSTANCE",
+      "from": {
+        "node": "Procedure"
+      },
+      "to": {
+        "node": "Substance"
+      },
+      "description": "A substance the procedure acts on or uses, e.g. the drug an injection administers.",
+      "reference": "http://snomed.info/id/363701004",
+      "extensions": {
+        "custom": {
+          "source": [
+            "Procedure_DIRECT_SUBSTANCE_Substance",
+            "Procedure_USING_SUBSTANCE_Substance"
+          ]
+        }
+      }
+    },
+    "Product_HAS_INGREDIENT_Substance": {
+      "type": "HAS_INGREDIENT",
+      "from": {
+        "node": "Product"
+      },
+      "to": {
+        "node": "Substance"
+      },
+      "description": "An active ingredient of the product, with its strength where the product is a clinical drug.",
+      "reference": "http://snomed.info/id/127489000",
+      "properties": {
+        "strength": {
+          "type": "FLOAT",
+          "name": "strength",
+          "description": "The amount of the ingredient per unit, e.g. 300 for 300 mg per tablet.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PharmaceuticalBiologicProduct_HAS_PRECISE_ACTIVE_INGREDIENT_Substance"
+              ]
+            }
+          }
+        },
+        "strengthUnit": {
+          "type": "STRING",
+          "name": "strengthUnit",
+          "description": "The unit of the strength, e.g. mg/tablet or mg/mL.",
+          "extensions": {
+            "custom": {
+              "source": [
+                "PharmaceuticalBiologicProduct_HAS_PRESENTATION_STRENGTH_NUMERATOR_UNIT_QualifierValue",
+                "PharmaceuticalBiologicProduct_HAS_PRESENTATION_STRENGTH_DENOMINATOR_UNIT_QualifierValue",
+                "PharmaceuticalBiologicProduct_HAS_CONCENTRATION_STRENGTH_NUMERATOR_UNIT_QualifierValue",
+                "PharmaceuticalBiologicProduct_HAS_CONCENTRATION_STRENGTH_DENOMINATOR_UNIT_QualifierValue"
+              ]
+            }
+          }
+        }
+      },
+      "extensions": {
+        "custom": {
+          "source": [
+            "PharmaceuticalBiologicProduct_HAS_ACTIVE_INGREDIENT_Substance",
+            "PharmaceuticalBiologicProduct_HAS_PRECISE_ACTIVE_INGREDIENT_Substance"
+          ]
+        }
+      }
+    },
+    "Product_DOSE_FORM_Qualifier": {
+      "type": "DOSE_FORM",
+      "from": {
+        "node": "Product"
+      },
+      "to": {
+        "node": "Qualifier"
+      },
+      "description": "The dose form the product is manufactured in, e.g. oral tablet.",
+      "reference": "http://snomed.info/id/411116001",
+      "extensions": {
+        "custom": {
+          "source": [
+            "PharmaceuticalBiologicProduct_HAS_MANUFACTURED_DOSE_FORM_PharmaceuticalDoseForm"
+          ]
+        }
+      }
+    }
+  }
+}

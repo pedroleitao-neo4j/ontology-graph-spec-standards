@@ -20,7 +20,8 @@ The standards come from organisations including:
   <a href="https://op.europa.eu" title="Publications Office of the European Union"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" alt="European Union" height="40"></a>&nbsp;
   <a href="https://www.w3.org" title="W3C"><img src="https://github.com/w3c.png?size=80" alt="W3C" height="40"></a>&nbsp;
   <a href="https://edmcouncil.org" title="EDM Council"><img src="https://github.com/edmcouncil.png?size=80" alt="EDM Council" height="40"></a>&nbsp;
-  <a href="https://disease-ontology.org" title="Disease Ontology"><img src="https://github.com/DiseaseOntology.png?size=80" alt="Disease Ontology" height="40"></a>
+  <a href="https://disease-ontology.org" title="Disease Ontology"><img src="https://github.com/DiseaseOntology.png?size=80" alt="Disease Ontology" height="40"></a>&nbsp;
+  <a href="https://www.snomed.org" title="SNOMED International"><img src="https://github.com/IHTSDO.png?size=80" alt="SNOMED International" height="40"></a>
 </p>
 
 ## Structure
@@ -32,7 +33,8 @@ The standards are grouped by domain:
 | [`industrial/`](industrial) | Engineering data and manufacturing: how plant designs, digital twins, grid models and production data are exchanged between tools and organisations |
 | [`cybersecurity/`](cybersecurity) | Threat intelligence and digital forensics: how adversary techniques, defences and investigations are described and shared |
 | [`legal/`](legal) | Legislation and legal rules: how acts are published, identified and linked, and how obligations, permissions and prohibitions are expressed |
-| [`biomedical/`](biomedical) | Disease and medicine: how diseases are named, classified and linked to their causes and manifestations |
+| [`finance/`](finance) | Financial services: business entities and who owns and controls them, the securities, derivatives and loans the industry trades and lends, and the rates and indices that price them |
+| [`biomedical/`](biomedical) | Disease and medicine: how diseases and other clinical ideas are named, classified and defined, and linked to their causes, sites and manifestations |
 | [`foundational/`](foundational) | Foundational and mid-level ontologies that standards in the other domains build on |
 
 | Domain | Standard | Purpose and use | Nodes | Relationships | Generated from |
@@ -57,7 +59,12 @@ The standards are grouped by domain:
 | Legal | [LegalRuleML 1.0 (OASIS)](legal/LegalRuleML) | Legal rules: obligations, permissions, prohibitions and rights, the defeasible strengths and overrides between them, and the sources, authorities, jurisdictions, actors and times they hold for | 84 | 64 | The twelve RDFS modules of the OASIS LegalRuleML Core Specification 1.0 |
 | Legal | [ODRL 2.2 (W3C)](legal/ODRL) | Policies over digital content and services: permissions, prohibitions and duties granting actions over assets to parties, refined by constraints | 27 | 67 | The W3C ODRL 2.2 RDF vocabulary |
 | Legal | [FIBO legal modules (EDM Council)](legal/FIBO-Legal) | Law, legal capacity, agreements and contracts, parties and legal persons, with the FIBO foundations and OMG Commons modules they import | 387 | 535 | The FIBO OWL modules FND/Law, FND/Agreements, FND/Parties and BE/LegalEntities and their import closure |
+| Finance | [FIBO business entities and ownership (EDM Council)](finance/FIBO-BusinessEntities) | Legal entities and who owns and controls them: corporations, private limited companies, partnerships, sole proprietorships and trusts, their legal forms, registration identifiers and LEIs, shareholdings and ownership percentages, de jure and de facto control, parents and subsidiaries, boards, officers and beneficial owners | 587 | 775 | The FIBO BE modules for legal entities, ownership and control, partnerships, private limited companies, sole proprietorships, trusts and functional entities, and their import closure |
+| Finance | [FIBO securities and derivatives (EDM Council)](finance/FIBO-Securities) | Financial instruments and the markets that trade them: securities and their identifiers, listings and offerings, equities, debt instruments and bonds with their coupon and repayment terms, and derivatives — futures and forwards, options, swaps and their legs, credit default, interest rate and equity swaps | 1637 | 2078 | The FIBO OWL modules FBC/FinancialInstruments, FBC/ProductsAndServices, SEC and DER (eighteen entry modules) and their import closure, with OMG Commons and LCC |
+| Finance | [FIBO loans (EDM Council)](finance/FIBO-Loans) | Lending: loan applications and the income and ratios a lender decides on, loans and their borrowers, lenders, originators and servicers, the collateral and mortgages that secure them, loan accounts, schedules and payments, and commercial, consumer, student and card lending | 1188 | 1583 | The FIBO OWL modules LOAN/LoansGeneral, LOAN/LoansSpecific and LOAN/RealEstateLoans and their import closure, with the OMG Commons and LCC modules they import |
+| Finance | [FIBO indicators and market data (EDM Council)](finance/FIBO-Indicators) | Published rates, indices and economic indicators: reference interest rates and their benchmarks and authorities, exchange rates, market rates, prices and volatilities, reference indices and the weighted baskets they are based on, economic indicators such as price indices and unemployment and the statistical programmes behind them, and the trading and credit statuses of securities | 1468 | 1799 | The FIBO OWL modules IND/InterestRates, IND/ForeignExchange, IND/Indicators, IND/MarketIndices, IND/EconomicIndicators and MD/TemporalCore and their import closure, with OMG Commons and LCC |
 | Biomedical | [Disease Ontology 2026-10-29 (DO-KB)](biomedical/DO-KB) | The nomenclature and classification of human disease: disease terms and their hierarchy, and the organisms, genotypes, genes, anatomy, symptoms, phenotypes, chemicals and transmission routes they are linked to | 13 | 28 | The DO release's OBO Graph JSON, doid.json, with the relation names of the RO 2026-09-04 release |
+| Biomedical | [SNOMED CT International Edition 2026-07-01](biomedical/SNOMED-CT) | The clinical terminology of health records: findings and disorders, procedures, body structures, organisms, substances and medicinal products, their is-a hierarchies, and the concept model attributes that define them | 29 | 169 | The International Edition on the FHIR terminology server tx.fhir.org, queried with ECL, as its RF2 release files are licensed |
 | Foundational | [Common Core Ontologies 2.2 (CCO)](foundational/CCO) | Mid-level ontology on top of BFO of the classes common to data in many domains: agents and organizations, acts and events, time, artifacts and facilities, information, qualities, units of measure and places | 1437 | 311 | The eleven CCO v2.2 Turtle modules, with the BFO 2020 they import |
 
 Each standard's folder has the same files:
@@ -65,7 +72,7 @@ Each standard's folder has the same files:
 | File | Contents |
 |---|---|
 | `model.yaml`, `model.json` | The ontology, as YAML and as JSON |
-| `generate.py` | Generates both files from the standard's sources, using only the Python standard library |
+| `generate.py` | Generates both files from the standard's sources, using only the Python standard library; the FIBO standards share their engine, [`fibo.py`](fibo.py) |
 | `diagram.json` | How the diagram colours cards and draws arrows |
 | `model.svg` | A diagram of the ontology |
 | `sample.json` | Sample data for a scenario in the standard's domain |
@@ -77,8 +84,9 @@ D3FEND and ATT&CK are modelled as knowledge graphs rather than class hierarchies
 nodes, labelled by the category they belong to, e.g. `DefensiveTechnique` or `DigitalArtifact`; ATT&CK's 5,600-odd
 active objects become nodes, labelled `Technique`, `Group` or `DetectionStrategy` and so on. DO-KB is modelled the
 same way: its 12,400-odd disease terms are the knowledge base's data, so they become `Disease` nodes, with the
-vocabularies they link to as further labels. Every other standard maps its classes or object types to labels. Each
-folder's README explains its mapping.
+vocabularies they link to as further labels, and so is SNOMED CT: its 383,000-odd concepts become `Concept` nodes,
+labelled by their top-level hierarchy and concept model domain, e.g. `ClinicalFinding` or `Disease`. Every other
+standard maps its classes or object types to labels. Each folder's README explains its mapping.
 
 ## Simplified ontologies
 

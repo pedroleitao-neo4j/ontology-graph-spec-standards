@@ -1,0 +1,22 @@
+{
+  "source": "the EDM Council FIBO ontology at commit 33a92cd, entry modules IND/InterestRates, IND/ForeignExchange, IND/Indicators, IND/MarketIndices, IND/EconomicIndicators and MD/TemporalCore, with their FIBO, OMG Commons and LCC imports",
+  "link": "the term IRI",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Interest rates, FX and market data", "values": ["Interest rates, FX and market data"]},
+      {"name": "Indicators and indices", "values": ["Indicators and indices"]},
+      {"name": "Instruments, markets and entities", "values": ["Instruments, markets and entities"]},
+      {"name": "Commons foundations and other support modules", "values": ["Commons foundations and other support modules"]}
+    ]
+  },
+  "sub": ["module", "#properties"],
+  "lines": {
+    "by": "from",
+    "legend": {
+      "main": "required: every source has one or more",
+      "dashed": "functional: every source has at most one",
+      "thin": "otherwise unconstrained"
+    }
+  }
+}

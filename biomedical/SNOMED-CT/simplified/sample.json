@@ -1,0 +1,527 @@
+{
+  "scenario": "The full ontology's sample in the simplified model: cholera, an appendectomy and irbesartan 300 mg oral tablet, each a kind of more general findings, procedures and products, with the body structures, organism, qualifiers and ingredient that define them. The SNOMED CT root and the top-level concepts' link to it are left out, as the simplified model has no node for them.",
+  "nodes": {
+    "cholera": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/63650001",
+        "sctid": "63650001",
+        "name": "Cholera",
+        "fsn": "Cholera (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "infection_of_intestine_caused_by_vibrio": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/735514001",
+        "sctid": "735514001",
+        "name": "Infection of intestine caused by Vibrio",
+        "fsn": "Infection of intestine caused by Vibrio (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "infection_caused_by_vibrio": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/406621006",
+        "sctid": "406621006",
+        "name": "Infection caused by Vibrio",
+        "fsn": "Infection caused by Vibrio (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "disease_caused_by_gram_negative_bacillus": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/408638001",
+        "sctid": "408638001",
+        "name": "Disease caused by Gram-negative bacillus",
+        "fsn": "Disease caused by Gram-negative bacillus (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "disease_caused_by_gram_negative_bacteria": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/371583007",
+        "sctid": "371583007",
+        "name": "Disease caused by Gram-negative bacteria",
+        "fsn": "Disease caused by Gram-negative bacteria (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "bacterial_infectious_disease": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/87628006",
+        "sctid": "87628006",
+        "name": "Bacterial infectious disease",
+        "fsn": "Bacterial infectious disease (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "infectious_disease": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/40733004",
+        "sctid": "40733004",
+        "name": "Infectious disease",
+        "fsn": "Infectious disease (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "disease": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/64572001",
+        "sctid": "64572001",
+        "name": "Disease",
+        "fsn": "Disease (disorder)",
+        "kind": "disorder"
+      }
+    },
+    "clinical_finding": {
+      "node": "Finding",
+      "properties": {
+        "uri": "http://snomed.info/id/404684003",
+        "sctid": "404684003",
+        "name": "Clinical finding",
+        "fsn": "Clinical finding (finding)",
+        "kind": "finding"
+      }
+    },
+    "transudate": {
+      "node": "BodyStructure",
+      "properties": {
+        "uri": "http://snomed.info/id/17307002",
+        "sctid": "17307002",
+        "name": "Transudate",
+        "fsn": "Transudate (morphologic abnormality)",
+        "kind": "morphologic abnormality"
+      }
+    },
+    "intestinal_structure": {
+      "node": "BodyStructure",
+      "properties": {
+        "uri": "http://snomed.info/id/113276009",
+        "sctid": "113276009",
+        "name": "Intestinal structure",
+        "fsn": "Intestinal structure (body structure)",
+        "kind": "body structure"
+      }
+    },
+    "infectious_process": {
+      "node": "Qualifier",
+      "properties": {
+        "uri": "http://snomed.info/id/441862004",
+        "sctid": "441862004",
+        "name": "Infectious process",
+        "fsn": "Infectious process (qualifier value)",
+        "kind": "qualifier value"
+      }
+    },
+    "vibrio_cholerae": {
+      "node": "Organism",
+      "properties": {
+        "uri": "http://snomed.info/id/75953000",
+        "sctid": "75953000",
+        "name": "Vibrio cholerae",
+        "fsn": "Vibrio cholerae (organism)",
+        "kind": "organism"
+      }
+    },
+    "appendectomy": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/80146002",
+        "sctid": "80146002",
+        "name": "Appendectomy",
+        "fsn": "Excision of appendix (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "operation_on_appendix": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/8613002",
+        "sctid": "8613002",
+        "name": "Operation on appendix",
+        "fsn": "Operation on appendix (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure_on_appendix": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/118837004",
+        "sctid": "118837004",
+        "name": "Procedure on appendix",
+        "fsn": "Procedure on appendix (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure_on_large_intestine": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/118838009",
+        "sctid": "118838009",
+        "name": "Procedure on large intestine",
+        "fsn": "Procedure on large intestine (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure_on_intestine": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/118831003",
+        "sctid": "118831003",
+        "name": "Procedure on intestine",
+        "fsn": "Procedure on intestine (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure_on_digestive_organ": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/118821005",
+        "sctid": "118821005",
+        "name": "Procedure on digestive organ",
+        "fsn": "Procedure on digestive organ (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure_on_organ": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/118717007",
+        "sctid": "118717007",
+        "name": "Procedure on organ",
+        "fsn": "Procedure on organ (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure_by_site": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/362958002",
+        "sctid": "362958002",
+        "name": "Procedure by site",
+        "fsn": "Procedure by site (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "procedure": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/71388002",
+        "sctid": "71388002",
+        "name": "Procedure",
+        "fsn": "Procedure (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "partial_excision_of_large_intestine": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/27010001",
+        "sctid": "27010001",
+        "name": "Partial excision of large intestine",
+        "fsn": "Partial excision of large intestine (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "large_intestine_excision": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/107944001",
+        "sctid": "107944001",
+        "name": "Large intestine excision",
+        "fsn": "Large intestine excision (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "operative_procedure_on_large_intestine": {
+      "node": "Procedure",
+      "properties": {
+        "uri": "http://snomed.info/id/41141002",
+        "sctid": "41141002",
+        "name": "Operative procedure on large intestine",
+        "fsn": "Operative procedure on large intestine (procedure)",
+        "kind": "procedure"
+      }
+    },
+    "appendix_structure": {
+      "node": "BodyStructure",
+      "properties": {
+        "uri": "http://snomed.info/id/66754008",
+        "sctid": "66754008",
+        "name": "Appendix structure",
+        "fsn": "Appendix structure (body structure)",
+        "kind": "body structure"
+      }
+    },
+    "excision_action": {
+      "node": "Qualifier",
+      "properties": {
+        "uri": "http://snomed.info/id/129304002",
+        "sctid": "129304002",
+        "name": "Excision - action",
+        "fsn": "Excision - action (qualifier value)",
+        "kind": "qualifier value"
+      }
+    },
+    "irbesartan_tablet": {
+      "node": "Product",
+      "properties": {
+        "uri": "http://snomed.info/id/318970006",
+        "sctid": "318970006",
+        "name": "Irbesartan 300 mg oral tablet",
+        "fsn": "Product containing precisely irbesartan 300 milligram/1 each conventional release oral tablet (clinical drug)",
+        "kind": "clinical drug",
+        "unitOfPresentation": "tablet"
+      }
+    },
+    "irbesartan_only_product_in_oral_dose_form": {
+      "node": "Product",
+      "properties": {
+        "uri": "http://snomed.info/id/779585006",
+        "sctid": "779585006",
+        "name": "Irbesartan only product in oral dose form",
+        "fsn": "Product containing only irbesartan in oral dose form (medicinal product form)",
+        "kind": "medicinal product form"
+      }
+    },
+    "irbesartan_containing_product_in_oral_dose_form": {
+      "node": "Product",
+      "properties": {
+        "uri": "http://snomed.info/id/772532000",
+        "sctid": "772532000",
+        "name": "Irbesartan-containing product in oral dose form",
+        "fsn": "Product containing irbesartan in oral dose form (medicinal product form)",
+        "kind": "medicinal product form"
+      }
+    },
+    "product_manufactured_as_oral_dose_form": {
+      "node": "Product",
+      "properties": {
+        "uri": "http://snomed.info/id/440131009",
+        "sctid": "440131009",
+        "name": "Product manufactured as oral dose form",
+        "fsn": "Product manufactured as oral dose form (product)",
+        "kind": "product"
+      }
+    },
+    "medicinal_product": {
+      "node": "Product",
+      "properties": {
+        "uri": "http://snomed.info/id/763158003",
+        "sctid": "763158003",
+        "name": "Medicinal product",
+        "fsn": "Medicinal product (product)",
+        "kind": "product"
+      }
+    },
+    "pharmaceutical_biologic_product": {
+      "node": "Product",
+      "properties": {
+        "uri": "http://snomed.info/id/373873005",
+        "sctid": "373873005",
+        "name": "Pharmaceutical / biologic product",
+        "fsn": "Pharmaceutical / biologic product (product)",
+        "kind": "product"
+      }
+    },
+    "oral_tablet": {
+      "node": "Qualifier",
+      "properties": {
+        "uri": "http://snomed.info/id/421026006",
+        "sctid": "421026006",
+        "name": "Oral tablet",
+        "fsn": "Conventional release oral tablet (dose form)",
+        "kind": "dose form"
+      }
+    },
+    "irbesartan": {
+      "node": "Substance",
+      "properties": {
+        "uri": "http://snomed.info/id/386877005",
+        "sctid": "386877005",
+        "name": "Irbesartan",
+        "fsn": "Irbesartan (substance)",
+        "kind": "substance"
+      }
+    }
+  },
+  "relationships": [
+    [
+      "cholera",
+      "IS_A",
+      "infection_of_intestine_caused_by_vibrio"
+    ],
+    [
+      "infection_of_intestine_caused_by_vibrio",
+      "IS_A",
+      "infection_caused_by_vibrio"
+    ],
+    [
+      "infection_caused_by_vibrio",
+      "IS_A",
+      "disease_caused_by_gram_negative_bacillus"
+    ],
+    [
+      "disease_caused_by_gram_negative_bacillus",
+      "IS_A",
+      "disease_caused_by_gram_negative_bacteria"
+    ],
+    [
+      "disease_caused_by_gram_negative_bacteria",
+      "IS_A",
+      "bacterial_infectious_disease"
+    ],
+    [
+      "bacterial_infectious_disease",
+      "IS_A",
+      "infectious_disease"
+    ],
+    [
+      "infectious_disease",
+      "IS_A",
+      "disease"
+    ],
+    [
+      "disease",
+      "IS_A",
+      "clinical_finding"
+    ],
+    [
+      "cholera",
+      "MORPHOLOGY",
+      "transudate"
+    ],
+    [
+      "cholera",
+      "FINDING_SITE",
+      "intestinal_structure"
+    ],
+    [
+      "cholera",
+      "PROCESS",
+      "infectious_process"
+    ],
+    [
+      "cholera",
+      "CAUSED_BY",
+      "vibrio_cholerae"
+    ],
+    [
+      "appendectomy",
+      "IS_A",
+      "operation_on_appendix"
+    ],
+    [
+      "operation_on_appendix",
+      "IS_A",
+      "procedure_on_appendix"
+    ],
+    [
+      "procedure_on_appendix",
+      "IS_A",
+      "procedure_on_large_intestine"
+    ],
+    [
+      "procedure_on_large_intestine",
+      "IS_A",
+      "procedure_on_intestine"
+    ],
+    [
+      "procedure_on_intestine",
+      "IS_A",
+      "procedure_on_digestive_organ"
+    ],
+    [
+      "procedure_on_digestive_organ",
+      "IS_A",
+      "procedure_on_organ"
+    ],
+    [
+      "procedure_on_organ",
+      "IS_A",
+      "procedure_by_site"
+    ],
+    [
+      "procedure_by_site",
+      "IS_A",
+      "procedure"
+    ],
+    [
+      "appendectomy",
+      "IS_A",
+      "partial_excision_of_large_intestine"
+    ],
+    [
+      "partial_excision_of_large_intestine",
+      "IS_A",
+      "large_intestine_excision"
+    ],
+    [
+      "large_intestine_excision",
+      "IS_A",
+      "operative_procedure_on_large_intestine"
+    ],
+    [
+      "operative_procedure_on_large_intestine",
+      "IS_A",
+      "procedure_on_large_intestine"
+    ],
+    [
+      "appendectomy",
+      "SITE",
+      "appendix_structure"
+    ],
+    [
+      "appendectomy",
+      "METHOD",
+      "excision_action"
+    ],
+    [
+      "irbesartan_tablet",
+      "IS_A",
+      "irbesartan_only_product_in_oral_dose_form"
+    ],
+    [
+      "irbesartan_only_product_in_oral_dose_form",
+      "IS_A",
+      "irbesartan_containing_product_in_oral_dose_form"
+    ],
+    [
+      "irbesartan_containing_product_in_oral_dose_form",
+      "IS_A",
+      "product_manufactured_as_oral_dose_form"
+    ],
+    [
+      "product_manufactured_as_oral_dose_form",
+      "IS_A",
+      "medicinal_product"
+    ],
+    [
+      "medicinal_product",
+      "IS_A",
+      "pharmaceutical_biologic_product"
+    ],
+    [
+      "irbesartan_tablet",
+      "DOSE_FORM",
+      "oral_tablet"
+    ],
+    [
+      "irbesartan_tablet",
+      "HAS_INGREDIENT",
+      "irbesartan",
+      {
+        "strength": 300.0,
+        "strengthUnit": "mg/tablet"
+      }
+    ]
+  ]
+}

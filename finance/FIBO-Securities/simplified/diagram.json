@@ -1,0 +1,14 @@
+{
+  "source": "the full FIBO securities and derivatives ontology, simplified",
+  "link": "the FIBO term it simplifies",
+  "areas": {
+    "field": "area",
+    "groups": [
+      {"name": "Securities", "values": ["Securities"]},
+      {"name": "Derivatives", "values": ["Derivatives"]},
+      {"name": "Parties and markets", "values": ["Parties and markets"]}
+    ]
+  },
+  "sub": ["area"],
+  "properties": true
+}
